@@ -1,11 +1,14 @@
 <template>
-  <button class="btn w-full task-priority border-bottom flex items-center rounded"
-    :style="{ background: task.color || 'white', color: color }">
+  <button class="btn w-full task-priority border-b flex items-center rounded dark:border-b-gray-600" :style="[
+    task?.color ? `bg-[#${task.color}]` : 'bg-white dark:bg-black-600',
+    color ? `text-[#${color}]` : 'bg-red-500'
+  ]
+    ">
     <div class="mr-2">
       <DoneBtn ref="doneBtn" :task="task" :isDone="isDone" :color="color" />
     </div>
     <div @click="$emit('edit', task)" class="relative flex-1">
-      <div class="task-title text-ellipsis overflow-hidden whitespace-nowrap absolute translate-y-[-50%] w-full"
+      <div class="task-title text-ellipsis overflow-hidden whitespace-nowrap absolute translate-y-[-50%] w-full dark:text-white"
         :class="isDone ? 'done' : ''">
         {{ task.title }}
       </div>

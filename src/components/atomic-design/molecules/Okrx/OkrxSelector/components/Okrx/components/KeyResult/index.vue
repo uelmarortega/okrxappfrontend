@@ -1,23 +1,25 @@
 <template>
-  <div v-if="okrx.status != Status.Draft" class="flex">
-    <div class="p-2 border-r">
-      <KeyResultIcon v-tippy="'Key Result'" />
+  <div class="dark:bg-black-600">
+    <div v-if="okrx.status != Status.Draft" class="flex">
+      <div class="p-2 border-r dark:border-r-gray-600">
+        <KeyResultIcon v-tippy="'Key Result'" />
+      </div>
+      <CardDisplay class="grow" :okrx="okrx" />
     </div>
-    <CardDisplay class="grow" :okrx="okrx" />
-  </div>
-  <div v-else class="relative">
-    <div class="absolute top-[50%] translate-y-[-50%] left-2">
-      <KeyResultIcon v-tippy="'Key Result'" />
+    <div v-else class="relative">
+      <div class="absolute top-[50%] translate-y-[-50%] left-2">
+        <KeyResultIcon v-tippy="'Key Result'" />
+      </div>
+      <input
+        @change="submit"
+        ref="input"
+        v-model="form.key_result_statement"
+        type="text"
+        class="pl-8 bg-transparent border-0 border-gray-300 text-gray-900 text-sm rounded rounded-t-none focus:ring-blue-300 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-300 dark:focus:border-blue-500"
+        placeholder="Type your Key Result here"
+        required
+      />
     </div>
-    <input
-      @change="submit"
-      ref="input"
-      v-model="form.key_result_statement"
-      type="text"
-      class="pl-8 bg-transparent border-0 border-gray-300 text-gray-900 text-sm rounded rounded-t-none focus:ring-blue-300 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-300 dark:focus:border-blue-500"
-      placeholder="Type your Key Result here"
-      required
-    />
   </div>
 </template>
 <script setup lang="ts">

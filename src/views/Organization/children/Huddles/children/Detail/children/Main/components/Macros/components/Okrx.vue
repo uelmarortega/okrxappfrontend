@@ -22,7 +22,7 @@
           macroControl.updateCurrentPage(route.name)
         }
         " :class="isActive && $route.query?.sub === 'chatgpt' ? macroControl.getClass(route.name) : ''">
-        <ChatGptIcon class="absolute-center" :class="isActive && $route.query?.sub === 'chatgpt' ? 'success' : 'dark'" />
+        <ChatGptIcon class="absolute-center" :class="isActive && $route.query?.sub === 'chatgpt' ? 'primary white' : 'gray'" />
       </a>
     </router-link>
   </div>

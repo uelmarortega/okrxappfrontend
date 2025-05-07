@@ -1,16 +1,16 @@
 <template>
   <tr>
-    <td class="border-r border-b relative">
+    <td class="border-r border-b relative dark:border-r-gray-700 dark:border-b-gray-700 dark:text-white">
       {{ waypoint.name }}
     </td>
-    <td class="border-r border-b">
+    <td class="border-r border-b dark:border-r-gray-700 dark:border-b-gray-700 dark:text-white">
       {{ useDateFormatter().formatDate(waypoint.date) }}
     </td>
-    <td class="border-r border-b" v-if="waypoint.date_to">
+    <td class="border-r border-b dark:border-r-gray-700 dark:border-b-gray-700 dark:text-white" v-if="waypoint.date_to">
       {{ useDateFormatter().formatDate(waypoint.date_to) }}
     </td>
-    <td class="border-r border-b relative">
-      <input v-model="form.value" @change="submit" type="number" />
+    <td class="border-r border-b relative dark:border-r-gray-700 dark:border-b-gray-700 dark:text-white">
+      <input class="dark:bg-black-900 dark:text-white" v-model="form.value" @change="submit" type="number" />
     </td>
   </tr>
 </template>

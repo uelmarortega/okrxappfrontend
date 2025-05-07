@@ -1,13 +1,12 @@
 <template>
   <TeamName :form="form" />
   <div class="mt-4">
-    <span class="text-sm leading-normal text-gray-700 font-bold">Team Members</span>
+    <span class="text-sm leading-normal text-gray-700 font-bold dark:text-black-400">Team Members</span>
   </div>
   <Members :huddle-users="form.members" :form="form" @submitSort="newSorted" />
   <AddMember label="Add Member" ref="handleAdd" :selectedUsers="selectedUsers"
     @user-select="handleAddParticipant($event, 'member')" />
   <div v-if="form.errors.has('members')" class="text-danger py-3">Please select at least 1 member</div>
-
 </template>
 <script setup lang="ts">
 //npm

@@ -1,6 +1,6 @@
 <template>
   <div class="absolute h-full w-full flex flex-col">
-    <div class="border-b bg-white px-3 py-[0.4rem] flex items-center">
+    <div class="border-b bg-white px-3 py-[0.4rem] flex items-center dark:border-b-gray-800 dark:bg-black-900 dark:text-white">
       <div class="w-[330px] flex items-center">
         <div class="grow truncate text-lg font-semibold">
           {{ huddle.name }}
@@ -31,18 +31,18 @@
     </div>
     <div class="grow relative"
       :class="displayClass + (isInWeeklyPlannerAndOkrxDisplayNotExpandedComputed ? ' is-in-weekly-planner' : '')">
-      <PerfectScrollbar v-if="isShowingHuddleUsers" class="!absolute member-list bg-slate-50 border-r"
+      <PerfectScrollbar v-if="isShowingHuddleUsers" class="!absolute member-list bg-slate-50 border-r dark:bg-black-700 dark:border-r-gray-600"
         :class="[isInWeeklyPlannerAndOkrxDisplayNotExpandedComputed ? 'p-2' : 'p-4', isOkrxDisplayExpanded ? 'z-10' : '']">
 
         <HuddleUsers :isMinimized="isInWeeklyPlannerAndOkrxDisplayNotExpandedComputed" :huddle="huddle" />
       </PerfectScrollbar>
       <PerfectScrollbar v-if="sessionStore().meta?.current_user_id && isShowingOkrxDisplay"
-        class="!absolute okrx-display border-r"
+        class="!absolute okrx-display border-r dark:border-r-gray-600"
         :class="{ '!left-0 !w-full pl-[21.9rem] pr-[8rem]': isOkrxDisplayExpanded }">
         <OkrxDisplay class="mt-3" :huddle="huddle" :is-okrx-display-expand="isOkrxDisplayExpanded"
           @expand-okrx-display="expandOkrxDisplay" />
       </PerfectScrollbar>
-      <div class="absolute main-content bg-gray-200" :class="{ 'hidden': isOkrxDisplayExpanded }">
+      <div class="absolute main-content bg-gray-200 dark:bg-black-700" :class="{ 'hidden': isOkrxDisplayExpanded }">
         <PerfectScrollbar class="!absolute w-full h-full">
           <RouterView :huddle="huddle" :userId="sessionStore().meta?.current_user_id" />
         </PerfectScrollbar>
@@ -52,14 +52,14 @@
       <div class="flex flex-col !absolute collapsed-macro right-[50px] p-2"
         :class="{ 'hidden': !isOkrxDisplayExpanded }" @click="expandOkrxDisplay">
         <div
-          class="relative text-gray-700 w-full h-full cursor-pointer bg-gray-200 rounded hover:bg-blue-200 hover:text-primary">
+          class="relative text-gray-700 w-full h-full cursor-pointer bg-gray-200 rounded hover:bg-blue-200 hover:text-primary dark:bg-black-600 dark:text-black-400 dark:hover:bg-primary dark:hover:text-white">
           <span class="macro-item font-medium text-md">
             {{ routeLabel }}
           </span>
         </div>
       </div>
 
-      <Macros :macroableId="huddle.huddle_id" macroableType="huddle" class="absolute macros border-l" />
+      <Macros :macroableId="huddle.huddle_id" macroableType="huddle" class="absolute macros border-l dark:border-l-gray-600" />
     </div>
 
     <!-- session recorder modal -->

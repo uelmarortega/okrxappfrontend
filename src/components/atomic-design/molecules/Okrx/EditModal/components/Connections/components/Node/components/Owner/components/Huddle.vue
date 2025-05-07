@@ -4,10 +4,10 @@
             <HuddleMembersAvatar :huddle-users="huddleUsers"/>
         </div>
         <div class="ml-2">
-            <div class="line-clamp-1 text-[13px] text-gray-600">
+            <div class="line-clamp-1 text-[13px] text-gray-600 dark:text-white">
                 {{huddle.name}}
             </div>
-            <div class="text-sm text-gray-500 line-clamp-1" v-if="huddleUsers">
+            <div class="text-sm text-gray-500 line-clamp-1 dark:text-black-400" v-if="huddleUsers">
                  {{huddleUsers.length}} team member(s)
             </div>
         </div>

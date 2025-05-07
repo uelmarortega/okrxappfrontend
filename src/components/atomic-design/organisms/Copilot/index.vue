@@ -1,21 +1,21 @@
 <template>
-  <div class="h-full flex flex-col bg-gray-100">
-    <div class="bg-white border-b flex">
+  <div class="h-full flex flex-col bg-gray-100 dark:bg-black-800">
+    <div class="bg-white border-b flex dark:bg-black-800 dark:border-b-gray-600">
       <div class="p-3">
-        <Fa :icon="['fas', 'sparkles']" class="mr-3" />
-        <b>Copilot</b>
+        <Fa :icon="['fas', 'sparkles']" class="mr-3 dark:text-white" />
+        <b class="dark:text-white">Copilot</b>
       </div>
-      <div class="ml-auto">
+      <div class="ml-auto dark:text-black-400">
         <button v-if="!showPlaceholder && !isNoMessage" class="p-3" @click="generateOtherOptions"
           v-tippy="'Generate Other Options'">
-          <Fa :icon="['fa', 'arrows-retweet']" />
+          <Fa :icon="['fa', 'arrows-retweet']" class="dark:hover:text-white" />
         </button>
         <button v-if="showPlaceholder && !isNoMessage" class="p-3" @click="showPlaceholder = false"
           v-tippy="'Prompt History'">
-          <Fa :icon="['fal', 'list']" />
+          <Fa :icon="['fal', 'list']" class="dark:hover:text-white"/>
         </button>
         <button class="p-3" @click="copilotSessionStore().toggleCopilotWidget">
-          <Fa :icon="['fal', 'close']" />
+          <Fa :icon="['fal', 'close']" class="dark:hover:text-white" />
         </button>
       </div>
     </div>
@@ -27,7 +27,7 @@
     </div>
     <div class="grow relative" v-else>
       <div class="absolute-center">
-        <Spinner size="10" />
+        <Spinner color="purple" size="10" />
       </div>
     </div>
 

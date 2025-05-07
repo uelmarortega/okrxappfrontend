@@ -15,7 +15,7 @@
           <RouterLink v-else
             :to="{ name: 'win_win_report', params: { win_win_report_id: winWinReport.win_win_report_id } }">
             <button type="button" class="px-2 py-1.5 text-base text-center
-         bg-gray-100 text-gray-600 border rounded border-gray-300 hover:bg-gray-300">
+         bg-gray-100 text-gray-600 border rounded border-gray-300 hover:bg-gray-300 dark:bg-primary dark:text-white dark:border-gray-600">
               <Fa :icon="['fal', 'eye']" class="mr-1" />
               View WIN:WIN Agreement
             </button>

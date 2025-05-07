@@ -1,10 +1,10 @@
 <template>
   <div>
-    <label class="block mb-3" for="">
+    <label class="block mb-3 dark:text-black-400" for="">
       {{ field.label }}
       <span v-if="field.is_required" class="text-danger">*</span>
     </label>
-    <div class="p-2 bg-gray-100 rounded border">
+    <div class="p-2 bg-gray-100 rounded border dark:border-gray-600 dark:bg-black-600">
       <RadioGroup
         :readonly="readonly"
         :required="field.is_required"

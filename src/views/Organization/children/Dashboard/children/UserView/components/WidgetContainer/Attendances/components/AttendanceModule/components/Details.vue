@@ -1,19 +1,21 @@
 <template>
-  <div class="border bg-white w-full rounded mb-3 shadow-md">
+  <div class="border bg-white w-full rounded mb-3 shadow-md dark:bg-black-900 dark:border-gray-600">
     <div class="flex">
       <div class="p-2 flex items-center justify-center">
-        <div class="p-[10px] w-[60px] h-[60px] bg-[#E6E8FF] image rounded-full flex items-center justify-center">
-          <HuddleIcon class="primary mx-auto" v-if="moduleType == Model.Huddle" />
-          <OneOnOneIcon class="primary mx-auto" v-else-if="moduleType == Model.OneOnOne" />
-          <WinWinIcon class="primary mx-auto" v-else-if="moduleType == Model.WinWinReport" />
-          <RetrospectiveIcon class="primary mx-auto" v-else-if="moduleType == Model.Retrospective" />
+        <div
+          class="p-[10px] w-[60px] h-[60px] bg-[#E6E8FF] dark:bg-black-800 image rounded-full flex items-center justify-center">
+          <HuddleIcon class="mx-auto" :class="{ 'primary': !isDark }" v-if="moduleType == Model.Huddle" />
+          <OneOnOneIcon class="mx-auto" :class="{ 'primary': !isDark }" v-else-if="moduleType == Model.OneOnOne" />
+          <WinWinIcon class="mx-auto" :class="{ 'primary': !isDark }" v-else-if="moduleType == Model.WinWinReport" />
+          <RetrospectiveIcon class="mx-auto" :class="{ 'primary': !isDark }"
+            v-else-if="moduleType == Model.Retrospective" />
         </div>
       </div>
       <div class="w-full pl-0 p-2">
-        <div class="text-gray-700 font-semibold">{{ label }}</div>
-        <div class="flex items-center">
+        <div class="text-gray-700 font-semibold dark:text-white">{{ label }}</div>
+        <div class="flex items-center dark:text-white">
           <div class="text-base"><span class="text-midnight font-bold text-[32px]">{{ completed
-              }}</span>
+          }}</span>
             <span class="font-medium ml-1">Completed</span>
           </div>
 
@@ -23,9 +25,10 @@
         </div>
       </div>
     </div>
-    <div class="border-t"></div>
+    <div class="border-t dark:border-t-gray-600"></div>
     <div class="flex">
-      <div class="ml-auto p-2 text-base font-medium text-primary cursor-pointer" @click="view">View all</div>
+      <div class="ml-auto p-2 text-base font-medium text-primary cursor-pointer dark:text-white" @click="view">View all
+      </div>
     </div>
   </div>
 </template>
@@ -36,6 +39,9 @@ import { computed, type PropType } from 'vue';
 
 //type
 import type { User } from '@/types/User/User'
+
+//store
+import { useThemeStore } from '@/stores/theme/theme';
 
 //enums
 import Model from '@/enum/modules/Model';
@@ -66,6 +72,7 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['view'])
+const isDark = computed(() => useThemeStore().theme === "dark");
 
 // @ts-ignore
 const completed = computed(() => props.statistic[0]?.completed_session_count ?? 0)

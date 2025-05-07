@@ -1,6 +1,6 @@
 <template>
   <div class="grid grid-cols-5 gap-4 mt-3">
-    <div class="col-span-1 py-3">Quantity</div>
+    <div class="col-span-1 py-3 dark:text-black-400">Quantity</div>
     <div class="col-span-4">
       <div class="flex w-[300px]">
         <!-- @vue-ignore -->
@@ -34,7 +34,7 @@
           />
         </div>
       </div>
-      <div class="my-3 flex">
+      <div class="my-3 flex dark:text-black-400">
         <Toggle v-model="form.enable_stretch_target" /> Add stretch target
       </div>
       <div v-if="form.enable_stretch_target == 1" class="grid grid-cols-8 space-x-3 mb-3">

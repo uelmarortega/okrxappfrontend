@@ -2,23 +2,23 @@
 
   <div v-if="isLoaded">
     <!-- Overview -->
-    <InsightOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+    <InsightOverview class="border-b py-5 dark:border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights"
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Emotional Reflection -->
-    <EmotionalReflection class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <EmotionalReflection class="border-b py-5 border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Non-Violent Comm.-->
-    <NvcGuide class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <NvcGuide class="border-b py-5 border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Individual OKRx Scoreboard.-->
-    <OkrxOverview class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <OkrxOverview class="border-b py-5 border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Key focus areas.-->
-    <KeyFocusAreas class="border-b py-5" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
+    <KeyFocusAreas class="border-b py-5 border-b-gray-600" :one-on-one="oneOnOne" :ai-insights="aiInsights" :session="session"
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Suggested Discussion Topics & Questions.-->
@@ -26,7 +26,7 @@
       :oneOnOneUser="authOneOnOneUser" />
 
     <!-- Coaching Log Overview -->
-    <CoachingLogOverview class="border-t" :one-on-one="oneOnOne" :session="session" :oneOnOneUser="authOneOnOneUser"
+    <CoachingLogOverview class="border-t border-t-gray-600" :one-on-one="oneOnOne" :session="session" :oneOnOneUser="authOneOnOneUser"
       v-if="(authOneOnOneUser?.role === OneOnOneUserRole.Leader || usePermission().isAdmin()) && authOneOnOneUser?.role !== OneOnOneUserRole.Member" />
   </div>
   <LoaderPlaceholder v-else />

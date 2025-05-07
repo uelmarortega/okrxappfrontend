@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col relative">
-    <label class="mb-1 text-gray-600">If reason is others, please specify:</label>
+    <label class="mb-1 text-gray-600 dark:text-black-400">If reason is others, please specify:</label>
     <div class="flex flex-row">
       <div class="flex relative" v-if="form.busy && form.reason !== null">
         <spinner class="absolute left-[-21px]" />
@@ -95,7 +95,7 @@ defineExpose({
   background-color: ghostwhite;
 }
 .custom-style:focus {
-  border-color: #007bff; /* Change the border color when in focus */
+  border-color: #4D11F6; /* Change the border color when in focus */
   box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Add a shadow when in focus */
 }
 </style>

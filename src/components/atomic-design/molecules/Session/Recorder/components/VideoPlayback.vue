@@ -4,8 +4,8 @@
     <div class="flex justify-between items-center rounded-t mb-4"
       v-if="session.sessionable_type == Model.Huddle && route.name == 'huddle.main.history' && !isModal">
       <div class="flex items-center space-x-2">
-        <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700" />
-        <h1 class="text-gray-700 text-md font-medium leading-normal">{{ sessionable?.name }}</h1>
+        <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700 dark:text-white" />
+        <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">{{ sessionable?.name }}</h1>
       </div>
     </div>
 
@@ -15,20 +15,20 @@
       <!-- display this section only in insights -->
       <div v-if="route.name == 'one_on_one.ai_powered.insights' || route.name == 'one_on_one.ai_powered.wrap_up'"
         class="mb-5">
-        <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded">
+        <span class="text-primary font-semibold text-base bg-blue-100 p-1 px-2 rounded dark:text-white">
           {{ useDateFormatter().formatDate(props.session.started_at, "EEEE, dd MMM yyyy | h:mm a") }}
         </span>
       </div>
       <div class="mb-4" v-else>
-        <div class="text-sm text-gray-500">Conducted at</div>
-        <div class="text-sm font-semibold">
+        <div class="text-sm text-gray-500 dark:text-black-400">Conducted at</div>
+        <div class="text-sm font-semibold dark:text-white">
           {{ useDateFormatter().formatDate(props.session.started_at, 'h:mm a dd MMMM yyyy') }}
         </div>
       </div>
     </div>
 
 
-    <div class="w-full flex flex-col gap-y-4 bg-white rounded-b">
+    <div class="w-full flex flex-col gap-y-4 bg-white rounded-b dark:bg-black-700">
       <video ref="video" controls class="relative h-full w-full object-scale-down rounded-md" />
     </div>
   </div>

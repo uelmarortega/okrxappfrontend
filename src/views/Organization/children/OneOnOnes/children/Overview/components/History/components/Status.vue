@@ -10,7 +10,7 @@
       Stopped
     </div>
     <div v-else-if="session.status === 'pending'"
-      class="__report-status border border-gray-500 bg-gray-300 text-gray-500">
+      class="__report-status border border-gray-500 bg-gray-300 text-gray-500 dark:border-gray-600 dark:bg-black-800">
       Pending
     </div>
     <div v-else-if="session.status === 'missed'" class="__missed __report-status">
@@ -71,9 +71,9 @@ defineProps({
   }
 
   &.__completed {
-    color: #1560f6;
-    border: 1px solid #1560f6;
-    background-color: #1560f633;
+    color: #4D11F6;
+    border: 1px solid #4D11F6;
+    background-color: #4d11f62e;
   }
 }
 </style>

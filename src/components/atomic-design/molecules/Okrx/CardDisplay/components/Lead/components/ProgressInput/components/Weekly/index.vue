@@ -9,9 +9,9 @@
         :okrxEntries="okrxEntries"
       />
     </div>
-    <div class="h-[20px] bg-gray-200 relative">
+    <div class="h-[20px] bg-gray-200 dark:bg-black-800/50 relative">
       <div
-        class="bottom-[0px] absolute h-[2px] bg-gray-400 left-[0px]"
+        class="bottom-[0px] absolute h-[2px] bg-gray-400 left-[0px] dark:bg-black-400"
         :style="{ width: `${currentTargetProgress}%` }"
       ></div>
       <div

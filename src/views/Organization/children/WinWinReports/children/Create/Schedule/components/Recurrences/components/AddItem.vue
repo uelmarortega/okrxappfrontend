@@ -1,9 +1,9 @@
 <template>
   <div>
     <div @click="add"
-      class="border border-dashed text-center p-5 rounded hover:!text-gray-800 cursor-pointer hover:border-solid bg-gray-50">
-      <Fa :icon="['fas', 'plus']" class="text-gray-500" />
-      <div>
+      class="border border-dashed text-center p-5 rounded hover:!text-gray-800 cursor-pointer hover:border-solid bg-gray-50 dark:bg-black-800">
+      <Fa :icon="['fas', 'plus']" class="text-gray-500 dark:text-black-400" />
+      <div class="dark:text-white">
         Add Recurrence
       </div>
     </div>

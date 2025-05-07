@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-calendar @dayclick="handleClick" @did-move="handleMove" :attributes="attributes" ref="calendar"
-      class="custom-calendar border-none" style="width: 100%" is-expanded></v-calendar>
+      class="custom-calendar border-none" style="width: 100%" is-expanded :is-dark="isDark"></v-calendar>
   </div>
 </template>
 
@@ -12,6 +12,9 @@ import { timerStore } from '@/stores/timer';
 import { endOfWeek, isSameMonth, startOfWeek } from 'date-fns';
 import { computed, onMounted, ref, watch } from 'vue';
 
+//store
+import { useThemeStore } from '@/stores/theme/theme';
+
 const props = defineProps({
   view: {
     type: String,
@@ -21,6 +24,7 @@ const props = defineProps({
 
 // state
 const calendar = ref<any>()
+const isDark = computed(() => useThemeStore().theme === "dark");
 
 // computed
 const attributes = computed(() => {

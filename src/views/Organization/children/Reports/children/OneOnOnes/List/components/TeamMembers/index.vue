@@ -1,6 +1,6 @@
 <template>
   <div class="flex mb-2 items-center mb-3">
-    <h6 class="font-regular">Members</h6>
+    <h6 class="font-regular dark:text-black-400">Members</h6>
     <div class="relative flex ml-2">
       <Input v-model="query.search"
         class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
@@ -14,9 +14,10 @@
       <ButtonGroup v-model="query.status" :options="statusFilter" size="sm" class="mr-3" />
       <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
       <div class="input-group-append">
-        <Button color="light" class="rounded-none rounded-r-md py-[0.45rem]" @click="switchOrder">
-          {{ query.order_direction }}
-        </Button>
+        <Button color="light" class="rounded-none rounded-r-md py-[0.5rem] dark:!bg-black-600 dark:focus:ring-0"
+          @click="switchOrder" size="xs">{{
+            query.order_direction
+          }}</Button>
       </div>
     </div>
   </div>
@@ -26,36 +27,36 @@
       <Table v-if="!noData" ref="" :query="query" :ajaxUrl="'one_on_ones/member-report'" identifierField="user_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r" v-if="activeView !== 'custom'">
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base border-b" colspan="2">Team
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400" v-if="activeView !== 'custom'">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base border-b dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-600" colspan="2">Team
               Member
               Information</th>
-            <th class="text-gray-700 text-center font-bold text-base border-b" :colspan="tableHeaders.length + 1">
+            <th class="text-gray-700 text-center font-bold text-base border-b dark:text-black-400 dark:border-b-gray-600" :colspan="tableHeaders.length + 1">
               <div class="py-2">{{ filterInfo }}</div>
             </th>
           </tr>
 
-          <tr class="bg-gray-50 text-center th:border-r">
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[350px]">Team Member</th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[110px]">
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[350px] dark:text-black-400 dark:border-r-gray-700">Team Member</th>
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[110px] dark:text-black-400 dark:border-r-gray-700">
               Member Status
             </th>
             <template v-if="activeView !== 'custom'">
-              <th class="text-gray-700 text-center font-bold text-base" v-for="header in tableHeaders" :key="header">
+              <th class="text-gray-700 text-center font-bold text-base dark:text-black-400" v-for="header in tableHeaders" :key="header">
                 <div class="py-2">{{ header }}</div>
               </th>
             </template>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="flex border-r text-base py-2 px-4" :class="{ 'w-[350px]': activeView !== 'custom' }">
+          <td class="flex border-r text-base py-2 px-4 dark:border-r-gray-600" :class="{ 'w-[350px]': activeView !== 'custom' }">
             <UserProfile :user="row" />
           </td>
-          <td class="text-base border-r py-2 px-12 text-center" :class="{ 'w-[110px]': activeView !== 'custom' }">
+          <td class="text-base border-r py-2 px-12 text-center dark:border-r-gray-600" :class="{ 'w-[110px]': activeView !== 'custom' }">
             <Status v-if="row.current_organization_user" :status="row.current_organization_user.status" />
           </td>
           <template v-if="activeView !== 'custom'">
-            <td class="text-base border-r text-center" v-for="cell in tableBody(row)" :key="cell.value">
+            <td class="text-base border-r text-center dark:border-r-gray-600" v-for="cell in tableBody(row)" :key="cell.value">
               <!-- @vue-ignore -->
               <MatchSession :oneOnOnes="row.one_on_ones_member_role" :cellDate="cell" :active-view="activeView"
                 :cellHeader="filterInfo" />

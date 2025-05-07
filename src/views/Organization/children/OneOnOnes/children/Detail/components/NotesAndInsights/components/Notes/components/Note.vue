@@ -8,11 +8,11 @@
     @change="handleUpdated"
     v-model="form.text"
     label="Keep Notes"
-    class="h-full"
+    class="h-full dark:bg-black-600 dark:text-white"
   >
     <template #prependToolbar>
       <div v-if="form.busy" class="flex mr-5 items-center">
-        <Spinner class="mr-2" />
+        <Spinner color="purple" class="mr-2" />
         Saving...
       </div>
     </template>

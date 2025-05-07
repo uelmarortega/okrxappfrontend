@@ -15,7 +15,7 @@
       :user="auth" :winWinReport="winWinReport" :raterId="auth.user_id" raterType="user" />
   </div>
   <div v-else>
-    <p class="text-center text-gray-500 mt-9">No core values found for this organization yet.</p>
+    <p class="text-center text-gray-500 mt-9 dark:text-black-400">No core values found for this organization yet.</p>
   </div>
 </template>
 

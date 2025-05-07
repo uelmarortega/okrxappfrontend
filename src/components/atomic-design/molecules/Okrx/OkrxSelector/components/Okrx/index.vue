@@ -1,9 +1,9 @@
 <template>
-  <div>
+  <div class="dark:bg-black-700">
     <!-- default component selector -->
     <Radio v-model="form.okrx_id" name="okrx_id" :value="okrx.okrx_id" v-if="!checkboxType">
-      <div class="bg-white rounded border border-gray-300 w-full">
-        <ObjectiveStatement @restored="$emit('restored')" :okrx="okrx" inputClass="border-b rounded-b-none" />
+      <div class="bg-white rounded border border-gray-300 w-full dark:bg-black-600 dark:border-gray-600">
+        <ObjectiveStatement @restored="$emit('restored')" :okrx="okrx" inputClass="border-b rounded-b-none dark:border-b-gray-600" />
         <KeyResult ref="keyResult" :okrx="okrx" />
       </div>
     </Radio>
@@ -11,8 +11,8 @@
     <!-- multiple component selector in checkbox mode -->
     <CheckBox :modelValue="getCheckboxModel(okrx.okrx_id)"
       @update:model-value="updateCheckboxModel(okrx.okrx_id, $event)" v-else>
-      <div class="bg-white rounded border border-gray-300 w-full">
-        <ObjectiveStatement @restored="$emit('restored')" :okrx="okrx" inputClass="border-b rounded-b-none" />
+      <div class="bg-white rounded border border-gray-300 w-full dark:border-gray-600">
+        <ObjectiveStatement @restored="$emit('restored')" :okrx="okrx" inputClass="border-b rounded-b-none dark:border-b-gray-600" />
         <KeyResult ref="keyResult" :okrx="okrx" />
       </div>
     </CheckBox>
@@ -111,6 +111,10 @@ const keyResult: any = ref(null)
     height: calc(100% - 30px);
     height: calc(100% - 100px);
     width: 1px;
+  }
+
+  .dark &::before {
+    background: #787E95;
   }
 }
 

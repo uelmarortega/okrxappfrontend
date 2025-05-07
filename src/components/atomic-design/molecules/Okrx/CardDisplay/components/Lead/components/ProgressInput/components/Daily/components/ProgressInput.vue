@@ -2,8 +2,8 @@
   <div class="relative">
     <input :disabled="okrx.status === Status.Retired" @focus="$emit('showTooltip', tooltipContent)" @blur="$emit('hideTooltip')" @change="submit"
       v-model="form.value" type="text" :class="(isToday ? 'border-primary ' : '') + classes"
-      class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none disabled:bg-gray-100" />
-    <div class="absolute text-center top-full w-full text-[10px] text-gray-600 whitespace-nowrap">
+      class="p-0 text-sm w-full text-center border border-gray-300 dark:border-gray-600 dark:text-white dark:bg-black-800/50 border-b-0 leading-none disabled:bg-gray-100" />
+    <div class="absolute text-center top-full w-full text-[10px] text-gray-600 dark:text-black-400 whitespace-nowrap">
       {{ dayAcronym }} / {{ targetStr }}
     </div>
   </div>

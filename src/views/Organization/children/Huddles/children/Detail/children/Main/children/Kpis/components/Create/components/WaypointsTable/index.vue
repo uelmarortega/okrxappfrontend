@@ -1,11 +1,11 @@
 <template>
   <div class="relative">
-    <div ref="waypoints-table" class="waypoints-table rounded border">
+    <div ref="waypoints-table" class="waypoints-table rounded border dark:border-gray-600">
       <thead>
-        <tr class="rounded-top">
-          <td class="border-b border-r">Date (X axis)</td>
-          <td class="border-b border-r">Values Acquired (Y axis)</td>
-          <td class="border-b">Target Value</td>
+        <tr class="rounded-top bg-gray-50 dark:bg-black-700 dark:text-white">
+          <td class="border-b border-r dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-600">Date (X axis)</td>
+          <td class="border-b border-r dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-600">Values Acquired (Y axis)</td>
+          <td class="border-b dark:text-black-400 dark:border-b-gray-600">Target Value</td>
         </tr>
       </thead>
       <tbody>
@@ -17,7 +17,7 @@
       </tbody>
     </div>
     <button @click.prevent="addWaypoint({ index: waypoints.length, sort: waypoints.length, value: 0, target_value: 0 })"
-      class="text-primary px-3 py-1.5 text-base">
+      class="text-primary px-3 py-1.5 text-base dark:text-white">
       + Add Row
     </button>
   </div>
@@ -185,12 +185,6 @@ export default {
   width: 100%;
   text-align: center;
 
-  thead {
-    tr {
-      background: #f3f4f7;
-    }
-  }
-
   td {
     padding: 5px 10px;
   }
@@ -226,7 +220,7 @@ export default {
     .line {
       height: 2px;
       width: 100%;
-      background: #1560F6;
+      background: #4D11F6;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);

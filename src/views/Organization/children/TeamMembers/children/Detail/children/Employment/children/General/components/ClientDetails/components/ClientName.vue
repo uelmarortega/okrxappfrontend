@@ -1,5 +1,5 @@
 <template>
-  <label class="mb-1 text-gray-600">Client Name</label>
+  <label class="mb-1 text-gray-600 dark:text-black-400">Client Name</label>
   <SearchSelect
     ref="selectSearch"
     :placeholder="'Select Client'"

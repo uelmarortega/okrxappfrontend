@@ -1,24 +1,24 @@
 <template>
   <div>
-    <p class="text-base font-semibold my-2">Previous WIN:WIN Schedule</p>
+    <p class="text-base font-semibold my-2 dark:text-black-400">Previous WIN:WIN Schedule</p>
     <PerfectScrollbar class="h-full">
       <Table ref="table" :query="query" :ajaxUrl="'win_win_reports'" identifierField="win_win_report_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50">
-            <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm border-r">Status</th>
-            <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm border-r">Date</th>
-            <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm border-r">Title</th>
-            <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm ">Facilitator</th>
+          <tr class="bg-gray-50 dark:bg-black-700 dark:text-black-400">
+            <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm border-r dark:text-black-400 dark:border-r-gray-700">Status</th>
+            <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm border-r dark:text-black-400 dark:border-r-gray-700">Date</th>
+            <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm border-r dark:text-black-400 dark:border-r-gray-700">Title</th>
+            <th class="px-4 py-3 w-[248px] text-gray-700 font-bold text-sm dark:text-black-400">Facilitator</th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="px-3 py-3 text-center text-base border-r">
+          <td class="px-3 py-3 text-center text-base border-r dark:text-black-400 dark:border-r-gray-700">
             <Status :status="row.status" />
           </td>
-          <td class="px-3 py-3 border-r border-b text-base">{{ format(new Date(row.schedule.start_date), 'dd MMMM yyyy')
+          <td class="px-3 py-3 border-r border-b text-base dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-600">{{ format(new Date(row.schedule.start_date), 'dd MMMM yyyy')
             }}</td>
-          <td class="px-3 py-3 border-r botder-b text-base">{{ row.name }}
+          <td class="px-3 py-3 border-r botder-b text-base dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-600">{{ row.name }}
 
             <div @click="handleViewRecording(row.latest_session, row)" class="mt-2"
               v-tippy="isSessionComplete(row.latest_session) ? 'View Session Recording' : 'Playback Unavailable'">
@@ -28,7 +28,7 @@
             </div>
 
           </td>
-          <td class="px-3 py-3 text-base flex">
+          <td class="px-3 py-3 text-base flex dark:text-black-400">
             <div class="relative hover:z-1">
               <UserAvatar :id="row.facilitator_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
                 :user="row.facilitator" v-tippy="{
@@ -37,8 +37,8 @@
       }" />
             </div>
             <div class="flex flex-col ml-3">
-              <span class="text-[14px] font-semibold text-gray-700">{{ row.facilitator.profile.full_name }}</span>
-              <span class="text-gray-600">{{ Position.extractPositionTitle(row.facilitator) }} </span>
+              <span class="text-[14px] font-semibold text-gray-700 dark:text-white">{{ row.facilitator.profile.full_name }}</span>
+              <span class="text-gray-600 dark:text-black-400">{{ Position.extractPositionTitle(row.facilitator) }} </span>
 
             </div>
 
@@ -122,7 +122,7 @@ const isSessionComplete = (session: Session) => {
 
 
 const statusClass = (session: Session) =>
-  isSessionComplete(session) ? 'bg-primary' : 'bg-gray-300';
+isSessionComplete(session) ? 'bg-primary' : 'bg-gray-300 dark:bg-black-700';
 
 const handleViewRecording = (session: Session, winWinReportData: WinWinReport) => {
   if (isSessionComplete(session)) {
@@ -148,9 +148,9 @@ function mergeLoaded(data: any) {
 </script>
 <style scoped>
 .completed {
-  color: #0275d8;
-  border: 1px solid #0275d8;
-  background-color: rgba(21, 96, 246, 0.2);
+  color: #4D11F6;
+  border: 1px solid #4D11F6;
+  background-color: #4d11f62e;
 }
 
 .on-schedule {

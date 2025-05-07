@@ -1,7 +1,7 @@
 <template>
 <div>
       <!-- @vue-ignore -->
-    <div class="absolute bottom-2 right-1 font-bold pr-3" :class="`text-[${toleranceClasses.color}]`">{{ currentValue }}</div>
+    <div class="absolute bottom-2 right-1 font-bold pr-3" :style="`color:${toleranceClasses.color}`">{{ currentValue }}</div>
         <!-- @vue-ignore -->
     <div
         class="absolute bottom-0 progress flex w-[0px] h-1 items-end transition-all duration-500 cursor-pointer"
@@ -65,7 +65,7 @@ const toleranceClasses = computed(() => {
     waypointTarget.value
   )
 
-  return useOkrxTolerance().getToleranceClasses(props.okrx, tolerance, true).bg_class
+  return useOkrxTolerance().getToleranceClasses(props.okrx, tolerance, true)
 })
 
 

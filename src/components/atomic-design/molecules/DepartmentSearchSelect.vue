@@ -19,10 +19,10 @@
             class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
             @click="clear"
           >
-            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
           </button>
           <button type="button" class="absolute inset-y-0 right-2 flex items-center" v-else>
-            <Fa :icon="['fal', 'chevron-down']" class="text-gray-600" />
+            <Fa :icon="['fal', 'chevron-down']" class="text-gray-600 dark:text-black-400" />
           </button>
         </div>
       </template>
@@ -33,12 +33,12 @@
           :query="query"
           :store="departmentStore()"
           identifierField="user_id"
-          class="w-full max-h-[200px] top-full translate-y-[1px]"
+          class="w-full max-h-[200px] top-full translate-y-[1px] dark:text-black-400"
         >
           <template v-slot:body="item">
             <!-- item -->
             <div
-              class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100"
+              class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100 dark:hover:bg-black-700"
               @click="select(item)"
             >
               <slot v-if="useSlot" v-bind="item" />

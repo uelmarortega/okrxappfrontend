@@ -1,6 +1,6 @@
 <template>
   <Modal ref="modal">
-      <div class="w-[520px] p-4 bg-white rounded">
+      <div class="w-[520px] p-4 bg-white rounded dark:bg-black-700 ">
         <div class="w-full flex justify-end">
           <Fa :icon="['fal', 'times']" class="p-2 cursor-pointer" @click="hide" />
         </div>
@@ -8,13 +8,13 @@
             <img src="@/assets/images/icons/parking-lot-dark.svg" class="w-[160px] h-[200px]"/>
           </div>
           <div class="w-full flex justify-center py-4">
-            <p class="text-2xl font-semibold text-gray-700">Send to Parking Lot </p>
+            <p class="text-2xl font-semibold text-gray-700 dark:text-white">Send to Parking Lot </p>
           </div>
           <div class="w-full flex justify-center">
-            <p class="text-gray-700">Do you want to send this to Parking Lot?</p>
+            <p class="text-gray-700 dark:text-black-400">Do you want to send this to Parking Lot?</p>
           </div>
           <div class="w-full flex justify-between px-2 pt-5">
-            <div class="cursor pointer"> <Button color="light" class=" text-red-600" @click="hide">Cancel</Button></div>
+            <div class="cursor pointer"> <Button color="light" @click="hide">Cancel</Button></div>
             <div class="cursor pointer"> <Button color="blue" @click="sendToParked">Confirm</Button></div>
           </div>
       </div>

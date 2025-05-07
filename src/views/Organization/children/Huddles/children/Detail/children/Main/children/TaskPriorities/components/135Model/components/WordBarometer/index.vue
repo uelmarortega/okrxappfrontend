@@ -1,9 +1,9 @@
 <template>
   <div v-if="(isDatePassed && wordBarometer) || isEditable" class="px-3">
-    <div class="bg-white rounded border">
-      <div class="border-b relative">
-        <div v-if="!isLoading" class="absolute left-[10px] top-[10px] text-thin z-10">
-          <Fa class="mr-2 relative z-20 text-primary"
+    <div class="bg-white rounded border dark:border-gray-600 dark:bg-black-600">
+      <div class="border-b relative dark:border-b-gray-600">
+        <div v-if="!isLoading" class="absolute left-[10px] top-[10px] text-thin z-10 dark:text-white">
+          <Fa class="mr-2 relative z-20 text-primary dark:text-white"
             v-tippy="'Can be any word that can conveys a positive or negative emotion. Example could be Relieved, Nervousness, Happiness, Gratitude, Accomplishment or Progress.'"
             :icon="['fal', 'info-circle']" />
           Release Word
@@ -12,14 +12,14 @@
           v-model="form.release_word" @change="submit" class="relative font-bold
       rounded-b-none pl-[140px] p-2 bg-transparent border-0 
       border-gray-300 text-gray-900 text-sm rounded z-10
-      focus:ring-blue-300 block w-full" type="text">
+      focus:ring-blue-300 block w-full dark:text-white" type="text">
 
         <div v-if="isLoading"
           class="absolute-center animate-pulse h-7 bg-gray-200 rounded-full dark:bg-gray-700 w-[95%] mb-2.5 z-10"></div>
       </div>
       <div class="relative">
-        <div v-if="!isLoading" class="absolute left-[10px] top-[10px] text-thin z-10">
-          <Fa class="mr-2 relative z-20 text-primary"
+        <div v-if="!isLoading" class="absolute left-[10px] top-[10px] text-thin z-10 dark:text-white">
+          <Fa class="mr-2 relative z-20 text-primary dark:text-white"
             v-tippy="'Can be any word that can conveys a positive emotion. Example could be Focus, Excitement, Joyful, Empowered, Inspired or Enthusiastic.'"
             :icon="['fal', 'info-circle']" />
           Power Word
@@ -28,7 +28,7 @@
           @change="submit" class="relative font-bold
       rounded-t-none pl-[140px] p-2 bg-transparent border-0 
       border-gray-300 text-gray-900 text-sm rounded z-10
-      focus:ring-blue-300 block w-full" type="text">
+      focus:ring-blue-300 block w-full dark:text-white" type="text">
         <div v-if="isLoading"
           class="absolute-center animate-pulse h-7 bg-gray-200 rounded-full dark:bg-gray-700 w-[95%] mb-2.5 z-10"></div>
       </div>

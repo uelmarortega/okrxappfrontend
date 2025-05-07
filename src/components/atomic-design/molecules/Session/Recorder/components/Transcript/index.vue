@@ -15,7 +15,7 @@
       <Dropdown dontCloseOnContentClick align="right" :width="'[180px]'">
         <template #trigger>
           <button type="button"
-            class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-300 bg-white rounded-md"
+            class="px-2 py-[0.5rem] text-[.7rem] text-gray-800 border border-gray-300 bg-white rounded-md dark:bg-black-600 dark:border-gray-600 dark:text-white"
             :class="'w-[180px]'">
             <div class="flex justify-between">
               <div class="capitalize">Filter</div>
@@ -30,8 +30,8 @@
             <div class="mb-2">
               <div v-for="(  item, index  ) in baseStaticFilter  " :key="index">
                 <div class="px-3 mt-1" v-tippy="{ content: item.name, placement: 'right' }">
-                  <div class="flex items-center text-sm">
-                    <input class="border border-gray-400 rounded-sm mr-3" type="checkbox" :checked="isSelected(item)"
+                  <div class="flex items-center text-sm dark:text-white">
+                    <input class="border border-gray-400 rounded-sm mr-3 dark:border-gray-600 dark:bg-black-600" type="checkbox" :checked="isSelected(item)"
                       @change="toggleSelection(item)" />
                     {{ item.name }}
                   </div>
@@ -43,10 +43,10 @@
       </Dropdown>
     </div>
 
-    <div class="border border-gray-300 rounded p-4">
+    <div class="border border-gray-300 rounded p-4 dark:border-gray-600">
       <!-- Spinner for loading effect -->
       <div v-if="loading" class="inset-0 flex items-center justify-center bg-white bg-opacity-50">
-        <Spinner size="10" />
+        <Spinner color="purple" size="10" />
       </div>
 
       <div v-if="!loading && noTranscriptsFound">
@@ -55,7 +55,7 @@
             <Fa :icon="['fas', 'message-slash']" class="text-gray-300" />
           </div>
           <div class="text-center">
-            <div class="text-semibold text-base">No Transcripts Found</div>
+            <div class="text-semibold text-base dark:text-black-400">No Transcripts Found</div>
           </div>
         </div>
       </div>

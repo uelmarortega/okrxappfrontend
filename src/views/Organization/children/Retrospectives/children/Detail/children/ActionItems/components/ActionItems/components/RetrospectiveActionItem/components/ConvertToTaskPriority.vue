@@ -1,26 +1,26 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[500px] bg-white rounded">
-      <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Convert to Task Priority</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="w-[500px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center border-b px-6 py-4 dark:border-b-gray-600">
+        <p class="font-bold text-gray-900 dark:text-white">Convert to Task Priority</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
       <div class="flex flex-col gap-y-4 px-6 py-4">
         <form @keydown="form.onKeydown($event)" @submit.prevent="submit">
-          <div class="mb-3">
+          <div class="mb-3 dark:text-black-400">
             When converting an action item to a task priority, you can choose which huddle and you would like this task
             to appear.
           </div>
 
           <div class="mb-3">
-            <div class="text-gray-500 mb-1">
+            <div class="text-gray-500 mb-1 dark:text-black-400">
               Huddle
             </div>
             <HuddleSearchSelect :inputClass="form.errors.has('huddle_id') ? 'border-red-500' : ''" @selectedItem="handleHuddleSelected" @clearItem="form.huddle_id = null"/>
             <HasError :form="form" field="huddle_id" />
           </div>
           <div class="mb-3">
-            <div class="text-gray-500 mb-1">
+            <div class="text-gray-500 mb-1 dark:text-black-400">
               Assign To
             </div>
             <UserSearchSelect ref="userSearchSelect" :inputClass="form.errors.has('user_id') ? 'border-red-500' : ''" @selectedItem="handleUserSelected" @clearItem="form.user_id = null" :additionQuery="{ huddle_id: form.huddle_id }"/>
@@ -28,14 +28,14 @@
           </div>
 
           <div class="mb-3">
-            <div class="text-gray-500 mb-1">
+            <div class="text-gray-500 mb-1 dark:text-black-400">
               Date
             </div>
             <DatePicker :form="form" field="priority_date" :minDate="new Date" />
           </div>
 
           <div class="mb-3">
-            <div class="text-gray-500 mb-1">
+            <div class="text-gray-500 mb-1 dark:text-black-400">
               Priority
             </div>
             <FormSelect :form="form" field="priority" :options="priorityOptions" />

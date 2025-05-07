@@ -1,9 +1,9 @@
 <template>
   <div>
-    <button v-if="isEditable" @click="showEdit" class="p-2 hover:text-primary">
+    <button v-if="isEditable" @click="showEdit" class="p-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
       <Fa :icon="['fal', 'pen']"></Fa>
     </button>
-    <button v-if="isDeleteAble" @click="remove" class="p-2 hover:text-danger">
+    <button v-if="isDeleteAble" @click="remove" class="p-2 hover:text-danger dark:text-black-400 dark:hover:text-white">
       <Fa :icon="['fal', 'trash-alt']"></Fa>
     </button>
 
@@ -53,8 +53,8 @@ function remove() {
     text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

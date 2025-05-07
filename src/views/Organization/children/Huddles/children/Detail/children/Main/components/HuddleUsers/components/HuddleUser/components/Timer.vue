@@ -9,7 +9,7 @@
           <Fa v-if="timer?.status == TimerStatus.InProgress" class="absolute-center text-danger"
             :icon="['fal', 'circle-stop']" />
           <div v-else>
-            <Spinner v-if="!timer && form.busy" />
+            <Spinner color="purple" v-if="!timer && form.busy" />
             <Fa v-else class="absolute-center" :icon="['fal', 'circle-play']" />
           </div>
         </button>

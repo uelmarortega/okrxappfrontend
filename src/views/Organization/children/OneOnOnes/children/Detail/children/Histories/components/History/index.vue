@@ -9,11 +9,11 @@
       <Session :session="session" v-for="session in computedOneOnOneSessions" :key="session" :one-on-one="oneOnOne"
         @removed="handleRemoved" />
       <div v-if="currentPage < lastPage" class="text-center" v-tippy="'Note: Show more includes all statuses'">
-        <button v-if="!busy" class="text-muted text-gray-500 underline" @click="loadMore()">{{ leftToLoad }}
+        <button v-if="!busy" class="text-muted text-gray-500 underline dark:text-black-400" @click="loadMore()">{{ leftToLoad }}
           more</button>
       </div>
       <LoaderPlaceholder v-if="busy" />
-      <div v-else-if="computedOneOnOneSessions.length == 0" class="text-gray-400 text-center my-5">
+      <div v-else-if="computedOneOnOneSessions.length == 0" class="text-gray-400 text-center my-5 dark:text-black-400">
         No sessions found
       </div>
     </div>

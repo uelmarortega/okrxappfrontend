@@ -9,10 +9,10 @@
           />
   </div>
   <div class="w-[310px]">
-      <span class="text-[0.78rem] text-[#535A78]">
+      <span class="text-[0.78rem] text-[#535A78] dark:text-white">
         You have been assigned as a reviewer/facilitator for <b>{{ employee.profile.full_name }}</b>'s "{{ reviewType }}" Win:Win Session.
       </span>
-      <div class="text-xs text-gray-500">{{currentDate}}</div>
+      <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
   </div>
 </router-link>
 </template>

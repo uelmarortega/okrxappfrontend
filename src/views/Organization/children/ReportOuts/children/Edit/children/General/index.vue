@@ -1,16 +1,16 @@
 <template>
   <div>
-    <h6 class="mb-4 font-normal text-gray-900 leading-normal">General Details</h6>
+    <h6 class="mb-4 font-normal text-gray-900 leading-normal dark:text-white">General Details</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="report_out_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="report_out_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Report Out Name
         </label>
         <FormInput id="report_out_name" :form="form" field="name" @input="handleEditedName" />
       </div>
 
       <div class="space-y-2">
-        <label for="date_coverage" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="date_coverage" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Date Coverage
         </label>
         <div>
@@ -18,7 +18,7 @@
         </div>
         <div class="flex w-1/3 space-x-1" id="date_coverage">
           <select v-if="form.coverage.coverage === 'quarter'" id="quarter_coverage"
-            class="select-icon px-2 py-1 rounded-md border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
+            class="select-icon px-2 py-1 rounded-md border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300 dark:border-gray-600 dark:text-white dark:!bg-black-600 dark:focus:ring-0"
             v-model="coverage_quarter">
             <option v-for="(quarter, index) in quarterOptions" :key="index" :value="quarter.value"
               :selected="quarter.value === form.coverage.quarter">
@@ -26,7 +26,7 @@
             </option>
           </select>
           <select v-if="form.coverage.coverage === 'month'" id="month_coverage"
-            class="select-icon px-2 py-1 rounded-md border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
+            class="select-icon px-2 py-1 rounded-md border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300 dark:border-gray-600 dark:text-white dark:!bg-black-600 dark:focus:ring-0" 
             v-model="coverage_month">
             <option v-for="(month, index) in monthOptions" :key="index" :value="month.value"
               :selected="month.value === form.coverage.month">
@@ -34,7 +34,7 @@
             </option>
           </select>
           <select id="selects"
-            class="select-icon px-2 py-1 rounded-md border border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300"
+            class="select-icon px-2 py-1 rounded-md border border-gray-300 text-gray-900 text-base block w-full no-focus no-focus-visible focus:ring-2 focus:ring-blue-300 dark:border-gray-600 dark:text-white dark:!bg-black-600 dark:focus:ring-0"
             v-model="coverage_year">
             <option v-for="(year, index) in yearIntervalOptions" :key="index" :value="year.value"
               :selected="year.value === form.coverage.year">
@@ -45,7 +45,7 @@
       </div>
 
       <div class="space-y-2">
-        <label for="schedule" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="schedule" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Schedule
         </label>
         <div class="flex items-start space-x-2" id="schedule">

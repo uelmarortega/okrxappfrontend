@@ -1,6 +1,6 @@
 <template>
-  <div v-if="timer && timer?.status !== TimerStatus.Pending" class="text-lg flex items-center">
-    <div class="text-gray-500 mr-2">
+  <div v-if="timer && timer?.status !== TimerStatus.Pending" class="text-lg flex items-center dark:text-black-400">
+    <div class="text-gray-500 mr-2 dark:text-black-400">
       Timer:
     </div>
     <div :class="textColor" v-tippy="'Time Left'">

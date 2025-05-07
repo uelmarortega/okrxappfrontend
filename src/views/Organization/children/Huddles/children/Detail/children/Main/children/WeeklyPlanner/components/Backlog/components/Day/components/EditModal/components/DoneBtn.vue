@@ -1,6 +1,6 @@
 <template>
   <div class="done-btn" v-tippy="`Mark as ${isDone ? 'todo' : 'done'}`">
-    <button @click="done" class="btn border" :class="(isDone ? 'border-success text-success' : '')">
+    <button @click="done" class="btn border dark:border-white" :class="(isDone ? 'border-success text-success' : '')">
       <Fa v-if="isDone" :icon="['fal', 'check']" />
     </button>
   </div>
@@ -61,9 +61,13 @@ async function done() {
   }
 
   if (isDone.value) {
-    toast.success('Task marked as Done')
+    toast.success('Task marked as Done', {
+      position: 'top-right',
+    })
   } else {
-    toast.success('Task marked as Todo')
+    toast.success('Task marked as Todo', {
+      position: 'top-right',
+    })
   }
 }
 

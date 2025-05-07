@@ -4,7 +4,7 @@
       <button
         @click="goPreviousWeek"
         title="Go to Previous Week"
-        class="btn text-muted mr-1 px-2 btn-sm"
+        class="btn text-muted mr-1 px-2 btn-sm dark:text-white"
       >
         <Fa :icon="['fas', 'fa-angle-left']" />
       </button>
@@ -14,7 +14,7 @@
       <button
         @click="goNextWeek"
         title="Go to Following Week"
-        class="btn ml-1 text-muted px-2 btn-sm"
+        class="btn ml-1 text-muted px-2 btn-sm dark:text-white"
       >
         <Fa :icon="['fas', 'fa-angle-right']" />
       </button>

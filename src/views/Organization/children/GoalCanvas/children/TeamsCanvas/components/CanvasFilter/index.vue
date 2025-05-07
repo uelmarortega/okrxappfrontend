@@ -1,9 +1,9 @@
 <template>
-		<div class="bg-white canvas-filter-panel"
-		:class="{'open border-r': open}">
+		<div class="bg-white canvas-filter-panel dark:bg-black-700"
+		:class="{'open border-r dark:border-r-gray-600': open}">
 				<div class="panel-container">
 						<div class="text-[12px] text-gray-600 flex z-0 ">
-								<div class="p-2 text-nowrap z-0">
+								<div class="p-2 text-nowrap z-0 dark:text-white">
 										Filter Teams
 								</div>
 								<div class="ml-auto p-1 ">

@@ -4,21 +4,17 @@
       <template #trigger>
         <div class="relative" @click="isLoaded = true">
           <div class="relative">
-            <Input
-              ref="huddleSearchInput"
-              v-model="searchInput"
+            <Input ref="huddleSearchInput" v-model="searchInput"
               class="text-sm border border-gray-300 pr-[25px] pl-3 py-2"
-              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded', inputClass]"
-              placeholder="Select Huddle"
-              :debounce="700"
-            />
+              :class="[hasAppended ? 'rounded-l-none rounded-r-md' : 'rounded', inputClass]" placeholder="Select Huddle"
+              :debounce="700" />
 
             <button v-if="selected && !notClearable" type="button"
               class="absolute inset-y-0 right-2 flex items-center hover:text-red-500" @click="clear">
-              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-white" />
             </button>
             <button type="button" class="absolute inset-y-0 right-2 flex items-center" v-else>
-              <Fa :icon="['fal', 'chevron-down']" class="text-gray-600" />
+              <Fa :icon="['fal', 'chevron-down']" class="text-gray-600 dark:text-white" />
             </button>
           </div>
         </div>
@@ -29,7 +25,9 @@
           class="w-full max-h-[200px] top-full translate-y-[1px]">
           <template v-slot:body="item">
             <!-- item -->
-            <div class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100" @click="select(item)">
+            <div
+              class="flex px-3 py-1 items-center cursor-pointer hover:bg-gray-100 dark:text-black-400 dark:hover:bg-black-700 dark:hover:text-white"
+              @click="select(item)">
               <slot v-if="useSlot" v-bind="item" />
               <div v-else>{{ item.name }}</div>
             </div>

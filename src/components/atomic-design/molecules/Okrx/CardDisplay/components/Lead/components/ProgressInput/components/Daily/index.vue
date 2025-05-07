@@ -13,7 +13,7 @@
         :okrxEntries="okrxEntries"
       />
     </div>
-    <div class="h-[20px] bg-gray-200"></div>
+    <div class="h-[20px] bg-gray-200 dark:bg-black-800/50"></div>
   </div>
 </template>
 <script setup lang="ts">

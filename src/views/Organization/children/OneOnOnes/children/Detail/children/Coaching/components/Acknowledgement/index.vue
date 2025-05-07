@@ -1,19 +1,19 @@
 <template>
   <div>
     <div class="mb-2">
-      <div class="text-lg font-semibold">Acknowledgement</div>
+      <div class="text-lg font-semibold dark:text-white">Acknowledgement</div>
     </div>
 
     <div class="content">
       <div class="flex flex-wrap">
         <div class="mb-3 w-full md:w-1/2 pr-2">
-          <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Leader</label>
+          <label class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Leader</label>
           <!-- @vue-ignore -->
           <ParticipantItem :oneOnOneUser="leader" role="Leader" :form="form" :coachingLog="coachingLog"
             :session="session" class="mt-4" @updateSession="emits('updateSession')" />
         </div>
         <div class="mb-3 w-full md:w-1/2 pr-2">
-          <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Team Member</label>
+          <label class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Team Member</label>
           <!-- @vue-ignore -->
           <ParticipantItem :oneOnOneUser="member" role="Member" :form="form" :coachingLog="coachingLog"
             :session="session" class="mt-4" @updateSession="emits('updateSession')" />

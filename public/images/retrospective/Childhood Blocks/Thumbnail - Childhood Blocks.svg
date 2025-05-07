@@ -37,9 +37,9 @@
       <path id="Path_2219" data-name="Path 2219" d="M38.463,124.721H30.95L39.01,79.33h7.513L63.05,91.591Z" transform="translate(-2.223 -5.753)" fill="#21bc74"/>
       <path id="Path_2220" data-name="Path 2220" d="M103.129,0H95.616L88.79,24.838h28.687Z" transform="translate(-6.417)" fill="#21bc74"/>
       <path id="Path_2221" data-name="Path 2221" d="M47.37,106.22v40.856h19.5a24.2,24.2,0,0,1,48.4,0h19.5V106.22Z" transform="translate(-3.414 -7.702)" fill="#fa4d95"/>
-      <path id="Path_2222" data-name="Path 2222" d="M58.8,71.3v32.388H74.261a19.18,19.18,0,1,1,38.361,0h15.461V71.3Z" transform="translate(-4.243 -5.17)" fill="#2d8fff"/>
+      <path id="Path_2222" data-name="Path 2222" d="M58.8,71.3v32.388H74.261a19.18,19.18,0,1,1,38.361,0h15.461V71.3Z" transform="translate(-4.243 -5.17)" fill="#4D11F6"/>
       <rect id="Rectangle_2857" data-name="Rectangle 2857" width="20.572" height="41.245" transform="translate(78.913 24.875)" fill="#c252f6"/>
-      <rect id="Rectangle_2858" data-name="Rectangle 2858" width="20.572" height="39.097" transform="translate(38.575 118.95) rotate(90)" fill="#1560f6"/>
+      <rect id="Rectangle_2858" data-name="Rectangle 2858" width="20.572" height="39.097" transform="translate(38.575 118.95) rotate(90)" fill="#4D11F6"/>
       <rect id="Rectangle_2859" data-name="Rectangle 2859" width="20.572" height="41.245" transform="matrix(0.803, 0.596, -0.596, 0.803, 36.785, 73.575)" fill="#34d188"/>
       <path id="Path_2223" data-name="Path 2223" d="M95.029,0,80.69,24.838h28.678Z" transform="translate(-5.83)" fill="#34d188"/>
     </g>

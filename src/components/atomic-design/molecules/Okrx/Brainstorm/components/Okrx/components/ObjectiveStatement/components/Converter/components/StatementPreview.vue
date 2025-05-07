@@ -1,6 +1,6 @@
 <template>
-  <div class="rounded bg-gray-100 text-gray-500 p-3 text-center" v-if="!fullNamePreview">No KR1 Statement Preview</div>
-  <div class="rounded bg-gray-100 text-primary p-3 text-center" v-else v-html="fullNamePreview"></div>
+  <div class="rounded bg-gray-100 text-gray-500 p-3 text-center dark:bg-gray-700 dark:text-white" v-if="!fullNamePreview">No KR1 Statement Preview</div>
+  <div class="rounded bg-gray-100 text-primary p-3 text-center dark:bg-gray-700 dark:text-white" v-else v-html="fullNamePreview"></div>
 </template>
 <script setup lang="ts">
 import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview';

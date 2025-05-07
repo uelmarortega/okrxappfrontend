@@ -1,30 +1,30 @@
 <template>
   <WinWinInitiate
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-if="notification.type == 'App\\Notifications\\WinWin\\WinWinInititiationNotification'"
   />
   <WinWinCompletion
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-else-if="notification.type == 'App\\Notifications\\WinWin\\WinWinReportCompletion'"
   />
   <WinWinSessionStarted
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-else-if="notification.type == 'App\\Notifications\\WinWin\\SendUserWinWinSessionStarted'"
   />
   <WinWinAssignFeedback
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-else-if="notification.type == 'App\\Notifications\\WinWin\\WinWinFeedbackFormReminder'"
   />
   <WinWinClientPocFeedbackReminder
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-else-if="
@@ -32,13 +32,13 @@
     "
   />
   <WinWinFacilitator
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-else-if="notification.type == 'App\\Notifications\\WinWin\\SendFacilitatorNotification'"
   />
   <WinWinCompleted360FeedbackForm
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-else-if="
@@ -46,19 +46,19 @@
     "
   />
   <WinWinSessionReminder
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-else-if="notification.type == 'App\\Notifications\\WinWin\\WinWinReportReminder'"
   />
   <WinWinSessionReminderWeek
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-else-if="notification.type == 'App\\Notifications\\WinWin\\WinWinReportReminderWeek'"
   />
   <ClientFeedbackFormCompletedNotification
-    class="border-b hover:bg-[#f8f8f8] py-3 pl-4"
+    class="border-b hover:bg-[#f8f8f8] py-3 pl-4 dark:border-b-gray-600 dark:hover:bg-black-600"
     :notification="notification"
     :current-date="currentDate"
     v-else-if="notification.type == 'App\\Notifications\\WinWin\\ClientFeedbackFormCompletedNotification'"

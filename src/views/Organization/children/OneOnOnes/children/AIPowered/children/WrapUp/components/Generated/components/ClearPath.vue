@@ -2,29 +2,23 @@
   <div>
     <div class="flex items-center mb-3">
       <div class="mr-auto">
-        <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+        <div class="flex items-center font-semibold dark:text-black-400">
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" />
           Clear-A-Path Items
         </div>
       </div>
 
       <!-- Edit and Action Buttons -->
       <div v-if="oneOnOneUser">
-        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
-          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button
-            @click="saveEdit"
-            :disabled="!isChanged"
-            size="xs"
-            color="default"
-            class="rounded-md"
-          >
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md dark:border dark:!border-gray-600">
             <span class="inline-flex items-center">
               Save
-              <Spinner v-if="isSaving" class="ml-1" size="3" />
+              <Spinner color="purple" v-if="isSaving" class="ml-1" size="3" />
             </span>
           </Button>
         </div>
@@ -32,9 +26,9 @@
     </div>
 
     <!-- Content Display or Edit Mode -->
-    <ol class="list-disc mt-1">
+    <ol class="list-disc mt-1 dark:text-black-400">
       <!-- <div class="font-bold">Recommendations:</div> -->
-      <ol class="list-disc pl-10" v-if="isEditing">
+      <ol class="list-disc pl-10 dark:text-black-400" v-if="isEditing">
         <li v-for="(item, index) in clearPaths" :key="index" class="text-base">
           <Textarea
             rows="1"
@@ -44,7 +38,7 @@
           />
         </li>
       </ol>
-      <ol class="list-disc pl-10" v-else>
+      <ol class="list-disc pl-10 dark:text-black-400" v-else>
         <li v-for="(item, index) in clearPaths" :key="index" class="text-base">
           <div>
             {{ item }}
@@ -53,13 +47,13 @@
       </ol>
     </ol>
 
-    <div v-if="aiCoachingForLeader" class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] mt-3">
+    <div v-if="aiCoachingForLeader" class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] mt-3 dark:border-gray-600">
       <div>
-        <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+        <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" />
       </div>
       <div>
-        <div class="font-semibold">AI Coaching</div>
-        <div>
+        <div class="font-semibold dark:text-black-400">AI Coaching</div>
+        <div class="dark:text-black-400">
           {{ aiCoachingForLeader }}
         </div>
       </div>

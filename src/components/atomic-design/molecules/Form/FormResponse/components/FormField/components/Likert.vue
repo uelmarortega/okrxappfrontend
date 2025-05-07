@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <div class="p-2 bg-gray-100 rounded border flex">
+    <div class="p-2 bg-gray-100 rounded border flex dark:bg-black-600 dark:border-gray-600 dark:text-white">
       <div class="flex-1" v-for="(option, index) in options" :key="index">
         <div class="flex ">
           <Radio

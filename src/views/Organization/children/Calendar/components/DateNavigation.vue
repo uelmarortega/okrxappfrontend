@@ -1,12 +1,12 @@
 <template>
-  <div class="date-navigation flex justify-center items-center py-2 bg-white">
+  <div class="date-navigation flex justify-center items-center py-2 bg-white dark:bg-black-900">
     <button @click="prev">
-      <Fa :icon="['fal', 'arrow-left']" />
+      <Fa :icon="['fal', 'arrow-left']" class="dark:text-white" />
     </button>
     <div class="px-3">
       <Popper trigger="click-to-open">
         <template #trigger>
-          <a href="javascript:void(0)" class="cursor-pointer text-primary">
+          <a href="javascript:void(0)" class="cursor-pointer text-primary dark:text-white">
             {{ dateFormatSelected }}
           </a>
         </template>
@@ -16,7 +16,7 @@
       </Popper>
     </div>
     <button @click="next">
-      <Fa :icon="['fal', 'arrow-right']" />
+      <Fa :icon="['fal', 'arrow-right']" class="dark:text-white" />
     </button>
   </div>
 </template>

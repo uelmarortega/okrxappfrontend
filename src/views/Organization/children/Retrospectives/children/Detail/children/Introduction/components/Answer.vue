@@ -1,17 +1,17 @@
 <template>
   <div>
-    <div class="mb-1 text-gray-500">Your Answer</div>
+    <div class="mb-1 text-gray-500 dark:text-black-400">Your Answer</div>
     <div>
       <Textarea ref="textarea" :disabled="vform.busy || !isEditing" v-model="vform.value" />
     </div>
-    <div class="text-sm text-gray-500">
+    <div class="text-sm text-gray-500 dark:text-black-400">
       You can keep it short/brief. The facilitator will initiate the discussion.
     </div>
 
     <div class="text-right mt-4">
       <Button v-if="isEditing" :disabled="vform.busy" @click="submit">
         <div class="flex items-center">
-          <Spinner v-if="vform.busy" class="mr-2" />
+          <Spinner color="purple" v-if="vform.busy" class="mr-2" />
           <div>Submit</div>
         </div>
       </Button>

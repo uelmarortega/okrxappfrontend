@@ -1,13 +1,13 @@
 <template>
   <div class="p-6">
-    <div class="max-w-[1000px] w-full mx-auto bg-white shadow-md rounded-md p-4 border">
+    <div class="max-w-[1000px] w-full mx-auto bg-white shadow-md rounded-md p-4 border dark:border-gray-600 dark:bg-black-700">
       <div v-if="!isLoading">
         <div class="flex mb-6">
-          <div class="text-lg">Choose Retro Format</div>
+          <div class="text-lg dark:text-white">Choose Retro Format</div>
           <div class="ml-auto">
             <Button :disabled="form.busy" @click="submit">
               Submit
-              <Spinner v-if="form.busy" class="ml-2 inline-block" />
+              <Spinner color="purple" v-if="form.busy" class="ml-2 inline-block" />
               <Fa v-else class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
             </Button>
           </div>
@@ -19,7 +19,7 @@
           <div class="ml-auto">
             <Button :disabled="form.busy" @click="submit">
               Submit
-              <Spinner v-if="form.busy" class="ml-2 inline-block" />
+              <Spinner color="purple" v-if="form.busy" class="ml-2 inline-block" />
               <Fa v-else class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
             </Button>
           </div>

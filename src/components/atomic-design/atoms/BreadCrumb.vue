@@ -13,12 +13,12 @@
             :class="{ 'router-link-active': isActive }"
             class="flex items-center rounded text-gray-600"
           >
-            <div class="link-label">
+            <div class="link-label dark:text-white">
               {{ link.label }}
             </div>
           </a>
         </RouterLink>
-        <div v-else class="text-gray-900">
+        <div v-else class="text-gray-900 dark:text-black-400">
           {{ link.label }}
         </div>
       </div>

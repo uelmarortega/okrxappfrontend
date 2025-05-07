@@ -1,14 +1,14 @@
 <template>
   <div>
     <div>
-      <p class="text-sm text-gray-600">Status</p>
+      <p class="text-sm text-gray-600 dark:text-black-400">Status</p>
       <Dropdown align="right">
         <template #trigger>
           <div v-if="task!.type" class="flex py-1 ">
             <div class="cursor-pointer flex">
               <!-- @vue-ignore -->
-              <div class="w-full border border-black rounded-md flex hover:bg-black hover:text-white">
-                <div class="p-1 capitalize text-xs w-full flex items-center">
+              <div class="w-full border border-black rounded-md flex hover:bg-black hover:text-white dark:border-gray-600">
+                <div class="p-1 capitalize text-xs w-full flex items-center dark:text-white">
                   {{ taskStatus?.label }}
                 </div>
               
@@ -21,20 +21,20 @@
           </div>
         </template>
         <template #content>
-          <div class="py-2">
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="submitStatus('todo')">
+          <div class="py-2 dark:bg-black-600 dark:text-black-400">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dark:hover:text-white" @click="submitStatus('todo')">
                 <p>To-Do</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="submitStatus('in-progress')">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dark:hover:text-white" @click="submitStatus('in-progress')">
                 <p>In-Progress</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="submitStatus('for-review')">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dark:hover:text-white" @click="submitStatus('for-review')">
                 <p>For Review</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8"  @click="submitStatus('done')">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dark:hover:text-white"  @click="submitStatus('done')">
                 <p>Done</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8"  @click="submitStatus('completed')">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dark:hover:text-white"  @click="submitStatus('completed')">
                 <p>Completed</p>
               </div>
           </div>

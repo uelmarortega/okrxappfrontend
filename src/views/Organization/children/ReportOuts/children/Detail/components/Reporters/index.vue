@@ -1,14 +1,14 @@
 <template>
-  <div class="h-full flex flex-col">
+  <div class="h-full flex flex-col dark:bg-black-900">
     <div class="grow relative">
       <PerfectScrollbar class="!absolute w-full h-full p-3">
-        <div class="text-sm mb-3 font-semibold text-gray-500">Reporters</div>
-        <Reporter class="mb-2 bg-white border" :reportOut="reportOut" :report-out-reporter="report_out_reporter"
+        <div class="text-sm mb-3 font-semibold text-gray-500 dark:text-black-400">Reporters</div>
+        <Reporter class="mb-2 bg-white dark:bg-black-900 border dark:border-gray-600" :reportOut="reportOut" :report-out-reporter="report_out_reporter"
           v-for="report_out_reporter in parentReporters" :key="report_out_reporter.report_out_reporter_id" />
       </PerfectScrollbar>
     </div>
     <div v-if="isInControlView" class="bg-warning text-white p-3 cursor-pointer" @click="toggleControlView">
-      <Fa :icon="['fal', 'triangle-exclamation']" class="mr-2" /> You are in control view.
+      <Fa :icon="['fal', 'triangle-exclamation']" class="mr-2 dark:text-black-400" /> You are in control view.
       <b>Exit control view</b>
     </div>
   </div>

@@ -1,7 +1,7 @@
 <template>
   <div class="done-btn">
-    <button @click="done" class="btn border block" :style="{ borderColor: color, color }">
-      <Fa v-if="isDone" :icon="['fal', 'check']" />
+    <button @click="done" class="btn border block dark:!border-white" :style="{ borderColor: color, color }">
+      <Fa v-if="isDone" :icon="['fal', 'check']" class="dark:text-white" />
     </button>
   </div>
 </template>
@@ -56,9 +56,13 @@ function done() {
   taskStore().patch(props.task.task_id, form.value, abortController, true)
     .then(() => {
       if (props.isDone) {
-        toast.success('Task marked as Done')
+        toast.success('Task marked as Done', {
+          position: 'top-right',
+        })
       } else {
-        toast.success('Task marked as Todo')
+        toast.success('Task marked as Todo', {
+          position: 'top-right',
+        })
       }
     })
 

@@ -3,9 +3,9 @@
     <div class="text-center mb-3 text-warning">
       <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
     </div>
-    <div class="text-center">
+    <div class="text-center dark:text-black-400">
       {{ title }}
-      <div class="text-sm text-gray-500">
+      <div class="text-sm text-gray-500 dark:text-black-400">
         {{ description }}
       </div>
     </div>

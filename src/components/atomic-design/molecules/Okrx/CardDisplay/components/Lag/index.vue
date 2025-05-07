@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="relative pb-6" :class="topBackgroundClasses.bg_class">
+    <div class="relative pb-6 dark:bg-black-600" :class="topBackgroundClasses.bg_class">
       <div
         class="absolute progress h-full flex w-[0px] items-end transition-all duration-500 cursor-pointer"
         :class="toleranceClasses.bg_class"
@@ -41,7 +41,7 @@
       />
 
       <div class="flex relative p-2 cursor-default">
-        <div class="font-semibold" v-tippy="'Start'">
+        <div class="font-semibold" :class="{'dark:text-white' : !topBackgroundClasses.bg_class}" v-tippy="'Start'">
           <!-- start value -->
           {{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
@@ -54,9 +54,10 @@
         <div
           @click="$emit('fullNameClicked')"
           class="grow px-3 text-center line-clamp-2 cursor-pointer"
+          :class="{'dark:text-white' : !topBackgroundClasses.bg_class}"
           v-html="useFullNamePreview().getFullNamePreview(okrx)"
         />
-        <div class="font-semibold" v-tippy="'Finish'">
+        <div class="font-semibold" :class="{'dark:text-white' : !topBackgroundClasses.bg_class}" v-tippy="'Finish'">
           <!-- target value -->
           {{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
@@ -67,7 +68,7 @@
         </div>
       </div>
     </div>
-    <div class="relative bg-gray-100">
+    <div class="relative bg-gray-100 dark:bg-black-800/50">
       <div
         v-if="okrx.enable_stretch_target"
         class="bg-purple-500 flex absolute h-full"
@@ -101,7 +102,7 @@
         <!-- waypoint bar -->
         <div class="overflow-hidden text-white bg-gray-400 text-right absolute w-full">
           <div>
-            <span class="px-2 font-bold inline-block" v-tippy="'Target'">
+            <span class="px-2 font-bold inline-block dark:text-white" v-tippy="'Target'">
               {{
                 useOkrxMeasurementType().getValueWithMeasurementTypeStr(
                   okrx.measurement_type,
@@ -112,8 +113,8 @@
           </div>
         </div>
         <div class="ml-auto">
-          <span class="px-2 font-bold inline-block" v-tippy="'Target'">
-            <div class="bg-gray-100">
+          <span class="px-2 font-bold inline-block dark:text-white" v-tippy="'Target'">
+            <div class="bg-gray-100 dark:bg-transparent">
               {{
                 useOkrxMeasurementType().getValueWithMeasurementTypeStr(
                   okrx.measurement_type,

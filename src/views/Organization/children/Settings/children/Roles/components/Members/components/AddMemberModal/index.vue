@@ -1,52 +1,52 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded">
-      <div class="flex  p-3 border-b">
+    <div class="w-[1100px] bg-white dark:bg-black-600 rounded">
+      <div class="flex  p-3 border-b dark:border-b-gray-600">
         <div class="flex grow">
-          <div class="text-lg grow">Assign Team Members</div>
+          <div class="text-lg grow dark:text-white">Assign Team Members</div>
         </div>
         <div class="ml-5">
           <button type="button" class="p-2" @click="close">
-            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
           </button>
         </div>
       </div>
       <div class="p-4">
         <div class="mb-3">
-          <div class="text-sm text-gray-500 mb-1">
+          <div class="text-sm text-gray-500 mb-1 dark:text-white">
             Role
           </div>
-          <div>
+          <div class="dark:text-white">
             {{ role.name }}
           </div>
         </div>
         <div class="mb-3">
-          <div class="text-sm text-gray-500 mb-1">
+          <div class="text-sm text-gray-500 mb-1 dark:text-white">
             Select Team Members
           </div>
           <SearchSelect ref="searchSelect" :excludeUserIds="excludeUserIds" @selectedItem="handleSelectedItem" />
         </div>
         <div>
-          <div class="text-sm text-gray-500 mb-3">
+          <div class="text-sm text-gray-500 mb-3 dark:text-white">
             Selected Team Members
           </div>
           <div>
             <Item @remove="handleRemove" :user="user" class="inline-block mr-2" v-for="user in selectedUsers"
               :key="user.user_id" />
           </div>
-          <div v-if="selectedUsers.length === 0" class="text-muted text-gray-500">
+          <div v-if="selectedUsers.length === 0" class="text-muted text-gray-500 dark:text-white">
             No team members selected yet.
           </div>
         </div>
       </div>
-      <div class="border-t flex p-3">
+      <div class="border-t dark:border-t-gray-600 flex p-3">
         <div class="ml-auto">
           <button @click="close" class="p-2 text-gray-500">
             Close
           </button>
           <Button class="py-[0.5rem]" :disabled="form.busy" @click="submit">
             <div class="flex">
-              <Spinner v-if="form.busy" class="mr-3" />
+              <Spinner color="purple" v-if="form.busy" class="mr-3" />
               Save
             </div>
           </Button>

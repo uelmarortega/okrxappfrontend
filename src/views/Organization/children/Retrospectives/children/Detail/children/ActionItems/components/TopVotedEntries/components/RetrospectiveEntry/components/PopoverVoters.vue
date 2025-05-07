@@ -6,12 +6,12 @@
       </template>
       <template #default="{ close }">
         <div class="w-[200px]">
-          <div class="flex items-center p-2 !py-0">
-            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
+          <div class="flex items-center p-2 !py-0 dark:text-black-400">
+            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap dark:text-white">
               Voters
             </h6>
             <div class="ml-auto flex">
-              <button @click="close" class="p-2">
+              <button @click="close" class="p-2 dark:hover:text-white">
                 <Fa :icon="['fal', 'close']" />
               </button>
             </div>
@@ -25,7 +25,7 @@
                   <UserAvatar :user="user" />
                 </div>
                 <div class="ml-3 w-[130px]">
-                  <div class="text-ellipsis whitespace-nowrap overflow-hidden">{{ user.profile?.full_name }}</div>
+                  <div class="text-ellipsis whitespace-nowrap overflow-hidden dark:text-white">{{ user.profile?.full_name }}</div>
                 </div>
               </div>
             </PerfectScrollbar>

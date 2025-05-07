@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mb-2">
-      <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Purpose</label>
+      <label class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Purpose</label>
     </div>
     <Select @update:model-value="handleChange" :disabled="form.busy || isAcknowledged" v-model="form.purpose" :options="options" size="sm"
       class="text-black" />

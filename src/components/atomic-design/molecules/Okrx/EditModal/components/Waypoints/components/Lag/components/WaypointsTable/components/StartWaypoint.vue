@@ -1,6 +1,6 @@
 <template>
   <tr class="waypoint-create-form">
-    <td style="width: 25%" class="border-b border-r relative">
+    <td style="width: 25%" class="border-b border-r dark:text-white dark:border-b-gray-700 dark:border-r-gray-700 relative">
       <div
         v-if="canAddBelow"
         :style="`width: ${tableWidth}px`"
@@ -12,24 +12,24 @@
       </div>
       A
     </td>
-    <td style="width: 25%" class="border-b border-r text-right">
+    <td style="width: 25%" class="border-b border-r dark:text-white dark:border-b-gray-700 dark:border-r-gray-700 text-right">
       <input
         v-model="localStartValue"
         @change="validateTargetValue"
         type="number"
-        class="text-right"
+        class="text-right dark:bg-black-900 dark:text-white"
       />
     </td>
-    <td style="width: 25%" class="border-b border-r text-right" :class="!isStretchTargetValid ? '!border !border-danger' : ''" v-if="okrx.enable_stretch_target">
+    <td style="width: 25%" class="border-b border-r dark:text-white dark:border-b-gray-700 dark:border-r-gray-700 text-right" :class="!isStretchTargetValid ? '!border !border-danger' : ''" v-if="okrx.enable_stretch_target">
       <input
         v-model="localStretchTargetFrom"
         @change="validateStretchTargetFrom"
         type="number"
-        class="text-right"
+        class="text-right dark:bg-black-900 dark:text-white"
         v-tippy="{ trigger: 'focusin', content: isStretchTargetValid ? '' : `The stretch target field must be greater than ${okrx.start_value}.` }"
       />
     </td>
-    <td style="width: 25%" class="border-b text-right !px-3">{{ startDate }}</td>
+    <td style="width: 25%" class="border-b dark:text-white dark:border-b-gray-700 text-right !px-3">{{ startDate }}</td>
   </tr>
 </template>
 <script setup lang="ts">
@@ -151,7 +151,7 @@ watch(
     .line {
       height: 2px;
       width: 100%;
-      background: #1560f6;
+      background: #4D11F6;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);

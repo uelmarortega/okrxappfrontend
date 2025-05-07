@@ -5,15 +5,15 @@
         <Fa :icon="['fal', 'chevron-up']"></Fa>
       </span>
     </template>
-    <div class="whitespace-nowrap">
-      <div class="border-b p-3">
-        <div class="text-gray-500 text-sm mb-2">Microphones</div>
+    <div class="whitespace-nowrap dark:bg-black-600">
+      <div class="border-b p-3 dark:border-b-gray-600">
+        <div class="text-gray-500 text-sm mb-2 dark:text-black-400">Microphones</div>
         <div
           @click="changeMicrophone(microphone)"
           v-for="microphone in microphones"
           :key="microphone.label"
-          class="hover:bg-gray-200 cursor-pointer p-1 rounded relative pl-6"
-          :class="{ 'font-semibold': currentMicrophone?.deviceId == microphone.deviceId }"
+          class="hover:bg-gray-200 cursor-pointer p-1 rounded relative pl-6 dark:text-black-400 dark:hover:bg-black-700 dark:hover:text-white"
+          :class="{ 'font-semibold dark:text-white': currentMicrophone?.deviceId == microphone.deviceId }"
         >
           <Fa
             v-if="currentMicrophone?.deviceId == microphone.deviceId"
@@ -24,13 +24,13 @@
         </div>
       </div>
       <div class="p-3">
-        <div class="text-gray-500 text-sm mb-2">Speakers</div>
+        <div class="text-gray-500 text-sm mb-2 dark:text-black-400">Speakers</div>
         <div
           @click="changeSpeaker(speaker)"
           v-for="speaker in speakers"
           :key="speaker.label"
-          class="hover:bg-gray-200 cursor-pointer p-1 rounded relative pl-6"
-          :class="{ 'font-semibold': currentSpeaker?.deviceId == speaker.deviceId }"
+          class="hover:bg-gray-200 cursor-pointer p-1 rounded relative pl-6 dark:text-black-400 dark:hover:bg-black-700 dark:hover:text-white"
+          :class="{ 'font-semibold dark:text-white': currentSpeaker?.deviceId == speaker.deviceId }"
         >
           <Fa
             v-if="currentSpeaker?.deviceId == speaker.deviceId"

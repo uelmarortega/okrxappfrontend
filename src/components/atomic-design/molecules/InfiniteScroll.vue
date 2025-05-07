@@ -6,12 +6,12 @@
     <div v-if="isBusy" class="animate-pulse flex space-x-4">
       <div class="flex-1 p-3">
         <div class="space-y-3">
-          <div class="h-2 bg-slate-300 rounded"></div>
+          <div class="h-2 bg-slate-300 rounded dark:bg-gray-700"></div>
           <div class="grid grid-cols-3 gap-4">
-            <div class="h-2 bg-slate-300 rounded col-span-2"></div>
-            <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+            <div class="h-2 bg-slate-300 rounded col-span-2 dark:bg-gray-700"></div>
+            <div class="h-2 bg-slate-200 rounded col-span-1 dark:bg-gray-700 dark:bg-gray-700"></div>
           </div>
-          <div class="h-2 bg-slate-300 rounded"></div>
+          <div class="h-2 bg-slate-300 rounded dark:bg-gray-700"></div>
         </div>
       </div>
     </div>
@@ -19,7 +19,7 @@
       <!-- this can accept a custom slot design for no result -->
       <!-- check scoreboard log activity for future reference -->
       <slot name="noResult">
-        <div class="text-gray-500 p-2">No Result</div> <!-- if no custom slot then use default content -->
+        <div class="text-gray-500 p-2 dark:text-black-400">No Result</div> <!-- if no custom slot then use default content -->
       </slot>
     </div>
   </PerfectScrollbar>

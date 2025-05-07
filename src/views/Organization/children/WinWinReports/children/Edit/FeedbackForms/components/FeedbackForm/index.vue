@@ -1,7 +1,7 @@
 <template>
-  <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
-    <div class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300">
-      <div class="flex items-center justify-between">
+  <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md dark:border-gray-600">
+    <div class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300 dark:border-r-gray-600">
+      <div class="flex items-center justify-between dark:text-black-400">
         {{ form?.title }}
         <!-- <div id="self_evaluation_member" v-if="selfEvaluationUser"
           v-tippy="{ content: selfEvaluationUser?.profile?.full_name, placement: 'top' }">
@@ -12,7 +12,7 @@
       </div>
     </div>
     <div class="px-4">
-      <Fa :icon="['fal', 'eye']" size="lg" />
+      <Fa :icon="['fal', 'eye']" size="lg" class="dark:text-black-400" />
     </div>
 
     <SelectAssignees ref="selectAssignees"

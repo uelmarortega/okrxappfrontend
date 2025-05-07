@@ -1,6 +1,6 @@
 <template>
   <div class="mb-3">
-    <label class="mb-1 text-gray-600">Client Email</label>
+    <label class="mb-1 text-gray-600 dark:text-black-400">Client Email</label>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">
         <spinner class="absolute left-[-21px] bottom-2" />

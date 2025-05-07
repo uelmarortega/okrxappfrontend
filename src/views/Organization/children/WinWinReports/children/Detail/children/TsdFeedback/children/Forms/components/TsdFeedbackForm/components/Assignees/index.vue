@@ -1,8 +1,8 @@
 <template>
   <div class="p-3">
-    <div class="bg-white p-3 rounded hover:shadow">
+    <div class="bg-white p-3 rounded hover:shadow dark:bg-black-800/50">
       <div class="flex items-center mb-3">
-        <div class="font-semibold text-gray-600">Manage Assignees</div>
+        <div class="font-semibold text-gray-600 dark:text-black-400">Manage Assignees</div>
         <div class="ml-3">
           <Create :tsdFeedbackFormUsers="tsdFeedbackFormUsers" :tsdFeedbackForm="tsdFeedbackForm" />
         </div>
