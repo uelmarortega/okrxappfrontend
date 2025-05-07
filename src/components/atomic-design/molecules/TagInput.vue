@@ -14,7 +14,7 @@
         </span>
       </li>
       <input ref="inputRef" type="text"
-        class="border-none focus:outline-none focus:ring-0 max-h-[30px] text-base w-24 pl-0.5 pr-0 py-0 disabled:bg-gray-100 dark:text-white dark:bg-black-700 dark:pl-1"
+        class="border-none focus:outline-none focus:ring-0 max-h-[30px] text-base w-24 pl-0.5 pr-0 py-0 disabled:bg-gray-100 dark:text-white dark:bg-transparent dark:pl-1"
         v-model="newTag" @keydown.enter.prevent="addTag" @keydown.backspace="handleBackspace" @input="filterSuggestions"
         @click="isDropdownOpen = !isDropdownOpen" :placeholder="tags.length ? '' : placeholder" :disabled="disabled" />
     </ul>

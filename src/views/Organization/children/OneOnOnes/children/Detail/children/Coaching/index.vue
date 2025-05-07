@@ -376,9 +376,18 @@ function handleDownload() {
       })
     })
   } else {
-
     const element = summaries.value.$el;
     const filename = `coaching_log_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date}.pdf`
+
+    // Store original classes
+    const originalClasses = new Map<HTMLElement, string>();
+    // @ts-ignore
+    const darkModeElements = element.querySelectorAll<HTMLElement>('[class*="dark:"]');
+    darkModeElements.forEach((el: HTMLElement) => {
+      originalClasses.set(el, el.className);
+      // Remove dark mode classes
+      el.className = el.className.replace(/dark:[^\s]+/g, '');
+    });
 
     const options = {
       filename: filename,
@@ -389,6 +398,10 @@ function handleDownload() {
     };
 
     html2pdf().from(element).set(options).save().then(() => {
+      // Restore original classes
+      darkModeElements.forEach((el: HTMLElement) => {
+        el.className = originalClasses.get(el) || '';
+      });
       setTimeout(() => {
         busy.value = false
       }, 500)

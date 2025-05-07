@@ -1,9 +1,9 @@
 <template>
-  <div class="h-full relative bg-gray-100">
+  <div class="h-full relative bg-gray-100 dark:bg-black-900">
     <PerfectScrollbar class="!absolute p-4 w-full h-full">
       <div v-if="auth" class="flex max-w-[1140px] mx-auto mb-3">
         <div class="ml-auto flex items-center">
-          <div class="text-gray-600 mr-2">
+          <div class="text-gray-600 mr-2 dark:text-black-400">
             You are logged-in as:
           </div>
           <div class="flex items-center">
@@ -11,26 +11,26 @@
               <UserAvatar :user="auth" />
             </div>
             <div>
-              <div class="font-semibold">{{ auth?.profile?.full_name }}</div>
-              <div class="text-gray-500">{{ auth?.profile?.role }}</div>
+              <div class="font-semibold dark:text-white">{{ auth?.profile?.full_name }}</div>
+              <div class="text-gray-500 dark:text-black-400">{{ auth?.profile?.role }}</div>
             </div>
           </div>
         </div>
       </div>
 
       <div v-if="winWinReport && isLoaded && !responseStatus" class="max-w-[1140px] mx-auto pb-6">
-        <div class="text-lg font-semibold py-3">
+        <div class="text-lg font-semibold py-3 dark:text-white">
           {{ winWinReport.name }}
         </div>
         <WinWinReportDetails class="mb-3" :win-win-report="winWinReport" />
 
         <div class="flex justify-center gap-3 mb-5 mt-5">
-          <Button activeClass="!bg-gray-200" :to="{ name: 'client_poc_tsd_feedback_form.forms' }" variant="light"
-            class="rounded-full">
+          <Button activeClass="!bg-gray-200 dark:!bg-primary dark:text-white" :to="{ name: 'client_poc_tsd_feedback_form.forms' }" variant="light"
+            class="rounded-full dark:!bg-black-600 dark:border-gray-600 dark:text-white">
             Feedback Form
           </Button>
-          <Button activeClass="!bg-gray-200" :to="{ name: 'client_poc_tsd_feedback_form.value_ratings' }"
-            variant="light" class="rounded-full">
+          <Button activeClass="!bg-gray-200 dark:!bg-primary dark:text-white" :to="{ name: 'client_poc_tsd_feedback_form.value_ratings' }"
+            variant="light" class="rounded-full dark:!bg-black-600 dark:border-gray-600 dark:text-white">
             Company Values Rating
           </Button>
         </div>
@@ -42,9 +42,9 @@
         <div class="text-center mb-3 text-warning">
           <Fa :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
         </div>
-        <div class="text-center">
+        <div class="text-center dark:text-black-400">
           Access Denied
-          <div v-if="auth" class="text-sm text-gray-500">
+          <div v-if="auth" class="text-sm text-gray-500 dark:text-black-400">
             You're account does not have access to this page.
             <div>
               <Button @click="login" variant="light" class="mt-3">
@@ -52,10 +52,10 @@
               </Button>
             </div>
           </div>
-          <div v-else class="text-sm text-gray-500">
+          <div v-else class="text-sm text-gray-500 dark:text-black-400">
             Login is required to access this page. Please login to continue.
             <div>
-              <Button @click="login" variant="light" class=" mt-3">
+              <Button @click="login" variant="light" class="mt-3 dark:!bg-primary dark:text-white">
                 Login
               </Button>
             </div>
@@ -66,9 +66,9 @@
         <div class="text-center mb-3 text-warning">
           <Fa :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
         </div>
-        <div class="text-center">
+        <div class="text-center dark:text-black-400">
           Page Not Found
-          <div class="text-sm text-gray-500">
+          <div class="text-sm text-gray-500 dark:text-black-400">
             You might not have access to this page or it might have been deleted.
           </div>
         </div>

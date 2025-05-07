@@ -138,7 +138,7 @@ export default function useOkrxTolerance() {
       if (okrx.current_value <= okrx.start_value) {
         if (tolerance > okrx.warning_tolerance_from && tolerance <= okrx.warning_tolerance_to) {
           bg_class = '!bg-[#f6c23e1a]'
-          text_color = '!text-[#f6c23e]'
+          text_color = 'text-[#f6c23e]'
         } else if (tolerance != 0) {
           bg_class = '!bg-[#FEE2E2]'
           text_color = '!text-danger'
@@ -148,7 +148,7 @@ export default function useOkrxTolerance() {
       if (okrx.current_value >= okrx.start_value) {
         if (tolerance >= okrx.warning_tolerance_from && tolerance <= okrx.warning_tolerance_to) {
           bg_class = '!bg-[#f6c23e1a]'
-          text_color = '!text-[#f6c23e]'
+          text_color = 'text-[#f6c23e]'
         } else {
           bg_class = '!bg-[#FEE2E2]'
           text_color = '!text-danger'

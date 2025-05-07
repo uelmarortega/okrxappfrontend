@@ -1,5 +1,5 @@
 <template>
-  <div class="rounded-t fixed bg-gray-900 z-[1010] bottom-[0px] left-[50%] translate-x-[-50%] w-[500px] flex text-[15px] p-1 dark:bg-black-700">
+  <div class="rounded-t fixed bg-gray-900 z-[1010] bottom-[0px] left-[50%] translate-x-[-50%] w-[500px] flex text-[15px] p-1">
     <div class="flex items-center">
       <Audio :videoRoom="videoRoom" />
       <Video class="mr-3" :videoRoom="videoRoom" />

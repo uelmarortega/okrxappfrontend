@@ -29,8 +29,8 @@
               <a style="color: #ffa953" class="pending" href="#" v-else>Pending</a>
             </div>
 
-            <div v-if="employmentProfile?.employee_number" class="mt-3">
-              <span class="text-gray-600">Employee No: </span> {{ employmentProfile?.employee_number }}
+            <div v-if="employmentProfile?.employee_number" class="mt-3 dark:text-white">
+              <span class="text-gray-600 dark:text-black-400">Employee No: </span> {{ employmentProfile?.employee_number }}
             </div>
           </div>
 
