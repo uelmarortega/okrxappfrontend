@@ -22,7 +22,7 @@
 
       <div class="flex items-center gap-3">
         <div class="border p-3 basis-full">
-          <div class="bg-green-500 p-3 text-center">
+          <div class="bg-green-500 p-3 text-white text-center">
             <h3>LIKE</h3>
             <p>Client: "Here are what I like about your work"</p>
           </div>
@@ -41,9 +41,16 @@
         </div>
       </div>
 
-      <div class="flex items-center space-x-2 mt-3">
+      <div class="flex items-center space-x-2 mt-5">
         <h3 class="font-semibold text-lg">RECOMMENDATION:</h3>
         <p class="italic text-blue-500">{{ recommendation }}</p>
+      </div>
+
+      <div class="border p-2 mt-5">
+        <h3 class="font-semibold text-lg italic capitalize text-blue-500">Remarks</h3>
+        <p class="text-center text-lg font-semibold mt-3">
+          {{ remarks?.value.replace(/[\n\r]/g, '<br />') }}
+        </p>
       </div>
     </div>
   </div>
@@ -129,16 +136,23 @@ const improve = computed(() => {
 })
 
 const recommendation = computed(() => {
-  const form_response = formResponseStore()
+  const form_field = formFieldStore()
+    .entries
+    .find((i) => i.form_id === form.value?.form_id &&
+      i.label.includes('Performance'))
+
+  return form_field?.meta_data.options.find((options: any) => options.value == formResponseStore().entries.find((fr) => fr.form_field_id === form_field?.form_field_id)?.value)?.label
+})
+
+const remarks = computed(() => {
+  return formResponseStore()
     .entries
     .find((i) => i.form_field_id === formFieldStore()
       .entries
       .find((i) => i.form_id === form.value?.form_id &&
-        i.label.includes('recommendation'))?.form_field_id
+        i.type === 'textarea' &&
+        i.label.includes('additional comments'))?.form_field_id
     )
-
-  return formFieldStore()
-    .entries
-    .find((i) => i.form_field_id === form_response?.form_field_id)?.meta_data.options.find((i: any) => i.value === form_response?.value)?.label
 })
+
 </script>
