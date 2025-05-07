@@ -7,7 +7,7 @@
             {{ formField.form_field.label }}
           </span>
         </div>
-        <div class="tiptap ProseMirror p-0 my-3" v-if="formField.form_field.description" v-html="formField.form_field.description"></div>
+        <div class="tiptap ProseMirror p-0 my-3 dark:text-black-400" v-if="formField.form_field.description" v-html="formField.form_field.description"></div>
       </div>
 
       <FormFieldV class="mb-5" :form-field="form_field" v-for="form_field in formFields"
