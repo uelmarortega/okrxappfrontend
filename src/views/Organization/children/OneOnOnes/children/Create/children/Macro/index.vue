@@ -4,8 +4,8 @@
     <p class="text-sm mb-5 dark:text-black-400">
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
     </p>
-    <div class="flex flex-col rounded mb-2 hover:bg-[#F3F4F7]"
-      :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200': macro.hasOwnProperty('default_timer_in_minutes') }"
+    <div class="flex flex-col rounded mb-2 hover:bg-[#F3F4F7] dark:hover:bg-black-800"
+      :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200 dark:bg-black-800 dark:divide-gray-600': macro.hasOwnProperty('default_timer_in_minutes') }"
       v-for="(macro, index) in macros" :key="index">
       <div class="flex items-center p-3">
         <div class="p-2">
@@ -33,14 +33,14 @@
       </div>
       <div v-if="macro.hasOwnProperty('default_timer_in_minutes')" class="px-16 py-3">
         <div class="flex items-center justify-between w-[400px]">
-          <h1 class="font-medium text-[13px] text-gray-800 leading-normal">
+          <h1 class="font-medium text-[13px] text-gray-800 leading-normal dark:text-white">
             Default Timer
             <span class="text-sm text-gray-400">
               (minutes)
             </span>
           </h1>
           <input type="number"
-            class="h-[33.2px] w-32 sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400"
+            class="h-[33.2px] w-32 sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400 dark:text-white dark:border-gray-600 dark:bg-black-600"
             v-model="macro.default_timer_in_minutes" @change="updateMacroTimer($event, macro.alias)">
         </div>
       </div>

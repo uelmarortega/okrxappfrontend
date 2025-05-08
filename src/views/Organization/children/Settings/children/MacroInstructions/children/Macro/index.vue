@@ -2,21 +2,21 @@
   <div class="p-2">
     <div class="flex items-center justify-between gap-2">
       <div class="flex space-x-4">
-        <Button @click="() => router.back()" size="sm" color="light" variant="light">
-          <Fa :icon="['fal', 'arrow-left']" size="lg" class="text-gray-700 dark:text-black-400" />
+        <Button class="dark:text-white dark:border-gray-600" @click="() => router.back()" size="sm" color="light" variant="light">
+          <Fa :icon="['fal', 'arrow-left']" size="lg" class="text-gray-700 dark:text-white" />
           Back
         </Button>
-        <h1 class="text-lg font-semibold">1:1 Macros</h1>
+        <h1 class="text-lg font-semibold dark:text-white">1:1 Macros</h1>
       </div>
     </div>
     <div class="flex flex-col gap-3 mt-5">
-      <div class="flex items-center border rounded" v-for="macro in macros" :key="macro.alias">
-        <div class="p-5 border-r flex justify-center">
+      <div class="flex items-center border rounded dark:bg-black-800 dark:border-gray-600" v-for="macro in macros" :key="macro.alias">
+        <div class="px-5 py-6 border-r flex justify-center dark:border-r-gray-600">
           <component :is="macro.icon" class="w-6 h-full my-auto block"></component>
         </div>
         <div class="grow p-3">
-          <div class="text-lg font-semibold">{{ macro.title }}</div>
-          <div class="text-sm text-gray-500">
+          <div class="text-lg font-semibold dark:text-white">{{ macro.title }}</div>
+          <div class="text-sm text-gray-500 dark:text-black-400">
             {{ macro.description }}
           </div>
         </div>
