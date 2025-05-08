@@ -1,13 +1,13 @@
 <template>
-  <div v-if="responseDate || !readonly" class="border rounded bg-white shadow-sm">
+  <div v-if="responseDate || !readonly" class="border rounded bg-white shadow-sm dark:bg-black-600 dark:border-gray-600">
     <div class="flex items-center">
       <div class="p-4">
-        <Fa :icon="['fad', 'messages']" />
+        <Fa :icon="['fad', 'messages']" class="dark:text-white" />
       </div>
-      <div>
+      <div class="dark:text-white">
         {{ title || form?.title }}
 
-        <div class="text-sm text-gray-500">
+        <div class="text-sm text-gray-500 dark:text-black-400">
           <span v-if="responseDate"> {{ responseDate }} </span>
           <span v-else class="text-gray-500"> -- </span>
         </div>
@@ -17,14 +17,14 @@
         <ClientPocDetails v-else-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" />
       </div>
       <div class="px-3">
-        <button @click="isExpanded = !isExpanded" class="p-3">
+        <button @click="isExpanded = !isExpanded" class="p-3 dark:text-black-400">
           <Fa :icon="['fal', 'chevron-up']" v-if="isExpanded" />
           <Fa :icon="['fal', 'chevron-down']" v-else />
         </button>
       </div>
     </div>
 
-    <div v-if="isExpanded && form" class="p-3 border-t">
+    <div v-if="isExpanded && form" class="p-3 border-t dark:border-t-gray-600 dark:!text-black-400">
       <Form
         ref="vForm"
         @submitted="isEditingResponse = false"
@@ -37,7 +37,7 @@
       <div v-else>
         <Fa class="text-success mr-3" :icon="['fal', 'circle-check']" /> Your response has been
         submitted.
-        <span @click="isEditingResponse = true" class="cursor-pointer text-primary"
+        <span @click="isEditingResponse = true" class="cursor-pointer text-primary dark:text-white"
           >Edit Response</span
         >
       </div>

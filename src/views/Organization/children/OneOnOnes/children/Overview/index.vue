@@ -1,10 +1,10 @@
 <template>
   <div v-if="isViewable && oneOnOne" class="h-full flex flex-col">
-    <div class="border-b bg-white flex items-center my-[0.03rem]">
-      <div class="mr-auto text-lg p-3 font-semibold">
+    <div class="border-b bg-white flex items-center my-[0.03rem] dark:bg-black-900 dark:border-b-gray-800">
+      <div class="mr-auto text-lg p-3 font-semibold dark:text-white">
         {{ oneOnOne.name }}
       </div>
-      <div class="p-3 pr-5 text-primary font-semibold">
+      <div class="p-3 pr-5 text-primary font-semibold dark:text-white">
         {{ useDateFormatter().formatDate(timerStore().date, 'cccc, LLL do, yyyy') }}
       </div>
     </div>

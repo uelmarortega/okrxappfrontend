@@ -3,47 +3,47 @@
     <dropdown text="Bottom" placement="left">
       <template #trigger>
         <span class="cursor-pointer px-2">
-          <Fa :icon="['fas', 'ellipsis-h']"></Fa>
+          <Fa :icon="['fas', 'ellipsis-h']" class="dark:text-black-400 dark:hover:text-white"/>
         </span>
       </template>
-      <list-group>
-        <list-group-item @click="$emit('edit')">
+      <list-group class="dark:!bg-black-700">
+        <list-group-item @click="$emit('edit')" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>
           Edit
         </list-group-item>
-        <list-group-item @click="duplicateKpi">
+        <list-group-item @click="duplicateKpi" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'copy']"></Fa>
           </template>
           Duplicate
         </list-group-item>
-        <list-group-item v-if="!kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="showTotal">
+        <list-group-item v-if="!kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="showTotal" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'eye']"></Fa>
           </template>
           View Total
         </list-group-item>
-        <list-group-item v-if="kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="hideTotal">
+        <list-group-item v-if="kpi_detail?.show_total && kpi_detail?.current_view === 'table'" @click="hideTotal" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'eye-slash']"></Fa>
           </template>
           Hide Total
         </list-group-item>
-        <list-group-item @click="openEditModal">
+        <list-group-item @click="openEditModal" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fas', 'chart-network']"></Fa>
           </template>
           Connect
         </list-group-item>
-        <list-group-item @click="$emit('activity')">
+        <list-group-item @click="$emit('activity')" class="dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fas', 'list']"></Fa>
           </template>
           Activities
         </list-group-item>
-        <list-group-item @click="remove" class="!text-danger">
+        <list-group-item @click="remove" class="!text-danger dark:hover:!bg-gray-700">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
@@ -96,8 +96,8 @@ function remove() {
     text: 'This cannot be undone',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
@@ -145,8 +145,8 @@ function duplicateKpi() {
     text: 'Do you want to duplicate this KPI?',
     icon: 'question',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
@@ -154,10 +154,14 @@ function duplicateKpi() {
     if (result.isConfirmed) {
       okrxStore().duplicate(props.kpi.okrx_id)
         .then(() => {
-          toast.success('Duplicate KPI successfully')
+          toast.success('Duplicate KPI successfully', {
+            position: 'top-right',
+          })
         })
         .catch(() => {
-          toast.error('Failed to duplicate KPI')
+          toast.error('Failed to duplicate KPI', {
+            position: 'top-right',
+          })
         })
     }
   })

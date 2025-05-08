@@ -9,11 +9,11 @@
           />
   </div>
   <div class="w-[310px]">
-      <span class="text-[0.78rem] text-[#535A78]">
+      <span class="text-[0.78rem] text-[#535A78] dark:text-white">
         <div v-if="authStore().user_id === employee.user_id"> <b>{{ facilitator.profile.full_name }}</b> has created and initiated your  "{{ reviewType }}"</div>
         <div v-else> <b>{{  facilitator.profile && facilitator.profile.full_name }}</b> has created and initiated Win:Win Session for {{  employee.profile && employee.profile.full_name }}'s "{{ reviewType }}". </div>  
       </span>
-      <div class="text-xs text-gray-500">{{currentDate}}</div>
+      <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
   </div>
 </router-link>
 </template>

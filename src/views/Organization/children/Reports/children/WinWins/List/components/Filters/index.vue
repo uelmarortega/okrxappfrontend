@@ -5,7 +5,7 @@
         <DateNavigation :view="view" @customDate="customDateFilter" />
         <div class="flex items-center">
           <div v-tippy="`return to a current ${view}`" class="mr-2" v-if="!isCurrent" @click="setToToday">
-            <Fa :icon="['fal', 'undo']" />
+            <Fa :icon="['fal', 'undo']" class="dark:text-black-400" />
           </div>
           <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
         </div>

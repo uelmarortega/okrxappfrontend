@@ -1,11 +1,11 @@
 <template>
     <router-link :to="notificationRedirectRoute" class="flex flex-row" >
         <div class="w-[60px]" >
-            <img width="40" src="@/assets/images/notification/huddle/huddle_reminder.svg" />
+            <img width="40" src="@/assets/images/notification/huddle/huddle_reminder.svg" class="dark:bg-white rounded-full" />
         </div>
         <div class="w-[310px]">
-            <span class="text-[0.78rem] text-[#535A78]"> Your huddle group <b>{{notification.data.huddle.name}}</b> will start in <b>{{notification.data.huddle.remind_minutes}} minutes</b>.</span>
-            <div class="text-xs text-gray-500">{{currentDate}}</div>
+            <span class="text-[0.78rem] text-[#535A78] dark:text-white"> Your huddle group <b>{{notification.data.huddle.name}}</b> will start in <b>{{notification.data.huddle.remind_minutes}} minutes</b>.</span>
+            <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
         </div>
     </router-link>
 </template>

@@ -1,17 +1,17 @@
 <template>
   <div>
-    <div class="bg-white border border-gray-200 rounded shadow-md p-2 mb-2" v-if="huddle">
-      <div class="border-b border-gray-200 flex items-center space-x-2 pb-2 mb-2">
+    <div class="bg-white border border-gray-200 rounded shadow-md p-2 mb-2 dark:border-gray-600 dark:bg-black-800" v-if="huddle">
+      <div class="border-b border-gray-200 flex items-center space-x-2 pb-2 mb-2 dark:border-gray-600">
         <!-- @vue-ignore -->
         <div class="flex" v-if="user">
           <div class="relative">
             <UserAvatar :user="user" :size="32" />
           </div>
           <div class="ml-3">
-            <div class="font-medium text-left">
+            <div class="font-medium text-left dark:text-white">
               {{ user.profile?.full_name }}
             </div>
-            <span class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left"
+            <span class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left dark:text-black-400"
               v-tippy="{ content: `${user.profile?.role || 'unassigned'}`, placement: 'bottom' }">
               {{ user.profile?.role || 'unassigned' }}
             </span>
@@ -20,35 +20,35 @@
       </div>
 
       <div class="flex justify-between">
-        <div class="border border-gray-200 rounded-sm">
-          <p class="text-gray-700 text-center border-r font-bold text-[12px] px-4 mb-1">Objectives/KR1</p>
+        <div class="border border-gray-200 rounded-sm dark:border-gray-600">
+          <p class="text-gray-700 text-center font-bold text-[12px] px-4 mb-1 dark:text-black-400">Objectives/KR1</p>
           <!-- @vue-ignore -->
           <GoalsProgressLine :label="'Objective/KR1'" :huddle="huddle"
             :teamOkrxBrainstorms="huddleUser.active_okrxs.filter(i => i.type === 'okr')"
             :individualOkrxBrainstorms="huddleUser.active_okrxs.filter(i => i.type == 'okr')" :placement="'right'" />
         </div>
         <div class="border border-gray-200 rounded-sm">
-          <p class="text-gray-700 text-center border-r font-bold text-[12px] px-4 mb-1">XFactors</p>
+          <p class="text-gray-700 text-center font-bold text-[12px] px-4 mb-1 dark:text-black-400">XFactors</p>
           <!-- @vue-ignore -->
           <GoalsProgressLine :label="'XFactors'" :huddle="huddle"
             :teamOkrxBrainstorms="huddleUser.active_okrxs.filter(i => i.type === 'xfactor')"
             :individualOkrxBrainstorms="huddleUser.active_okrxs.filter(i => i.type == 'xfactor')" :placement="'top'" />
         </div>
         <div class="border border-gray-200 rounded-sm">
-          <p class="text-gray-700 text-center border-r font-bold text-[12px] px-4 mb-1">Attendance</p>
+          <p class="text-gray-700 text-center font-bold text-[12px] px-4 mb-1 dark:text-black-400">Attendance</p>
           <AttendanceProgressLine :huddle="huddleUser" />
         </div>
         <div class="border border-gray-200 rounded-sm">
-          <p class="text-gray-700 text-center border-r font-bold text-[12px] px-4 mb-1"> Task Priority Completion
+          <p class="text-gray-700 text-center font-bold text-[12px] px-4 mb-1 dark:text-black-400"> Task Priority Completion
           </p>
           <TaskPriorityCompletionProgressLine class="my-auto" :huddle="huddleUser" />
         </div>
         <div class="border border-gray-200 rounded-sm text-center">
-          <p class="text-gray-700 text-center border-r font-bold text-[12px] px-4 mb-1"> Task Priorities
+          <p class="text-gray-700 text-center font-bold text-[12px] px-4 mb-1 dark:text-black-400"> Task Priorities
           </p>
-          <div class="my-auto">
+          <div class="my-auto dark:text-white">
             {{ useReadable().makeHumanReadable(huddleUser?.task_priorities_count) }} <span
-              class="text-gray-500">Task(s)</span>
+              class="text-gray-500 dark:text-black-400">Task(s)</span>
           </div>
         </div>
       </div>

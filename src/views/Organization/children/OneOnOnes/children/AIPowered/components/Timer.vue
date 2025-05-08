@@ -1,5 +1,5 @@
 <template>
-  <div class="font-semibold text-gray-700 text-lg w-100">{{ remainingTimeBeforeStart }}</div>
+  <div class="font-semibold text-gray-700 text-lg w-100 dark:text-white">{{ remainingTimeBeforeStart }}</div>
 </template>
 <script lang="ts" setup>
 // npm dependencies

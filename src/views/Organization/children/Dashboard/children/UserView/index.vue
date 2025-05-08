@@ -1,10 +1,11 @@
 <template>
   <div class="px-3 my-[0.55rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'dashboard.view'">
     <div class="flex items-center z-10">
-      <h6 class="text-gray-700 font-semibold mb-0 mr-2">Dashboard</h6>
+      <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">Dashboard</h6>
     </div>
     <div class="ml-auto flex items-center">
-      <Button class="rounded-md py-[0.4rem] mr-1" color="light" size="xs" v-if="!isDefaultLayout" @click="setToDefault">
+      <Button class="rounded-md py-[0.4rem] mr-1 dark:!bg-black-600" color="light" size="xs" v-if="!isDefaultLayout"
+        @click="setToDefault">
         <span class="cursor-pointer text-[12px]">
           <Fa :icon="['fal', 'undo']" class="fa-lg cursor-pointer" />
         </span></Button>
@@ -16,9 +17,9 @@
   </div>
 
   <div class="spinner-overlay !z-20" v-if="savingLayout || savingWidgets">
-    <Spinner size="10" />
+    <Spinner color="purple" size="10" />
     <div>
-      <h2 class="text-lg font-medium ml-2">Saving...</h2>
+      <h2 class="text-lg font-medium ml-2 dark:text-white">Saving...</h2>
     </div>
   </div>
 
@@ -424,8 +425,8 @@ function setToDefault() {
     text: 'You are about to reset your dashboard layout to default. Your customizations will be lost.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
@@ -438,7 +439,9 @@ function setToDefault() {
       isDeletingLayout.value = true
       setTimeout(() => {
         isDeletingLayout.value = false
-        toast.success('Your dashboard layout and widgets has been successfully reset to default.')
+        toast.success('Your dashboard layout and widgets has been successfully reset to default.', {
+          position: 'top-right',
+        })
       }, 1000)
     }
   })
@@ -460,16 +463,24 @@ onMounted(() => {
     }
 
     &:hover {
-      .add-widget-panel {
-        border: 1px solid #1560F6 !important;
+      .dark & .add-widget-panel {
+        border: 1px solid #fff !important;
 
         div {
-          color: #1560F6;
+          color: #fff !important;
+        }
+      }
+
+      .add-widget-panel {
+        border: 1px solid #4D11F6 !important;
+
+        div {
+          color: #4D11F6;
         }
 
         button {
           color: #fff !important;
-          background-color: #1560F6;
+          background-color: #4D11F6;
         }
       }
     }
@@ -496,7 +507,12 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgb(255 255 255 / 70%);
+  background-color: rgba(255, 255, 255, 0.878);
   z-index: 10;
+}
+
+.dark .spinner-overlay {
+  background-color: #374151 !important;
+  opacity: 0.9 !important;
 }
 </style>

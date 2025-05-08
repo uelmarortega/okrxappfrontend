@@ -1,10 +1,10 @@
 <template>
   <div v-if="link">
-    <router-link ref="moreInfoLink" class="block text-inherit p-1 hover:text-primary" :to="link">
+    <router-link ref="moreInfoLink" class="block text-inherit p-1 hover:text-primary dark:text-black-400 dark:hover:text-white" :to="link">
       <Fa :icon="['fal', 'info-circle']" class="mr-2" />
       More Info
     </router-link>
-    <button @click="copyLink" class="block btn btn-sm text-left w-full p-1">
+    <button @click="copyLink" class="block btn btn-sm text-left w-full p-1 dark:text-black-400">
       <Fa :icon="['fal', 'link']" class="mr-2" />
       {{ `Copy ${scheduleName()} Link` }}
     </button>

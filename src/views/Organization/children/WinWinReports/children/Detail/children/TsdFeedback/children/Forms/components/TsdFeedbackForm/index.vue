@@ -1,21 +1,21 @@
 <template>
-  <div v-if="form" class="bg-gray-100 rounded">
-    <div class="p-3 flex">
-      <div class="mr-3">
+  <div v-if="form" class="bg-gray-100 rounded dark:bg-black-600">
+    <div class="p-3 flex items-center">
+      <div class="mr-3 dark:text-white">
         <Fa :icon="['fad', 'messages']" />
       </div>
-      <div>
+      <div class="dark:text-white">
         {{ form.title }}
       </div>
       <div class="ml-5">
-        <Button @click="copyLink" color="light" class="!rounded-full" size="sm" v-tippy="'<div class=\'text-center\'><div>Copy Link</div><div class=\'text-sm\'>(Only those assigned can access this link.)</div></div>'">
+        <Button @click="copyLink" color="light" class="!rounded-full dark:!bg-black-600 dark:!border-gray-600 dark:text-black-400" size="sm" v-tippy="'<div class=\'text-center\'><div>Copy Link</div><div class=\'text-sm\'>(Only those assigned can access this link.)</div></div>'">
           <Fa :icon="['fal', 'link']" />
         </Button>
       </div>
       <div class="ml-5" v-if="!tsdFeedbackForm.is_auto_assign_member">
         <button
-          :class="isShowAssignees ? 'bg-gray-300' : ''"
-          class="px-1 rounded"
+          :class="isShowAssignees ? 'bg-gray-300 dark:bg-black-600 dark:text-white' : ''"
+          class="px-1 rounded dark:text-black-400 dark:hover:text-white"
           @click="isShowAssignees = !isShowAssignees"
         >
           <Fa :icon="['fas', 'users']" />

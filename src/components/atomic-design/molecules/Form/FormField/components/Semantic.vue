@@ -1,12 +1,12 @@
 <template>
   <div>
-    <label class="block mb-2">
+    <label class="block mb-2 dark:text-black-400">
       {{ field.label }}
       <span v-if="field.is_required" class="text-danger">*</span>
     </label>
 
-    <div class="flex bg-gray-100 p-2 rounded border px-3">
-      <div class="mr-3">
+    <div class="flex bg-gray-100 p-2 rounded border px-3 dark:border-gray-600 dark:bg-black-600">
+      <div class="mr-3 dark:text-black-400">
         {{ option1.label }}
       </div>
       <div class="flex-1" v-for="(option, index) in options" :key="index">
@@ -16,11 +16,11 @@
             :idProp="'radio-' + field.form_field_id + '-' + option.value" :value="option.value">
           </Radio>
         </div>
-        <label :for="'radio-' + field.form_field_id + '-' + option.value" class="block text-center">
+        <label :for="'radio-' + field.form_field_id + '-' + option.value" class="block text-center dark:text-black-400">
           {{ option.text }}
         </label>
       </div>
-      <div>
+      <div class="dark:text-black-400">
         {{ option2.label }}
       </div>
     </div>

@@ -1,51 +1,51 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
-    <div class="border-b p-3 flex">
-      <div class="font-semibold text-lg">Huddle Statistics</div>
+  <div class="w-full h-full bg-white rounded border flex flex-col dark:bg-black-700 dark:border-gray-600" :class="{ 'absolute': !isExport }">
+    <div class="border-b p-3 flex dark:border-b-gray-600">
+      <div class="font-semibold text-lg dark:text-white">Huddle Statistics</div>
       <Filter class="ml-auto" :winWinReport="winWinReport" />
     </div>
     <div class="relative grow">
       <PerfectScrollbar class="w-full h-full p-3" :class="{ '!absolute': !isExport }">
         <Table ref="table" :query="query" :ajaxUrl="'huddles'" identifierField="huddle_id" @loaded="mergeLoaded">
           <template v-slot:header>
-            <tr class="bg-gray-50 text-center th:border-r">
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                 Huddle Name
               </th>
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                 Department
               </th>
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                 Frequency
               </th>
-              <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+              <th style="width: 110px" class="px-4 py-2 text-gray-700 border-r text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                 Time
               </th>
-              <th style="width: 150px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+              <th style="width: 150px" class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                 Attendance
               </th>
             </tr>
           </template>
           <template v-slot:body="row">
-            <td class="border-r border-b text-base py-2 px-4">
+            <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-white">
               <router-link :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }">
                 {{ row.name }}
               </router-link>
             </td>
-            <td class="border-r border-b text-base py-2 px-4">
+            <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
               <p class="whitespace-nowrap" v-if="row.department">
                 {{ row.department.name }}
               </p>
             </td>
-            <td class="border-r border-b text-base py-2 px-4 text-center">
+            <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
               <FrequencyDays :huddle="row" />
             </td>
-            <td class="border-r border-b text-base text-center py-2 px-4">
-              <p class="whitespace-nowrap" v-if="row.schedule">
+            <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
+              <p class="whitespace-nowrap dark:text-black-400" v-if="row.schedule">
                 <TimeSchedule :time="row.schedule" class="ml-1" />
               </p>
             </td>
-            <td class="border-r border-b text-base">
+            <td class="border-b text-base dark:border-b-gray-700">
               <Attendance :huddle="row" />
             </td>
           </template>

@@ -2,30 +2,30 @@
   <div>
     <dropdown v-if="hasOptions" text="Bottom" placement="left">
       <template #trigger>
-        <span class="cursor-pointer">
+        <span class="cursor-pointer dark:text-white">
           <Fa :icon="['fas', 'ellipsis-h']"></Fa>
         </span>
       </template>
       <list-group>
-        <list-group-item v-if="canBeMovedToASpecificDate" @click="moveDate">
+        <list-group-item v-if="canBeMovedToASpecificDate" @click="moveDate" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'calendar']"></Fa>
           </template>
           Move to Specific Date
         </list-group-item>
-        <list-group-item @click="$emit('edit')">
+        <list-group-item @click="$emit('edit')" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'edit']"></Fa>
           </template>
           Edit Task
         </list-group-item>
-        <list-group-item @click="matchScoreboard">
+        <list-group-item @click="matchScoreboard" class="dark:bg-black-600">
           <template #prefix>
             <AiHelpIcon />
           </template>
           Match Scoreboard
         </list-group-item>
-        <list-group-item v-if="canBeRemoved" @click="remove" class="!text-danger">
+        <list-group-item v-if="canBeRemoved" @click="remove" class="!text-danger dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
@@ -104,8 +104,8 @@ function remove() {
     text: 'You can still add this task to your priorities.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

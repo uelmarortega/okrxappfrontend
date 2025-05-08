@@ -1,25 +1,25 @@
 <template>
   <Modal ref="modal" @hidden="goalCanvasStore().closeSubTeamReferenceModal">
     <div class="w-[800px]">
-      <div class="bg-white p-4 flex justify-between items-center border-b rounded-t">
+      <div class="bg-white p-4 flex justify-between items-center border-b rounded-t dark:bg-black-700 dark:border-b-gray-600">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">Sub-Team Reference OKRxs</h1>
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">Sub-Team Reference OKRxs</h1>
         </div>
         <div>
           <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
-            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
           </button>
         </div>
       </div>
 
-      <div v-if="huddle" class="w-full flex flex-col bg-white px-4 py-2 rounded-b min-h-[350px]">
+      <div v-if="huddle" class="w-full flex flex-col bg-white px-4 py-2 rounded-b min-h-[350px] dark:bg-black-700">
         <PerfectScrollbar class="w-[98%] flex justify-center pb-2">
           <Members class="flex-shrink-0" v-if="teamMembers" :teamMembers="teamMembers" :max="teamMembers.length"
             :huddleUsersCount="teamMembers.length" :clickable="true" :selectedHuddleUser="selectedTeamMember"
             @selectedTeamMember="handleSelectedTeamMember" />
         </PerfectScrollbar>
 
-        <h5 v-if="selectedTeamMember === null" class="text-gray-400 flex items-center justify-center">
+        <h5 v-if="selectedTeamMember === null" class="text-gray-400 flex items-center justify-center dark:text-black-400">
           Select Team Member
         </h5>
 

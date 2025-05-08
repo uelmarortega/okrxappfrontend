@@ -1,23 +1,23 @@
 <template>
   <div>
     <div class="mb-3">
-      <div class="mb-1">Input Label</div>
+      <div class="mb-1 dark:text-black-400">Input Label</div>
       <FormTextarea @keydown="update" :form="form" field="label" />
     </div>
     <div class="mb-3">
-      <div class="mb-1">Min</div>
+      <div class="mb-1 dark:text-black-400">Min</div>
       <FormInput @keydown="update" type="number" :form="form" field="min" />
     </div>
     <div class="mb-3">
-      <div class="mb-1">Max</div>
+      <div class="mb-1 dark:text-black-400">Max</div>
       <FormInput @keydown="update" :form="form" field="max" />
     </div>
     <div class="mb-3">
-      <div class="mb-1">Step</div>
+      <div class="mb-1 dark:text-black-400">Step</div>
       <FormInput @keydown="update" :form="form" field="step" />
     </div>
     <div class="mb-3 flex">
-      <div>Set as required</div>
+      <div class="dark:text-black-400">Set as required</div>
       <div class="ml-auto">
         <Toggle @change="update" v-model="form.is_required" />
       </div>

@@ -1,6 +1,6 @@
 <template>
   <div v-if="okrx.status == 'active'" class="flex">
-    <div class="p-2 border-r">
+    <div class="p-2 border-r dark:border-r-gray-600 dark:bg-black-600">
       <KeyResultIcon v-tippy="'Key Result'" />
     </div>
     <CardDisplay class="grow" :okrx="okrx" @fullNameClicked="showGraphicalPresentation" />

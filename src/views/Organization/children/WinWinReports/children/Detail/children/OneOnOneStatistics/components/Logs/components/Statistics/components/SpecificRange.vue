@@ -1,17 +1,17 @@
 <template>
   <div class="period-covered flex items-center">
-    <FormInput inputClass="text-sm" :form="scope" field="start_date" type="date" />
+    <DatePicker id="start_date" :form="scope" field="start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="text-sm" isFormInput/>
     <div class="p-2">
       <Fa :icon="['fal', 'arrow-right']" />
     </div>
-    <FormInput inputClass="text-sm" :form="scope" field="end_date" type="date" />
+    <DatePicker id="end_date" :form="scope" field="end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="text-sm" isFormInput/>
   </div>
 </template>
 
 <script setup lang="ts">
 
 // common components
-import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 defineProps({
   scope: {

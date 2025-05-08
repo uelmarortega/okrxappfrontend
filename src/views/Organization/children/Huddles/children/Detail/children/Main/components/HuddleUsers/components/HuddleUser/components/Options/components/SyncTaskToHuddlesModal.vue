@@ -1,51 +1,51 @@
 <template>
   <Modal ref="syncTaskModal">
     <div class="w-[50rem]">
-      <div class="bg-white p-5 flex justify-between items-start rounded-t-md">
+      <div class="bg-white p-5 flex justify-between items-start rounded-t-md dark:bg-black-700">
         <div class="leading-5">
-          <h1 class="text-gray-800 text-md font-medium leading-normal capitalize">
+          <h1 class="text-gray-800 text-md font-medium leading-normal capitalize dark:text-white">
             Huddle Preference
           </h1>
-          <p class="text-sm text-gray-700 font-normal">
+          <p class="text-sm text-gray-700 font-normal dark:text-black-400">
             This setting customizes your view only.
           </p>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none dark:text-black-400 dark:hover:text-white" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="w-5 h-5 ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
 
-      <div class="flex flex-col justify-between bg-white rounded-b-md px-5 space-y-4 min-h-[350px]">
+      <div class="flex flex-col justify-between bg-white rounded-b-md px-5 space-y-4 min-h-[350px] dark:bg-black-700">
         <div class="space-y-3">
-          <label for="task_priority_format" class="text-[.875rem] text-gray-800 font-medium leading-normal">
+          <label for="task_priority_format" class="text-[.875rem] text-gray-800 font-medium leading-normal dark:text-black-400">
             Task Priority Format
           </label>
           <Select id="task_priority_format" v-model="form.task_priority_format" :options="taskPriorityFormat" />
         </div>
 
         <div class="pt-4 pb-5">
-          <label for="sync_huddles" class="text-[.875rem] text-gray-800 font-medium leading-normal">
+          <label for="sync_huddles" class="text-[.875rem] text-gray-800 font-medium leading-normal dark:text-black-400">
             Sync Huddles
           </label>
           <div id="sync_huddles" class="mt-2">
             <Radio name="progress_type" v-model="isSynched" :checked="!huddleUser?.is_synched" value="false">
-              <p class="text-[14px] font-medium text-gray-800">Independent</p>
+              <p class="text-[14px] font-medium text-gray-800 dark:text-black-400">Independent</p>
             </Radio>
-            <div class="text-gray-700 text-sm mb-3 ml-6 mt-1">
+            <div class="text-gray-700 text-sm mb-3 ml-6 mt-1 dark:text-black-400">
               Priorities are added specific for this huddle only.
             </div>
             <Radio name="progress_type" v-model="isSynched" :checked="huddleUser?.is_synched" value="true">
-              <p class="text-[14px] font-medium text-gray-800">Sync</p>
+              <p class="text-[14px] font-medium text-gray-800 dark:text-black-400">Sync</p>
             </Radio>
-            <div class="text-gray-700 text-sm mb-3 ml-6 mt-1">
+            <div class="text-gray-700 text-sm mb-3 ml-6 mt-1 dark:text-black-400">
               This huddle will share the same priority format and task with your selected huddle below.
 
               <div class="mt-3">
                 <TagInput placeholder="Select Huddles" v-model="selectedHuddles" :suggestions="availableHuddles"
                   :disabled="isSynched === 'false'" />
-                <p class="mt-2 text-gray-700 text-sm font-semibold">Accept Multiple Entries</p>
+                <p class="mt-2 text-gray-700 text-sm font-semibold dark:text-black-400">Accept Multiple Entries</p>
               </div>
             </div>
           </div>
@@ -158,8 +158,8 @@ function save() {
       icon: 'warning',
       showCancelButton: true,
       showConfirmButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      confirmButtonColor: '#4D11F6',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Confirm',
       allowOutsideClick: false,
     }).then((action) => {

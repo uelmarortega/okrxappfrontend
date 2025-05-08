@@ -2,8 +2,8 @@
   <div class="p-4">
     <div class="flex">
       <div>
-        <div class="text-lg font-semibold">Frameworks</div>
-        <div class="text-gray-500 mb-3">
+        <div class="text-lg font-semibold dark:text-white">Frameworks</div>
+        <div class="text-gray-500 mb-3 dark:text-black-400">
           Be guided in your session by using available frameworks.
         </div>
       </div>
@@ -25,36 +25,36 @@
       <Table :query="query" ref="table" :ajaxUrl="'frameworks'" identifierField="framework_id"
         @loaded="handleWhenLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r">
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" style="width: 500px">
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700" style="width: 500px">
               Title
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Type
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:bg-black-700 dark:text-black-400 dark:border-r-gray-700">
               Visibility
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:bg-black-700 dark:text-black-400">
               Actions
             </th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <router-link @click="expand(row)" class="flex"
               :to="{ name: 'one_on_one.frameworks.detail', params: { framework_id: row.framework_id } }">
               <FrameworkPreview :framework="row" class="mr-2" />
               <Title class="flex-1" :framework="row" />
             </router-link>
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
+          <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             {{ row.type }}
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
+          <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Visibility :framework="row" />
           </td>
-          <td class=" border-b text-base py-2 px-4 text-center">
+          <td class=" border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Actions :framework="row" :oneOnOne="oneOnOne" @deleted="reload" />
           </td>
         </template>

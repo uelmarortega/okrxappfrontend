@@ -1,12 +1,12 @@
 <template>
   <div v-if="reviewDate && nextWinWinReport" class="mb-[60px]">
-    <h6 class="mb-1">Next WIN:WIN Schedule</h6>
+    <h6 class="mb-1 dark:text-black-400">Next WIN:WIN Schedule</h6>
     <router-link :to="{ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: nextWinWinReport.win_win_report_id } }" class="bg-blue-600 flex h-[150px] text-white rounded-md py-6 px-10">
-      <div class="h-full flex flex-col justify-center items-center border-right text-right pr-3 ">
+      <div class="h-full flex flex-col justify-center items-center border-right text-right pr-3 dark:border-r-gray-600">
         <h1 class="font-weight-normal text-5xl">{{ useDateFormatter().formatDate(reviewDate, 'dd') }}</h1>
         <p class="text-[16px]">{{ useDateFormatter().formatDate(reviewDate, 'LLL yyyy') }}</p>
       </div>
-      <div class="border-l px-4">
+      <div class="border-l px-4 dark:border-l-gray-600">
         <p class="text-md font-semibold">{{ nextWinWinReport.name }}</p>
         <p>{{ useDateFormatter().formatDate(reviewDate, 'hh:mm a') }}</p>
         <div class="flex" v-if="facilitator">

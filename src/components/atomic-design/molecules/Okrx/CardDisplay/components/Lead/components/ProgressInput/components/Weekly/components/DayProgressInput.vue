@@ -6,9 +6,9 @@
       v-model="form.value"
       type="text"
       :class="isToday ? 'border-primary ' : ''"
-      class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none disabled:bg-gray-100"
+      class="p-0 text-sm w-full text-center border border-gray-300 border-b-0 leading-none disabled:bg-gray-100 dark:border-gray-600 dark:text-white dark:bg-black-800/50"
     />
-    <div class="absolute text-center top-full w-full text-[10px] text-gray-600">
+    <div class="absolute text-center top-full w-full text-[10px] text-gray-600 dark:text-black-400">
       {{ dayAcronym }}
     </div>
   </div>

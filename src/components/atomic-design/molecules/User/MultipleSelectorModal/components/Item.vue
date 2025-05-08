@@ -1,12 +1,12 @@
 <template>
-  <div class="rounded border inline-block shadow-sm hover:shadow hover:bg-gray-100">
+  <div class="rounded border inline-block shadow-sm hover:shadow hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-black-600">
     <div class="flex relative p-2 pr-6">
       <UserAvatar :user="user" class="mr-2" />
       <div>
-        <div>
+        <div class="dark:text-white">
           {{ user.profile?.full_name }}
         </div>
-        <div class="text-sm text-gray-800">
+        <div class="text-sm text-gray-800 dark:text-black-400">
           {{ user.profile?.role }}
         </div>
 

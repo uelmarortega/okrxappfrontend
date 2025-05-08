@@ -1,24 +1,24 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded flex">
+    <div class="w-[1100px] bg-white rounded flex dark:bg-black-700">
       <div class="flex-1 flex flex-col">
         <div class="flex items-center px-4 py-4">
-          <p class="font-bold">
+          <p class="font-bold dark:text-white">
             Edit Reel
           </p>
-          <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+          <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
         </div>
         <div class="grow relative flex flex-col">
-          <div class="border-b flex px-3">
-            <div @click="view = 'details'" :class="view == 'details' ? 'text-primary border-b border-primary' : ''"
+          <div class="border-b flex px-3 dark:border-b-gray-600">
+            <div @click="view = 'details'" :class="view == 'details' ? 'text-primary border-b border-primary dark:text-white dark:border-white' : 'dark:text-black-400'"
               class="cursor-pointer py-2 px-3">
               Details
             </div>
-            <div @click="view = 'visibility'" :class="view == 'visibility' ? 'text-primary border-b border-primary' : ''"
+            <div @click="view = 'visibility'" :class="view == 'visibility' ? 'text-primary border-b border-primary dark:text-white dark:border-white' : 'dark:text-black-400'"
               class="cursor-pointer py-2 px-3">
               Visibility
             </div>
-            <div @click="view = 'display'" :class="view == 'display' ? 'text-primary border-b border-primary' : ''"
+            <div @click="view = 'display'" :class="view == 'display' ? 'text-primary border-b border-primary dark:text-white dark:border-white' : 'dark:text-black-400'"
               class="cursor-pointer py-2 px-3">
               Display
             </div>
@@ -28,7 +28,7 @@
           <Visibility v-else-if="view == 'visibility'" :form="form" :reel="reel" />
           <Display v-else-if="view == 'display'" :form="form" :reel="reel" />
         </div>
-        <div class="flex p-3 border-t">
+        <div class="flex p-3 border-t dark:border-t-gray-600">
           <div>
             <button @click="hide" class="p-2 text-gray-500">
               Close
@@ -37,7 +37,7 @@
           <div class="ml-auto">
             <Button class="py-[0.5rem]" :disabled="form.busy" @click="submit">
               <div class="flex">
-                <Spinner v-if="form.busy" class="mr-3" />
+                <Spinner color="purple" v-if="form.busy" class="mr-3" />
                 Save
               </div>
             </Button>

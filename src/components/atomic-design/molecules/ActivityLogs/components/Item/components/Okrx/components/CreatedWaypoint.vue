@@ -1,6 +1,6 @@
 <template>
   <div>
-    <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
+    <span class="text-gray-500 dark:text-black-400" v-html="generateActivityDescription(activity.properties)"></span>
   </div>
 </template>
 
@@ -27,6 +27,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const formattedDate = format(new Date(attributes.date), 'MMMM d');
 
   // Generate the description
-  return `Added the <span class="text-gray-700">WAYPOINT</span> for <span class="text-gray-700">${formattedDate}</span> with a value of <span class="text-gray-700">${attributes.value}</span>.`;
+  return `Added the <span class="text-gray-700 dark:text-white">WAYPOINT</span> for <span class="text-gray-700 dark:text-white">${formattedDate}</span> with a value of <span class="text-gray-700 dark:text-white">${attributes.value}</span>.`;
 }
 </script>

@@ -2,13 +2,13 @@
   <div class="p-5">
     <div class="flex items-center ">
       <img src="@/assets/images/icons/chart-colored.svg" class="w-4 h-4 mr-2" />
-      <div class="text-[14px] font-bold">OKRx Scoreboards</div>
+      <div class="text-[14px] font-bold dark:text-black-400">OKRx Scoreboards</div>
     </div>
     <div v-if="task!.type === 'power-move'">
       <Okrx v-for="powerMove in powerMovesList" :key="powerMove.okrx.okrx_id" :okrx="powerMove.okrx" :powerMoveId="powerMove.power_move_id" class="pb-3 pt-3"/>
     </div>
     <div class="p-4">
-      <Button @click="powerMoves!.show()"  class=" text-primary" color="blue" outline><Fa :icon="['fal', 'plus']"/> Add</Button>
+      <Button @click="powerMoves!.show()"  class=" text-primary dark:text-white dark:bg-primary" color="blue" outline><Fa :icon="['fal', 'plus']"/> Add</Button>
     </div>
           <!-- task priority -->
           <ErrorIndicator ref="errorIndicator" v-if="form.errors.any()" :form="form"

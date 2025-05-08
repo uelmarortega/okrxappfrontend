@@ -1,23 +1,23 @@
 <template>
   <div class="">
-    <h6 class="mb-4 font-normal text-gray-900">WIN:WIN Type</h6>
+    <h6 class="mb-4 font-normal text-gray-900 dark:text-white">WIN:WIN Type</h6>
     <div class="space-y-4">
       <div class="space-y-1">
-        <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+        <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
           Select from template
         </label>
         <Select v-model="form.tsd_feedback.tsd_feedback_id" :options="template_options" disabled />
       </div>
 
       <div class="space-y-1">
-        <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+        <label for="review_type" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
           Select type of review
         </label>
         <Select v-model="form.review_type" :options="review_options" />
       </div>
 
       <div class="space-y-1" v-if="authStore().isCurrentOrganizationGoTeam">
-        <label for="client" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+        <label for="client" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
           Client
         </label>
         <ClientSearchSelect id="client" ref="clientSearchSelect" @selected-item="handleSelectClient"
@@ -28,10 +28,10 @@
         </ClientSearchSelect>
       </div>
 
-      <h1 class="text-gray-900 text-[.875rem] leading-normal">Report Overview</h1>
+      <h1 class="text-gray-900 text-[.875rem] leading-normal dark:text-black-400">Report Overview</h1>
       <div class="flex items-center space-x-2">
         <div class="space-y-1 w-full">
-          <label for="employee_name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          <label for="employee_name" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
             Employee Name
           </label>
           <SearchSelect ref="employeeSelect" id="employee_name" label="Team Member" @selectedItem="handleSelectEmployee"
@@ -40,7 +40,7 @@
         </div>
 
         <div class="space-y-1 w-full">
-          <label for="reviewer" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          <label for="reviewer" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
             Reviewer/Facilitator
           </label>
           <SearchSelect ref="facilitatorSelect" id="reviewer" label="Reviewer/Facilitator"
@@ -50,7 +50,7 @@
       </div>
 
       <div v-if="canShareToGoTeam" class="w-1/2">
-        <div class="text-gray-300" v-if="form.organization_id === 1">
+        <div class="text-gray-300 dark:text-black-400" v-if="form.organization_id === 1">
           This is created from the <b class="text-gray-700">GoTeam</b> instance.
         </div>
         <div v-else class="space-y-1">
@@ -63,14 +63,14 @@
             access this.
           </div>
           <div class="flex items-center  gap-x-1">
-            <input type="checkbox" id="checkbox" class="rounded border border-gray-300 focus:ring-0 focus:ring-transparent" value="all-info" v-model="form.client_data_sharing" />
+            <input type="checkbox" id="checkbox" class="rounded border border-gray-300 focus:ring-0 focus:ring-transparent dark:bg-black-600" value="all-info" v-model="form.client_data_sharing" />
             <label for="checkbox" class="text-base text-gray-900">Share data to Go.team</label>
           </div>
         </div>
       </div>
 
       <div class="space-y-1 w-1/2">
-        <label for="role" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+        <label for="role" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
           Role/Position
         </label>
         <FormInput id="role" :form="form" field="role" />
@@ -78,19 +78,19 @@
 
       <div class="flex space-x-2">
         <div class="space-y-1 w-1/2">
-          <label for="employment_date" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          <label for="employment_date" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
             Employee Start Date
           </label>
           <DatePicker id="employment_date" :form="form" field="employment_date" :expanded="false" />
         </div>
         <div class="space-y-1">
-          <label for="period_covered" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+          <label for="period_covered" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
             Period Covered <span class="text-sm text-gray-500">(for this report)</span>
           </label>
           <div class="flex gap-x-2">
             <DatePicker id="period_start_date" :form="form" field="period_start_date" format="iii, MMM d, yyyy"
               :expanded="false" />
-            <Fa :icon="['fal', 'arrow-right']" class="self-center" />
+            <Fa :icon="['fal', 'arrow-right']" class="self-center dark:text-black-400" />
             <DatePicker id="period_end_date" :form="form" field="period_end_date" format="iii, MMM d, yyyy"
               :expanded="false" />
           </div>
@@ -98,13 +98,13 @@
       </div>
 
       <div class="space-y-1">
-        <label for="name" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+        <label for="name" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
           Custom Title
         </label>
         <FormInput id="name" :form="form" field="name" />
       </div>
       <div class="space-y-3">
-        <label for="observers" class="text-[.875rem] text-gray-600 font-normal leading-normal">
+        <label for="observers" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
           Observers
         </label>
         <UserList label="Add Observer" :user-list="selectedObservers" @remove="handleRemoveObserver"

@@ -7,8 +7,8 @@
     <Fa class="mr-2" :icon="['fal', 'circle-play']" />
     Start
   </button>
-  <div v-else class="rounded border px-2 py-1 bg-gray-100">
-    <Fa :icon="['fal', 'circle-info']" class="text-primary mr-2" v-tippy="'Session will be initiated by your leader'" />
+  <div v-else class="rounded border px-2 py-1 bg-gray-100 dark:bg-black-800 dark:border-gray-600 dark:text-black-400">
+    <Fa :icon="['fal', 'circle-info']" class="text-primary mr-2 dark:text-black-400" v-tippy="'Session will be initiated by your leader'" />
     Pending
   </div>
 </template>
@@ -83,8 +83,8 @@ function submit() {
     text: `Start ${props.sessionName} Session`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, Start it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

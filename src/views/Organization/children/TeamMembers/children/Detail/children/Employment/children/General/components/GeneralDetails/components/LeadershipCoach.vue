@@ -1,5 +1,5 @@
 <template>
-  <label class="mb-3 text-gray-600">Leadership Coach</label>
+  <label class="mb-3 text-gray-600 dark:text-black-400">Leadership Coach</label>
   <UserSearchSelect ref="selectSearch" :placeholder="'Select Coach'" :input-class="'pl-[50px] h-[40px]'"
     :inputWidth="'w-[222px]'" :query="query" :store="userStore()" :show-avatar="true" :display-text="displayText"
     :inputValue="'full_name'" @removeItem="deleteCoach" :for="'leadership_coach'" @setSelectedItem="updateSelected"
@@ -66,14 +66,8 @@ function deleteCoach(value: any) {
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#df4740',
-      cancelButtonColor: '#e8e8e8',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Confirm',
-      cancelButtonText: "<p style='color:#555; font-weight: bold'> Cancel </p>",
-      customClass: {
-        actions: 'my-actions',
-        cancelButton: 'order-1 right-gap',
-        confirmButton: 'order-2'
-      }
     }).then((result) => {
       if (result.isConfirmed) {
         selectSearch.value.removeSuccess()

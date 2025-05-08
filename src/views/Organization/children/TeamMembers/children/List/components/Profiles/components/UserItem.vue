@@ -8,11 +8,11 @@
     </router-link>
     <div class="ml-3" v-if="user">
       <router-link :to="{ name: 'member', params: { member_id: user.user_id } }">
-        <div class="font-medium text-left">
+        <div class="font-medium text-left dark:text-white">
           {{ user.profile?.full_name ?? 'Unnamed' }}
         </div>
       </router-link>
-      <a class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left cursor-pointer hover:text-blue-500"
+      <a class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left cursor-pointer hover:text-indigo-500 dark:text-black-400"
         :href="`mailto:${user.email}`">
         {{ user.email || 'n/a' }}
       </a>

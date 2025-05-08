@@ -2,18 +2,18 @@
   <div>
     <div class="p-2">
       <div v-if="formField.form_field.label" class="mb-5">
-        <div class="text-lg">
+        <div class="text-lg dark:text-black-400">
           <span>
             {{ formField.form_field.label }}
           </span>
         </div>
-        <div class="tiptap ProseMirror p-0 my-3" v-if="formField.form_field.description" v-html="formField.form_field.description"></div>
+        <div class="tiptap ProseMirror p-0 my-3 dark:text-black-400" v-if="formField.form_field.description" v-html="formField.form_field.description"></div>
       </div>
 
       <FormFieldV class="mb-5" :form-field="form_field" v-for="form_field in formFields"
         :key="form_field.form_field.form_field_id" />
     </div>
-    <div class="mb-4 border-b"></div>
+    <div class="mb-4 border-b dark:border-b-gray-600"></div>
   </div>
 </template>
 <script setup lang="ts">

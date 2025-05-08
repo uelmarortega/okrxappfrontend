@@ -47,7 +47,7 @@ const birdProfileImage = computed(() => {
 
 const tooltipContent = computed(() => {
   return `<span class='text-[12px]'>Bird Profile: <span class='text-success'>${birdProfile.value?.profile_result}</span></span>
-    <div class='text-xs text-left'><span class='pt-0'>Provided by: <a href='https://tick.com.au' target='_blank' class='text-blue-700'>tick.com.au</a></span></div>
+    <div class='text-xs text-left'><span class='pt-0'>Provided by: <a href='https://tick.com.au' target='_blank' class='text-indigo-700'>tick.com.au</a></span></div>
     `
 })
 </script>

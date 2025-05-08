@@ -1,5 +1,5 @@
 <template>
-  <div class="day flex flex-col">
+  <div class="day flex flex-col dark:!border-r-gray-600">
     <div @click="createSchedule(0)" class="timeslot point-this"></div>
     <div @click="createSchedule(1)" class="timeslot point-this"></div>
     <Create ref="create" />
@@ -21,7 +21,7 @@ const props = defineProps({
   }
 })
 
-const create = ref<InstanceType <typeof Create>>()
+const create = ref<InstanceType<typeof Create>>()
 const timeslots = computed<{
   date: string
   start_time: string
@@ -45,7 +45,7 @@ const timeslots = computed<{
 
 function createSchedule(index: any) {
   var timeslot = timeslots.value[index]
-  
+
   create.value?.show({
     start_date: timeslot.date,
     end_date: timeslot.date,
@@ -61,8 +61,13 @@ function createSchedule(index: any) {
   height: 100%;
   width: 100%;
 }
+
 .timeslot {
   height: 50%;
+
+  .dark &:hover {
+    background: #1f2937;
+  }
 
   &:hover {
     background: #eeeeee;

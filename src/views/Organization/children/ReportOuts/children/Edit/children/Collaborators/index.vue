@@ -1,36 +1,36 @@
 <template>
   <div>
-    <h6 class="font-normal text-gray-900 leading-normal">General Details</h6>
-    <h6 class="mb-4 font-normal text-gray-600 leading-normal">
+    <h6 class="font-normal text-gray-900 leading-normal dark:text-white">General Details</h6>
+    <h6 class="mb-4 font-normal text-gray-600 leading-normal dark:text-black-400">
       Search a group or specify team members to participate during the retrospective
     </h6>
     <div class="space-y-4">
       <div>
         <Table :items="form.collaborators">
           <template v-slot:header>
-            <tr class="bg-gray-50 th:border">
-              <th class="px-4 py-2 text-gray-700 text-left border font-normal text-normal">
+            <tr class="bg-gray-50 th:border dark:bg-black-700">
+              <th class="px-4 py-2 text-gray-700 text-left border font-normal text-normal dark:border-gray-600 dark:text-black-400">
                 Collaborator
               </th>
-              <th class="px-4 py-2 text-gray-700 text-center border font-normal text-normal">
+              <th class="px-4 py-2 text-gray-700 text-center border font-normal text-normal dark:border-gray-600 dark:text-black-400">
                 Read
               </th>
-              <th class="px-4 py-2 text-gray-700 text-center border font-normal text-normal">
+              <th class="px-4 py-2 text-gray-700 text-center border font-normal text-normal dark:border-gray-600 dark:text-black-400">
                 Write
               </th>
             </tr>
           </template>
 
           <template v-slot:body="row">
-            <td class="border text-base py-3 px-4">
+            <td class="border text-base py-3 px-4 dark:border-gray-600">
               <div class="flex items-center justify-between">
                 <div class="flex gap-x-2">
                   <UserAvatar class="rounded-full" :size="40" :user="row.user" />
                   <div>
-                    <p class="text-base font-normal leading-normal text-gray-600">
+                    <p class="text-base font-normal leading-normal text-gray-600 dark:text-white">
                       {{ row.user.profile?.full_name }}
                     </p>
-                    <p class="text-sm font-normal leading-normal text-gray-600">
+                    <p class="text-sm font-normal leading-normal text-gray-600 dark:text-black-400">
                       {{ row.user.profile?.role }}
                     </p>
                   </div>
@@ -40,12 +40,12 @@
                 </div>
               </div>
             </td>
-            <td class="border text-center align-middle py-2 px-4">
+            <td class="border text-center align-middle py-2 px-4 dark:border-gray-600">
               <Radio class="justify-center" :name="`permission_for_user_${row.user_id}`" value="read"
                 @change="handlePermissionChange({ ...row, permission: $event.target.value })"
                 :checked="row.permission === 'read'" />
             </td>
-            <td class="border text-center py-2 px-4">
+            <td class="border text-center py-2 px-4 dark:border-gray-600">
               <Radio class="justify-center" :name="`permission_for_user_${row.user_id}`" value="write"
                 @change="handlePermissionChange({ ...row, permission: $event.target.value })"
                 :checked="row.permission === 'write'" />
@@ -55,8 +55,8 @@
       </div>
       <div>
         <button v-if="isClicked === false" type="button" @click="isClicked = true"
-          class="border border-blue-600 px-2.5 py-1.5 text-blue-600 rounded-md hover:bg-blue-600 hover:text-white transition ease-in">
-          <Fa :icon="['fal', 'plus']" />
+          class="text-sm border border-blue-600 px-2 py-1 text-indigo-600 rounded hover:bg-blue-600 hover:text-white transition ease-in dark:border-gray-600 dark:text-black-400 dark:hover:text-white dark:hover:border-white">
+          <Fa :icon="['fal', 'plus']" size="sm" class="dark:text-black-400"/>
           Add
         </button>
         <SearchSelect v-if="isClicked" ref="collaboratorSelect" label="Team Member"
@@ -147,8 +147,8 @@ function removeCollaborator(collaborator: ReportOutCollaborator) {
     icon: 'warning',
     showCancelButton: true,
     showConfirmButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {

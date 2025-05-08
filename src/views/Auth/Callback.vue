@@ -1,5 +1,5 @@
 <template>
-  <div v-if="status == null">Authenticating...</div>
+  <div v-if="status == null" class="dark:text-black-400">Authenticating...</div>
   <div v-else-if="status == 404" class="text-center flex h-full items-center">
     <div class="mx-auto">
       <div class="text-[100px] text-danger">

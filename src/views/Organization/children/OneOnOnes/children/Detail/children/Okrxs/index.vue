@@ -1,7 +1,7 @@
 <template>
   <div v-if="memberOneOnOneUser" class="p-4 pb-[200px]">
     <div class="mb-3 flex items-center justify-between">
-      <div class="flex flex-col">
+      <div class="flex flex-col dark:text-white">
         <div :class="route.name == 'one_on_one.ai_powered.insights' ? 'text-md' : 'text-lg font-semibold'">
           OKRx Scoreboards
         </div>

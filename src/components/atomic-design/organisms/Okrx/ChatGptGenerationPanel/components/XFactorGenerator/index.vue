@@ -1,8 +1,8 @@
 <template>
-    <div class="bg-light h-full">
+    <div class="bg-light h-full dark:bg-black-700">
         <div class="h-full flex flex-col">
-            <div v-if="objectiveKeyResult" class="px-3 pt-2 pb-3 bg-white border-b">
-                <div class="text-xs text-muted font-bold mb-1">
+            <div v-if="objectiveKeyResult" class="px-3 pt-2 pb-3 bg-white border-b dark:border-b-gray-600 dark:bg-black-700">
+                <div class="text-xs text-muted font-bold mb-1 dark:text-white">
                     Objective and Key Result
                 </div>
                 <ObjectiveKeyResult class="mb-3" :objectiveKeyResult="objectiveKeyResult" ref="objectiveKeyResult" />
@@ -10,14 +10,14 @@
             </div>
             <div class="grow relative">
                 <PerfectScrollbar class="!absolute w-full h-full px-3 pt-2 pb-3">
-                    <div class="text-xs text-muted font-weight-bold mb-2" v-if="xFactors.length > 0">
+                    <div class="text-xs text-muted font-weight-bold mb-2 dark:text-white" v-if="xFactors.length > 0">
                         XFactor Suggestions
                     </div>
                     <Draggable class="draggable-list" handle=".drag-objective_key_result" :sort="false" :list="xFactors"
                         itemsNoMarginBottom hideHandle :group="sortGroup" dragButtonTop="20px">
                         <template v-slot:body="{ index, item }">
                             <div class="flex mb-3 drag-objective_key_result cursor-grab">
-                                <div class="mr-2">
+                                <div class="mr-2 dark:text-black-400">
                                     {{ index + 1 }}.
                                 </div>
                                 <Item class="flex-1" :xFactor="item" />
@@ -32,7 +32,7 @@
                         <LoaderPlaceholder class="mb-3" />
                         <div class="text-center">
                             <button @click="cancelCurrentRequest" type="button"
-                                class="border border-primary text-primary px-3 py-2 rounded">
+                                class="border border-primary text-primary px-3 py-2 rounded dark:border-white dark:text-white">
                                 <Fa :icon="['fas', 'stop']" class="mr-2" />
                                 Stop Response
                             </button>
@@ -45,11 +45,11 @@
                     </div>
                 </PerfectScrollbar>
             </div>
-            <div class="p-3 flex border-t">
-                <div class="mr-3">
+            <div class="p-3 flex border-t dark:border-t-gray-600">
+                <div class="mr-3 dark:text-white">
                     <Fa :icon="['fal', 'arrows-up-down-left-right']" />
                 </div>
-                <div class="grow text-sm text-muted">
+                <div class="grow text-sm text-gray-500 dark:text-black-400">
                     Drag to the OKRx and Scoreboards list the suggestions that suits you.
                     You can also drag the Objective and Key Result on the top most.
                 </div>

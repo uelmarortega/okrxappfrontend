@@ -1,10 +1,10 @@
 <template>
-  <div class="bg-white mb-2 p-3 rounded hover:shadow">
+  <div class="bg-white mb-2 p-3 rounded hover:shadow dark:bg-black-800">
     <div v-if="isEditing">
       <Textarea ref="vTextarea" @keydown.enter.prevent="submit" v-model="form.title" />
     </div>
     <div class="flex" v-else>
-      <div>
+      <div class="dark:text-black-400">
         {{ retrospectiveEntry.title }}
       </div>
       <div class="ml-auto pl-3">
@@ -17,7 +17,7 @@
           <UserAvatarVue :user="user" />
         </div>
         <div class="ml-3">
-          <div>{{ user.profile?.full_name }}</div>
+          <div class="dark:text-white">{{ user.profile?.full_name }}</div>
         </div>
       </div>
       <div v-if="isEditing" class="ml-auto mt-2 flex items-center">

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <button @click="showComments" class="text-gray-600 hover:text-gray-800 relative">
+    <button @click="showComments" class="text-gray-600 hover:text-gray-800 relative dark:text-black-400 dark:hover:text-white">
       <Fa :icon="['fal', 'comment']" />
 
       <div v-if="okrx.unread_chats_count > 0" class="absolute h-[20px] w-[20px] rounded-full bg-danger top-0 translate-y-[-50%] left-0">

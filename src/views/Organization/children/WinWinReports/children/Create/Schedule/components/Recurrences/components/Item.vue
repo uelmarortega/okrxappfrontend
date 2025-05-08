@@ -1,7 +1,7 @@
 <template>
-  <div class="border p-2 rounded bg-gray-50">
+  <div class="border p-2 rounded bg-gray-50 dark:bg-black-800 dark:border-gray-600">
     <div class="mb-2 flex">
-      <div>{{ useDateFormatter().formatDate(startDate) }}</div>
+      <div class="dark:text-white">{{ useDateFormatter().formatDate(startDate) }}</div>
       <div class="ml-auto">
         <button v-if="editable" @click="edit" v-tippy="'Edit'" type="button" class="px-1 hover:text-primary">
           <Fa :icon="['fal', 'pen']" />
@@ -11,8 +11,8 @@
         </button>
       </div>
     </div>
-    <div class="text-sm">
-      <div class="text-gray-400">
+    <div class="text-sm dark:text-black-400">
+      <div class="text-gray-400 dark:text-black-400/80">
         Period
       </div>
       {{ useDateFormatter().formatDate(periodStartDate) }} - {{ useDateFormatter().formatDate(periodEndDate) }}
@@ -73,8 +73,8 @@ function remove() {
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()

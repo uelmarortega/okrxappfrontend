@@ -1,14 +1,14 @@
 <template>
   <div class="mb-2 pl-0 pr-3">
-    <div class="p-2 border rounded">
+    <div class="p-2 border dark:border-gray-600 rounded">
       <Radio v-if="isSelectable" v-model="form.recipient_id" :value="String(okrx.okrx_id)">
-        <div class="bg-white border rounded px-1 py-0.5 border-gray-300  w-[92%]">
+        <div class="bg-white dark:bg-black-800 border rounded px-1 py-0.5 border-gray-300 dark:border-gray-600 w-[92%]">
           <div class="p-1 flex">
             <div>
               <VKpi v-if="okrxStore().isKpi(okrx)" :is-active="true" :absolute-center="false" width="12" />
               <ObjectiveIcon v-else v-tippy="'Objective'" />
             </div>
-            <div class="ml-2 text-sm whitespace-nowrap overflow-hidden text-ellipsis table-cell">{{ okrx.objective_statement }}</div>
+            <div class="ml-2 text-sm whitespace-nowrap overflow-hidden text-ellipsis table-cell dark:text-black-400">{{ okrx.objective_statement }}</div>
           </div>
         </div>
       </Radio>
@@ -21,7 +21,7 @@
             <VKpi v-if="okrxStore().isKpi(okrx)" :is-active="true" :absolute-center="false" width="12" />
             <ObjectiveIcon v-else v-tippy="'Objective'" />
           </div>
-          <div class="ml-2 text-sm">{{ okrx.objective_statement }}</div>
+          <div class="ml-2 text-sm dark:text-black-400">{{ okrx.objective_statement }}</div>
         </div>
       </div>
     </div>
@@ -201,6 +201,10 @@ watch(
   left: 15px;
   height: calc(100% - 22px);
   background: #d1d3e2;
+}
+
+.dark .x-factors-before::before {
+  background: #787E95;
 }
 </style>
   

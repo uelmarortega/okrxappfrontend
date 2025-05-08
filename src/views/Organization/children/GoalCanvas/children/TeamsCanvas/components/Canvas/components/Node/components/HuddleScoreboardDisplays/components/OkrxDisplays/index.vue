@@ -3,20 +3,20 @@
     <div v-if="isLoading" class="animate-pulse flex space-x-4">
       <div class="flex-1 p-3">
         <div class="space-y-3">
-          <div class="h-2 bg-slate-300 rounded"></div>
+          <div class="h-2 bg-slate-300 rounded dark:bg-black-700"></div>
           <div class="grid grid-cols-3 gap-4">
-            <div class="h-2 bg-slate-300 rounded col-span-2"></div>
-            <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+            <div class="h-2 bg-slate-300 rounded col-span-2 dark:bg-gray-700"></div>
+            <div class="h-2 bg-slate-200 rounded col-span-1 dark:bg-gray-700"></div>
           </div>
-          <div class="h-2 bg-slate-300 rounded"></div>
+          <div class="h-2 bg-slate-300 rounded dark:bg-black-700"></div>
         </div>
       </div>
     </div>
-    <div class="shadow bg-white">
+    <div class="shadow bg-white dark:bg-black-700">
       <div class="relative grow mt-[1px]" v-for="(okrxDisplay) in displayableOkrxDisplays" :key="okrxDisplay.okrx_display_id">
         <CardDisplay :okrxDisplay="okrxDisplay" />
       </div>
-      <div @click="openAll" v-if="scoreboardsCount < okrxDisplays.length" class="border-t p-1 text-center text-sm font-semibold text-primary cursor-pointer">
+      <div @click="openAll" v-if="scoreboardsCount < okrxDisplays.length" class="border-t dark:border-t-gray-600 p-1 text-center text-sm font-semibold text-primary cursor-pointer dark:text-white">
         Show {{ okrxDisplays.length - scoreboardsCount  }} more
       </div>
     </div>

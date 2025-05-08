@@ -1,9 +1,9 @@
 <template>
   <div>
-    <h6 class="mb-4 font-normal text-gray-900">General Details</h6>
+    <h6 class="mb-4 font-normal text-gray-900 dark:text-white">General Details</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="custom_room_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="custom_room_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Custom Room Name
         </label>
         <FormInput id="custom_room_name" :form="form" field="name" />
@@ -15,38 +15,38 @@
       </div>
 
       <div class="space-y-2">
-        <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Description
         </label>
         <FormTextarea id="description" :form="form" field="description" />
       </div>
 
       <div class="space-y-2" v-if="authStore().isCurrentOrganizationGoTeam">
-        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
+        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Client</label>
         <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient" @clearItem="removeClient" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
         </ClientSearchSelect>
-        <div class="text-gray-500 text-sm">
+        <div class="text-gray-500 text-sm dark:text-black-400">
           This 1-on-1 will appear on the client instance you select
         </div>
       </div>
 
       <div class="space-y-2">
-        <label for="participants" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="participants" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Participants
         </label>
         <div class="flex space-x-4">
           <div class="space-y-2 w-full">
-            <label for="leader" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="leader" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Leader
             </label>
             <SearchSelect ref="leaderRef" id="leader" label="Leader" @selectedItem="addLeader" @clearItem="removeLeader"
               :form="form" field="leader_user_id" />
           </div>
           <div class="space-y-2 w-full">
-            <label for="member" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="member" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Team Member
             </label>
             <SearchSelect ref="memberRef" id="member" label="Team Member" @selectedItem="addMember"
@@ -56,18 +56,18 @@
       </div>
 
       <div class="space-y-2">
-        <label for="observers" class="text-sm text-gray-900 font-normal"> Observers </label>
+        <label for="observers" class="text-sm text-gray-900 font-normal dark:text-black-400"> Observers </label>
         <div v-if="form.observer_users.length">
-          <div class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md mb-2"
+          <div class="flex items-center justify-between border border-gray-300 px-3 py-2 rounded-md mb-2 dark:border-gray-600"
             v-for="observer in form.observer_users" :key="observer.user_id">
             <div class="flex items-center gap-x-2">
               <UserAvatar id="retro_user_participant" class="text-base font-semibold !text-gray-500" :size="35"
                 :user="observer" />
               <div class="flex flex-col">
-                <p class="text-gray-600 font-base leading-normal">
+                <p class="text-gray-600 font-base leading-normal dark:text-white">
                   {{ observer.profile?.full_name }}
                 </p>
-                <p class="text-sm text-gray-500">{{ observer.profile?.role }}</p>
+                <p class="text-sm text-gray-500 dark:text-black-400">{{ observer.profile?.role }}</p>
               </div>
             </div>
             <div class="cursor-pointer">
@@ -76,10 +76,10 @@
           </div>
         </div>
 
-        <div v-if="!showAddObserver" class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
+        <div v-if="!showAddObserver" class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer dark:bg-black-900/50"
           @click="showAddObserver = !showAddObserver">
-          <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
-          <h6 class="text-gray-700">Add Observer</h6>
+          <Fa :icon="['fal', 'user-plus']" class="text-gray-700 dark:text-black-400" />
+          <h6 class="text-gray-700 dark:text-black-400">Add Observer</h6>
         </div>
 
         <SearchSelect v-if="showAddObserver" ref="selectObserver" label="Observer" @selectedItem="addObserver"

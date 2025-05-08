@@ -1,7 +1,7 @@
 <template>
   <div v-if="okrx.scoreboard_type === 'lag'">
-    <h6>How to Read</h6>
-    <div class="rounded border bg-white p-4">
+    <h6 class="dark:text-black-400">How to Read</h6>
+    <div class="rounded border bg-white dark:bg-black-900 dark:border-gray-600 p-4">
       <div class="flex text-xs">
         <div class="grow">
           <div class="legend-line waypoint mb-2"></div>
@@ -35,8 +35,8 @@
     </div>
   </div>
   <div v-else>
-    <h6>How to Read</h6>
-    <div class="rounded border bg-white p-3">
+    <h6 class="dark:text-black-400">How to Read</h6>
+    <div class="rounded border bg-white dark:bg-black-900 dark:border-gray-600 p-3">
       <div class="flex text-xs">
         <div class="grow">
           <div class="legend-line waypoint mb-2"></div>

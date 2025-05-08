@@ -1,8 +1,8 @@
 <template>
   <div v-if="isViewable && reportOut" class="h-full flex flex-col">
-    <div class="bg-white border-b flex items-center my-[0.03rem]">
+    <div class="bg-white border-b flex items-center my-[0.03rem] dark:bg-black-900 dark:border-b-gray-600">
       <div class="p-3">
-        <div class="text-lg font-semibold">
+        <div class="text-lg font-semibold dark:text-white">
           {{ reportOut.name }}
         </div>
       </div>
@@ -27,7 +27,7 @@
       </div>
     </div>
     <div class="grow flex">
-      <div class="relative w-[350px] border-r bg-white">
+      <div class="relative w-[350px] border-r dark:border-r-gray-600 bg-white">
         <Reporters :reportOut="reportOut" />
       </div>
       <div class="flex-1 flex flex-col">

@@ -1,12 +1,12 @@
 <template>
   <div class="p-3">
     <div class="flex mb-2">
-      <div class="font-medium">
+      <div class="font-medium dark:text-white">
         {{ label }}
       </div>
 
       <div class="ml-auto">
-        <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border">
+        <button @click="expanded = !expanded" class="rounded-full h-[25px] w-[25px] bg-white border dark:border-gray-600 dark:bg-black-600 dark:text-white">
           <Fa v-if="expanded" :icon="['fal', 'chevron-up']" />
           <Fa v-else :icon="['fal', 'chevron-down']" />
         </button>
@@ -15,8 +15,8 @@
     <div v-show="expanded" class="relative">
       <div v-if="noneCatchupTaskPriorities.length != 0 || filteredTaskPriorities.length < limit">
         <div v-if="noneCatchupTaskPriorities.length === 0"
-          class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3">
-          <span class="text-gray-500 text-sm"> No Priority Tasks </span>
+          class="absolute w-full bg-gray-50 rounded border border-dashed border-slate-300 p-3 dark:bg-black-900">
+          <span class="text-gray-500 text-sm dark:text-black-400"> No Priority Tasks </span>
         </div>
         <Draggable hideHandle class="relative min-h-[50px]" :list="noneCatchupTaskPriorities" @sorted="handleSorted"
           :sort="!isDatePassed" :group="group" identifier-field="task_priority_id">

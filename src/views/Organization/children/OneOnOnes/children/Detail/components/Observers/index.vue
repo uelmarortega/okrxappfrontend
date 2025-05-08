@@ -1,7 +1,7 @@
 <template>
   <div>
-    <div class="p-4 border-t">
-      <div class="text-gray-700 font-semibold pb-3 flex items-center">
+    <div class="p-4 border-t dark:border-t-gray-600">
+      <div class="text-gray-700 font-semibold pb-3 flex items-center dark:text-black-400">
         Observers
         <CreateObserver :oneOnOne="oneOnOne" :oneOnOneUsers="oneOnOneUsers" />
       </div>
@@ -16,7 +16,7 @@
           <ObserverItem :oneOnOneUser="observer" />
         </div>
       </div>
-      <div v-else class="text-gray-500">No Observers</div>
+      <div v-else class="text-gray-500 dark:text-black-400">No Observers</div>
     </div>
   </div>
 </template>

@@ -2,16 +2,16 @@
   <div class="flex flex-col px-3 mb-3">
     <div class="flex">
       <div
-        class="cursor-pointer px-3 py-2"
-        :class="{ 'text-primary border-primary border-b': view == 'notes' }"
+        class="cursor-pointer px-3 py-2 dark:text-black-400"
+        :class="{ 'text-primary border-primary border-b dark:text-white dark:border-white': view == 'notes' }"
         @click="view = 'notes'"
       >
         <Fa :icon="['fad', 'notes']" />
         Keep Notes
       </div>
       <div
-        class="cursor-pointer px-3 py-2"
-        :class="{ 'text-primary border-primary border-b': view == 'insights' }"
+        class="cursor-pointer px-3 py-2 dark:text-black-400"
+        :class="{ 'text-primary border-primary border-b dark:text-white dark:border-white': view == 'insights' }"
         @click="view = 'insights'"
       >
         <Fa :icon="['fas', 'sparkles']" />
@@ -34,12 +34,12 @@
       v-show="view == 'insights'"
     >
       <div
-        class="text-2xl bg-white min-h-[200px] h-full border rounded-b relative flex flex-col items-center justify-center"
+        class="text-2xl bg-white min-h-[200px] h-full border rounded-b relative flex flex-col items-center justify-center dark:border-gray-600 dark:bg-black-700"
       >
         <div class="text-center mb-3 text-gray-500">
           <Fa :icon="['fas', 'sparkles']" />
         </div>
-        <div class="text-center">
+        <div class="text-center dark:text-black-400">
           Pre-Meeting Insights Unavailable
           <div class="text-sm text-gray-500">
             The Pre-Meeting Insights for this session are currently unavailable, or no insights were

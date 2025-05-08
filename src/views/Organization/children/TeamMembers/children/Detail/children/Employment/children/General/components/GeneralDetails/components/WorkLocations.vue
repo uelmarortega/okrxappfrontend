@@ -1,5 +1,5 @@
 <template>
-  <label class="mb-1 text-gray-600">Work Locations</label>
+  <label class="mb-1 text-gray-600 dark:text-black-400">Work Locations</label>
   <div class="flex flex-row">
     <div class="flex items-center relative" v-if="form.busy">
       <spinner class="absolute left-[-21px] bottom-2" />

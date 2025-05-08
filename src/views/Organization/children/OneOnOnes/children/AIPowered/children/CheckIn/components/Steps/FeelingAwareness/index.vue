@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="text-lg !text-left mb-4">How are you feeling and what will you do with this awareness?</div>
+    <div class="text-lg !text-left mb-4 dark:text-white">How are you feeling and what will you do with this awareness?</div>
 
     <div class="!w-[800px]">
       <div  class="mb-4">

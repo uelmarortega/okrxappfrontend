@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="p-6 flex">
-      <div class="text-lg font-semibold">Department</div>
+      <div class="text-lg font-semibold dark:text-white">Department</div>
       <div class="ml-auto">
         <Button @click="openModal">
           <Fa :icon="['fal', 'plus']" class="mr-2" />
@@ -11,27 +11,27 @@
     </div>
 
     <div>
-      <Table ref="table" :ajaxUrl="'departments'" identifierField="department_id" class="text-center"
+      <Table ref="table" :ajaxUrl="'departments'" identifierField="department_id" class="text-center dark:bg-black-900"
         tableClass="!bg-transparent">
         <template v-slot:header>
-          <tr class="bg-gray-50 th:border-r">
-            <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Name</th>
-            <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Description</th>
-            <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Action</th>
+          <tr class="bg-gray-50 th:border-r dark:bg-black-700 dark:text-black-400">
+            <th class="px-4 py-2 text-gray-700 border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Name</th>
+            <th class="px-4 py-2 text-gray-700 border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Description</th>
+            <th class="px-4 py-2 text-gray-700 border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Action</th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:text-white dark:border-b-gray-700 dark:border-r-gray-700">
             {{ row.name }}
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             {{ row.description }}
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
-            <button @click="edit(row)" class="p-2 hover:text-primary">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
+            <button @click="edit(row)" class="p-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
               <Fa :icon="['fal', 'pen']"></Fa>
             </button>
-            <button @click="remove(row)" class="p-2 hover:text-danger">
+            <button @click="remove(row)" class="p-2 hover:text-danger dark:text-black-400 dark:hover:text-white">
               <Fa :icon="['fal', 'trash-alt']"></Fa>
             </button>
           </td>
@@ -83,8 +83,8 @@ function remove(department: Department) {
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

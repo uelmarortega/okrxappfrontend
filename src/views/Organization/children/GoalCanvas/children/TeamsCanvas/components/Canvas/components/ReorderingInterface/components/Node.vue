@@ -1,7 +1,7 @@
 <template>
-    <div :class="highlight ? 'highlight' : ''" class="node relative border shadow-xs rounded-md mb-3 mr-[30px]">
+    <div :class="highlight ? 'highlight' : ''" class="node relative border shadow-xs rounded-md mb-3 mr-[30px] dark:border-gray-600">
         <div class="p-2">
-            <div class="h6 text-black font-bold">
+            <div class="h6 text-black font-bold dark:text-white">
                 {{ huddle.team_name || huddle.name }}
             </div>
             <div>
@@ -64,5 +64,9 @@ onMounted(() => {
         border: 3px solid #0BE881!important;
         box-shadow: 0 5px 10px rgba(0,0,0,0.15)!important;
     }
+}
+
+.dark .node {
+  background: #374151;
 }
 </style>

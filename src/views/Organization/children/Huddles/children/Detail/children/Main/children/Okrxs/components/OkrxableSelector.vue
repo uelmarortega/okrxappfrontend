@@ -2,7 +2,7 @@
   <Popper ref="popper" trigger="click-to-toggle" :referenceProps="{ class: 'inline-block' }">
     <template #trigger>
       <div class="py-2 cursor-pointer">
-        <div class="flex bg-white rounded p-1 px-2 items-center gap-3">
+        <div class="flex bg-white rounded p-1 px-2 items-center gap-3 dark:bg-black-600 dark:text-white">
           <div v-if="filter.okrxable_type === 'team'">
             <Fa :icon="['fal', 'users']" class="mr-2" />Team Scoreboards
           </div>
@@ -17,8 +17,8 @@
       </div>
     </template>
     <template #default="{ close }">
-      <div class="w-[300px] rounded border py-2">
-        <list-group-item @click="setOkrxableType('team'); close();">
+      <div class="w-[300px] rounded border py-2 dark:border-gray-600">
+        <list-group-item @click="setOkrxableType('team'); close();" class="dark:text-white">
           <template #prefix>
             <div class="px-2">
               <Fa :icon="['fal', 'users']"></Fa>
@@ -30,9 +30,9 @@
           <template #prefix>
             <UserAvatar :user="user" />
           </template>
-          <div>
+          <div class="dark:text-white">
             {{ user.profile?.first_name }}'s Scoreboards
-            <div class="text-sm text-gray-500">
+            <div class="text-sm text-gray-500 dark:text-black-400">
               {{ user.profile?.role }}
             </div>
           </div>

@@ -1,12 +1,12 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded">
-      <div class="flex  p-3 border-b">
+    <div class="w-[1100px] bg-white dark:bg-black-600 rounded">
+      <div class="flex  p-3 border-b dark:border-b-gray-600">
         <div class="flex grow">
-          <div class="text-lg grow">Members</div>
+          <div class="text-lg grow dark:text-white">Members</div>
 
           <div>
-            <button @click="$emit('add'); close();" class="p-2 border rounded bg-gray-200">
+            <button @click="$emit('add'); close();" class="p-2 border rounded bg-gray-200 dark:bg-black-600 dark:border-gray-600 dark:text-white">
               <Fa :icon="['fas', 'user-plus']" class="mr-2" />
               Add Members
             </button>
@@ -14,7 +14,7 @@
         </div>
         <div class="ml-5">
           <button type="button" class="p-2" @click="close">
-            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
           </button>
         </div>
       </div>
@@ -27,29 +27,29 @@
         <div style="min-height: 500px;">
           <Table @loaded="handleLoaded" ref="table" :query="query" :ajaxUrl="'user_roles'" identifierField="user_role_id">
             <template v-slot:header>
-              <tr class="bg-gray-50 text-center">
-                <th class="py-2">Name</th>
-                <th class="py-2">Role</th>
-                <th class="py-2">Action</th>
+              <tr class="bg-gray-50 text-center dark:text-black-400 dark:bg-black-700">
+                <th class="py-2 border-r dark:text-black-400 dark:border-r-gray-700">Name</th>
+                <th class="py-2 border-r dark:text-black-400 dark:border-r-gray-700">Role</th>
+                <th class="py-2 border-r dark:text-black-400 dark:border-r-gray-700">Action</th>
               </tr>
             </template>
             <template v-slot:body="row">
-              <td class="border-r border-b text-base py-2 px-4">
+              <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
                 <div class="flex items-center">
                   <div>
                     <UserAvatar :user="row.user" class="mr-2" />
                   </div>
                   <div>
-                    <div>
+                    <div class="dark:text-white">
                       {{ row.user.profile.full_name }}
                     </div>
                   </div>
                 </div>
               </td>
-              <td class="border-r border-b text-base py-2 px-4">
+              <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
                 {{ row.user.profile.role ? row.user.profile.role : 'Unassigned' }}
               </td>
-              <td class="border-r border-b text-base py-2 px-4 text-center">
+              <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
                 <button @click="remove(row)" class="btn btn-sm btn-light hover:text-danger" v-tippy="'Unassign'">
                   <Fa :icon="['fal', 'trash-alt']" />
                 </button>
@@ -106,8 +106,8 @@ function remove(data: any) {
     text: `Are you sure to remove this ${data.user.profile.full_name}'s access?`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

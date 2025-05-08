@@ -3,31 +3,31 @@
     <ScoreboardIcon />
   </button>
   <Modal ref="modal">
-    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded">
-      <Spinner class="mx-auto" size="10" />
+    <div v-if="isLoading" class="p-4 w-[500px] bg-white rounded dark:bg-black-700">
+      <Spinner color="purple" class="mx-auto" size="10" />
     </div>
-    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded">
+    <div v-else-if="!isAccessible" class="w-[500px] h-[300px] relative bg-white rounded dark:bg-black-700">
       <UnableToAccessPage title="Access denied" description="You need permission to convert this to scoreboard." />
     </div>
-    <div v-else class="w-[1100px] bg-white rounded">
-      <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Convert XFactor to Scoreboard</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div v-else class="w-[1100px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center border-b dark:border-b-gray-600 px-6 py-4">
+        <p class="font-bold text-gray-900 dark:text-white">Convert XFactor to Scoreboard</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
-      <div v-if="parentOkrx" class="border-b p-3">
+      <div v-if="parentOkrx" class="border-b p-3 dark:border-b-gray-600">
         <div class="grid grid-cols-5 gap-4">
-          <div class="col-span-1 py-3 font-semibold">Objective/KR1</div>
+          <div class="col-span-1 py-3 font-semibold dark:text-black-400">Objective/KR1</div>
           <div class="col-span-4">
-            <div class="border rounded mb-2">
-              <div class="flex items-center" :class="{ 'border-b': parentOkrx.key_result_statement }">
+            <div class="border rounded mb-2 dark:border-gray-600">
+              <div class="flex items-center" :class="{ 'border-b dark:border-b-gray-600': parentOkrx.key_result_statement }">
                 <div class="pl-3">
                   <ObjectiveIcon />
                 </div>
-                <div class="py-2 px-3">
+                <div class="py-2 px-3 dark:text-white">
                   {{ parentOkrx.objective_statement }}
                 </div>
               </div>
-              <div class="flex items-center" v-if="parentOkrx.key_result_statement">
+              <div class="flex items-center dark:text-white" v-if="parentOkrx.key_result_statement">
                 <div class="pl-3">
                   <KeyResultIcon />
                 </div>
@@ -36,7 +36,7 @@
                 </div>
               </div>
             </div>
-            <div class="text-sm text-gray-500">
+            <div class="text-sm text-gray-500 dark:text-black-400">
               Stay focused on what it is your need to achieve.
             </div>
           </div>
@@ -51,36 +51,36 @@
               </div>
               <div class="col-span-4 flex">
                 <XFactorIcon class="inline-block mr-2" />
-                <div>
+                <div class="dark:text-black-400">
                   XFactor Details
-                  <div class="text-gray-500">
+                  <div class="text-gray-500 dark:text-black-400">
                     Identify the XFactor that will help you achieve your objective.
                   </div>
                 </div>
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
-              <div class="col-span-1 py-3 font-semibold">XFactor Statement</div>
+              <div class="col-span-1 py-3 font-semibold dark:text-black-400">XFactor Statement</div>
               <div class="col-span-4">
                 <FormInput inputClass="text-sm" :form="form" field="xfactor_statement"
                   placeholder="e.g Lead Outbound Calls" />
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
-              <div class="col-span-1 py-3">Verb</div>
+              <div class="col-span-1 py-3 dark:text-black-400">Verb</div>
               <div class="col-span-4">
                 <FormInput inputClass="text-sm" :form="form" field="action" placeholder="e.g Deliver" />
               </div>
             </div>
             <Quantity :form="form" />
             <div class="grid grid-cols-5 gap-4 mt-3">
-              <div class="col-span-1 py-3">To Measure</div>
+              <div class="col-span-1 py-3 dark:text-black-400">To Measure</div>
               <div class="col-span-4">
                 <FormInput inputClass="text-sm" :form="form" field="measure" placeholder="e.g outbound calls" />
               </div>
             </div>
             <div class="grid grid-cols-5 gap-4 mt-3">
-              <div class="col-span-1 py-3">Quality</div>
+              <div class="col-span-1 py-3 dark:text-black-400">Quality</div>
               <div class="col-span-4">
                 <FormInput inputClass="text-sm" :form="form" field="quality"
                   placeholder="e.g using the latest matrix" />
@@ -92,12 +92,12 @@
           <div class="p-3">
             <StatementPreview :form="form" />
           </div>
-          <div class="border-t p-4 flex">
+          <div class="border-t dark:border-t-gray-600 p-4 flex">
             <div>
               <Okrxable :okrx="okrx" />
             </div>
             <div class="ml-auto space-x-3">
-              <Button :disabled="form.busy" type="submit" outline>
+              <Button :disabled="form.busy" class="dark:border-gray-600 dark:text-white" type="submit" outline>
                 <spinner class="inline-block mr-2" v-if="form.busy && form.status == 'draft'" />
                 Save and Exit
               </Button>

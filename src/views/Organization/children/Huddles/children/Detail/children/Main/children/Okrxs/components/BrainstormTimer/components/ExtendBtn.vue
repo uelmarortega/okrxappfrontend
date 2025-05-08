@@ -1,7 +1,7 @@
 <template>
   <Dropdown ref="dropdown" dontCloseOnContentClick align="center" width="[200px]">
     <template #trigger>
-      <button v-tippy="'Extend Time'" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-success">
+      <button v-tippy="'Extend Time'" class="focus:ring-4 focus:ring-blue-200 p-2 border-l text-success dark:border-l-gray-600">
         <Fa :icon="['fas', 'alarm-plus']" />
       </button>
     </template>

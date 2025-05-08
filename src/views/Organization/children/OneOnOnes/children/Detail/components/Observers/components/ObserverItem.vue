@@ -1,11 +1,11 @@
 <template>
-  <div v-if="user" class="observer-item flex p-3 bg-white border rounded relative">
+  <div v-if="user" class="observer-item flex p-3 bg-white border rounded relative dark:bg-black-600 dark:border-gray-600">
     <UserAvatar :user="user" />
     <div class="ml-3">
-      <div>
+      <div class="dark:text-white">
         {{ user.profile?.full_name }}
       </div>
-      <div class="text-sm text-gray-800">
+      <div class="text-sm text-gray-800 dark:text-black-400">
         {{ user.profile?.role }}
       </div>
     </div>
@@ -49,8 +49,8 @@ function remove() {
     text: 'Your are about to remove an observer.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

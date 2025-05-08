@@ -60,7 +60,7 @@ const variantClass = computed(() => {
   } else {
     switch (props.variant) {
       case 'primary':
-        return 'border text-blue-600 border-blue-600 hover:text-white hover:bg-blue-600 focus:ring-4 focus:ring-blue-200 rounded dark:text-blue-600 dark:border-blue-600 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-600 dark:focus:border-blue-600 focus:outline-none'
+        return 'border text-indigo-600 border-blue-600 hover:text-white hover:bg-blue-600 focus:ring-4 focus:ring-blue-200 rounded dark:text-indigo-600 dark:border-blue-600 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-600 dark:focus:border-blue-600 focus:outline-none'
       case 'danger':
         return 'border text-red-500 border-red-500 hover:text-white hover:bg-red-500 focus:ring-4 focus:ring-red-200 rounded dark:text-red-500 dark:border-red-500 dark:hover:text-white dark:hover:bg-red-500 dark:focus:ring-red-600 dark:focus:border-red-600 focus:outline-none'
       case 'warning':

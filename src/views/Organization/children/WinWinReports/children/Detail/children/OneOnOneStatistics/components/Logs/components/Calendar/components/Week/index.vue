@@ -1,6 +1,6 @@
 <template>
   <div class="flex">
-    <Day class="day" :day="day" v-for="day in days" :key="day.date.getTime()"
+    <Day class="day dark:!border-gray-600" :day="day" v-for="day in days" :key="day.date.getTime()"
       :class="month.getMonth() == day.date.getMonth() ? '' : 'text-muted'" />
   </div>
 </template>

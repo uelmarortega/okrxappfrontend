@@ -1,5 +1,5 @@
 <template>
-  <list-group-item @click="duplicate" :disabled="form.busy">
+  <list-group-item @click="duplicate" :disabled="form.busy" class="dark:hover:!bg-gray-700">
     <template #prefix>
       <Fa :icon="['fal', 'clone']"></Fa>
     </template>
@@ -51,6 +51,8 @@ async function duplicate() {
 
   await taskPriorityStore().post(form.value)
   emits('duplicate')
-  toast.success('Task duplicated')
+  toast.success('Task duplicated', {
+    position: 'top-right',
+  })
 }
 </script>

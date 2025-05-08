@@ -1,7 +1,7 @@
 <template>
   <div class="w-[50%] relative">
-    <div class="mb-1 text-gray-600">
-      Personal Email Address <span class="text-gray-400">(Optional)</span>
+    <div class="mb-1 text-gray-600 dark:text-black-400">
+      Personal Email Address <span class="text-gray-400 dark:text-gray-600">(Optional)</span>
     </div>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">

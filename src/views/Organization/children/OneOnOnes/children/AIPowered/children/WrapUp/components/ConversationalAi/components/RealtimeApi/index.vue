@@ -3,7 +3,7 @@
     Something went wrong. Please try again.
   </div>
   <div v-else class="h-full flex">
-    <div class="border-r w-[300px] bg-[#fafafa]">
+    <div class="border-r w-[300px] bg-[#fafafa] dark:border-r-gray-600">
       <img src="/images/ai/processing.gif" />
       <div v-if="realtimeApi">
         <div class="relative">

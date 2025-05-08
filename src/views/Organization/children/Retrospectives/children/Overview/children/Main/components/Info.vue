@@ -1,9 +1,9 @@
 <template>
   <div class="grid grid-cols-12">
     <div class="w-full col-span-12">
-      <div class="border rounded p-6 m-4 px-5 text-right bg-white">
+      <div class="border rounded p-6 m-4 px-5 text-right bg-white dark:bg-black-700 dark:border-gray-600">
         <div class="flex">
-          <div class="!text-left text-md font-semibold mb-5 mt-1">Meeting Details</div>
+          <div class="!text-left text-md font-semibold mb-5 mt-1 dark:text-black-400">Meeting Details</div>
           <div class="ml-auto">
             <Button
               v-tippy="{ content: 'Edit Retrospective' }"
@@ -12,7 +12,7 @@
                 params: { retrospective_id: retrospective.retrospective_id }
               }"
               variant="light"
-              class="mr-2"
+              class="mr-2 dark:!bg-black-600 dark:border-gray-600 dark:hover:border-white dark:hover:text-white dark:text-black-400"
             >
               <Fa :icon="['fal', 'pen']" />
             </Button>
@@ -21,12 +21,12 @@
 
         <div class="md:grid grid-cols-4 gap-4 mb-1">
           <div class="col text-left sm:mb-2">
-            <div class="text-base text-gray-500 mb-2">Participants</div>
+            <div class="text-base text-gray-500 mb-2 dark:text-black-400">Participants</div>
             <MemberListView :members="retrospectiveUsers" :max="10" moduleType="retrospective" />
           </div>
           <div class="col text-left sm:mb-2">
-            <div class="text-base text-gray-500 mb-2">Schedule</div>
-            <div v-if="schedule">
+            <div class="text-base text-gray-500 mb-2 dark:text-black-400">Schedule</div>
+            <div v-if="schedule" class="dark:text-black-400">
               <div v-if="!isRecurring">
                 <span>Once on {{ useDateFormatter().formatDate(dateStringNotRecurring) }}</span>
               </div>
@@ -34,10 +34,10 @@
                 {{ frequencyString }}
               </div>
             </div>
-            <div v-else class="text-gray-400">No schedule</div>
+            <div v-else class="text-gray-400 dark:text-black-400">No schedule</div>
           </div>
 
-          <div class="col text-left sm:mb-2">
+          <div class="col text-left sm:mb-2 dark:text-black-400">
             <div class="text-base text-gray-500 mb-2">Time Slot</div>
             <p class="whitespace-nowrap" v-if="schedule">
               <TimeSchedule :time="schedule" />

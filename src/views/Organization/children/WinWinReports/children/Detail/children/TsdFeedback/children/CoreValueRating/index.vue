@@ -14,11 +14,11 @@
         raterType="user" />
     </div>
     <div v-else>
-      <div class="text-gray-700">No ratings yet</div>
+      <div class="text-gray-700 dark:text-black-400">No ratings yet</div>
     </div>
   </div>
   <div v-else>
-    <p class="text-center text-gray-500 mt-9">No core values found for this organization yet.</p>
+    <p class="text-center text-gray-500 mt-9 dark:text-black-400">No core values found for this organization yet.</p>
   </div>
 </template>
 

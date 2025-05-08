@@ -2,7 +2,7 @@
    <div class="relative">
       <div class="flex">
           <div class="mr-3 expand-btn-container">
-              <button class="border py-[-2px] px-1 rounded text-sm">
+              <button class="border py-[-2px] px-1 rounded text-sm dark:border-gray-600 dark:text-white">
                   -
               </button>
           </div>
@@ -12,7 +12,7 @@
                   :value="true"
                   :label="''"
                   />
-              <span class="ml-3 text-[14px]">{{ position.title }}</span>
+              <span class="ml-3 text-[14px] dark:text-black-400">{{ position.title }}</span>
           </div>
       </div>    
   </div>

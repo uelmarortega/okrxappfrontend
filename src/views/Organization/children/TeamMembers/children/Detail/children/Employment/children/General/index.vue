@@ -4,8 +4,8 @@
     v-if="employmentProfile"
     v-permission="'Team Members.view-all|Team Members.view-own'"
   >
-    <p class="sub-content-label mb-1 text-black-900 font-semibold text-[15px]">General Details</p>
-    <span class="text-gray-600"
+    <p class="sub-content-label mb-1 text-black-900 font-semibold text-[15px] dark:text-white">General Details</p>
+    <span class="text-gray-600 dark:text-black-400"
       >Only authorized administrators have the ability to edit these fields.</span
     >
     <GeneralDetails
@@ -13,9 +13,9 @@
       :current_member="current_member"
       v-if="current_member"
     />
-    <p class="sub-content-label mb-0 text-black-900 font-semibold text-[15px]">Client Details</p>
+    <p class="sub-content-label mb-0 text-black-900 font-semibold text-[15px] dark:text-black-400">Client Details</p>
     <ClientDetails :employment-profile="employmentProfile" />
-    <p class="sub-content-label mb-3 text-black-900 font-semibold text-[15px]">
+    <p class="sub-content-label mb-3 text-black-900 font-semibold text-[15px] dark:text-black-400">
       Set-up and Accessibility
     </p>
     <SetUpAndAccessibilty :employment-profile="employmentProfile" />

@@ -1,6 +1,6 @@
 <template>
-    <div class="task-label border-right bg-white text-center">
-        <span class="label text-sm">BACKLOG</span>
+    <div class="task-label border-r bg-white text-center dark:bg-black-800 dark:border-r-gray-600">
+        <span class="label text-sm dark:text-black-400">BACKLOG</span>
     </div>
 </template>
 <style lang="scss" scoped>

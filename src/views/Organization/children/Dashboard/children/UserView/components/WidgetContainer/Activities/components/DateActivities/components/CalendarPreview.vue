@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-calendar :attributes="attributes" ref="calendar" class="custom-calendar border-none" style="width: 100%"
-      is-expanded></v-calendar>
+      is-expanded :is-dark="isDark"></v-calendar>
   </div>
 </template>
 
@@ -13,6 +13,7 @@ import { computed, ref } from 'vue';
 // stores
 import { scheduleStore } from '@/stores/schedule/schedule';
 import { timerStore } from '@/stores/timer';
+import { useThemeStore } from '@/stores/theme/theme';
 
 const props = defineProps({
   view: {
@@ -23,6 +24,7 @@ const props = defineProps({
 
 // state
 const calendar = ref<any>()
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 // computed
 const attributes = computed(() => {
