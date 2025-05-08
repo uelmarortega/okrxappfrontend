@@ -15,7 +15,7 @@
       </div>
       <div class="flex mt-5 p-3 border-t dark:border-t-gray-600">
         <div class="ml-auto">
-          <button class="mr-5" @click="hide">Cancel</button>
+          <button class="mr-5 dark:text-black-400" @click="hide">Cancel</button>
           <Button :disabled="form.busy" @click="submit" variant="primary">
             <div class="flex items-center">
               <Spinner color="purple" v-if="form.busy" class="mr-2" />
