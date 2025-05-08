@@ -1,7 +1,7 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ absolute: !isExport }">
-    <div class="border-b p-3 flex">
-      <div class="font-semibold text-lg">OKRx and Scoreboards</div>
+  <div class="w-full h-full bg-white rounded border flex flex-col dark:border-gray-600 dark:bg-black-700" :class="{ absolute: !isExport }">
+    <div class="border-b p-3 flex dark:border-b-gray-600">
+      <div class="font-semibold text-lg dark:text-white">OKRx and Scoreboards</div>
       <div class="ml-auto" v-if="currentSession && winWinReport.facilitator_id == authStore().user_id">
         <Button v-if="!sessionMeta?.scoreboard_ai_insights_status" size="sm" @click="generateAiInsights">
           <Fa :icon="['fal', 'wand-sparkles']" class="mr-1" /> Generate AI Insights
@@ -12,8 +12,8 @@
       </div>
     </div>
     <div class="relative flex-1 flex">
-      <div class="flex-1 border-r flex flex-col">
-        <div class="border-b p-3 font-semibold">{{ user?.profile?.first_name }}'s Scoreboards</div>
+      <div class="flex-1 border-r flex flex-col dark:border-r-gray-600">
+        <div class="border-b p-3 font-semibold dark:border-b-gray-600 dark:text-black-400">{{ user?.profile?.first_name }}'s Scoreboards</div>
         <div class="grow relative">
           <PerfectScrollbar class="w-full h-full p-4" :class="{ '!absolute': !isExport }">
             <Brainstorm
@@ -27,8 +27,8 @@
           </PerfectScrollbar>
         </div>
       </div>
-      <div class="flex-1 border-r flex flex-col">
-        <div class="border-b p-3 font-semibold">Team Scoreboards</div>
+      <div class="flex-1 border-r flex flex-col dark:border-r-gray-600">
+        <div class="border-b p-3 font-semibold dark:border-b-gray-600 dark:text-black-400">Team Scoreboards</div>
         <div class="grow relative">
           <InfiniteScroll
             :query="huddleQuery"
@@ -132,8 +132,8 @@ function fetchAiInsights() {
     })
 }
 
-watch(() => currentSession.value?.meta.scoreboard_ai_insights_status, () => {
-  if (currentSession.value?.meta.scoreboard_ai_insights_status === 'completed') {
+watch(() => currentSession.value?.meta?.scoreboard_ai_insights_status, () => {
+  if (currentSession.value?.meta?.scoreboard_ai_insights_status === 'completed') {
     fetchAiInsights()
   }
 }, { immediate: true })

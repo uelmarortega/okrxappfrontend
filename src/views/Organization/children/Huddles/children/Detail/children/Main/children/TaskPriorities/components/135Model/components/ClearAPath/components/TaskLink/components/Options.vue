@@ -2,12 +2,12 @@
   <div>
     <dropdown text="Bottom" placement="left">
       <template #trigger>
-        <span class="cursor-pointer px-1">
+        <span class="cursor-pointer px-1 dark:text-black-400 dark:hover:text-white">
           <Fa :icon="['fas', 'ellipsis-h']"></Fa>
         </span>
       </template>
       <list-group>
-        <list-group-item @click="remove" class="hover:text-danger">
+        <list-group-item @click="remove" class="hover:text-danger dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'trash-alt']"></Fa>
           </template>
@@ -41,8 +41,8 @@ function remove() {
     text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

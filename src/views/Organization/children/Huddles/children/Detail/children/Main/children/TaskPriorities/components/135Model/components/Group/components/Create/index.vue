@@ -1,33 +1,34 @@
 <template>
   <div ref="target">
-    <Button v-if="!isCreating" size="sm" @click="onAdd" outline>
+    <Button v-if="!isCreating" size="xs" @click="onAdd" outline class="dark:bg-black-600 dark:border dark:border-white dark:text-white rounded-md">
       <Fa class="mr-2" :icon="['fas', 'plus']" /> Add
     </Button>
 
     <div v-else>
-      <div class="rounded border bg-white"
+      <div class="rounded border bg-white dark:bg-black-600 dark:border-white dark:border-gray-600"
         :class="form.errors.any() ? 'border-danger' : isFocused ? 'border-primary' : ''"
         :id="`${priority}-${huddleUser.user_id}`">
-        <div class="flex items-center border-b relative">
+        <div class="flex items-center border-b relative dark:border-b-gray-600">
           <div class="pl-2" :class="enablePowerMoveOption ? 'hidden' : ''">
             <TaskType v-model="form.task_type" />
           </div>
           <div class="grow">
             <input v-if="!isSelectingTask" ref="input" v-model="form.title" @focus="isFocused = true"
-              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Add a new task priority"
-              @keydown.enter="submit" @input="form.errors.clear('title')" :disabled="form.busy" />
+              class="w-full p-2 border-0 outline-none rounded-t dark:bg-black-600 dark:text-white"
+              placeholder="Add a new task priority" @keydown.enter="submit" @input="form.errors.clear('title')"
+              :disabled="form.busy" />
             <Input v-else :debounce="500" ref="searchInput" v-model="search" @update:modelValue="ignoreSearch = false"
-              class="w-full p-2 border-0 outline-none rounded-t" placeholder="Select existing task"
-              @click="isShowSearchResults = true" />
+              class="w-full p-2 border-0 outline-none rounded-t dark:bg-black-600 dark:text-white"
+              placeholder="Select existing task" @click="isShowSearchResults = true" />
           </div>
-          <div @click="selectExistingTask" class="pr-2 cursor-pointer">
-            <Fa icon="fas fa-search" :class="{ 'text-primary': isSelectingTask }" />
+          <div @click="selectExistingTask" class="pr-2 cursor-pointer dark:text-black-400">
+            <Fa icon="fas fa-search" :class="{ 'text-primary dark:text-white': isSelectingTask }" />
           </div>
           <InfiniteScroll v-if="isShowSearchResults && isSelectingTask" :query="taskQuery" :store="taskStore()"
             identifier-field="task_id"
-            class="!absolute w-full max-h-[300px] top-full translate-y-[1px] bg-white z-20 shadow-sm">
+            class="!absolute w-full max-h-[300px] top-full translate-y-[1px] bg-white z-20 shadow-sm dark:bg-black-600">
             <template v-slot:body="item">
-              <TaskItem class="cursor-pointer hover:bg-gray-100" @click="selectTask(item)" :task="item" />
+              <TaskItem class="cursor-pointer hover:bg-gray-100 dark:hover:bg-black-700" @click="selectTask(item)" :task="item" />
             </template>
           </InfiniteScroll>
         </div>

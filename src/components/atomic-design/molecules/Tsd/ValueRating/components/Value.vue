@@ -1,10 +1,10 @@
 <template>
-  <tr class="border-b hover:bg-gray-100" :class="validate && !selected ? 'has-error' : ''">
-    <td v-tippy="{ content: coreValue.description }" class="border-r border-b text-base py-2 px-4"
+  <tr class="border-b hover:bg-gray-100 dark:border-b-gray-700 dark:hover:bg-black-800" :class="validate && !selected ? 'has-error' : ''">
+    <td v-tippy="{ content: coreValue.description }" class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400"
       :id="'core-value-description-' + coreValue.core_value_id + '-' + raterId">
       {{ coreValue.title }}
     </td>
-    <td v-tippy="option.value + ''" v-for="option in options" :key="option.value" class="border-r border-b py-2 px-4">
+    <td v-tippy="option.value + ''" v-for="option in options" :key="option.value" class="border-r border-b py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
       <div class="flex justify-center">
         <Radio :name="'core-value-' + coreValue.core_value_id + '-' + raterId" :disabled="disabled"
           v-model="selected" :value="option.value" />

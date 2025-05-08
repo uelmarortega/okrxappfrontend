@@ -1,22 +1,22 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[800px] bg-white rounded">
+    <div class="w-[800px] bg-white dark:bg-black-700 rounded">
       <div v-if="!isLoading">
-        <div class="flex items-center px-4 py-4 border-b">
-          <p class="font-bold">
+        <div class="flex items-center px-4 py-4 border-b dark:border-b-gray-600">
+          <p class="font-bold dark:text-white">
             Edit Role and Permissions
           </p>
-          <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+          <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
         </div>
         <div class="p-4 overflow-auto max-h-[800px]">
           <div class="mb-3">
-            <div class="text-sm text-gray-500 mb-1">
+            <div class="text-sm text-gray-500 mb-1 dark:text-black-400">
               Name
             </div>
             <FormInput :disabled="!isNameAndDescriptionEditable" :form="form" field="name" />
           </div>
           <div class="mb-3">
-            <div class="text-sm text-gray-500 mb-1">
+            <div class="text-sm text-gray-500 mb-1 dark:text-black-400">
               Description
             </div>
             <FormTextarea :disabled="!isNameAndDescriptionEditable" :form="form" field="description" />
@@ -26,14 +26,14 @@
             <Permissions :form="form" />
           </div>
         </div>
-        <div class="flex p-3 border-t">
+        <div class="flex p-3 border-t dark:border-t-gray-600">
           <div class="ml-auto">
             <button @click="hide" class="p-2 text-gray-500 mr-3">
               Close
             </button>
             <Button class="py-[0.5rem]" :disabled="form.busy" @click="submit">
               <div class="flex">
-                <Spinner v-if="form.busy" class="mr-3" />
+                <Spinner color="purple" v-if="form.busy" class="mr-3" />
                 Save
               </div>
             </Button>

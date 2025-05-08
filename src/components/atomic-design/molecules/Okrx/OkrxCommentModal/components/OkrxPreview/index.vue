@@ -1,11 +1,11 @@
 <template>
   <div>
-    <div v-if="okrx.type === OkrxType.Okr" class="bg-white rounded border border-gray-300">
+    <div v-if="okrx.type === OkrxType.Okr" class="bg-white rounded border border-gray-300 dark:border-gray-600">
       <ObjectiveStatement
         @restored="$emit('restored')"
         @showKeyResult="focusOnKeyResult"
         :okrx="okrx"
-        :inputClass="isKeyResultVisible ? 'border-b rounded-b-none' : ''"
+        :inputClass="isKeyResultVisible ? 'border-b dark:border-b-gray-600 rounded-b-none' : ''"
         :isKeyResultVisible="isKeyResultVisible"
         :isXFactorsVisible="isXFactorsVisible"
       />

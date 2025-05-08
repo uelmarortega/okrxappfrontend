@@ -2,16 +2,16 @@
   <div>
     <Dropdown dontCloseOnContentClick align="right" width="[200px]">
       <template #trigger>
-        <Button class="rounded-md py-[0.4rem]" color="light" size="xs">
+        <Button class="rounded-md py-[0.4rem] dark:!bg-black-600 dark:focus:ring-0" color="light" size="xs">
           <span class="text-[12px]">Filter by Status</span><span v-if="selectedStatus"
-            class="text-[12px] capitalize font-medium" :class="coloredStatus">: {{ selectedStatus }}
+            class="text-[12px] capitalize font-medium" :class="coloredStatus"><span class="text-white">:</span> {{ selectedStatus }}
           </span>
         </Button>
       </template>
 
       <template #content>
         <div class="text-left px-4">
-          <div class="cursor-pointer px-3 py-1" @click="selectStatus('all')">None</div>
+          <div class="cursor-pointer px-3 py-1 dark:text-white" @click="selectStatus('all')">None</div>
           <div class="cursor-pointer px-3 py-1" @click="selectStatus('active')">
             <span class="text-success">Active</span>
           </div>
@@ -44,7 +44,7 @@ const coloredStatus = computed(() => {
   } else if (selectedStatus.value == 'deactivated') {
     return 'text-danger'
   } else if (selectedStatus.value == 'all') {
-    return 'text-primary'
+    return 'text-primary dark:text-white'
   }
 
   return ''

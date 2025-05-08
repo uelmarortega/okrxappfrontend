@@ -2,7 +2,7 @@
   <Popper disableTeleport ref="popper" trigger="click-to-toggle" placement="right-start"
     :popperProps="{ class: 'shadow-lg rounded z-20 no-arrow' }">
     <template #trigger>
-      <list-group-item>
+      <list-group-item class="dark:hover:!bg-gray-700">
         <template #prefix>
           <div class="h-[15px] w-[15px] rounded border border-gray-600" :style="{ background: task.color }"></div>
         </template>
@@ -13,10 +13,10 @@
       </list-group-item>
     </template>
     <template #default>
-      <div class="bg-white border rounded p-3">
-        <div>
+      <div class="bg-white border rounded p-3 dark:bg-black-700 dark:border-gray-600">
+        <div class="dark:text-white">
           Colors
-          <div class="mt-1 text-sm text-gray-500">
+          <div class="mt-1 text-sm text-gray-500 dark:text-black-400">
             Recently used
           </div>
         </div>
@@ -24,7 +24,7 @@
         <div class="mt-3">
           <button @click="selectColor(color)" v-for="color in recentlyUsedColors" :key="color" :style="{ background: color }" class="mr-2 mb-2 border h-[22px] w-[22px] rounded" :disabled="form.color == color" :class="form.color == color ? 'border-primary' : ''"></button>
         </div>
-        <div class="border-t my-3"></div>
+        <div class="border-t dark:border-t-gray-600 my-3"></div>
         <ColorPicker :form="form" @submit="selectColor" />
       </div>
     </template>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <Members :isMinimized="isMinimized" :readonly="!hasWriteAccess" class="mb-7" :huddle-users="huddleUsers" :huddle="huddle" />
-    <Observers class="border-t pt-2" :isMinimized="isMinimized" :readonly="!hasWriteAccess" :huddle-users="huddleUsers" :huddle="huddle" />
+    <Observers class="border-t pt-2 dark:border-t-gray-600" :isMinimized="isMinimized" :readonly="!hasWriteAccess" :huddle-users="huddleUsers" :huddle="huddle" />
   </div>
 </template>
 <script setup lang="ts">

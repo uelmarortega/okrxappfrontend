@@ -1,6 +1,6 @@
 <template>
   <div>
-    <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
+    <span class="text-gray-500 dark:text-black-400" v-html="generateActivityDescription(activity.properties)"></span>
   </div>
 </template>
 
@@ -26,6 +26,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const { statement } = properties;
 
   // Generate the description
-  return `Removed this ${props.actionableData?.type == 'okr' ? 'scoreboard' : 'xfactor'} as recipient for <span class="text-gray-700">${statement.type == 'okr' ? statement?.objective_statement || statement?.xfactor_statement : statement?.xfactor_statement || statement?.objective_statement}</span>.`;
+  return `Removed this ${props.actionableData?.type == 'okr' ? 'scoreboard' : 'xfactor'} as recipient for <span class="text-gray-700 dark:text-white">${statement.type == 'okr' ? statement?.objective_statement || statement?.xfactor_statement : statement?.xfactor_statement || statement?.objective_statement}</span>.`;
 }
 </script>

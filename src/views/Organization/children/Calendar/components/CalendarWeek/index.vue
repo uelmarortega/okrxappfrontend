@@ -1,10 +1,10 @@
 <template>
   <div class="grow flex flex-col">
-    <div class="flex bg-white border-b">
-      <div class="border-r w-[150px]"></div>
+    <div class="flex bg-white border-b dark:bg-black-700 dark:border-b-gray-600">
+      <div class="border-r w-[150px] dark:!border-r-gray-600"></div>
 
-      <div class="grow flex week-days">
-        <div class="day flex items-center" v-for="day in weekDays" :key="day.name">
+      <div class="grow flex week-days dark:text-white">
+        <div class="day flex items-center dark:!border-r-gray-600" v-for="day in weekDays" :key="day.name">
           <div class="p-2">
             {{ day.name }}
           </div>
@@ -21,7 +21,7 @@
     <div class="grow relative">
       <PerfectScrollbar id="calendar-scrollbar" class="!absolute h-full w-full">
         <div class="flex items-stretch">
-          <div class="bg-white border-r" style="width: 150px"></div>
+          <div class="bg-white border-r dark:bg-black-700 dark:border-r-gray-600" style="width: 150px"></div>
           <div class="grow relative" ref="calendarItemsContainer">
             <div class="flex calendar-items">
               <div class="calendar-column relative" v-for="day in weekDays" :key="day.name">
@@ -38,7 +38,7 @@
 
       <div v-if="isLoading" class="absolute w-full h-full left-0 top-0 z-10">
         <div class="absolute-center">
-          <Spinner size="10" />
+          <Spinner color="purple" size="10" />
         </div>
       </div>
     </div>

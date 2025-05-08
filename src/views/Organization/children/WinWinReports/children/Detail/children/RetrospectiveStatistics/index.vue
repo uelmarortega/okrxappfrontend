@@ -1,17 +1,17 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
-    <div class="border-b p-3">
-      <div class="font-semibold text-lg">Retrospective Statistics</div>
+  <div class="w-full h-full bg-white rounded border flex flex-col dark:bg-black-700 dark:border-gray-600" :class="{ 'absolute': !isExport }">
+    <div class="border-b p-3 dark:border-b-gray-600">
+      <div class="font-semibold text-lg dark:text-white">Retrospective Statistics</div>
     </div>
 
     <div class="relative grow">
       <PerfectScrollbar class="w-full h-full p-3" :class="{ '!absolute': !isExport }">
         <div>
-          <div class="text-gray-500 mb-3">
+          <div class="text-gray-500 mb-3 dark:text-black-400">
             All statistics shown are your records only, and not from the overall team performance.
           </div>
           <div class="mb-4">
-            <div class="mb-2">
+            <div class="mb-2 dark:text-black-400">
               Date Filter
             </div>
 

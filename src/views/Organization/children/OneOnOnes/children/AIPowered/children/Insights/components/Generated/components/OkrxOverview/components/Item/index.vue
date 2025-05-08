@@ -9,7 +9,7 @@
       </div>
     </div>
 
-    <div class="whitespace-pre-line">
+    <div class="whitespace-pre-line dark:text-black-400">
       {{
         oneOnOneUser?.role == OneOnOneUserRole.Member
           ? content?.team_member_insight

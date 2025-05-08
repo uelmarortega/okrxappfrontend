@@ -1,11 +1,11 @@
 <template>
   <div>
-    <div class="border-t border-gray-300">
+    <div class="border-t border-gray-300 dark:border-gray-600 dark:border-t-gray-600">
       <ProgressDetail v-if="okrxDisplay.okrx" :okrx="okrxDisplay.okrx" />
     </div>
 
     <div v-for="(child) in okrxDisplay.children"
-        :key="child.okrx_display_id" class="border-t border-gray-300">
+        :key="child.okrx_display_id" class="border-t border-gray-300 dark:border-gray-600 dark:border-t-gray-600">
       <ProgressDetail v-if="child.okrx" :okrx="child.okrx" />
     </div>
   </div>

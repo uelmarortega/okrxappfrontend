@@ -1,21 +1,21 @@
 <template>
-  <div class="bg-white rounded shadow-xs border">
-    <div class="border-b flex py-3 px-3">
-      <div>
+  <div class="bg-white rounded shadow-xs border dark:bg-black-700 dark:border-gray-600">
+    <div class="border-b flex py-3 px-3 dark:border-b-gray-600">
+      <div class="dark:text-white">
         Calendar
       </div>
       <div class="flex mx-auto grow-1 justify-center items-center">
         <div class="mr-2">
           <button class="btn" @click="monthMinus">
-            <Fa :icon="['fal', 'arrow-left']" />
+            <Fa :icon="['fal', 'arrow-left']" class="dark:text-black-400" />
           </button>
         </div>
-        <div class="text-primary">
+        <div class="text-primary dark:text-white">
           {{ monthString }}
         </div>
         <div class="ml-2">
           <button class="btn" @click="monthPlus">
-            <Fa :icon="['fal', 'arrow-right']" />
+            <Fa :icon="['fal', 'arrow-right']" class="dark:text-black-400" />
           </button>
         </div>
       </div>
@@ -27,8 +27,8 @@
     </div>
 
     <div class="p-3">
-      <div class="flex border-t">
-        <div class="day" v-for="day in days" :key="day">
+      <div class="flex border-t dark:border-t-gray-600">
+        <div class="day dark:text-white dark:!border-gray-600" v-for="day in days" :key="day">
           {{ day }}
         </div>
       </div>
@@ -37,7 +37,7 @@
         <Week v-for="week in weeks" :key="week.getTime()" :week="week" :month="month"
           :oneOnOneSessions="oneOnOneSessions" />
         <div class="absolute-center" v-if="loading">
-          <Spinner size="10" />
+          <Spinner color="purple" size="10" />
         </div>
       </div>
       <div class="flex mt-3">

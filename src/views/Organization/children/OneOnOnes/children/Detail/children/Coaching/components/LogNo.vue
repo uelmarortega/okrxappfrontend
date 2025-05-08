@@ -2,23 +2,23 @@
   <div>
     <div class="flex mb-2">
       <div>
-        <label for="exampleInputEmail1" class="text-[.875rem] leading-normal text-gray-600 font-normal">Coaching Log
+        <label for="exampleInputEmail1" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Coaching Log
           No.</label>
       </div>
       <div v-if="!coachingLog" class="ml-auto text-sm">
-        <a v-if="!coachingLogForm.busy" @click="generateId" href="javascript:void(0)" class="text-primary">
+        <a v-if="!coachingLogForm.busy" @click="generateId" href="javascript:void(0)" class="text-primary dark:text-white">
           Generate ID
         </a>
-        <span v-else class="text-muted">...</span>
+        <span v-else class="text-muted dark:text-black-400">...</span>
       </div>
     </div>
 
     <div class="flex mb-1">
       <div class="flex items-center">
-        <span class="inline-block px-3 py-2 bg-gray-200 border border-gray-300 text-gray-700 rounded-l"
+        <span class="inline-block px-3 py-2 bg-gray-200 border border-gray-300 text-gray-700 rounded-l dark:bg-black-600 dark:border-gray-600 dark:text-white"
           id="basic-addon1">Coaching-</span>
       </div>
-      <input disabled :value="coachingLogNo" class="flex-1 p-2 bg-gray-200 border border-gray-300 rounded-r">
+      <input disabled :value="coachingLogNo" class="flex-1 p-2 bg-gray-200 border border-gray-300 rounded-r dark:bg-black-600 dark:border-gray-600 dark:text-white">
     </div>
   </div>
 </template>

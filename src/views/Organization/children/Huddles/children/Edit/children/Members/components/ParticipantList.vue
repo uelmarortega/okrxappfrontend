@@ -3,7 +3,7 @@
     <VueDraggableNext class="w-full space-y-2" :list="participants" @change="$emit('sorted', participants)"
       v-bind="dragOptions">
       <transition-group type="transition" name="flip-list">
-        <div class="flex justify-between p-2 border border-gray-200 rounded-md" v-for="participant in participants"
+        <div class="flex justify-between p-2 border border-gray-200 rounded-md dark:border-gray-600" v-for="participant in participants"
           :key="participant.user_id" @mouseover="hoveredDiv = participant.user_id" @mouseleave="hoveredDiv = null">
           <div class="flex items-start gap-x-2 relative">
             <div class="relative">
@@ -17,41 +17,41 @@
               </div>
             </div>
             <div>
-              <p class="text-gray-900 font-semibold leading-normal">
+              <p class="text-gray-900 font-semibold leading-normal dark:text-white">
                 {{ participant.profile?.full_name }}
-                <span class="text-gray-500 text-sm" v-if="participant.user_id === authStore().user?.user_id">
+                <span class="text-gray-500 text-sm dark:text-black-400" v-if="participant.user_id === authStore().user?.user_id">
                   (You)
                 </span>
               </p>
-              <p class="text-sm text-gray-500">
+              <p class="text-sm text-gray-500 dark:text-black-400">
                 {{ participant.profile?.role ?? 'Unassigned' }}
               </p>
             </div>
           </div>
           <div class="flex flex-col justify-between">
             <div class="self-end">
-              <Dropdown text="left" placement="left" class="">
+              <Dropdown text="left" placement="left">
                 <template #trigger>
                   <span class="cursor-pointer px-1">
-                    <Fa :icon="['fas', 'ellipsis']" class="text-gray-600" />
+                    <Fa :icon="['fas', 'ellipsis']" class="text-gray-600 dark:text-black-400" />
                   </span>
                 </template>
-                <ListGroup class="w-[17rem] absolute -left-60 top-[20px] flex flex-col">
+                <ListGroup class="w-[17rem] absolute -left-60 top-[20px] flex flex-col dark:!bg-black-600">
                   <ListGroupItem @click="openEditReportMinuteModal(participant)"
-                    class="!text-gray-700 text-base flex items-center" v-if="participant.role !== 'observer'">
+                    class="!text-gray-700 text-base flex items-center dark:!text-white" v-if="participant.role !== 'observer'">
                     <template #prefix>
                       <Fa :icon="['fal', 'clock']" class="mr-2" />
                     </template>
                     Edit Allocated Time
                   </ListGroupItem>
                   <ListGroupItem @click="openEditTaskPriorityModal(participant)"
-                    class="!text-gray-700 text-base flex items-center">
+                    class="!text-gray-700 text-base flex items-center dark:!text-white">
                     <template #prefix>
                       <Fa :icon="['fal', 'pen']" class="mr-2" />
                     </template>
                     Change Task Priority Format
                   </ListGroupItem>
-                  <ListGroupItem class="!text-gray-700 text-base flex items-center"
+                  <ListGroupItem class="!text-gray-700 text-base flex items-center dark:!text-white"
                     v-if="participant.role === 'observer'">
                     <template #prefix>
                       <Fa :icon="['fal', 'user-gear']" class="mr-2" />
@@ -59,7 +59,7 @@
                     Grant Edit Permission
                   </ListGroupItem>
                   <ListGroupItem @click="changeRoleTo(participant, 'leader')"
-                    class="!text-gray-700 text-base flex items-center"
+                    class="!text-gray-700 text-base flex items-center dark:!text-white"
                     v-if="participant.role === 'member' || participant.role === 'secondary_leader'">
                     <template #prefix>
                       <Fa :icon="['fal', 'flag']" class="text-green-500 mr-2" />
@@ -67,14 +67,14 @@
                     Make Leader
                   </ListGroupItem>
                   <ListGroupItem @click="changeRoleTo(participant, 'secondary_leader')"
-                    class="!text-gray-700 text-base flex items-center" v-if="participant.role === 'member'">
+                    class="!text-gray-700 text-base flex items-center dark:!text-white" v-if="participant.role === 'member'">
                     <template #prefix>
                       <Fa :icon="['fal', 'flag']" class="mr-2" />
                     </template>
                     Make Secondary Leader
                   </ListGroupItem>
                   <ListGroupItem @click="resendInvitationAlert(participant)"
-                  class="!text-gray-700 text-base flex items-center"
+                  class="!text-gray-700 text-base flex items-center dark:!text-white"
                   v-if="participant.role === 'member' || participant.role === 'observer'">
                   <template #prefix>
                     <Fa :icon="['fas', 'paper-plane']" class="mr-2" />
@@ -82,14 +82,14 @@
                   Resend Invitation
                 </ListGroupItem>
                 <ListGroupItem @click="changeRoleTo(participant, 'member')"
-                  class="!text-red-500 text-base flex items-center" v-if="participant.role === 'secondary_leader'">
+                  class="!text-red-500 text-base flex items-center dark:!text-white" v-if="participant.role === 'secondary_leader'">
                   <template #prefix>
                     <Fa :icon="['fal', 'user-slash']" class="mr-2" />
                   </template>
                   Remove Secondary Leader Role
                 </ListGroupItem>
                   <ListGroupItem @click="changeRoleTo(participant, 'member')"
-                    class="!text-red-500 text-base flex items-center" v-if="participant.role === 'leader'">
+                    class="!text-red-500 text-base flex items-center dark:!text-white" v-if="participant.role === 'leader'">
                     <template #prefix>
                       <Fa :icon="['fas', 'user-slash']" class="mr-2" />
                     </template>
@@ -168,8 +168,8 @@ function removeParticipantAlert(participant: User) {
     text: `You are about to remove ${participant.profile?.full_name} from this huddle group.`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {
@@ -186,8 +186,8 @@ function resendInvitationAlert(participant: User) {
     text: `You are about to resend huddle invitation for ${participant.profile?.full_name}.`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {
@@ -207,8 +207,8 @@ function changeRoleTo(participant: Participant, role: string) {
     icon: 'warning',
     showCancelButton: true,
     showConfirmButton: action.showConfirmButton,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     allowOutsideClick: () => !Swal.isLoading()
   }).then((action) => {

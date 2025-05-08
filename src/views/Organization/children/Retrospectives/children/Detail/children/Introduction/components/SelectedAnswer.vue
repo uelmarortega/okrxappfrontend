@@ -1,14 +1,14 @@
 <template>
   <div>
-    <div class="mb-1 text-gray-500">{{ user?.profile?.first_name }}'s Answer</div>
-    <div class="border rounded min-h-[100px] p-3" v-html="responseValue"></div>
+    <div class="mb-1 text-gray-500 dark:text-black-400">{{ user?.profile?.first_name }}'s Answer</div>
+    <div class="border rounded min-h-[100px] p-3 dark:text-black-400 dark:border-gray-600" v-html="responseValue"></div>
 
     <div class="flex mt-4">
       <div class="flex" v-if="user">
         <UserAvatar :user="user" />
         <div class="ml-3">
-          <div>{{ user.profile?.full_name }}</div>
-          <div class="text-gray-500 text-sm">
+          <div class="dark:text-white">{{ user.profile?.full_name }}</div>
+          <div class="text-gray-500 text-sm dark:text-black-400">
             {{ user.profile?.role }}
           </div>
         </div>

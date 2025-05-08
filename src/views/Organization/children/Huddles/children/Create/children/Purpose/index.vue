@@ -1,8 +1,8 @@
 <template>
   <div>
-    <h6 class="font-normal text-gray-900 leading-normal">
+    <h6 class="font-normal text-gray-900 leading-normal dark:text-white">
       Team Purpose
-      <Fa :icon="['fal', 'info-circle']" class="text-primary mr-2" />
+      <Fa :icon="['fal', 'info-circle']" class="text-primary mr-2 dark:text-black-400" />
     </h6>
     <div class="mt-4">
       <TipTapEditor

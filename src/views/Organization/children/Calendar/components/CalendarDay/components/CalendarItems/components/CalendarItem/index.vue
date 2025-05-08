@@ -74,7 +74,7 @@ onMounted(() => {
 
   .item-details {
     color: var(--primary);
-    background: #2d8fff42;
+    background: #4d11f62e;
   }
 }
 </style>

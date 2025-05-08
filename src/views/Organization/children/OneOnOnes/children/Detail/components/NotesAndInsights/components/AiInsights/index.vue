@@ -1,9 +1,9 @@
 <template>
   <div>
-    <div v-if="isLoaded" class="flex bg-white min-h-[200px] h-full border rounded-b relative">
-      <div class="w-[210px] border-r">
-        <div @click="view = option.label" :class="{ 'bg-gray-200 text-primary': view === option.label }"
-          class="border-b p-3 py-4 cursor-pointer text-base flex items-center space-x-1"
+    <div v-if="isLoaded" class="flex bg-white min-h-[200px] h-full border rounded-b relative dark:border-gray-600 dark:bg-black-700">
+      <div class="w-[210px] border-r dark:border-r-gray-600">
+        <div @click="view = option.label" :class="{ 'bg-gray-200 text-primary dark:text-white dark:bg-black-800/50': view === option.label }"
+          class="border-b p-3 py-4 cursor-pointer text-base flex items-center space-x-1 dark:border-b-gray-600 dark:text-black-400"
           v-for="(option, index) in filteredInsightLabels" :key="index">
           <div class="w-6 flex justify-center">
             <Fa :icon="['fal', `${option.icon}`]" />

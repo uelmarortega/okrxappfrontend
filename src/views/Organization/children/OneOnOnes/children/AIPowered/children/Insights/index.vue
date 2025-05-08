@@ -4,8 +4,8 @@
     <!-- for leader view only -->
     <GeneratedModal ref="generatedModal" />
 
-    <div class="flex items-center p-4 border-b">
-      <div class="text-lg mr-auto">Pre-meeting Insights</div>
+    <div class="flex items-center p-4 border-b dark:border-b-gray-600">
+      <div class="text-lg mr-auto dark:text-white">Pre-meeting Insights</div>
       <div class="flex">
 
         <SessionButton v-if="authOneOnOneUser && session.meta?.pre_meeting_insight_status == 'completed'"
@@ -15,25 +15,25 @@
 
     <div class="gap-4 grid grid-cols-12 flex-1">
       <div class="w-full h-full flex flex-col"
-        :class="session.meta?.pre_meeting_insight_status ? 'col-span-6 border-r' : 'col-span-12'">
+        :class="session.meta?.pre_meeting_insight_status ? 'col-span-6 border-r dark:border-r-gray-600' : 'col-span-12'">
 
 
         <!-- added changes to display this section only if insight status is completed -->
         <div class="mt-4 pl-4" v-if="session.meta?.pre_meeting_insight_status">
-          <div class="line-nav flex border-b">
+          <div class="line-nav flex border-b dark:border-b-gray-600">
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="view == 'check-in' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="view == 'check-in' ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500'"
               @click="view = 'check-in'">Check-in</div>
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="view == 'recap' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="view == 'recap' ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500'"
               @click="view = 'recap'">Previous Meeting Recap</div>
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="view == 'scoreboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="view == 'scoreboard' ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500'"
               @click="view = 'scoreboard'">Scoreboard</div>
 
             <!-- available for leader only -->
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="view == 'coaching-log' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="view == 'coaching-log' ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500'"
               @click="view = 'coaching-log'" v-if="member?.user_id != authStore().user_id">Coaching Log</div>
           </div>
         </div>
@@ -50,8 +50,8 @@
                   <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in-completion.json"
                     :loop="true" :autoplay="true" />
                 </div>
-                <div class="text-[30px] font-bold mb-3">Waiting for Check-in Completion</div>
-                <div class="text-md mb-5">
+                <div class="text-[30px] font-bold mb-3 dark:text-black-400">Waiting for Check-in Completion</div>
+                <div class="text-md mb-5 dark:text-black-400">
                   The Team Member has not yet completed their Check-in. Please allow time for its completion.
                 </div>
                 <div>
@@ -69,15 +69,15 @@
                   <FontAwesomeIcon :icon="['fal', 'triangle-exclamation']" class="text-[100px]" />
                 </div>
                 <div class="text-center mb-10">
-                  <div class="text-3xl mb-2">Access Restricted</div>
-                  <div class="text-base text-gray-500">
+                  <div class="text-3xl mb-2 dark:text-black-400">Access Restricted</div>
+                  <div class="text-base text-gray-500 dark:text-black-400">
                     Your Check-in has not yet been finalized. We kindly encourage you to complete this process as soon
                     as possible.
                   </div>
                 </div>
                 <div class="text-center">
                   <router-link :to="{ name: 'one_on_one.ai_powered.check_in' }"
-                    class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white">
+                    class="border border-primary text-primary p-3 rounded-lg hover:bg-primary hover:text-white dark:bg-primary dark:text-white">
                     Go to fill-up Check-in
                     <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
                   </router-link>
@@ -99,19 +99,19 @@
         <!-- purposely put outside the scrollbar to eliminate scroll when exporting
         in absolute centered -->
         <div v-if="oneOnOneStore().isExportPdfDownloaded" class="spinner-overlay flex flex-col items-center">
-          <Spinner size="10" />
+          <Spinner color="purple" size="10" />
           <div class="flex mt-2">
-            <h2 class="text-lg font-medium ml-2">Exporting...</h2>
+            <h2 class="text-lg font-medium ml-2 dark:text-white">Exporting...</h2>
           </div>
         </div>
 
         <div v-if="preMeetingInsightStatus == 'completed'">
           <PerfectScrollbar ref="scrollable" class="!absolute h-full w-full">
             <div class="p-4">
-              <div class="border-b pb-5">
+              <div class="border-b pb-5 dark:border-b-gray-600">
                 <div class="flex items-center text-md mb-2">
-                  <div class="flex items-center mr-auto">
-                    <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3" />
+                  <div class="flex items-center mr-auto dark:text-white">
+                    <Fa :icon="['fas', 'sparkles']" class="text-primary mr-3 dark:text-white" />
                     <span class="line-clamp-1" v-tippy="`Pre-Meeting Insights for ${userMember?.profile?.full_name} -
                     ${userMember?.profile?.role}`">Pre-Meeting Insights for {{ userMember?.profile?.full_name }} -
                       {{ userMember?.profile?.role }}</span>
@@ -131,9 +131,9 @@
                   </div>
 
                   <!-- we'll add download button here -->
-                  <Button size="sm" color="light" class="rounded-md !text-gray-700"
+                  <Button size="sm" color="light" class="rounded-md !text-gray-700 dark:!bg-black-600 dark:focus:ring-0"
                     v-tippy="'Download AI generated summary'" @click="download">
-                    <div class="flex items-center">
+                    <div class="flex items-center dark:text-white">
                       <Fa :icon="['fal', 'download']" class="mr-1"></Fa> Download
                     </div>
                   </Button>
@@ -146,7 +146,7 @@
               </div>
 
               <div id="exportPdf">
-                <div class="export-name text-center mb-5" style="display: none;">
+                <div class="export-name text-center mb-5 dark:text-white" style="display: none;">
                   <h2 class="text-md capitalize font-medium">{{ oneOnOne?.name + ' (' +
                     useDateFormatter().formatDate(oneOnOneStore().currentDate, 'LLL do, yyyy') + ')' }} | Pre-Meeting
                     Insights</h2>
@@ -167,12 +167,12 @@
               <Fa class="text-danger" size="4x" :icon="['fal', 'user-robot-xmarks']" />
             </div>
             <div class="text-center">
-              <h2 class="text-lg font-medium">Something went wrong while generating AI insights...</h2>
+              <h2 class="text-lg font-medium dark:text-black-400">Something went wrong while generating AI insights...</h2>
 
               <button :disabled="isRequestingToGenerate" @click="generateAIInsights"
-                class="text-primary border border-primary rounded px-3 mt-3">
-                <Spinner class="my-1" v-if="isRequestingToGenerate" />
-                <span v-else>Try Again</span>
+                class="text-primary border border-primary rounded px-3 mt-3 dark:border-white">
+                <Spinner color="purple" class="my-1 dark:!text-white" v-if="isRequestingToGenerate" />
+                <span v-else class="dark:text-white">Try Again</span>
               </button>
             </div>
           </div>
@@ -185,7 +185,7 @@
                 :loop="true" :autoplay="true" />
             </div>
             <div>
-              <h2 class="text-lg font-medium animate-pulse">Generating AI Insights...</h2>
+              <h2 class="text-lg font-medium animate-pulse dark:text-white">Generating AI Insights...</h2>
             </div>
           </div>
         </div>
@@ -200,8 +200,8 @@
         <LottieAnimation class="mb-10" path="/json/ai_powered/waiting-for-check-in.json" :loop="true"
           :autoplay="true" />
       </div>
-      <div class="text-[30px] font-bold mb-3">Waiting for Team Member Check-in</div>
-      <div class="text-md mb-5">
+      <div class="text-[30px] font-bold mb-3 dark:text-white">Waiting for Team Member Check-in</div>
+      <div class="text-md mb-5 dark:text-black-400">
         Please wait for the Team Member to start the Check-in. You may send a reminder if needed.
       </div>
       <div>
@@ -429,5 +429,10 @@ watch(() => oneOnOneStore().isExportPdfDownloaded, (val) => {
   align-items: center;
   z-index: 9999;
   background-color: rgba(255, 255, 255, 0.878);
+}
+
+.dark .spinner-overlay {
+  background-color: #374151 !important;
+  opacity: 0.9 !important;
 }
 </style>

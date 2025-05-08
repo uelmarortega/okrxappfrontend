@@ -1,15 +1,15 @@
 <template>
   <div>
     <div v-if="!isLoading" class="my-auto p-4">
-      <div class="font-semibold mb-1">Scoreboard Waypoints</div>
+      <div class="font-semibold mb-1 dark:text-black-400">Scoreboard Waypoints</div>
       <div class="mb-3 rounded">
         <Lag v-if="okrx.scoreboard_type == ScoreboardType.Lag" :okrx="okrx" :okrxWaypoints="okrxWaypoints" @updated="handleWaypointUpdated" @created="handleCreated" @deleted="handleDeleted" />
         <Lead v-else-if="okrx.scoreboard_type == ScoreboardType.Lead" :okrx="okrx" :okrxWaypoints="okrxWaypoints" @updated="handleWaypointUpdated" />
       </div>
 
-      <div class="font-semibold mb-1">Graphical View</div>
+      <div class="font-semibold mb-1 dark:text-black-400">Graphical View</div>
       <GraphicalDisplay
-        class="bg-white rounded border border-gray-300 p-3 h-[300px]"
+        class="bg-white rounded border border-gray-300 p-3 h-[300px] dark:bg-black-900 dark:text-white dark:border-gray-600"
         :okrx="okrx"
         :okrxWaypoints="okrxWaypoints"
         :okrxEntries="okrxEntries"

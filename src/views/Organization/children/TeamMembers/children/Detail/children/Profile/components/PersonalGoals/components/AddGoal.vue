@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center relative w-[590px] mt-3">
-    <Fa :icon="['fal', 'check']" class="text-primary mr-2" />
+    <Fa :icon="['fal', 'check']" class="text-primary mr-2 dark:text-white" />
     <Input
       v-model="goal"
       type="text"
@@ -71,7 +71,7 @@ function addGoal() {
   border-radius: 4px;
 }
 .custom-style:focus {
-  border-color: #007bff; /* Change the border color when in focus */
+  border-color: #4D11F6; /* Change the border color when in focus */
   box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Add a shadow when in focus */
 }
 </style>

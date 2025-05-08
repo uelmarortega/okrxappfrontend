@@ -1,13 +1,13 @@
 <template>
   <div>
     <div class="mb-3" v-if="facilitator">
-      <div class="text-sm text-gray-500 mb-2 ">
+      <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
         Facilitator
       </div>
       <Participant :user="facilitator" />
     </div>
     <div v-if="member">
-      <div class="text-sm text-gray-500 mb-2 ">
+      <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
         Member
       </div>
       <Participant :user="member" />

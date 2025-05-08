@@ -9,7 +9,7 @@
 
       <div
         :class="{ '-translate-x-full': sanitizedMessage.length > 25 && !isLeftAlign, '-translate-x-1/2': sanitizedMessage.length <= 25, 'bottom-0': !isFirstChat  }"
-        class="flex flex-wrap rounded-lg w-56 justify-center items-center absolute bg-white m-1 mt-4 shadow outline-1">
+        class="flex flex-wrap rounded-lg w-56 justify-center items-center absolute bg-white m-1 mt-4 shadow outline-1 dark:!bg-black-600">
         <div v-for="emoji in customEmojis" :key="emoji.name" class="m-2 cursor-pointer" @click="sendReaction(emoji)">
 
           <!-- @vue-ignore -->

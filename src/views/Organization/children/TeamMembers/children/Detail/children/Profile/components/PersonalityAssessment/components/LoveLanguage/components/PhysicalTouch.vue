@@ -1,8 +1,8 @@
 <template>
   <div class="flex w-[50%] items-center">
-    <img class="rounded-full border mr-2" src="/images/love_languages/physical_touch.svg" />
+    <img class="rounded-full border mr-2 dark:border-gray-600" src="/images/love_languages/physical_touch.svg" />
     <div>
-      <p>Physical Touch</p>
+      <p class="dark:text-black-400">Physical Touch</p>
       <p
         class="text-[11px] text-red-400"
         v-if="loveLanguage && loveLanguage.primary === 'physical_touch'"

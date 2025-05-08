@@ -1,10 +1,10 @@
 <template>
   <div>
-    <Default v-if="isLoaded" class="border bg-gray-50 rounded hover:shadow-md" ref="editor" :label="title"
+    <Default v-if="isLoaded" class="border bg-gray-50 rounded hover:shadow-md dark:border-gray-600 dark:bg-black-600 dark:text-white" ref="editor" :label="title"
       :debounce="1000" @change="handleUpdated" v-model="form.text">
       <template #prependToolbar>
         <div v-if="form.busy" class="flex mr-5 items-center">
-          <Spinner class="mr-2" />
+          <Spinner color="purple" class="mr-2" />
           Saving...
         </div>
       </template>

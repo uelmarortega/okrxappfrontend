@@ -8,7 +8,7 @@
         <div class="hidden lg:hidden xl:inline 2xl:hidden">
           <PopoverDateFilter :referenceProps="{ class: 'grow flex-col flex' }" :view="view" :date-options="dateOptions"
             @selected-view="setView">
-            <Button class="rounded-md py-[0.4rem] " color="light" size="xs" v-tippy="'Date filters'">
+            <Button class="rounded-md py-[0.4rem] dark:!bg-black-600" color="light" size="xs" v-tippy="'Date filters'">
               <span class="cursor-pointer text-[12px]">
                 <Fa :icon="['fal', 'calendar-pen']" class="fa-lg cursor-pointer mr-1" /> <span
                   class="text-[12px]">Filters</span>
@@ -23,10 +23,10 @@
       <LoaderPlaceholder />
     </div>
     <div v-else>
-      <div class="border bg-white w-full rounded mb-3 shadow-md" v-if="visibility">
+      <div class="border bg-white w-full rounded mb-3 shadow-md dark:border-gray-600 dark:bg-black-900" v-if="visibility">
 
         <div class="flex py-4 px-3 items-center">
-          <Button class="rounded-md py-[0.4rem]" color="light" size="xs" @click="viewDefault" v-tippy="'Back'">
+          <Button class="rounded-md py-[0.4rem] dark:!bg-black-600 dark:text-white" color="light" size="xs" @click="viewDefault" v-tippy="'Back'">
             <span class="cursor-pointer text-[12px]">
               <Fa :icon="['fal', 'arrow-left']" class="fa-lg cursor-pointer mr-1" /> <span
                 class="text-[12px] hidden lg:inline xl:hidden 2xl:inline">Back</span>
@@ -48,71 +48,71 @@
             <Table ref="table" :query="query" :ajaxUrl="ajaxUrl" :identifierField="identifierField"
               @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
               <template v-slot:header>
-                <tr class="bg-gray-50 text-center th:border-r">
-                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[50px]"
+                <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[50px] dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.WinWinReport == moduleType">
                     Action
                   </th>
-                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[50px]"
+                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[50px] dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.Huddle == moduleType">
                     Huddle Name
                   </th>
-                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.OneOnOne == moduleType">
                     Room Name
                   </th>
-                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.Retrospective == moduleType" style="width: 450px">
                     Board Name
                   </th>
-                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.WinWinReport == moduleType" style="width: 450px">
                     Type of Review
                   </th>
 
                   <!-- for retro -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.Retrospective == moduleType">
                     Facilitator
                   </th>
 
 
                   <!-- for winwin -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.WinWinReport == moduleType">
                     Leader
                   </th>
 
                   <!-- any except huddle -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                     Conducted
                   </th>
 
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                     Missed
                   </th>
 
                   <!-- for huddle -->
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.Huddle == moduleType">
                     Present
                   </th>
 
-                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
                     v-if="Model.Huddle == moduleType">
                     Absent
                   </th>
 
                   <!-- any -->
-                  <th class="px-1 py-2 text-gray-700 text-center font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-600 dark:border-b-gray-600"
                     v-if="Model.WinWinReport == moduleType || Model.Retrospective == moduleType">
                     Status
                   </th>
 
                   <!-- any -->
-                  <th class="px-1 py-2 text-gray-700 text-center font-bold text-base"
+                  <th class="px-1 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-600 dark:border-b-gray-600"
                     v-if="Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                     Completion Rate
                   </th>
@@ -124,39 +124,39 @@
 
                 <!-- for winwin -->
 
-                <td class="border-r border-b text-base py-2 px-1" v-if="Model.WinWinReport == moduleType">
+                <td class="border-r border-b text-base py-2 px-1 dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.WinWinReport == moduleType">
                   <router-link
                     :to="{ name: 'win_win_report.huddle_statistics', params: { win_win_report_id: row.win_win_report_id } }"
-                    target="_blank" class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white">
+                    target="_blank" class="whitespace-nowrap border px-3 py-1 rounded text-primary bg-white dark:border-gray-600 dark:bg-black-600 dark:text-white">
                     View
                     <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
                   </router-link>
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
+                <td class="border-r border-b text-base py-2 px-4 dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.WinWinReport == moduleType">
                   {{ row?.review_type }}
                 </td>
-                <td class="border-r border-b text-base py-2 px-4" v-if="Model.WinWinReport == moduleType">
+                <td class="border-r border-b text-base py-2 px-4 dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.WinWinReport == moduleType">
                   <WinWinParticipants :winWin="row" :participantId="row.facilitator_id" />
                 </td>
 
                 <!-- for huddle -->
-                <td class="border-r border-b text-base py-2 px-4" v-if="Model.Huddle == moduleType">
+                <td class="border-r border-b text-base py-2 px-4 dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.Huddle == moduleType">
                   <router-link :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }" target="_blank">
-                    <p class="text-primary">{{ row.name }}</p>
+                    <p class="text-primary dark:text-white">{{ row.name }}</p>
                   </router-link>
                 </td>
 
                 <!-- for retro -->
-                <td class="border-r border-b text-base py-2" v-if="Model.Retrospective == moduleType"
+                <td class="border-r border-b text-base py-2 dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.Retrospective == moduleType"
                   style="width: 450px">
                   <router-link :to="{ name: 'retrospective', params: { retrospective_id: row.retrospective_id } }"
                     target="_blank">
                     <div class="flex items-center">
-                      <img :src="retroImage(row)" class="retro-format-image hidden lg:inline xl:hidden 2xl:inline" />
+                      <img :src="retroImage(row)" class="retro-format-image hidden lg:inline xl:hidden 2xl:inline ml-2" />
                       <div class="ml-2 mr-auto">
-                        <p class="mb-0 text-primary">{{ row.name }}</p>
-                        <p v-if="row.retrospective_format" class="mb-0 text-gray-500">
+                        <p class="mb-0 text-primary dark:text-white">{{ row.name }}</p>
+                        <p v-if="row.retrospective_format" class="mb-0 text-gray-500 dark:text-black-400">
                           {{ row.retrospective_format.name }}
                         </p>
                       </div>
@@ -164,51 +164,51 @@
                   </router-link>
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Retrospective == moduleType">
+                <td class="border-r border-b text-base py-2 px-1 text-center dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.Retrospective == moduleType">
                   <MemberListView :members="row.retrospective_facilitators" :moduleType="'retrospective'" />
                 </td>
 
                 <!-- for 1:1 -->
-                <td class="border-r border-b text-base py-2 px-4" v-if="Model.OneOnOne == moduleType">
-                  <router-link class="text-primary"
+                <td class="border-r border-b text-base py-2 px-4 dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.OneOnOne == moduleType">
+                  <router-link class="text-primary dark:text-white"
                     :to="{ name: 'one_on_one.main', params: { one_on_one_id: row.one_on_one_id } }" target="_blank">
                     {{ row.name }}
                   </router-link>
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
+                <td class="border-r border-b text-base py-2 px-1 text-center dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.Huddle == moduleType">
                   {{ row.present_attendances_count }}
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
+                <td class="border-r border-b text-base py-2 px-1 text-center dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.Huddle == moduleType">
                   {{ row.absent_attendances_count }}
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center"
+                <td class="border-r border-b text-base py-2 px-1 text-center dark:border-r-gray-600 dark:border-b-gray-600"
                   v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                   {{ row.completed_one_on_one_sessions_count }}
                 </td>
 
 
-                <td class="border-r border-b text-base py-2 px-1 text-center"
+                <td class="border-r border-b text-base py-2 px-1 text-center dark:border-r-gray-600 dark:border-b-gray-600"
                   v-if="Model.Huddle !== moduleType && Model.WinWinReport !== moduleType && Model.Retrospective !== moduleType">
                   {{ row.missed_one_on_one_sessions_count }}
                 </td>
 
-                <td class="border-r border-b text-base py-2 px-1 text-center" v-if="Model.WinWinReport == moduleType">
+                <td class="border-r border-b text-base py-2 px-1 text-center dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.WinWinReport == moduleType">
                   <Status :status="row.status" />
                 </td>
 
-                <td class="border-b text-base py-2 px-1 text-center" v-if="Model.Retrospective == moduleType">
+                <td class="border-b text-base py-2 px-1 text-center dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.Retrospective == moduleType">
                   <StatusRetro :retrospective="row" :schedule="row.schedule" />
                 </td>
 
 
-                <td class="border-b text-base py-2 px-1 text-center" v-if="Model.OneOnOne == moduleType">
+                <td class="border-b text-base py-2 px-1 text-center dark:border-r-gray-600 dark:border-b-gray-600" v-if="Model.OneOnOne == moduleType">
                   <OneOnOneAttendance :module="row" />
                 </td>
 
-                <td class="border-b text-base py-2 px-1 text-center" v-if="Model.Huddle == moduleType">
+                <td class="border-b text-base py-2 px-1 text-center dark:border-b-gray-600" v-if="Model.Huddle == moduleType">
                   <Attendance :huddle="row" />
                 </td>
               </template>
@@ -512,8 +512,8 @@ watch([
 
 <style lang="scss" scoped>
 .retro-format-image {
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
   border-radius: 0.35rem;
   object-fit: cover;
 }

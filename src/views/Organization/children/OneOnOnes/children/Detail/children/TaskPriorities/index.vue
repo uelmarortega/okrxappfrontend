@@ -2,7 +2,7 @@
   <div>
     <div v-if="isLoaded">
       <div class="p-4">
-        <div class="text-lg mb-4">
+        <div class="text-lg mb-4 dark:text-white">
           Top Priorities
         </div>
         <HuddleSearchSelect ref="huddleSelect" @selectedItem="handleSelectedHuddle" :query="query" useSlot notClearable>
@@ -18,10 +18,10 @@
         <V135Model :huddle-id="macro?.meta?.huddle_id" v-if="authHuddleUser" :huddleUser="authHuddleUser"
           :date="format(oneOnOneStore().currentDate, 'yyyy-MM-dd')" />
       </div>
-      <div v-else-if="!macro?.meta?.huddle_id" class="text-gray-500 px-4">
+      <div v-else-if="!macro?.meta?.huddle_id" class="text-gray-500 px-4 dark:text-black-400">
         No Huddle Selected. Please select a huddle first.
       </div>
-      <div v-else class="text-gray-500 px-4">
+      <div v-else class="text-gray-500 px-4 dark:text-black-400">
         Only 1-3-5 Model is supported at the moment.
       </div>
     </div>

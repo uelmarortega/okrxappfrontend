@@ -1,8 +1,8 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[500px] bg-white rounded">
-      <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Create Template</p>
+    <div class="w-[500px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center border-b px-6 py-4 dark:border-b-gray-600">
+        <p class="font-bold text-gray-900 dark:text-white">Create Template</p>
 
         <div class="ml-auto">
           <Fa :icon="['fal', 'times']" class="cursor-pointer" @click="hide" />
@@ -11,7 +11,7 @@
       <div>
         <div class="p-4">
           <div class="mb-3">
-            <div class="text-gray-500 mb-1">Name</div>
+            <div class="text-gray-500 mb-1 dark:text-black-400">Name</div>
             <FormInput
               inputClass="+text-sm"
               :form="form"
@@ -20,7 +20,7 @@
             />
           </div>
           <div class="mb-3">
-            <div class="text-gray-500 mb-1">Description</div>
+            <div class="text-gray-500 mb-1 dark:text-black-400">Description</div>
             <FormTextarea
               inputClass="+text-sm"
               :form="form"
@@ -30,11 +30,11 @@
           </div>
         </div>
       </div>
-      <div class="border-t flex p-3">
+      <div class="border-t flex p-3 dark:border-t-gray-600">
         <div class="ml-auto">
           <Button @click="submit" :disabled="form.busy">
             <div class="flex">
-              <Spinner v-if="form.busy" class="mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="mr-2" />
               Save
             </div>
           </Button>

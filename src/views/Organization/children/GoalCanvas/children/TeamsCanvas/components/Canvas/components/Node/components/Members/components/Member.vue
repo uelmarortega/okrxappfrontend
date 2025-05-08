@@ -41,7 +41,10 @@ export default {
     border-radius: 50%;
     border: 3px solid white;
     background: white;
-
   }
+
+  .dark & .user-avatar {
+    border: 1px solid #787E95 !important;
+}
 }
 </style>

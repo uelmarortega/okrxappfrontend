@@ -4,7 +4,7 @@
     :id="id"
     role="tooltip"
     :data-popover-placement="placement"
-    class="absolute z-10 px-3 invisible inline-block w-64 text-sm rounded-md transition-opacity duration-300 border border-gray-200 rounded-lg shadow-sm opacity-0"
+    class="absolute z-10 px-3 invisible inline-block w-64 text-sm rounded-md transition-opacity duration-300 border border-gray-200 rounded-lg shadow-sm opacity-0 dark:border-gray-600"
     :class="padding + theming"
   >
     <slot></slot>

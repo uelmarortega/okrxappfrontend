@@ -1,13 +1,13 @@
 <template>
     <div>
-        <div class="bg-blue-600  text-white rounded-md py-6 px-6">
+        <div class="bg-blue-600  text-white rounded-md py-6 px-6 dark:bg-black-900">
             <h6 class="mb-2 text-base">Next Schedule: </h6>
             <div class="flex">
-                <div class="h-full flex flex-col justify-center items-center border-right text-right pr-3 ">
+                <div class="h-full flex flex-col justify-center items-center border-right text-right pr-3">
                     <h1 class="font-weight-normal text-5xl">{{ reviewDay }}</h1>
                     <p class="text-[16px]">{{ reviewMonthYear }}</p>
                 </div>
-                <div class="border-l px-4">
+                <div class="border-l px-4 dark:border-l-gray-600">
                     <p class="text-md font-semibold">{{ nextWinWinReport.name }}</p>
                     <p>{{ tConvert(nextWinWinReport.schedule.start_time) }}</p>
                     <div class="w-full flex items-center mt-1">
@@ -34,11 +34,11 @@
         </div>
 
         <div class="text-left mt-3">
-            <button class="whitespace-nowrap text-primary py-1 text-base font-medium" @click="viewHistory = true"
-                v-if="!viewHistory">
+            <button class="whitespace-nowrap text-primary py-1 text-base font-medium dark:text-white"
+                @click="viewHistory = true" v-if="!viewHistory">
                 <Fa class="mr-1" :icon="['fal', 'arrow-right']" /> View WIN:WIN History
             </button>
-            <button class="whitespace-nowrap text-primary py-1 text-base font-medium" @click="viewHistory = false"
+            <button class="whitespace-nowrap text-primary py-1 text-base font-medium dark:text-white" @click="viewHistory = false"
                 v-else>
                 <Fa class="mr-1" :icon="['fal', 'arrow-left']" /> Back
             </button>

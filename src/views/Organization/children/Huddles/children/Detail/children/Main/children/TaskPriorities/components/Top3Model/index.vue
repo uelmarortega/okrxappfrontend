@@ -1,10 +1,10 @@
 <template>
   <div v-if="currentDate">
     <div class="flex p-3">
-      <div class="font-medium" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span>
+      <div class="font-medium dark:text-white" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span>
       </div>
-      <div class="font-medium" v-else>Selected Date <span v-if="isToday" class="text-success">(Today)</span> </div>
-      <div class="ml-auto font-medium" v-if="!isPrevious">
+      <div class="font-medium dark:text-white" v-else>Selected Date <span v-if="isToday" class="text-success">(Today)</span> </div>
+      <div class="ml-auto font-medium dark:text-white" v-if="!isPrevious">
         {{ useDateFormatter().formatDate(currentDate) }}
       </div>
       <DatePicker class="ml-auto font-medium" v-else v-model="currentDate" @update:modelValue="fetch" />
@@ -17,19 +17,19 @@
       <ClearAPath :huddleUser="huddleUser" :taskPriorities="taskPriorities" :readOnly="isDatePassed" />
     </div>
     <div v-else class="animate-pulse space-y-6">
-      <div class="mb-3 border-b p-3">
+      <div class="mb-3 border-b p-3 dark:border-b-gray-600">
         <div class="space-y-3">
-          <div class="h-5 bg-slate-200 rounded"></div>
+          <div class="h-5 bg-slate-200 rounded dark:bg-gray-700"></div>
         </div>
       </div>
       <div class="mb-3 border-b p-3">
         <div class="space-y-3">
-          <div class="h-5 bg-slate-200 rounded"></div>
+          <div class="h-5 bg-slate-200 rounded dark:bg-gray-700"></div>
         </div>
       </div>
       <div class="p-3">
         <div class="space-y-3">
-          <div class="h-5 bg-slate-200 rounded"></div>
+          <div class="h-5 bg-slate-200 rounded dark:bg-gray-700"></div>
         </div>
       </div>
     </div>

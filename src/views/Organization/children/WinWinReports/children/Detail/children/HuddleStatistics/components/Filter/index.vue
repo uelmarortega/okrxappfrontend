@@ -2,17 +2,17 @@
   <div>
     <Popper ref="popper" placement="bottom-start" trigger="click-to-toggle">
       <template #trigger>
-        <button size="xs" class="py-1 px-2">
+        <button size="xs" class="py-1 px-2 dark:text-black-400 dark:hover:text-white">
           <Fa :icon="['fal', 'cog']" />
         </button>
       </template>
       <template #default="{ close }">
         <div class="w-[500px]">
-          <div class="p-3 border-b">
+          <div class="p-3 border-b dark:border-b-gray-600 dark:text-white">
             Filter Huddle
           </div>
           <div class="p-3">
-            <div class="text-gray-500">
+            <div class="text-gray-500 dark:text-black-400">
               Select Huddle
             </div>
             <div class="flex">
@@ -25,7 +25,7 @@
               :form="form" />
           </div>
           <div class="px-3 pb-3">
-            <div class="text-gray-500">
+            <div class="text-gray-500 dark:text-black-400">
               Date Range
             </div>
             <div class="flex">
@@ -41,7 +41,7 @@
             <div class="flex items-center gap-x-2" v-if="form.huddle_setting.scope == 'quarter-range'">
               <div v-tippy="`Return to a current quarter and year`" class="mr-1" v-if="!isCurrent"
                 @click.stop="setToToday">
-                <Fa :icon="['fal', 'undo']" />
+                <Fa :icon="['fal', 'undo']" class="dark:text-black-400"/>
               </div>
               <ButtonGroup v-model="selectedQuarter" :options="quarterOptions" size="sm" />
               <div class="w-26">
@@ -50,9 +50,9 @@
             </div>
 
             <div class="flex gap-x-2" v-if="form.huddle_setting.scope == 'specific-range'">
-              <Input ref="input" v-model="form.huddle_setting.start_date" type="date" />
-              <Fa :icon="['fal', 'arrow-right']" class="self-center" />
-              <Input ref="input" v-model="form.huddle_setting.end_date" type="date" />
+              <DatePicker id="start_date" :form="form" field="huddle_setting.start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-full" isFormInput/>
+              <Fa :icon="['fal', 'arrow-right']" class="self-center dark:text-black-400" />
+              <DatePicker id="end_date" :form="form" field="huddle_setting.end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-full" isFormInput/>
             </div>
 
           </div>
@@ -83,9 +83,10 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 
 // common components
 import Popper from '@/components/atomic-design/atoms/Popper.vue';
-import Input from '@/components/atomic-design/atoms/Input.vue'
+// import Input from '@/components/atomic-design/atoms/Input.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import ButtonGroup from '@/components/atomic-design/atoms/ButtonGroups.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 // relative components
 import HuddleSelector from './components/HuddleSelector.vue';

@@ -7,7 +7,7 @@
         </span>
       </template>
       <list-group>
-        <list-group-item @click="edit">
+        <list-group-item @click="edit" class="dark:bg-black-600">
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>

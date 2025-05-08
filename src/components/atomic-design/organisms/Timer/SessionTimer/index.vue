@@ -1,7 +1,7 @@
 <template>
   <div class="flex items-center" v-if="timer">
-    <div class="text-gray-400 mr-3 font-semibold">Session Duration</div>
-    <div class="text-lg min-w-[80px]">
+    <div class="text-gray-400 mr-3 font-semibold dark:text-black-400">Session Duration</div>
+    <div class="text-lg min-w-[80px] dark:text-white">
       <div v-if="timer">
         {{ useTimer().getTimeRunString(timer) }}
       </div>

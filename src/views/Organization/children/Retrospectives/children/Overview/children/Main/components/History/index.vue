@@ -1,7 +1,7 @@
 <template>
   <div class="mx-4">
     <div class="flex justify-between mb-4">
-      <div class="text-md">Retrospective History</div>
+      <div class="text-md dark:text-white">Retrospective History</div>
 
       <ButtonGroup v-model="initialSelection" :options="selections" size="sm" class="h-[30px]" />
     </div>
@@ -16,15 +16,15 @@
       @loaded="mergeLoaded"
     >
       <template v-slot:header>
-        <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Date</th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Status</th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+        <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Date</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Status</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
             Attendees
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Duration</th>
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Duration</th>
           <th
-            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base"
+            class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700"
             style="width: 300px"
           >
             Action
@@ -32,19 +32,19 @@
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
           <SessionDate :retrospective="row" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
           <Status :retrospective="row" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
           <Attendance :retrospective="row" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
           <SessionDuration :retrospective="row" />
         </td>
-        <td class="border-r border-b text-center py-2 px-4">
+        <td class="border-r border-b text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
           <div class="flex items-center justify-center">
             <Action :retrospective="row" />
             <RecorderStatus :retrospective="row" />

@@ -1,13 +1,13 @@
 <template>
-  <div v-if="!isHidden" class="bg-white border rounded shadow-sm">
+  <div v-if="!isHidden" class="bg-white border rounded shadow-sm dark:bg-black-600 dark:border-gray-600">
     <div @click="isExpanded = !isExpanded" class="flex py-2 px-4">
       <div class="flex items-center">
-        <div class="mr-3" :class="userResponses.length > 0 ? 'text-amber-300' : ''">
+        <div class="mr-3" :class="userResponses.length > 0 ? 'text-amber-300' : 'dark:text-black-400'">
           <Fa :icon="[userResponses.length > 0 ? 'fas' : 'fal', 'star']" />
         </div>
-        <div>
+        <div class="dark:text-white">
           Company Values Rating
-          <div class="text-gray-400">
+          <div class="text-gray-400 dark:text-black-400">
             <span v-if="formattedRespondedAt">{{ formattedRespondedAt }}</span>
             <span v-else>-- --</span>
           </div>
@@ -18,27 +18,27 @@
         <ClientPocDetails v-else-if="winWinClientPoc" :winWinClientPoc="winWinClientPoc" />
       </div>
       <div class="ml-3">
-        <button class="p-3">
+        <button class="p-3 dark:text-black-400">
           <Fa :icon="['fal', 'chevron-up']" v-if="isExpanded" />
           <Fa :icon="['fal', 'chevron-down']" v-else />
         </button>
       </div>
     </div>
 
-    <div v-if="isExpanded" class="border-t">
-      <div class="p-4" v-if="userResponses.length > 0 && !editResponse && !readOnly">
+    <div v-if="isExpanded" class="border-t dark:border-t-gray-600">
+      <div class="p-4 dark:text-black-400" v-if="userResponses.length > 0 && !editResponse && !readOnly">
         <Fa :icon="['fal', 'check-circle']" class="text-success mr-2" />
         Your response has been submitted.
-        <a class="text-primary" @click="editResponse = true" href="javascript:void(0)">
+        <a class="text-primary dark:text-white" @click="editResponse = true" href="javascript:void(0)">
           Edit
         </a>
       </div>
       <div v-else>
         <table class="table-auto w-full">
-          <thead class="border-b bg-[#F9FAFC]">
-            <tr class="bg-gray-50 text-center th:border-r">
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Values</th>
-              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" colspan="10">
+          <thead class="border-b bg-[#F9FAFC] dark:bg-black-900 dark:border-b-gray-700">
+            <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Values</th>
+              <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700" colspan="10">
                 <div class="flex">
                   <div class="text-danger">
                     Does not meet expectations
@@ -65,7 +65,7 @@
         <div v-if="!readOnly" class="flex p-3">
           <div class="ml-auto">
             <Button :disabled="form.busy" @click="submit" class="flex items-center">
-              <Spinner v-if="form.busy" class="mr-2" />
+              <Spinner color="purple" v-if="form.busy" class="mr-2" />
               Submit
             </Button>
           </div>

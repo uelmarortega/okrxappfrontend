@@ -2,7 +2,7 @@
   <div>
     <div v-if="isSessionComplete">
       <div v-tippy="'View Session Recording'"
-        class="px-3 py-1 ml-2 rounded border bg-white cursor-pointer" @click="handleViewRecording">
+        class="px-3 py-1 ml-2 rounded border bg-white cursor-pointer dark:bg-black-600 dark:text-white dark:border-gray-600" @click="handleViewRecording">
         <Fa :icon="['fal', 'video']" />
       </div>
     </div>

@@ -3,7 +3,7 @@
     <div class="rounded">
       <ObjectiveStatement ref="objectiveStatement" @showKeyResult="focusOnKeyResult" @showXFactor="showXFactors"
         :okrx="okrx" :okrxDisplay="okrxDisplay"
-        :inputClass="isKeyResultVisible || okrx.status === Status.Active ? 'border-b rounded-b-none' : ''"
+        :inputClass="isKeyResultVisible || okrx.status === Status.Active ? 'border-b rounded-b-none dark:border-b-gray-600' : ''"
         :isKeyResultVisible="isKeyResultVisible || okrx.status === Status.Active"
         :isXFactorsVisible="isXFactorsVisible" />
       <KeyResult ref="keyResult" v-if="isKeyResultVisible || okrx.status === Status.Active" :okrx="okrx" @editScoreboard="objectiveStatement?.edit('status')" />

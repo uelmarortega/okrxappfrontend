@@ -1,11 +1,11 @@
 <template>
   <div class="flex w-[50%] items-center">
     <img
-      class="rounded-full border mr-2"
+      class="rounded-full border mr-2 dark:border-gray-600"
       src="/images/love_languages/acts_of_service.svg"
     />
     <div>
-      <p>Acts of Service</p>
+      <p class="dark:text-black-400">Acts of Service</p>
       <p
         class="text-[11px] text-red-400"
         v-if="loveLanguage && loveLanguage.primary === 'acts_of_service'"

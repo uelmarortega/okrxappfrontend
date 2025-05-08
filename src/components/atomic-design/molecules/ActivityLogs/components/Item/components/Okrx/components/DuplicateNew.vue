@@ -1,6 +1,6 @@
 <template>
   <div>
-    <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
+    <span class="text-gray-500 dark:text-black-400" v-html="generateActivityDescription(activity.properties)"></span>
   </div>
 </template>
 
@@ -37,6 +37,6 @@ function generateActivityDescription(properties: LogProperties): string {
   const { duplicator_okrx } = properties;
 
   // Generate the description
-  return `${moduleLabel.value} duplicated from <span class="text-gray-700">${duplicator_okrx.objective_statement}</span>.`;
+  return `${moduleLabel.value} duplicated from <span class="text-gray-700 dark:text-white">${duplicator_okrx.objective_statement}</span>.`;
 }
 </script>

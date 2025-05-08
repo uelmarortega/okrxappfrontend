@@ -3,28 +3,29 @@
     <div class="flex items-start mt-2 shadow-sm">
       <div
         :class="[showResults ? 'rounded-b-none' : '']" 
-        class="flex items-center justify-between p-2 gap-x-2 border border-gray-200 rounded-t-md rounded-b-md w-full"
+        class="flex items-center justify-between p-2 gap-x-2 border border-gray-200 rounded-t-md rounded-b-md w-full dark:border-gray-600"
       >
         <div class="flex items-center gap-x-2">
-          <div class="w-[42px] h-[42px] flex items-center justify-center rounded-full bg-slate-50 border text-slate-950">
-            <Fa :icon="['fal', 'user-plus']" class="w-5 h-5 text-gray-800 font-semibold" />
+          <div class="w-[42px] h-[42px] flex items-center justify-center rounded-full bg-slate-50 border text-slate-950 dark:border-gray-600 dark:bg-black-600">
+            <Fa :icon="['fal', 'user-plus']" class="w-5 h-5 text-gray-800 font-semibold dark:text-white" />
           </div>
-          <p class="text-blue-500 text-base hover:underline hover:cursor-pointer" @click="handleClick" v-if="!isClicked">
+          <p class="text-indigo-500 text-base hover:underline hover:cursor-pointer dark:text-white" @click="handleClick" v-if="!isClicked">
             {{ label }}
           </p>
         </div>
         <div v-if="isClicked" class="relative grow">
           <input ref="user_input" type="text" v-model="search" @input="userSearch(($event.target as HTMLInputElement).value)" @focus="loadInitialUser" @keydown.enter="enter"
-            class="w-full text-base p-1 border-x-0 border-t-0 border-b border-gray-300 focus:border-x-0 focus:border-t-0 focus:border-b focus:border-gray-300 focus:ring-0" />
-          <Spinner class="absolute right-0 top-2" v-if="isLoading" />
+            class="w-full text-base p-1 border-x-0 border-t-0 border-b border-gray-300 focus:border-x-0 focus:border-t-0 focus:border-b focus:border-gray-300 focus:ring-0 dark:border-b-gray-600 dark:bg-black-600 dark:text-white" />
+          <Spinner color="purple" class="absolute right-0 top-2" v-if="isLoading" />
         </div>
         <div class="flex items-center pl-2" v-if="hasDuration">
-          <div class="flex items-center justify-center border border-gray-400 rounded-l-md w-8 text-center h-7">
-            <Fa :icon="['fal', 'clock']" class="text-gray-500" />
+          <div class="flex items-center justify-center border border-gray-400 rounded-l-md w-8 text-center h-7 dark:border-gray-600">
+            <Fa :icon="['fal', 'clock']" class="text-gray-500 dark:text-black-400" />
           </div>
           <div>
             <input type="number" v-model="duration" v-tippy="'Report Duration in Minutes'"
-              class="w-10 text-sm text-black px-1 h-7 border-gray-400 border-l-0 rounded-r-sm transition duration-150 ease-in-out focus:border-0 focus:ring-2 focus:ring-blue-200 focus:outline-none focus:appearance-none leading-[26px] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              class="w-10 text-sm text-black px-1 h-7 border-gray-400 border-l-0 rounded-r-sm transition duration-150 ease-in-out focus:border-0 focus:ring-2 focus:ring-blue-200 focus:outline-none focus:appearance-none leading-[26px] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none
+              dark:bg-black-600 dark:text-white dark:border-gray-600 dark:focus:ring-1 dark:focus:ring-gray-600"
               @keydown.enter.prevent />
           </div>
         </div>
@@ -32,18 +33,18 @@
     </div>
     <div ref="results" class="left-0 right-0 z-10 absolute top-[calc(100% - 10px)] overflow-hidden">
       <PerfectScrollbar ref="scrollbar"
-        :class="[showResults ? 'border-b-[1px]' : 'border-b-0']"
-        class="max-h-72 w-full bg-white border border-t-0 border-gray-200 rounded-b-md" @ps-y-reach-end="onReachEnd"
+        :class="[showResults ? 'border-b-[1px] dark:border-b-gray-600' : 'border-b-0']"
+        class="max-h-72 w-full bg-white border border-t-0 border-gray-200 rounded-b-md dark:bg-black-600 dark:border-gray-600" @ps-y-reach-end="onReachEnd"
         @keyup.esc="() => (showResults = !showResults)"
       >
         <div v-if="showResults">
           <div class="flex flex-col" v-for="user in filteredUsers" :key="user.user_id">
-            <div class="flex w-full items-center hover:bg-gray-300 hover:cursor-pointer" @click="selectUser(user)">
+            <div class="flex w-full items-center hover:bg-gray-300 hover:cursor-pointer dark:hover:bg-black-700" @click="selectUser(user)">
               <div class="p-2 flex gap-x-2">
                 <UserAvatar id="add-members" class="text-base font-semibold !text-gray-500" :size="42" :user="user" />
                 <div>
-                  <p class="text-gray-700 font-semibold leading-normal">{{ user.profile?.full_name }}</p>
-                  <p class="text-sm text-gray-500">{{ user.profile?.role ? user.profile?.role : 'Unassigned' }}</p>
+                  <p class="text-gray-700 font-semibold leading-normal dark:text-white">{{ user.profile?.full_name }}</p>
+                  <p class="text-sm text-gray-500 dark:text-black-400">{{ user.profile?.role ? user.profile?.role : 'Unassigned' }}</p>
                 </div>
               </div>
             </div>

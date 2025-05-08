@@ -4,10 +4,10 @@
             <UserAvatar :user="user"/>
         </div>
         <div class="ml-2" >
-            <div class="line-clamp-1" >
+            <div class="line-clamp-1 dark:text-white" >
                 {{ user.profile!.full_name }}
             </div>
-            <div class="text-sm line-clamp-1">
+            <div class="text-sm line-clamp-1 dark:text-black-400">
                 {{ Position.extractPositionTitle(user) }}
             </div>
         </div>

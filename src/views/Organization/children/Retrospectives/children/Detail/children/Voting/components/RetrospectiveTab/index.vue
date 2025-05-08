@@ -1,19 +1,19 @@
 <template>
   <div class="flex flex-col">
-    <div class="grow flex flex-col rounded bg-gray-200">
+    <div class="grow flex flex-col rounded bg-gray-200 dark:bg-black-700">
       <div class="p-4 flex items-center">
         <div v-if="retrospectiveTab.img" class="ml-3">
           <img class="w-[50px]" :src="retrospectiveTab.img" />
         </div>
         <div class="flex-1">
-          <div class="text-lg">
+          <div class="text-lg dark:text-white">
             {{ retrospectiveTab.name }}
           </div>
-          <div v-tippy="retrospectiveTab.description" class="text-gray-500 text-sm line-clamp-1">
+          <div v-tippy="retrospectiveTab.description" class="text-gray-500 text-sm line-clamp-1 dark:text-black-400">
             {{ retrospectiveTab.description }}
           </div>
         </div>
-        <div>
+        <div class="dark:text-black-400">
           {{ filterRetrospectiveEntries.length }}
         </div>
       </div>
@@ -22,7 +22,7 @@
           ref="customScrollbar"
           autoBorderTop
           autoBorderBottom
-          class="!absolute h-full w-full px-4 pb-4 border-gray-300"
+          class="!absolute h-full w-full px-4 pb-4 border-gray-300 dark:border-gray-600"
         >
           <VRetrospectiveEntry
             :retrospective-entry="retrospective_entry"

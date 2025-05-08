@@ -1,5 +1,5 @@
 <template>
-  <div class="power-move border border-gray-200 rounded text-sm bg-light point-this">
+  <div class="power-move border border-gray-200 rounded text-sm bg-light point-this dark:border-gray-600 dark:bg-black-800 dark:text-white">
     <div>
       <ObjectiveKeyResult ref="ObjectiveKeyResult" :statement="statement" v-if="okrxHistory?.type == 'okr'" />
       <XFactor ref="XFactor" :statement="statement" v-else />

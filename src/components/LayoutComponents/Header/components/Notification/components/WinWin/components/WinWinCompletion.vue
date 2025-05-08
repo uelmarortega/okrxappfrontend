@@ -2,12 +2,12 @@
     <!-- @vue-ignore -->
 <router-link :to="notificationRedirectRoute" class="flex flex-row" >
   <div class="w-[60px]">
-    <WinWInIcon class="gray-dark" width="40" height="40"/>
+    <img width="40" src="@/assets/images/notification/winwin/win_win_success.svg" class="dark:bg-white rounded-full" />
   </div>
   <div class="w-[310px]">
-      <span class="text-[0.78rem] text-[#535A78]"  v-if="authStore().user_id === winWinReportPeriod.user_id || !employee || !employee.profile ">Your <b>WIN:WIN Review Session</b> has been completed.</span>
-      <span class="text-[0.78rem] text-[#535A78]"  v-else><b>{{ employee.profile.full_name }}'s WIN:WIN Review</b> has been completed.</span>  
-      <div class="text-xs text-gray-500">{{currentDate}}</div>
+      <span class="text-[0.78rem] text-[#535A78] dark:text-white"  v-if="authStore().user_id === winWinReportPeriod.user_id || !employee || !employee.profile ">Your <b>WIN:WIN Review Session</b> has been completed.</span>
+      <span class="text-[0.78rem] text-[#535A78] dark:text-white"  v-else><b>{{ employee.profile.full_name }}'s WIN:WIN Review</b> has been completed.</span>  
+      <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
   </div>
 </router-link>
 </template>
@@ -16,8 +16,7 @@
 import { computed, type PropType } from 'vue';
 //type
 import type { Notification } from '@/types/Notification/Notification'
-//related components
-import WinWInIcon from './WinWInIcon.vue';
+
 //store
 import { authStore } from '@/stores/auth'
 

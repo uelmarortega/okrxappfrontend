@@ -22,7 +22,7 @@
       cy="3"
       r="3"
       transform="translate(6 6)"
-      fill="#1560f6"
+      fill="#4D11F6"
     />
   </svg>
 </template>

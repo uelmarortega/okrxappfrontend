@@ -1,15 +1,15 @@
 <template>
-  <div v-if="content" class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] my-3">
+  <div v-if="content" class="rounded border border-[#6e3cfd] flex p-4 bg-[#6e3cfd17] mt-3 dark:border-white">
     <div>
-      <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+      <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" />
     </div>
     <div>
-      <div class="flex">
-        <div class="font-semibold">AI Coach</div>
+      <div class="flex items-center mb-2">
+        <div class="font-semibold dark:text-white">AI Coach</div>
         <EditModal class="ml-auto" v-if="role && aiInsight" :aiInsight="aiInsight" :role="role" />
       </div>
 
-      <div class="whitespace-pre-line">
+      <div class="whitespace-pre-line dark:text-white">
         {{
           role == OneOnOneUserRole.Member ? content?.team_member_insight : content?.leader_insight
         }}

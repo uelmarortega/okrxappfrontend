@@ -47,7 +47,7 @@
             <div class="text-ellipsis whitespace-nowrap overflow-hidden">{{ modularizedMatchedMacroLabel }}</div>
           </div>
         </div>
-        <div v-if="typeof transcription.playback_timestamp == 'number'" class="interval text-primary text-base font-semibold cursor-pointer pt-1"
+        <div v-if="typeof transcription.playback_timestamp == 'number'" class="interval text-primary text-base font-semibold cursor-pointer pt-1 dark:text-black-400"
           @click="redirectDuration(transcription.playback_timestamp)"
           v-tippy="`Skip to ${useDateFormatter().convertSecondsToMinutes(transcription.playback_timestamp)}`">
           <!-- checked the timing not the start but end -->
@@ -59,7 +59,7 @@
           <div v-if="user" v-tippy="`${user.profile?.full_name}`">
             <UserAvatar :user="user" class="ml-2" />
           </div>
-          <div class="bg-gray-100 rounded p-2 text-base text-gray-800 break-words !w-full">
+          <div class="bg-gray-100 rounded p-2 text-base text-gray-800 break-words !w-full dark:text-black-400 dark:!bg-black-800">
             {{ transcription.text }}
           </div>
         </div>

@@ -20,7 +20,7 @@
             :leave_type="sessionAttendance.user_id == user.user_id && sessionAttendance.reason_for_absence === 'is_sick_leave' ? 'sick' : 'vacation'" />
         </div>
       </div>
-      <div class="text-sm text-gray-500 text-ellipsis whitespace-nowrap overflow-hidden w-[170px] cursor-pointer"
+      <div class="text-sm text-gray-500 text-ellipsis whitespace-nowrap overflow-hidden w-[170px] cursor-pointer dark:text-black-400"
         v-tippy="`${user.profile?.role}`">
         {{ user.profile?.role }}
       </div>

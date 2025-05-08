@@ -13,7 +13,7 @@
       <div v-show="open" class="absolute !z-[10000] mt-1 rounded-md shadow-lg"
         :class="[widthClass, alignmentClasses, forceWidth]" style="display: none"
         @click="open = dontCloseOnContentClick">
-        <div class="rounded-md ring-1 ring-black ring-opacity-5" :class="contentClasses">
+        <div class="rounded-md ring-0 ring-opacity-5" :class="contentClasses">
           <slot name="content" v-bind="{ close }" />
         </div>
       </div>
@@ -35,7 +35,7 @@ const props = defineProps({
   },
   contentClasses: {
     type: String,
-    default: 'py-1 bg-white'
+    default: 'py-1 bg-white dark:bg-black-600'
   },
   dontCloseOnContentClick: {
     type: Boolean,

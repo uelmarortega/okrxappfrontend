@@ -22,12 +22,12 @@
         :isOneSessionPerDay="isOneSessionPerDay"
       />
 
-      <div v-if="schedule.is_recurring">
-        <div class="text-sm text-gray-500">Frequency</div>
+      <div v-if="schedule.is_recurring" class="dark:text-white">
+        <div class="text-sm text-gray-500 dark:text-black-400">Frequency</div>
         {{ getFrequencyString(schedule) }}
       </div>
-      <div class="mt-3">
-        <div class="text-sm text-gray-500">Time Slot</div>
+      <div class="mt-3 dark:text-white">
+        <div class="text-sm text-gray-500 dark:text-black-400">Time Slot</div>
         <span v-tippy="getZonedTimeToUtcString(schedule)">
           {{
             useDateFormatter().formatDate(
@@ -40,9 +40,9 @@
 
       <Participants class="mt-3" :schedule="schedule" />
     </div>
-    <div class="border-t p-2">
+    <div class="border-t p-2 dark:border-t-gray-600">
       <Link :schedule="schedule" />
-      <button @click="remove" class="block text-left w-full hover:text-danger p-1">
+      <button @click="remove" class="block text-left w-full hover:text-danger dark:text-black-400 dark:hover:text-danger p-1">
         <Fa :icon="['fal', 'trash-alt']" class="mr-2" />
         Remove from Calendar
       </button>

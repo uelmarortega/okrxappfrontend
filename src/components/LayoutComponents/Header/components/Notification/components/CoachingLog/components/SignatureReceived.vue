@@ -1,13 +1,13 @@
 <template>
   <router-link :to="notificationRedirectRoute" class="flex flex-row" >
     <div class="w-[60px]">
-      <img width="40" src="@/assets/images/notification/coaching_log/coaching_log_check.svg" />
+      <img width="40" src="@/assets/images/notification/coaching_log/coaching_log_check.svg" class="dark:bg-white rounded-full" />
     </div>
     <div class="w-[310px]">
-        <span class="text-[0.78rem] text-[#535A78]">
+        <span class="text-[0.78rem] text-[#535A78] dark:text-white">
           You have signed your coaching log for your 1:1 session with <b>{{ userName }}</b> on <b>{{ sessionDateFormatted }}</b>
         </span>
-        <div class="text-xs text-gray-500">{{ currentDate }}</div>
+        <div class="text-xs text-gray-500 dark:text-black-400">{{ currentDate }}</div>
     </div>
   </router-link>
 </template>

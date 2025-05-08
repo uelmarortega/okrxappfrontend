@@ -1,6 +1,6 @@
 <template>
   <div class="mb-5">
-    <label class="mb-1 text-gray-600"> BIR TIN </label>
+    <label class="mb-1 text-gray-600 dark:text-black-400"> BIR TIN </label>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">
         <spinner class="absolute left-[-21px] bottom-[9px]" />

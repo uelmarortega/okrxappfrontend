@@ -2,12 +2,12 @@
   <div ref="groupElement" class="relative">
     <div
       class="date-stamp relative flex py-3"
-      :class="timestampPositionTop ? 'is-active z-10' : 'text-gray-500'"
+      :class="timestampPositionTop ? 'is-active z-10' : 'text-gray-500 dark:text-black-400'"
       :style="{ transform: `translateY(${timestampPositionTop}px)` }"
     >
       <div
         :class="timestampPositionTop ? 'shadow bg-white rounded-full font-semibold' : ''"
-        class="transition-all duration-200 label mx-auto bg-gray-100 relative px-3 text-sm"
+        class="transition-all duration-200 label mx-auto bg-gray-100 relative px-3 text-sm dark:text-black-400 dark:bg-black-800"
       >
         {{ timestamp }}
       </div>
@@ -105,6 +105,10 @@ onBeforeUnmount(() => {
     width: 100%;
     height: 1px;
     background-color: rgba(0, 0, 0, 0.164);
+  }
+
+  .dark &::before {
+    background-color: #9ca3af
   }
 
   &.is-active {

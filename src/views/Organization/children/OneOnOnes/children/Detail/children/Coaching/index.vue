@@ -4,19 +4,20 @@
       <div class="flex items-center mb-5">
 
         <div class="mr-auto">
-          <div class="text-lg font-semibold">{{ coachingViewTitle }} </div>
-          <div class="text-gray-500 mb-3"> {{ coachingViewDescription }}</div>
+          <div class="text-lg font-semibold dark:text-white">{{ coachingViewTitle }} </div>
+          <div class="text-gray-500 mb-3 dark:text-black-400"> {{ coachingViewDescription }}</div>
         </div>
 
         <div class="flex" v-if="view == 'log-history'">
           <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
           <div class="input-group-append">
-            <Button color="light" class="rounded-none rounded-r-md py-[0.5rem] mr-3" @click="switchOrder" size="xs">{{
+            <Button color="light" class="mr-3 rounded-none rounded-r-md py-[0.5rem] dark:!bg-black-600 dark:focus:ring-0"
+            @click="switchOrder" size="xs">{{
               query.order_direction
             }}</Button>
           </div>
         </div>
-        <Button color="light" size="sm" class="rounded-md py-[0.5rem]" @click="handleViewHistory"
+        <Button color="light" size="sm" class="rounded-md py-[0.5rem] dark:!text-white dark:!bg-black-600 dark:focus:ring-0" @click="handleViewHistory"
           v-if="view == 'log-creation'">
           <div class="flex items-center">
             <Fa :icon="['fal', 'clock-rotate-left']" class="mr-1" /> View History
@@ -72,7 +73,7 @@
                 <div class="space-y-2">
 
                   <label for="employee_movement_form_number"
-                    class="text-[.875rem] leading-normal text-gray-600 font-normal">
+                    class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
                     Employee Movement Form Number
                   </label>
 
@@ -93,7 +94,7 @@
 
         <div class="mb-3">
           <div class="space-y-2">
-            <label for="topics_discussed" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="topics_discussed" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Topics Discussed
             </label>
 
@@ -106,7 +107,7 @@
         <div class="mb-3">
           <div class="space-y-2">
 
-            <label for="desired_results" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="desired_results" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Desired Results
             </label>
 
@@ -118,7 +119,7 @@
         <div class="mb-3">
           <div class="space-y-2">
 
-            <label for="team_member_response" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="team_member_response" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Team Member's Response
             </label>
 
@@ -131,7 +132,7 @@
         <div class="mb-7">
           <div class="space-y-2">
 
-            <label for="coach_feedback" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="coach_feedback" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Coach's Feedback
             </label>
 
@@ -154,10 +155,10 @@
 
 
         <!-- SUMMARIES AND ACTIONS -->
-        <div class="text-center border-t pt-3" v-if="coachingLog">
+        <div class="text-center border-t pt-3 dark:border-t-gray-600" v-if="coachingLog">
           <ViewSummary ref="viewSummary" :coachingLog="coachingLog" :oneOnOne="oneOnOne" @download="handleDownload"
             :busy="busy" :oneOnOneUsers="oneOnOneUsers" />
-          <Button color="light" size="sm" class="mr-2" @click="handleViewSummary">
+          <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0" @click="handleViewSummary">
             <Fa :icon="['fal', 'file-alt']" class="mr-1" /> View Summary
           </Button>
 
@@ -170,8 +171,8 @@
 
           <div class="inline-block mr-2" v-tooltip.hover
             :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
-            <Button color="light" size="sm" class="mr-2" :disabled="!isAcknowledged" @click="handleDownload">
-              <Spinner v-if="busy" class="mr-1 inline-block" />
+            <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0" :disabled="!isAcknowledged" @click="handleDownload">
+              <Spinner color="purple" v-if="busy" class="mr-1 inline-block" />
               <Fa :icon="['fal', 'file-pdf']" class="mr-1" v-else />
               Download to PDF
             </Button>
@@ -375,9 +376,18 @@ function handleDownload() {
       })
     })
   } else {
-
     const element = summaries.value.$el;
     const filename = `coaching_log_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date}.pdf`
+
+    // Store original classes
+    const originalClasses = new Map<HTMLElement, string>();
+    // @ts-ignore
+    const darkModeElements = element.querySelectorAll<HTMLElement>('[class*="dark:"]');
+    darkModeElements.forEach((el: HTMLElement) => {
+      originalClasses.set(el, el.className);
+      // Remove dark mode classes
+      el.className = el.className.replace(/dark:[^\s]+/g, '');
+    });
 
     const options = {
       filename: filename,
@@ -388,6 +398,10 @@ function handleDownload() {
     };
 
     html2pdf().from(element).set(options).save().then(() => {
+      // Restore original classes
+      darkModeElements.forEach((el: HTMLElement) => {
+        el.className = originalClasses.get(el) || '';
+      });
       setTimeout(() => {
         busy.value = false
       }, 500)

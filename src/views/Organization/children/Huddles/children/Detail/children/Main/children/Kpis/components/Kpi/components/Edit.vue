@@ -1,15 +1,15 @@
 <template>
   <Modal ref="modal" title="">
-    <div class="bg-white rounded w-[800px]">
-      <div class="flex items-center border-b px-4 py-4">
-        <p class="text-gray-900">Edit Key Performance Indicator</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="bg-white rounded w-[800px] dark:bg-black-700">
+      <div class="flex items-center border-b dark:border-b-gray-600 px-4 py-4">
+        <p class="text-gray-900 dark:text-white">Edit Key Performance Indicator</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
 
-      <div class="mb-3 min-h-[450px] px-4 border-b">
+      <div class="mb-3 min-h-[450px] px-4 border-b dark:border-b-gray-600">
         <div class="my-4">
           <div class="py-2">
-            <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               KPI Name or Title
             </label>
             <FormInput :form="form" field="objective_statement" placeholder="e.g. Increase Revenue from $10M to $20M" />
@@ -17,22 +17,20 @@
 
           <div class="flex">
             <div class="py-2 w-[50%]">
-              <label for="period_covered" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+              <label for="period_covered" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
                 Date Range
               </label>
 
-              <div class="flex items-center">
-                <FormInput :form="form" field="start_date" type="date"
-                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
+              <div class="flex items-center dark:text-black-400">
+                <DatePicker id="start_date" :form="form" field="start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" isFormInput/>
                 <span>to</span>
-                <FormInput :form="form" field="end_date" type="date"
-                  class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" />
+                <DatePicker id="end_date" :form="form" field="end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="w-[50%] bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] ml-4" isFormInput/>
               </div>
             </div>
           </div>
 
           <div class="py-2">
-            <label for="valueType" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="valueType" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Value Type
             </label>
             <Select @update:model-value="handleValueType" :options="valueTypes" v-model="kpi.measurement_type" size="sm" class="w-[80px]" />
@@ -44,7 +42,7 @@
         <!-- <UserMiniView :user="huddleUsers" /> -->
         <div class="ml-auto">
           <button type="button" @click="submit" :disabled="form.busy" class="text-white bg-primary px-3 py-1.5 text-base rounded">
-            <Spinner v-if="form.busy" class="inline-block mr-1" />
+            <Spinner color="purple" v-if="form.busy" class="inline-block mr-1" />
             Save
           </button>
         </div>
@@ -68,6 +66,7 @@ import { okrxStore } from '@/stores/okrx/okrx'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 // type
 import type { Okrx } from '@/types/Okrx/Okrx'

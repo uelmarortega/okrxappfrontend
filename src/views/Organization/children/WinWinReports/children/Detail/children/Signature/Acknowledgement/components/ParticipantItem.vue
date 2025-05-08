@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="md:flex items-center border rounded p-3"
-      :class="!isAcknowledged ? 'border-gray-300' : 'border-blue-600'">
+      :class="!isAcknowledged ? 'border-gray-300 dark:border-gray-600' : 'border-blue-600 dark:border-white'">
       <div class="flex items-center ">
         <div class="member" v-if="user">
           <UserAvatar :id="user.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32" :user="user"
@@ -12,13 +12,13 @@
         </div>
         <div class="ml-3" v-if="user">
           <div
-            class="font-medium text-left text-ellipsis overflow-hidden whitespace-nowrap w-[200px] smMinMax:w-[150px] lg:w-[200px]"
+            class="font-medium text-left text-ellipsis overflow-hidden whitespace-nowrap w-[200px] smMinMax:w-[150px] lg:w-[200px] dark:text-white"
             :class="{ 'user-data': route.name === 'win_win_report.export_preview' }"
             v-tippy="`${user.profile?.full_name}`">
             {{ user.profile?.full_name }}
           </div>
           <div
-            class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left whitespace-nowrap smMinMax:w-[150px] lg:w-[200px]"
+            class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left whitespace-nowrap smMinMax:w-[150px] lg:w-[200px] dark:text-black-400"
             :class="{ 'user-data': route.name === 'win_win_report.export_preview' }" v-tippy="`${user.profile?.role}`">
             {{ user.profile?.role || 'Unassigned' }}
           </div>
@@ -28,14 +28,14 @@
       <div class="ml-auto !w-full flex">
         <Button type="button" :disabled="props.form.busy || !isCurrentUser || !winWinReport"
           @click="handleAcknowledgement" v-if="!isAcknowledged" class="ml-auto smMinMax:w-full smMinMax:mt-1">
-          <Spinner v-if="isCurrentUser && props.form.busy" class="mr-1 !inline" />
+          <Spinner color="purple" v-if="isCurrentUser && props.form.busy" class="mr-1 !inline" />
           <Fa class="mr-1" :icon="['fal', 'check']" v-else />
           Acknowledge
         </Button>
 
         <div v-else class="ml-auto smMinMax:mt-1 w-full">
           <div v-if="isSignatureLoading" class="flex items-center justify-center">
-            <Spinner size="6" />
+            <Spinner color="purple" size="6" />
           </div>
           <div v-else-if="!finalUserSignature && isAcknowledged" @click="handleAcknowledgement">
             <div class="signature-format-image border flex justify-center items-center"
@@ -46,17 +46,17 @@
           </div>
           <div @click="handleAcknowledgement" v-else>
             <div v-if="!isUpdateLoading">
-              <img :src="finalUserSignature?.signature" class="signature-format-image border" />
+              <img :src="finalUserSignature?.signature" class="signature-format-image border dark:border-gray-600" />
             </div>
             <div v-else class="flex items-center justify-center">
-              <Spinner size="6" />
+              <Spinner color="purple" size="6" />
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="text-base font-medium text-right mt-2" v-if="isAcknowledged && acknowledgedAt">
+    <div class="text-base font-medium text-right mt-2 dark:text-black-400" v-if="isAcknowledged && acknowledgedAt">
       Signed, {{ acknowledgedAt }}
     </div>
 
@@ -171,8 +171,8 @@ function acknowledge() {
     text: 'Are you sure to acknowledge this win:win?',
     icon: 'info',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()
@@ -192,8 +192,8 @@ function unacknowledge() {
     text: 'Are you sure to unacknowledge this win:win?',
     icon: 'info',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()

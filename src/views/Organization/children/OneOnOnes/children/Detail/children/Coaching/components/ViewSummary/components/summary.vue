@@ -1,43 +1,43 @@
 <template>
   <div class="mx-auto">
     <div class="flex mb-2">
-      <div class="text-lg font-semibold">Coaching</div>
+      <div class="text-lg font-semibold dark:text-black-400">Coaching</div>
     </div>
     <div class="content">
-      <div class="flex flex-wrap">
+      <div class="flex flex-wrap dark:text-black-400">
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">Coaching Log No.</div>
+          <div class="text-gray-500 text-sm dark:text-white">Coaching Log No.</div>
           <div class="text-base font-medium">Coaching - {{ coachingLogNo }}</div>
         </div>
 
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">Period of Coaching</div>
+          <div class="text-gray-500 text-sm dark:text-white">Period of Coaching</div>
           <div class="text-base font-medium">{{ formattedCoachingPeriod }}</div>
         </div>
 
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">Purpose</div>
+          <div class="text-gray-500 text-sm dark:text-white">Purpose</div>
           <div class="text-base font-medium">{{ purpose }}</div>
 
           <div v-if="purpose == 'Performance Improvement Plan'" class="mt-2">
-            <div class="text-gray-500 text-sm">Employee Movement Form Number</div>
+            <div class="text-gray-500 text-sm dark:text-white">Employee Movement Form Number</div>
             <div class="text-base font-medium">{{ coachingLog.employee_movement_form_number }}</div>
           </div>
         </div>
 
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">Action Item</div>
+          <div class="text-gray-500 text-sm dark:text-white">Action Item</div>
           <div class="text-base font-medium">{{ actionItem }}</div>
         </div>
       </div>
     </div>
 
-    <div class="border-t my-4"></div>
+    <div class="border-t my-4 dark:border-t-gray-600"></div>
     <div class="mb-2">
       <div class="text-gray-500 text-sm pb-2">
         Topics Discussed
       </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break" v-html="topicsDiscussed || '-'">
+      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="topicsDiscussed || '-'">
       </div>
     </div>
 
@@ -45,7 +45,7 @@
       <div class="text-gray-500 text-sm pb-2">
         Desired Results
       </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break" v-html="desiredResults || '-'">
+      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="desiredResults || '-'">
       </div>
     </div>
 
@@ -53,7 +53,7 @@
       <div class="text-gray-500 text-sm pb-2">
         Team Member's Response
       </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break" v-html="memberResponse || '-'">
+      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="memberResponse || '-'">
       </div>
     </div>
 
@@ -61,26 +61,26 @@
       <div class="text-gray-500 text-sm pb-2">
         Coach Feedback
       </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break" v-html="coachFeedback || '-'">
+      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="coachFeedback || '-'">
       </div>
     </div>
 
 
     <div v-if="coachingLog.set_next_schedule" class="my-5">
-      <div class="text-md">
+      <div class="text-md dark:text-black-400">
         Next Coaching Session
       </div>
       <div class="mb-3">
-        <div class="text-gray-500 text-sm">
+        <div class="text-gray-500 text-sm dark:text-black-400">
           Date
         </div>
-        <div>{{ nextCoachingSessionDateTime }}</div>
+        <div class="dark:text-black-400">{{ nextCoachingSessionDateTime }}</div>
       </div>
       <div class="mb-3" v-if="nextAgenda.length > 0">
-        <div class="text-gray-500 text-sm">
+        <div class="text-gray-500 text-sm dark:text-black-400">
           Next Session Agenda
         </div>
-        <ul class="list-disc ml-7 text-base">
+        <ul class="list-disc ml-7 text-base dark:text-black-400">
           <li v-for="agenda in nextAgenda" :key="agenda.arbitrary_id">
             {{ agenda.text }}
           </li>
@@ -89,14 +89,14 @@
     </div>
 
     <div class="flex mb-2 mt-5">
-      <div class="text-lg font-semibold">Participants</div>
+      <div class="text-lg font-semibold dark:text-black-400">Participants</div>
     </div>
 
 
     <div class="content">
       <div class="flex flex-wrap">
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
+          <div class="text-gray-500 text-sm dark:text-black-400">
             Team Leader
           </div>
           <div v-if="isAcknowledgedLeader && leaderSignature">
@@ -108,7 +108,7 @@
             <Fa class="text-lg text-danger" :icon="['fas', 'signature-slash']" />
             <span class="ml-2 text-gray-500">Signature is broken</span>
           </div>
-          <div class="text-base font-medium" v-if="isAcknowledgedLeader && isAcknowledgedLeaderAt">
+          <div class="text-base font-medium dark:text-black-400" v-if="isAcknowledgedLeader && isAcknowledgedLeaderAt">
             Signed, {{ isAcknowledgedLeaderAt }}
           </div>
 
@@ -122,10 +122,10 @@
             </div>
 
             <div class="ml-3">
-              <div class="font-medium text-left">
+              <div class="font-medium text-left dark:text-white">
                 {{ userLeader.profile?.full_name }}
               </div>
-              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left pb-4">
+              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left pb-4 dark:text-black-400">
                 {{ userLeader.profile?.role || 'Unassigned' }}
               </div>
             </div>
@@ -133,7 +133,7 @@
         </div>
 
         <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm">
+          <div class="text-gray-500 text-sm dark:text-black-400">
             Team Member
           </div>
           <div v-if="isAcknowledgedMember && memberSignature">
@@ -145,7 +145,7 @@
             <Fa class="text-lg text-danger" :icon="['fas', 'signature-slash']" />
             <span class="ml-2 text-gray-500">Signature is broken</span>
           </div>
-          <div class="text-base font-medium" v-if="isAcknowledgedMember && isAcknowledgedMemberAt">
+          <div class="text-base font-medium dark:text-black-400" v-if="isAcknowledgedMember && isAcknowledgedMemberAt">
             Signed, {{ isAcknowledgedMemberAt }}
           </div>
 
@@ -159,10 +159,10 @@
             </div>
 
             <div class="ml-3">
-              <div class="font-medium text-left">
+              <div class="font-medium text-left dark:text-white">
                 {{ userMember.profile?.full_name }}
               </div>
-              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left pb-2">
+              <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left pb-2 dark:text-black-400">
                 {{ userMember.profile?.role || 'Unassigned' }}
               </div>
             </div>
@@ -333,7 +333,7 @@ const leaderSignature = computed(() => {
 
 <style lang="scss" scoped>
 .custom-border-left {
-  border-left: 2px solid #3085d6;
+  border-left: 2px solid #4D11F6;
 }
 
 .signature-format-image {

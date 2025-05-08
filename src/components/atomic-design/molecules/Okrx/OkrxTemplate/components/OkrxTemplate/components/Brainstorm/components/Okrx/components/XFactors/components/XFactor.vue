@@ -1,6 +1,6 @@
 <template>
     <div>
-      <div class="relative">
+      <div class="relative dark:bg-black-600 dark:text-white pl-1 dark:rounded dark:border dark:border-gray-600 dark:mb-2">
         <div class="absolute top-[50%] translate-y-[-50%]">
           <XFactorIcon v-tippy="'XFactor'" />
         </div>

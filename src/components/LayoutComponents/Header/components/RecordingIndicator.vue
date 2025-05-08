@@ -1,8 +1,8 @@
 <template>
-  <button @click="showVideo" class="flex items-center border-l pl-3 font-semibold"
+  <button @click="showVideo" class="flex items-center border-l pl-3 font-semibold dark:border-l-gray-600"
     v-if="recorderStatus != 'pending' && recorderStatus != 'stopped'">
-    <div class="flex items-center" :class="recordingClass">
-      <div class="mr-2 relative border-4 border-gray-500 rounded-full inline-block w-[26px] h-[26px]">
+    <div class="flex items-center dark:text-black-400" :class="recordingClass">
+      <div class="mr-2 relative border-4 border-gray-500 rounded-full inline-block w-[26px] h-[26px] dark:border-gray-600">
         <Fa v-if="recorderStatus != SessionRecordingStatus.Completed" :class="recordingBtnColor" class="absolute-center"
           :icon="['fas', 'circle']" />
         <Fa v-else :class="recordingBtnColor" class="absolute-center ml-[1px]" :icon="['fas', 'play']" />
@@ -10,7 +10,7 @@
       {{ recordingText }}
     </div>
 
-    <div v-if="recorderTimer" class="ml-3 bg-primary/30 px-1 rounded text-primary">
+    <div v-if="recorderTimer" class="ml-3 bg-primary/30 px-1 rounded text-primary dark:text-white dark:bg-black-600">
       {{ useTimer().getTimeRunString(recorderTimer) }}
     </div>
   </button>

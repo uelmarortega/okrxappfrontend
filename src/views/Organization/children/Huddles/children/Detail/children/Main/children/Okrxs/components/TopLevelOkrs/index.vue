@@ -1,7 +1,7 @@
 <template>
-  <div class="border-b pt-3 border-gray-300">
+  <div class="border-b pt-3 border-gray-300 dark:border-b-gray-600">
     <div class="mb-3 flex">
-      <div>
+      <div class="dark:text-white">
         Top Level OKRs
       </div>
       <div class="ml-auto flex">

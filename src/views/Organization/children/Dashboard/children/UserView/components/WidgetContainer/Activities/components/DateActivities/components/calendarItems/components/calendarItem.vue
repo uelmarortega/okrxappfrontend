@@ -3,8 +3,8 @@
     <!-- @vue-ignore -->
     <Popover :referenceProps="{ class: 'grow flex-col flex' }" :schedule="schedule" :date="date">
       <div class="flex">
-        <div class="w-[25%] p-2 border-r">
-          <div class="text-primary font-medium flex items-center">
+        <div class="w-[25%] p-2 border-r dark:border-r-gray-600">
+          <div class="text-primary font-medium flex items-center dark:text-white">
             {{ formattedDate }}
             <div class="ml-auto">
               <!-- @vue-ignore -->
@@ -13,19 +13,19 @@
                 :isOneSessionPerDay="isOneSessionPerDay(isOneSessionPerDay)" />
             </div>
           </div>
-          <span class="text-gray-600 text-base">
+          <span class="text-gray-600 text-base dark:text-black-400">
             {{ useDateFormatter().formatDate(getZonedTimeToUtc(schedule, schedule.start_time), 'h:mm a')
             }}
           </span>
         </div>
         <div class="w-[75%] p-2 !pb-1">
-          <div class="text-gray-700 font-semibold"> {{ schedule.title }}</div>
+          <div class="text-gray-700 font-semibold dark:text-white"> {{ schedule.title }}</div>
 
           <div class="hidden lg:inline xl:hidden 2xl:inline">
             <div class="flex items-center">
               <span class="text-xs font-medium px-1 rounded-sm mr-2 color-palette"
                 :class="moduleTypePalette(schedule.scheduleable_type)">{{
-      moduleTypeText(schedule.scheduleable_type) }}
+                  moduleTypeText(schedule.scheduleable_type) }}
               </span>
 
               <MembersListView :schedule="schedule" :view="view" />
@@ -35,7 +35,7 @@
           <div class="hidden lg:hidden xl:inline 2xl:hidden">
             <span class="text-xs font-medium px-1 rounded-sm mr-2 color-palette"
               :class="moduleTypePalette(schedule.scheduleable_type)">{{
-      moduleTypeText(schedule.scheduleable_type) }}
+                moduleTypeText(schedule.scheduleable_type) }}
             </span>
 
             <MembersListView :schedule="schedule" :view="view" class="mt-2" />
@@ -144,13 +144,13 @@ function isOneSessionPerDay(date: any) {
 .color-palette {
   padding: 2px;
   border-radius: 3px;
-  border: 1px solid #1560f6;
-  background: #2d8fff42;
+  border: 1px solid #4D11F6;
+  background: #4d11f62e;
 
   &.huddle {
-    border: 1px solid #1560f6;
-    color: #1560f6;
-    background: #2d8fff42;
+    border: 1px solid #4D11F6;
+    color: #4D11F6;
+    background: #4d11f62e;
   }
 
   &.one_on_one {

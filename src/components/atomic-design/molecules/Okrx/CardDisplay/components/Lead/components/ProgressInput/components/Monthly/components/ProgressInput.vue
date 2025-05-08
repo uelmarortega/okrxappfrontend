@@ -2,7 +2,7 @@
   <input
     @blur="$emit('blur')"
     ref="input"
-    class="w-full border-0 py-1"
+    class="w-full border-0 py-1 dark:bg-black-800 dark:text-white"
     @change="submit"
     v-model="formCurrentVal"
     type="text"

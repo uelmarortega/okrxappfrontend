@@ -1,8 +1,8 @@
 <template>
-  <video ref="video" controls muted autoplay class="relative h-full w-full object-scale-down bg-gray-500/50 p-3" />
+  <video ref="video" controls muted autoplay class="relative h-full w-full object-scale-down bg-gray-100 p-3 dark:bg-black-800/50" />
 
   <div class="absolute-center" v-if="!video?.src">
-    <Spinner />
+    <Spinner color="purple" />
   </div>
 </template>
 <script setup lang="ts">

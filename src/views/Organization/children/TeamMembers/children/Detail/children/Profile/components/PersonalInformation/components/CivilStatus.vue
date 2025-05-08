@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <label class="mb-1 text-gray-600">Civil Status</label>
+    <label class="mb-1 text-gray-600 dark:text-black-400">Civil Status</label>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">
         <spinner class="absolute left-[-21px]" />

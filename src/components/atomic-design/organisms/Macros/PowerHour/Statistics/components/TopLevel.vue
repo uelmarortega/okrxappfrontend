@@ -1,8 +1,8 @@
 <template>
   <div
-    class="flex flex-row justify-content-between displays p-3 mb-4 bg-white border  border-b bg-[#F9FAFC] rounded-md">
+    class="flex flex-row justify-content-between displays p-3 mb-4 bg-white border  border-b bg-[#F9FAFC] rounded-md dark:border-b-gray-600 dark:bg-black-900 dark:border-gray-600">
 
-    <div class="border-card w-[250px] flex items-center">
+    <div class="border-card w-[250px] flex items-center dark:!border-r-gray-600">
       <div class="flex items-center justify-center image rounded-full w-[100px]">
         <img class="w-full h-full rounded" :class="{ 'animate-pulse': badgeSrc == BadgesUser.BadgePlaceHolder }"
           :src="badgeSrc" alt="Badge" />
@@ -13,13 +13,13 @@
           <div class="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[70%] mb-2.5"></div>
         </div>
         <div v-else>
-          <div class="text-midnight font-bold text-[16px] capitalize">{{ performance?.badge?.league }}</div>
-          <div class="text-gray-600 font-medium mt-1">Level {{ performance?.badge?.level }}</div>
+          <div class="text-midnight font-bold text-[16px] capitalize dark:text-white">{{ performance?.badge?.league }}</div>
+          <div class="text-gray-600 font-medium mt-1 dark:text-black-400">Level {{ performance?.badge?.level }}</div>
         </div>
       </div>
     </div>
 
-    <div class="border-card w-[250px] flex items-center pl-4">
+    <div class="border-card w-[250px] flex items-center pl-4 dark:!border-r-gray-600">
       <div>
         <div class="flex items-center">
           <Fa :icon="['fal', 'trophy']" class="text-warning text-[24px] mr-1" />
@@ -28,20 +28,20 @@
             <div class="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[90%]"></div>
           </div>
 
-          <div class="text-midnight font-bold text-[16px] capitalize" v-else>{{ currentOrgRank?.rank }}</div>
+          <div class="text-midnight font-bold text-[16px] capitalize dark:text-white" v-else>{{ currentOrgRank?.rank }}</div>
         </div>
         <div class="w-full mt-1">
-          <div class="text-gray-600 font-medium flex items-center">
+          <div class="text-gray-600 font-medium flex items-center dark:text-black-400">
             <span>Current Rank</span>
             <span v-tippy="{ content: rankingTooltip, placement: 'bottom' }">
-              <Fa :icon="['fal', 'info-circle']" class="text-gray-600 ml-1" />
+              <Fa :icon="['fal', 'info-circle']" class="text-gray-600 ml-1 dark:text-black-400" />
             </span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="border-card w-[250px] flex items-center pl-4">
+    <div class="border-card w-[250px] flex items-center pl-4 dark:!border-r-gray-600">
       <div>
         <div class="flex items-center">
           <Fa :icon="['fas', 'sparkles']" class="text-primary text-[24px] mr-1" />
@@ -50,13 +50,13 @@
             <div class="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[60%]"></div>
           </div>
 
-          <div class="text-midnight font-bold text-[16px] capitalize" v-else>{{ performance?.stats?.php }}</div>
+          <div class="text-midnight font-bold text-[16px] capitalize dark:text-white" v-else>{{ performance?.stats?.php }}</div>
         </div>
         <div class="w-full mt-1">
-          <div class="text-gray-600 font-medium flex items-center">
+          <div class="text-gray-600 font-medium flex items-center dark:text-black-400">
             <span>Power Hour Points</span>
             <span v-tippy="{ content: phpTooltip, placement: 'bottom' }">
-              <Fa :icon="['fal', 'info-circle']" class="text-gray-600 ml-1" />
+              <Fa :icon="['fal', 'info-circle']" class="text-gray-600 ml-1 dark:text-black-400" />
             </span>
           </div>
         </div>
@@ -67,7 +67,7 @@
       <div class="w-full">
         <div class="h-[27px] flex items-center">
           <div v-if="isLoading || !isUserConnected" class="animate-pulse w-full">
-            <div class="h-2.5 rounded-full bg-gray-200 rounded-full"></div>
+            <div class="h-2.5 rounded-full bg-gray-200 rounded-full dark:bg-gray-700"></div>
           </div>
           <div v-else class="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700 relative overflow-hidden">
             <div class="bg-blue-600 h-2.5 rounded-full transition-all duration-500 ease-in-out"
@@ -75,11 +75,11 @@
           </div>
         </div>
         <div class="flex justify-between items-center">
-          <div class="text-gray-600 font-medium">To next level</div>
+          <div class="text-gray-600 font-medium dark:text-black-400">To next level</div>
           <div v-if="isLoading || !isUserConnected" class="animate-pulse w-[20%]">
-            <div class="h-2 bg-gray-200 rounded-full"></div>
+            <div class="h-2 bg-gray-200 rounded-full dark:bg-gray-700"></div>
           </div>
-          <div class="text-gray-600 font-medium" v-else>{{ performance?.badge?.percentage }}%</div>
+          <div class="text-gray-600 font-medium dark:text-white" v-else>{{ performance?.badge?.percentage }}%</div>
         </div>
       </div>
     </div>

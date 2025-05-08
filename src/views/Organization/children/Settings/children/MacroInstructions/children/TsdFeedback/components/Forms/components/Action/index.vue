@@ -1,9 +1,9 @@
 <template>
   <div>
-    <button @click="edit" class="hover:text-primary">
+    <button @click="edit" class="hover:text-primary dark:hover:text-white">
       <Fa :icon="['fal', 'pen']" />
     </button>
-    <button @click="remove" class="px-3 hover:text-danger">
+    <button @click="remove" class="px-3 hover:text-danger dark:hover:text-white">
       <Fa :icon="['fal', 'trash-alt']" />
     </button>
     <EditModal v-if="computedTsdFeedback" ref="editModal" :tsd-feedback="computedTsdFeedback" />
@@ -50,8 +50,8 @@ function remove() {
     text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

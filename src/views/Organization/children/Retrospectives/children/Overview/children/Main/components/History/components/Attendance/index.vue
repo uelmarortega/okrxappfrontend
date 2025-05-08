@@ -6,7 +6,7 @@
       v-for="(participant, index) in participants"
       :key="index"
     />
-    <div class="text-gray-400 capitalize" v-if="participants.length == 0">no attendees</div>
+    <div class="text-gray-400 capitalize dark:text-black-400" v-if="participants.length == 0">no attendees</div>
   </div>
 </template>
 

@@ -2,7 +2,7 @@
   <div>
     <div class="px-3 my-[0.55rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'report_outs.list'">
       <div class="mr-auto flex items-center">
-        <h6 class="text-gray-700 font-semibold mb-0 mr-2">Report Outs</h6>
+        <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">Report Outs</h6>
       </div>
 
       <!-- Filters -->
@@ -24,45 +24,55 @@
       <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'report_outs'" identifierField="report_out_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r">
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Report Name
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Coverage
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Author</th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
+              Author</th>
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Schedule
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Status
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Actions
             </th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4 text-primary">
+          <td
+            class="border-r border-b text-base py-2 px-4 text-primary dark:border-b-gray-700 dark:border-r-gray-700 dark:text-white">
             <router-link :to="{ name: 'report_out', params: { report_out_id: row.report_out_id } }">
               {{ row.name }}
             </router-link>
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td
+            class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
             <Coverage :reportOut="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Author v-if="row.author" :author="row.author" />
             <div v-else class="text-gray-500">Unknown</div>
           </td>
-          <td class="border-r border-b text-base text-left py-2 px-4">
+          <td
+            class="border-r border-b text-base text-left py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
             <ReportOutDate :reportOut="row" />
           </td>
-          <td class="border-r border-b text-base text-left py-2 px-4">
+          <td class="border-r border-b text-base text-left py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Status :reportOut="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
+          <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Action :reportOut="row" @removed="reload" />
           </td>
         </template>

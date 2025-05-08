@@ -18,9 +18,10 @@
 
   <Select @update:model-value="handleSort" v-model="orderBy" :options="sortFilter" size="sm" hasAppended />
   <div class="input-group-append">
-    <Button color="light" class="rounded-none rounded-r-md py-[0.45rem]" @click="switchOrder">
-      {{ query.order_direction }}
-    </Button>
+    <Button color="light" class="rounded-none rounded-r-md py-[0.5rem] dark:!bg-black-600 dark:focus:ring-0"
+      @click="switchOrder" size="xs">{{
+        query.order_direction
+      }}</Button>
   </div>
 </template>
 

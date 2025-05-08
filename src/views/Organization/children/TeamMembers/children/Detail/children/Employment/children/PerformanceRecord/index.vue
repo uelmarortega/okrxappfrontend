@@ -1,6 +1,6 @@
 <template>
   <div class="w-full py-[50px] px-[155px]">
-    <p class="mb-4 font-semibold text-[15px]">WIN:WIN Agreements</p>
+    <p class="mb-4 font-semibold text-[15px] dark:text-white">WIN:WIN Agreements</p>
     <WinWinAgreements v-if="nextWinWinReport" :next-win-win-report="nextWinWinReport" />
     <PreviousWinWinSchedule :current_member="current_member" />
   </div>

@@ -28,10 +28,10 @@
       </div>
     </template>
     <template #default>
-      <div v-if="user" class="p-3 grow relative rounded border">
+      <div v-if="user" class="p-3 grow relative rounded border dark:bg-black-600 dark:border-gray-600">
         <div class="relative mb-1">
           <div class="max-w-[300px] flex items-center">
-            <div class="mr-2 font-medium grow text-ellipsis whitespace-nowrap overflow-hidden">
+            <div class="mr-2 font-medium grow text-ellipsis whitespace-nowrap overflow-hidden dark:text-white">
               {{ user.profile?.full_name }}
             </div>
             <BirdProfileIcon class="opacity-40 hover:opacity-100" height="h-4" :user="user" />
@@ -44,7 +44,7 @@
         <div class="flex h-[18px] relative">
           <div class="grow text-slate-400 text-[.7rem] relative">
             <div class="flex items-center">
-              <div class="mr-2 w-[200px] text-ellipsis whitespace-nowrap overflow-hidden"
+              <div class="mr-2 w-[200px] text-ellipsis whitespace-nowrap overflow-hidden dark:text-black-400"
                 v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
                 {{ user.profile?.role || 'Unassigned' }}
               </div>

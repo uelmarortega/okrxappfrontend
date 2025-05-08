@@ -1,16 +1,16 @@
 <template>
-  <div class="flex border rounded p-2 bg-white">
+  <div class="flex border rounded p-2 bg-white dark:bg-black-800 dark:border-gray-600 dark:text-white">
     <div class="grow">
       {{ form?.title }}
     </div>
     <div>
-      <button v-tippy="{ content: 'Edit' }" @click="edit" class="px-2 hover:text-primary">
+      <button v-tippy="{ content: 'Edit' }" @click="edit" class="px-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'pen']" />
       </button>
-      <button v-tippy="{ content: 'Duplicate' }" @click="duplicate" class="px-2 hover:text-primary">
+      <button v-tippy="{ content: 'Duplicate' }" @click="duplicate" class="px-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'copy']" />
       </button>
-      <button v-tippy="{ content: 'Remove' }" @click="remove" class="px-3 hover:text-danger">
+      <button v-tippy="{ content: 'Remove' }" @click="remove" class="px-3 hover:text-danger dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fal', 'trash-alt']" />
       </button>
     </div>
@@ -56,8 +56,8 @@ function duplicate() {
     text: 'Create a copy of this form.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, duplicate it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
@@ -72,8 +72,8 @@ function remove() {
     text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

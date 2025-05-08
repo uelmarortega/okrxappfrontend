@@ -3,19 +3,19 @@
     <VueDraggableNext class="w-full space-y-1" :list="participants" @change="$emit('sorted', participants)"
       v-bind="dragOptions" @start="isDragging = true" @end="isDragging = false">
       <transition-group type="transition" name="flip-list">
-        <div class="flex justify-between p-2 border border-gray-200 rounded-md" v-for="participant in participants"
+        <div class="flex justify-between p-2 border border-gray-200 rounded-md dark:border-gray-600" v-for="participant in participants"
           :key="participant.user_id" @mouseover="hoveredDiv = participant.user_id" @mouseleave="hoveredDiv = 0">
           <div class="flex items-start gap-x-2">
             <UserAvatar id="huddle-members" class="text-base font-semibold !text-gray-500" :size="42"
               :user="participant" />
             <div>
-              <p class="text-gray-900 font-semibold leading-normal">
+              <p class="text-gray-900 font-semibold leading-normal dark:text-white">
                 {{ participant.profile?.full_name }}
-                <span class="text-gray-500 text-sm" v-if="participant.user_id === authStore().user?.user_id">
+                <span class="text-gray-500 text-sm dark:text-black-400" v-if="participant.user_id === authStore().user?.user_id">
                   (You)
                 </span>
               </p>
-              <p class="text-sm text-gray-500">
+              <p class="text-sm text-gray-500 dark:text-black-400">
                 {{ participant.profile?.role ?? 'Unassigned' }}
               </p>
             </div>
@@ -26,9 +26,9 @@
                 @click="$emit('removeParticipant', participant.user_id)" />
             </div>
             <div class="flex items-center gap-x-2" v-if="participant.report_minutes">
-              <Fa :icon="['fal', 'clock']" class="text-gray-500" />
+              <Fa :icon="['fal', 'clock']" class="text-gray-500 dark:text-black-400" />
               <button type="button" @click="openEditReportMinuteModal(participant)">
-                <p class="text-gray-500 text-sm">{{ participant.report_minutes }} mins</p>
+                <p class="text-gray-500 text-sm dark:text-black-400">{{ participant.report_minutes }} mins</p>
               </button>
             </div>
           </div>

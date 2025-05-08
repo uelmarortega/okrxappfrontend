@@ -1,14 +1,14 @@
 <template>
   <div class="flex">
-    <div class="border rounded p-1 px-3 mr-3">
-      <span class="font-semibold text-lg">{{ authVotes.length }}</span> /
+    <div class="border rounded p-1 px-3 mr-3 dark:text-black-400 dark:border-gray-600">
+      <span class="font-semibold text-lg dark:text-white">{{ authVotes.length }}</span> /
       <span class="text-gray-500 font-semibold text-lg"> {{ allocatedVotesPerParticipant }} </span>
       Votes
     </div>
     <Dropdown dontCloseOnContentClick align="right" width="[300px]">
       <template #trigger>
-        <div class="border rounded p-1 px-3 cursor-pointer">
-          <span class="font-semibold text-lg">{{ teamVotes.length }}</span> /
+        <div class="border rounded p-1 px-3 cursor-pointer dark:text-black-400 dark:border-gray-600">
+          <span class="font-semibold text-lg dark:text-white">{{ teamVotes.length }}</span> /
           <span class="text-gray-500 font-semibold text-lg"> {{ totalAllocatedVotes }} </span>
           Total Team Votes
 
@@ -18,16 +18,16 @@
 
       <template #content="{ close }">
         <div class="w-[300px] p-3">
-          <div class="mb-3 flex">
-            <div>Vote Count</div>
+          <div class="mb-3 flex dark:text-black-400">
+            <div class="dark:text-white">Vote Count</div>
             <div class="ml-auto">
-              <button @click.stop="close">
+              <button @click.stop="close" class="dark:hover:text-white">
                 <Fa :icon="['fal', 'close']" />
               </button>
             </div>
           </div>
 
-          <div class="mb-3">
+          <div class="mb-3 dark:text-black-400">
             <label> Number of votes per member </label>
             <FormInput
               :form="form"

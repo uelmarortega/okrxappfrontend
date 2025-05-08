@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="mb-2">Top WINs since your last 1:1</div>
+    <div class="mb-2 dark:text-black-400">Top WINs since your last 1:1</div>
     <div class="space-y-3">
         <Input @change="addTopWin($event.target.value, 1)" inputClass="text-sm" v-model="wins.first"/>
         <Input @change="addTopWin($event.target.value, 2)" inputClass="text-sm" v-model="wins.second"/>

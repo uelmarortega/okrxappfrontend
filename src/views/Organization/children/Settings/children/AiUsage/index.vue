@@ -1,12 +1,12 @@
 <template>
   <div>
     <div class="p-6 flex items-center">
-      <div class="text-lg font-semibold">AI Usage</div>
+      <div class="text-lg font-semibold dark:text-white">AI Usage</div>
     </div>
 
     <div class="px-6 flex mb-6">
       <div>
-        <div class="mb-2">Filter Date By</div>
+        <div class="mb-2 dark:text-black-400">Filter Date By</div>
         <ButtonGroup
           v-model="selectedDateFilter"
           :options="dateFilter"
@@ -15,15 +15,15 @@
         />
       </div>
       <div class="ml-3" v-if="selectedDateFilter == 'day'">
-        <div class="mb-2">Select Date</div>
+        <div class="mb-2 dark:text-black-400">Select Date</div>
         <DatePicker :form="filter" field="date" :expanded="false" />
       </div>
       <div class="ml-3" v-else-if="selectedDateFilter == 'week'">
-        <div class="mb-2">Select Week</div>
+        <div class="mb-2 dark:text-black-400">Select Week</div>
         <WeekSelector :filter="filter" />
       </div>
       <div class="ml-3" v-else-if="selectedDateFilter == 'month'">
-        <div class="mb-2">Select Month</div>
+        <div class="mb-2 dark:text-black-400">Select Month</div>
         <div class="flex gap-3">
           <Select v-model="filter.month" :options="months" size="sm" />
           <Select v-model="filter.year" :options="years" size="sm" />
@@ -33,21 +33,21 @@
 
     <!-- A grid display of Current Month Usage Cost, Total Tokens Consumed, Total Minutes Transcribed, Overall Usage Cost -->
     <div v-if="statistics" class="grid grid-cols-1 md:grid-cols-4 gap-4 px-6 mb-6">
-      <div class="bg-white rounded-lg shadow-md p-6 border">
-        <div class="text-lg font-semibold mb-3">Usage Cost</div>
-        <div class="text-2xl font-semibold">
+      <div class="bg-white border dark:bg-black-900 dark:border-gray-600 rounded-lg shadow-md p-6">
+        <div class="text-lg font-semibold mb-3 dark:text-white">Usage Cost</div>
+        <div class="text-2xl font-semibold dark:text-white">
           {{ fm.from(statistics.cost, { symbol: '$' }) }}
         </div>
       </div>
-      <div class="bg-white rounded-lg shadow-md p-6 border">
-        <div class="text-lg font-semibold mb-3">Total Tokens Consumed</div>
-        <div class="text-2xl font-semibold">
+      <div class="bg-white border dark:bg-black-900 dark:border-gray-600 rounded-lg shadow-md p-6">
+        <div class="text-lg font-semibold mb-3 dark:text-white">Total Tokens Consumed</div>
+        <div class="text-2xl font-semibold dark:text-white">
           {{ useFloat().placeCommas(statistics.tokens) }}
         </div>
       </div>
-      <div class="bg-white rounded-lg shadow-md p-6 border">
-        <div class="text-lg font-semibold mb-3">Total Transcribed Audio</div>
-        <div class="text-2xl font-semibold">
+      <div class="bg-white border dark:bg-black-900 dark:border-gray-600 rounded-lg shadow-md p-6">
+        <div class="text-lg font-semibold mb-3 dark:text-white">Total Transcribed Audio</div>
+        <div class="text-2xl font-semibold dark:text-white">
           {{
             useDateFormatter().humanReadableTimeStringV2(
               statistics.transcript_audio_duration * 1000,
@@ -61,27 +61,27 @@
       ref="table"
       :ajaxUrl="'ai_usages'"
       identifierField="ai_usage_id"
-      class="border-x-0 text-center"
+      class="border-x-0 text-center dark:bg-black-900"
       tableClass="!bg-transparent"
       :query="queryParams"
     >
       <template v-slot:header>
-        <tr class="bg-gray-50 th:border-r">
-          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Model</th>
-          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Usage</th>
-          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Cost</th>
-          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base">Date</th>
+        <tr class="bg-gray-50 th:border-r dark:bg-black-700 dark:text-black-400">
+          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Model</th>
+          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Usage</th>
+          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Cost</th>
+          <th class="px-4 py-2 text-gray-700 border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">Date</th>
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="border-r border-b text-base py-2 px-4">
+        <td class="border-r border-b text-base py-2 px-4 dark:text-white dark:border-b-gray-700 dark:border-r-gray-700">
           {{ row.model }}
         </td>
-        <td class="border-r border-b text-base py-2 px-4">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
           <Usage :aiUsage="row" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4">${{ row.total_cost }}</td>
-        <td class="border-r border-b text-base py-2 px-4">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">${{ row.total_cost }}</td>
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
           {{ useDateFormatter().formatDateTime(row.created_at) }}
         </td>
       </template>

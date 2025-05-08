@@ -2,11 +2,11 @@
   <div>
     <div class="px-6 pt-6 flex items-center">
       <div class="mr-3">
-        <div class="text-lg font-semibold">
+        <div class="text-lg dark:text-white font-semibold">
           Frameworks
         </div>
 
-        <div class="text-gray-400 text-sm">
+        <div class="text-gray-400 dark:text-black-400 text-sm">
           Framework are essential supporting structure that you can use during your coaching in 1-on-1 sessions
         </div>
       </div>
@@ -29,42 +29,42 @@
       <Table :query="query" ref="table" :ajaxUrl="'frameworks'" identifierField="framework_id"
         @loaded="handleWhenLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r">
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" style="width: 500px">
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700" style="width: 500px">
               Title
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Date Added
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Type
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Visibility
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Actions
             </th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <router-link class="flex"
               :to="{ name: 'settings.frameworks.detail', params: { framework_id: row.framework_id } }">
               <FrameworkPreview :framework="row" class="mr-2" />
               <Title class="flex-1" :framework="row" />
             </router-link>
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
+          <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             {{ useDateFormatter().formatDate(row.created_at) }}
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
+          <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             {{ row.type }}
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
+          <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Visibility :framework="row" />
           </td>
-          <td class=" border-b text-base py-2 px-4 text-center">
+          <td class=" border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Actions @deleted="reload" :framework="row" />
           </td>
         </template>

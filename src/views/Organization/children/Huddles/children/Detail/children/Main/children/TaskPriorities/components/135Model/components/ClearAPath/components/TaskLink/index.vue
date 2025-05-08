@@ -1,10 +1,10 @@
 <template>
-  <div class="bg-[#f6ebe4] rounded hover:shadow-sm p-2">
+  <div class="bg-[#f6ebe4] rounded hover:shadow-sm p-2 dark:bg-black-800/50">
     <div class="flex">
       <div class="mr-2">
         <RoadBlock />
       </div>
-      <div class="grow" @click="editTask">
+      <div class="grow dark:text-white" @click="editTask">
         {{ task?.title }}
       </div>
       <div>

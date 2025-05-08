@@ -1,7 +1,7 @@
 <template>
   <div>
-    <h6 class="font-normal text-gray-900 leading-normal">Misc</h6>
-    <h6 class="font-normal text-gray-600 leading-normal mb-4">
+    <h6 class="font-normal text-gray-900 leading-normal dark:text-white">Misc</h6>
+    <h6 class="font-normal text-gray-600 leading-normal mb-4 dark:text-black-400">
       Additional settings for this retro
     </h6>
     <div class="flex gap-x-4">
@@ -9,10 +9,10 @@
         <YesNoToggleVue v-model="form.is_anonymous_entries" />
       </div>
       <div>
-        <h6 class="font-normal text-gray-900 leading-normal">
+        <h6 class="font-normal text-gray-900 leading-normal dark:text-black-400">
           Make the comments/entries anonymous
         </h6>
-        <h6 class="font-normal text-gray-600 leading-normal mb-4">
+        <h6 class="font-normal text-gray-600 leading-normal mb-4 dark:text-black-400/80">
           Participants will post their comments/entries anonymously.
         </h6>
       </div>

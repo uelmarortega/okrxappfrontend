@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white border rounded">
+  <div class="bg-white border rounded dark:bg-black-600 dark:border-gray-600">
     <div>
       <Textarea
         ref="vTextarea"
@@ -8,12 +8,12 @@
         class="border-0 rounded-b-none relative"
       />
     </div>
-    <div class="border-t flex p-2">
+    <div class="border-t flex p-2 dark:border-t-gray-600">
       <div v-if="user" class="flex items-center">
         <div>
           <UserAvatar :user="user" />
         </div>
-        <div class="ml-2">
+        <div class="ml-2 dark:text-white">
           {{ user.profile?.full_name }}
         </div>
       </div>
@@ -21,7 +21,7 @@
         <button :disabled="form.busy" @click="form.reset()" class="text-danger p-2">Clear</button>
         <Button :disabled="form.busy" @click="submit" size="sm">
           <div class="flex">
-            <Spinner v-if="form.busy" class="mr-2" />
+            <Spinner color="purple" v-if="form.busy" class="mr-2" />
             Submit
           </div>
         </Button>

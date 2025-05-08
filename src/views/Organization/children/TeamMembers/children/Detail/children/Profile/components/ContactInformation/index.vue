@@ -1,7 +1,7 @@
 <template>
   <div class="mt-8">
-    <div class="mb-4 border-b-[1px] text-sm" v-if="current_member">
-      <p class="text-gray-800 mb-4" style="font-size: 15px">Contact Information</p>
+    <div class="mb-4 border-b-[1px] text-sm dark:border-b-gray-600" v-if="current_member">
+      <p class="text-gray-800 mb-4 dark:text-white" style="font-size: 15px">Contact Information</p>
       <div class="w-full flex b-3">
         <WorkEmailAddress :current_member="current_member" />
         <PersonalEmailAddress :profile="current_member?.profile" />

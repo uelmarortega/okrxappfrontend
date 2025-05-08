@@ -1,18 +1,18 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[500px] bg-white rounded">
-      <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Convert to XFactor</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="w-[500px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center border-b px-6 py-4 dark:border-b-gray-600">
+        <p class="font-bold text-gray-900 dark:text-white">Convert to XFactor</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
       <div class="flex flex-col gap-y-4">
         <form @keydown="form.onKeydown($event)" @submit.prevent="submit">
           <div class="min-h-[400px] max-h-[calc(100vh-300px)] overflow-auto px-6 py-4">
             <div class="mb-3">
-              <div class="text-gray-500 mb-1">
+              <div class="text-gray-500 mb-1 dark:text-black-400">
                 Owner
               </div>
-              <div class="text-sm mb-1">
+              <div class="text-sm mb-1 dark:text-black-400">
                 To whom should this XFactor be assigned to?
               </div>
               <div class="flex">
@@ -25,20 +25,20 @@
               </div>
             </div>
             <div v-if="form.okrxable_type == Model.Huddle" class="mb-3">
-              <div class="text-gray-500 mb-1">
+              <div class="text-gray-500 mb-1 dark:text-black-400">
                 Huddle
               </div>
               <HuddleSearchSelect :inputClass="form.errors.has('okrxable_id') ? 'border-red-500' : ''"
                 @selectedItem="handleHuddleSelected" @clearItem="form.huddle_id = null" />
-              <div v-if="form.errors.has('okrxable_id')" class="text-danger text-sm">Please select a huddle.</div>
+              <div v-if="form.errors.has('okrxable_id')" class="text-danger text-sm dark:text-black-400">Please select a huddle.</div>
             </div>
             <div v-else-if="form.okrxable_type == Model.User" class="mb-3">
-              <div class="text-gray-500 mb-1">
+              <div class="text-gray-500 mb-1 dark:text-black-400">
                 Team Member
               </div>
               <UserSearchSelect :inputClass="form.errors.has('okrxable_id') ? 'border-red-500' : ''"
                 @selectedItem="handleUserSelected" @clearItem="form.user_id = null" />
-              <div v-if="form.errors.has('okrxable_id')" class="text-danger text-sm">Please select a team member.</div>
+              <div v-if="form.errors.has('okrxable_id')" class="text-danger text-sm dark:text-black-400">Please select a team member.</div>
             </div>
 
             <div class="mb-3">
@@ -50,24 +50,24 @@
             </div>
 
             <div class="mb-3">
-              <div class="text-gray-500">
+              <div class="text-gray-500 dark:text-black-400">
                 XFactor
               </div>
 
-              <div class="border rounded">
+              <div class="border rounded dark:border-gray-600">
                 <div class="relative">
                   <div class="absolute left-[10px] top-[10px]">
                     <XFactorIcon />
                   </div>
                   <input placeholder="Objective"
-                    class="pl-8 outline-none w-full px-3 py-2 text-base focus:ring-2 focus:ring-blue-300"
+                    class="pl-8 outline-none w-full px-3 py-2 text-base focus:ring-2 focus:ring-blue-300 dark:bg-black-800 dark:text-white"
                     v-model="form.xfactor_statement" />
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between px-6 py-4 border-t">
+          <div class="flex items-center justify-between px-6 py-4 border-t dark:border-t-gray-600">
             <button type="button" @click="hide" :disabled="form.busy"
               class="text-danger px-3 py-1.5 text-base rounded hover:bg-danger/[.15]">
               Discard
