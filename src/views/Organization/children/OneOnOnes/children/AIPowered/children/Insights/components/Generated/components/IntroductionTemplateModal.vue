@@ -4,7 +4,7 @@
       <div class="w-full px-5">
         <div class="flex items-center pt-5">
           <div class="text-left">
-            <h1 class="font-bold text-md dark:text-white">Set the Tone for your 1:1</h1>
+            <h1 class="font-semibold text-md dark:text-white">Set the Tone for your 1:1</h1>
           </div>
           <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
         </div>
@@ -12,16 +12,16 @@
   
         <div class="flex border p-1 dark:border-gray-600 mb-5">
           <div
-            class="text-base cursor-pointer px-3 py-2 rounded dark:text-black-400"
-            :class="{ 'text-primary bg-blue-50 dark:text-white': view == 'templates' }"
+            class="text-base cursor-pointer px-3 py-2 rounded dark:text-black-400 dark:hover:text-white"
+            :class="{ 'text-primary bg-blue-50 dark:text-white dark:bg-primary dark:border dark:border-white': view == 'templates' }"
             @click="view = 'templates'"
           >
             <Fa :icon="['fad', 'notes']" />
             Predefined Templates
           </div>
           <div
-            class="text-base cursor-pointer px-3 py-2 dark:text-black-400"
-            :class="{ 'text-primary bg-blue-50 dark:text-white': view == 'insights' }"
+            class="text-base cursor-pointer px-3 py-2 rounded dark:text-black-400 dark:hover:text-white"
+            :class="{ 'text-primary bg-blue-50 dark:text-white dark:bg-primary dark:border dark:border-white': view == 'insights' }"
             @click="view = 'insights'"
           >
             <Fa :icon="['fas', 'sparkles']" />
@@ -36,21 +36,21 @@
               :key="template.template_name"
               :class="[
                 'p-4 rounded-md w-full text-left transition',
-                selectedTemplate.template_name === template.template_name ? 'bg-primary text-white dark:bg-black-900' : 'bg-blue-100 text-black dark:bg-black-600 dark:text-white'
+                selectedTemplate?.template_name === template.template_name ? 'bg-primary text-white dark:bg-black-900' : 'bg-blue-100 text-black dark:bg-black-600 dark:text-white'
               ]"
             >
               <div class="font-medium mb-4">{{ template.template_label }}</div>
-              <div class="text-base space-y-3 flex-1 text-gray-800 mb-5 h-[360px]" v-html="template.template_description" 
-              :class="selectedTemplate.template_name == template.template_name ? '!text-white' : ''"></div>
+              <div class="text-base space-y-3 flex-1 text-gray-800 mb-5 h-[360px] dark:text-white" v-html="template.template_description" 
+              :class="selectedTemplate?.template_name == template.template_name ? '!text-white' : ''"></div>
 
               <Button
                 @click="selectTemplate(template)"
-                :variant="selectedTemplate.template_name === template.template_name ? 'light' : 'primary'"
+                :variant="selectedTemplate?.template_name === template.template_name ? 'light' : 'primary'"
                 class="mt-3 rounded w-full mt-auto !ring-0"
-                :class="{'!text-primary dark:text-white dark:bg-black-900' : selectedTemplate.template_name === template.template_name}"
+                :class="{'!text-primary dark:!text-white dark:bg-black-900' : selectedTemplate?.template_name === template.template_name}"
                 size="sm"
               >
-                {{ selectedTemplate.template_name === template.template_name ? 'Template Selected' : 'Use this template' }}
+                {{ selectedTemplate?.template_name === template.template_name ? 'Template Selected' : 'Use this template' }}
               </Button>
             </div>
           </div>
@@ -58,9 +58,9 @@
           <div v-else class="text-left">
 
             <div v-if="!aiInsight">
-              <div class="font-medium text-base">Generate a custom Introduction with AI</div>
+              <div class="font-medium text-base dark:text-black-400">Generate a custom Introduction with AI</div>
 
-              <div class="flex items-center text-base mt-5 mb-2 gap-1">
+              <div class="flex items-center text-base mt-5 mb-2 gap-1 dark:text-white">
                 <Fa :icon="['fal', 'smile']" />
                 Tone
               </div>
@@ -71,6 +71,7 @@
                   :key="tone.name"
                   :variant="form.tone === tone.name ? 'primary' : 'transparent'"
                   size="sm"
+                  class="dark:text-white"
                   @click="form.tone = tone.name"
                 >
                   {{ tone.label }}
@@ -112,7 +113,7 @@
         <div class="flex justify-end pb-5">
 
           <div v-if="view == 'insights' && !aiInsight">
-            <Button @click="generateTone" variant="primary" class="rounded-md" :disabled="!form.tone">
+            <Button @click="generateTone" variant="primary" class="rounded-md" :class="{'opacity-60 cursor-not-allowed': !form.tone}" :disabled="!form.tone">
               <div class="flex items-center">
                 Generate
               </div>
@@ -129,8 +130,8 @@
               :class="[
                 'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
                 selectedTemplate
-                  ? 'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
-                  : 'text-white border border-[#1560F6] bg-[#1560F6] cursor-not-allowed opacity-60'
+                  ? 'text-white border border-[#4D11F6] bg-[linear-gradient(110deg,#4D11F6,45%,#0f4acb,55%,#4D11F6)] bg-[length:200%_100%] animate-shimmer'
+                  : 'text-white border border-[#4D11F6] bg-[#4D11F6] cursor-not-allowed opacity-60'
               ]"
             >
               <span>Proceed to Session</span>
@@ -161,6 +162,13 @@ import { ref, type PropType, computed, watch, nextTick } from 'vue';
 // types
 import type { User } from '@/types/User/User';
 import type { Session } from '@/types/Session/Session';
+
+// Define Template interface
+interface Template {
+  template_name: string;
+  template_label: string;
+  template_description: string;
+}
 
 // enums
 import AiInsightType from '@/enum/modules/ai/AiInsightType'
@@ -227,15 +235,15 @@ const aiGeneratedTemplate = computed(() => {
   return
 })
 
-const templates = [
+const templates: Template[] = [
   {
     template_name: 'template_a',
     template_label: 'Template A',
     template_description: `
       <p>Hello ${props.userMember?.profile?.first_name},</p>
-      <p>I’m glad to have this time together today. As we start our conversation, I want to emphasize that this is a safe space for you to share your thoughts and feelings. Whether you have successes, concerns, or even ideas that you'd like to explore—this time is all about you.</p>
+      <p>I'm glad to have this time together today. As we start our conversation, I want to emphasize that this is a safe space for you to share your thoughts and feelings. Whether you have successes, concerns, or even ideas that you'd like to explore—this time is all about you.</p>
       <p>I value your perspective and want you to feel comfortable expressing yourself openly. Just know that there are no wrong answers here, and whatever we discuss remains confidential. My goal is to support you and help you navigate any challenges you may be facing.</p>
-      <p>So, ${props.userMember?.profile?.first_name}, let’s dive in! How have things been for you lately? What’s on your mind?</p>
+      <p>So, ${props.userMember?.profile?.first_name}, let's dive in! How have things been for you lately? What's on your mind?</p>
     `
   },
   {
@@ -243,7 +251,7 @@ const templates = [
     template_label: 'Template B',
     template_description: `
       <p>Hi ${props.userMember?.profile?.first_name},</p>
-      <p>I’m really looking forward to our conversation today. I want to start by acknowledging that this is a dedicated space just for you—a place where you can share anything that’s been on your mind. It's important to me that you feel comfortable and know that your thoughts and feelings are valued.</p>
+      <p>I'm really looking forward to our conversation today. I want to start by acknowledging that this is a dedicated space just for you—a place where you can share anything that's been on your mind. It's important to me that you feel comfortable and know that your thoughts and feelings are valued.</p>
       <p>Whether you want to highlight recent achievements, discuss any challenges, or explore new opportunities, I'm here to listen and support you. Remember, this is not just about checking boxes; it's about understanding your journey and how we can move forward together.</p>
       <p>So, ${props.userMember?.profile?.first_name}, what's been happening in your world? What would you like to focus on today?</p>
     `
@@ -253,16 +261,16 @@ const templates = [
     template_label: 'Template C',
     template_description: `
       <p>Hello ${props.userMember?.profile?.first_name},</p>
-      <p>It’s wonderful to see you today! I want to take a moment to emphasize that this meeting is a space just for you to share whatever is on your mind. It’s important to me that you feel safe and respected while we talk about both your successes and any challenges you might be facing.</p>
+      <p>It's wonderful to see you today! I want to take a moment to emphasize that this meeting is a space just for you to share whatever is on your mind. It's important to me that you feel safe and respected while we talk about both your successes and any challenges you might be facing.</p>
       <p>I appreciate the unique perspective you bring to our team, and I want to make sure you know that your voice matters. This is not just a routine check-in—it's an opportunity for us to connect, collaborate, and problem-solve together.</p>
       <p>So, ${props.userMember?.profile?.first_name}, how are things going for you? What would you like to dive into today?</p>
     `
   }
 ]
-const selectTemplate = (template: object) => {
+const selectTemplate = (template: Template) => {
   selectedTemplate.value = template
 }
-const selectedTemplate = ref({})
+const selectedTemplate = ref<Template | {}>({})
 const selectedTemplateData = computed(() => props.session.meta?.predefined_template)
 
 
