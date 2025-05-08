@@ -1,7 +1,7 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col" :class="{ 'absolute': !isExport }">
-    <div class="border-b p-3">
-      <div class="font-semibold text-lg">Teramind Activity</div>
+  <div class="w-full h-full bg-white rounded border flex flex-col dark:bg-black-700 dark:border-gray-600" :class="{ 'absolute': !isExport }">
+    <div class="border-b p-3 dark:border-gray-600">
+      <div class="font-semibold text-lg dark:text-white">Teramind Activity</div>
     </div>
 
     <div class="relative grow">
@@ -10,11 +10,11 @@
           <div class="flex items-center justify-between text-center">
             <div class="relative ">
               <div class="absolute left-3 top-[20%]">
-                <Fa :icon="['fal', 'calendar']" size="lg" />
+                <Fa :icon="['fal', 'calendar']" size="lg" class="dark:text-white" />
               </div>
               <div>
                 <div id="date-string"
-                  class="flex items-center w-full text-base border rounded-md pl-[40px] pr-[10px] text-gray-900 font-semibold h-[34px]">
+                  class="flex items-center w-full text-base border rounded-md pl-[40px] pr-[10px] text-gray-900 dark:text-white font-semibold h-[34px] dark:border-gray-600">
                   {{ dateFormatString }}
                 </div>
               </div>
@@ -31,47 +31,47 @@
           </div>
 
           <div>
-            <h3 class="text-md font-semibold mb-3">App Usage</h3>
+            <h3 class="text-md font-semibold mb-3 dark:text-white">App Usage</h3>
             <div v-if="isLoading.app_usage" class="animate-pulse p-3 mx-auto flex items-center justify-center">
-              <div class="mx-auto p-4">
+              <div class="mx-auto p-4 dark:text-white">
                 Initializing Applications...
               </div>
             </div>
             <div v-else>
-              <h3 v-if="!app_usage.length" class="text-center">
+              <h3 v-if="!app_usage.length" class="text-center dark:text-white">
                 No Application Used
               </h3>
 
               <table v-else class="w-full">
                 <thead>
-                  <tr class="bg-gray-50 text-left border">
-                    <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base">
+                  <tr class="bg-gray-50 text-left border dark:bg-black-700 dark:text-black-400 dark:border-gray-700">
+                    <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">
                       App name
                     </th>
-                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">
                       Date and Time Accessed
                     </th>
-                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Duration</th>
-                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Process</th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">Duration</th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">Process</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="app in app_usage" :key="app.id">
-                    <td class="border-r border-b text-base py-2 px-4 border-l">
+                  <tr v-for="app in app_usage" :key="app.id" class="dark:bg-black-900">
+                    <td class="border-r border-b text-base py-2 px-4 border-l dark:border-b-gray-700 dark:border-r-gray-700 dark:border-l-gray-700">
                       <div class="flex items-center">
                         <div>
                           <img class="activity-icon mr-3 w-[32px]" :src="`data:image/png;base64,${app.app_icon}`" />
                         </div>
-                        <div class="text-ellipsis overflow-hidden whitespace-nowrap">{{ app.app_name }}</div>
+                        <div class="text-ellipsis overflow-hidden whitespace-nowrap dark:text-white">{{ app.app_name }}</div>
                       </div>
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
                       {{ app.datetime }}
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
                       {{ app.duration }}
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
                       {{ app.process }}
                     </td>
                   </tr>
@@ -81,7 +81,7 @@
           </div>
 
           <div class="macro">
-            <h3 class="text-md font-semibold mb-3">Website Activity</h3>
+            <h3 class="text-md font-semibold mb-3 dark:text-white macro">Website Activity</h3>
             <div v-if="isLoading.web_activities" class="animate-pulse p-3 mx-auto flex items-center justify-center">
               <div class="mx-auto p-4">
                 Initializing Website Activities...
@@ -89,41 +89,41 @@
             </div>
             
             <div v-else>
-              <h3 v-if="!website_activities.length" class="text-center">
+              <h3 v-if="!website_activities.length" class="text-center dark:text-white">
                 No Website Used
               </h3>
 
               <table v-else class="w-full">
                 <thead>
-                  <tr class="bg-gray-50 text-left border">
-                    <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base">
+                  <tr class="bg-gray-50 text-left border dark:bg-black-700 dark:text-black-400 dark:border-gray-700">
+                    <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">
                       Website
                     </th>
-                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">
                       Date and Time Accessed
                     </th>
-                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">Duration</th>
-                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base">URL</th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">Duration</th>
+                    <th class="px-4 py-2 text-gray-700 text-left border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">URL</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="web_activity in website_activities" :key="web_activity.id">
-                    <td class="border-r border-b text-base py-2 px-4 border-l">
+                  <tr v-for="web_activity in website_activities" :key="web_activity.id" class="dark:bg-black-900">
+                    <td class="border-r border-b text-base py-2 px-4 border-l dark:border-b-gray-700 dark:border-r-gray-700 dark:border-l-gray-700">
                       <div class="flex items-center">
                         <div>
                           <img class="activity-icon mr-3 w-[32px]"
                             :src="`data:image/png;base64,${web_activity.app_icon}`" />
                         </div>
-                        <div class="text-ellipsis overflow-hidden whitespace-nowrap">{{ web_activity.website }}</div>
+                        <div class="text-ellipsis overflow-hidden whitespace-nowrap dark:text-white">{{ web_activity.website }}</div>
                       </div>
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
                       {{ web_activity.datetime }}
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
                       {{ web_activity.duration }}
                     </td>
-                    <td class="border-r border-b text-base py-2 px-4">
+                    <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
                       {{ web_activity.url }}
                     </td>
                   </tr>
@@ -176,7 +176,7 @@ const app_usage = ref<Application[]>([])
 const website_activities = ref<Website[]>([])
 const query = computed(() => {
   return {
-    from: props.winWinReport.period_end_date,
+    from: props.winWinReport.period_start_date,
     to: props.winWinReport.period_end_date,
     user_id: props.winWinReport.user_id
   }

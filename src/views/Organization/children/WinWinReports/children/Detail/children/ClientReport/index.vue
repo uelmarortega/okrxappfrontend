@@ -18,6 +18,7 @@ import Teramind from './components/Teramind.vue';
 import GeneralInfo from './components/GeneralInfo.vue';
 import Feedback from './components/Feedback.vue';
 import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form';
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
 
 const props = defineProps({
   winWinReport: {
@@ -37,10 +38,20 @@ async function fetch() {
   })
 }
 
+async function fetchNextCoachingSession() {
+  await winWinReportStore().get({
+    params: {
+      parent_id: props.winWinReport.win_win_report_id,
+      eager_loads: ['schedule']
+    }
+  })
+}
+
 watch(
   () => props.winWinReport.win_win_report_id,
   () => {
     fetch()
+    fetchNextCoachingSession()
   },
   { immediate: true }
 )
