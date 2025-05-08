@@ -6,6 +6,7 @@ import type { VideoRoom } from '../VideoRoom/VideoRoom'
 type WinWinReport = {
   win_win_report_id: number
   organization_id: number
+  parent_id: number
   created_by?: number
   one_on_one_id?: number
   tsd_feedback_id: number

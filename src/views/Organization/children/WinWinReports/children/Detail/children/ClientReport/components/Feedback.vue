@@ -1,15 +1,17 @@
 <template>
-  <div class="w-full h-full bg-white rounded border flex flex-col macro" :class="{ 'absolute': !isExport }">
-    <div class="border-b p-3">
-      <div class="font-semibold text-lg">Feedback</div>
+  <div class="w-full h-full bg-white rounded border flex flex-col macro dark:bg-black-700 dark:border-gray-600"
+    :class="{ 'absolute': !isExport }">
+    <div class="border-b p-3 dark:border-gray-600">
+      <div class="font-semibold text-lg dark:text-white">Feedback</div>
     </div>
 
     <div class="p-3 flex flex-col gap-3">
-      <div v-for="form_field in form_fields" :key="form_field.form_field.form_field_id" class="border rounded p-3">
-        <h3 class="mb-2 text-[16px] font-semibold">{{ form_field.form_field.label }}</h3>
+      <div v-for="form_field in form_fields" :key="form_field.form_field.form_field_id"
+        class="border rounded p-3 dark:border-gray-600">
+        <h3 class="mb-2 text-[16px] font-semibold dark:text-white">{{ form_field.form_field.label }}</h3>
         <div v-for="form_response in form_field.form_response" :key="form_response.form_field_id"
           class="flex items-center justify-between">
-          <p>{{ form_response.label }}</p>
+          <p class="dark:text-black-400">{{ form_response.label }}</p>
           <p :class="{
             'text-green-500': form_response.response === 'EXCELLENT',
             'text-green-400': form_response.response === 'GOOD',
@@ -21,7 +23,7 @@
       </div>
 
       <div class="flex items-center gap-3">
-        <div class="border p-3 basis-full">
+        <div class="border p-3 basis-full dark:border-gray-600">
           <div class="bg-green-500 p-3 text-white text-center">
             <h3>LIKE</h3>
             <p>Client: "Here are what I like about your work"</p>
@@ -30,7 +32,7 @@
             <div v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
           </div>
         </div>
-        <div class="border p-3 basis-full">
+        <div class="border p-3 basis-full dark:border-gray-600">
           <div class="bg-green-500 text-white p-3 text-center">
             <h3>IMPROVE</h3>
             <p>Client: "Here are the opportunities for improvement"</p>
@@ -41,14 +43,20 @@
         </div>
       </div>
 
-      <div class="flex items-center space-x-2 mt-5">
-        <h3 class="font-semibold text-lg">RECOMMENDATION:</h3>
-        <p class="italic text-blue-500">{{ recommendation }}</p>
+      <div class="flex justify-between mt-5">
+        <div class="flex items-center gap-2">
+          <h3 class="font-semibold text-lg dark:text-white">RECOMMENDATION:</h3>
+          <p class="italic text-blue-500 dark:text-white">{{ recommendation }}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <h3 class="font-semibold text-lg dark:text-white">NEXT COACHING SESSION:</h3>
+          <p class="italic text-center text-lg dark:text-white capitalize">{{ format(new Date(nextWinWin), 'MMMM d, yyyy') }}</p>
+        </div>
       </div>
 
-      <div class="border p-2 mt-5">
-        <h3 class="font-semibold text-lg italic capitalize text-blue-500">Remarks</h3>
-        <p class="text-center text-lg font-semibold mt-3">
+      <div class="border p-2 mt-5 dark:border-gray-600">
+        <h3 class="font-semibold text-lg italic capitalize text-blue-500 dark:text-white">Remarks</h3>
+        <p class="text-center text-lg font-semibold mt-3 dark:text-white">
           {{ remarks?.value.replace(/[\n\r]/g, '<br />') }}
         </p>
       </div>
@@ -71,6 +79,9 @@ import { formResponseStore } from '@/stores/form/form_response';
 
 // enum
 import FormFieldType from '@/enum/modules/form/FormFieldType';
+import { winWinReportStore } from '@/stores/win_win/win_win_report';
+import { scheduleStore } from '@/stores/schedule/schedule';
+import { format } from 'date-fns';
 
 const props = defineProps({
   winWinReport: {
@@ -155,4 +166,9 @@ const remarks = computed(() => {
     )
 })
 
+const nextWinWin = computed(() => {
+  const nextWinWin = winWinReportStore().entries.find((i) => i.parent_id === props.winWinReport.win_win_report_id)
+
+  return scheduleStore().entries.find((i) => i.scheduleable_id === nextWinWin?.win_win_report_id && i.scheduleable_type === 'win_win_report')?.start_date ?? 'N/A'
+})
 </script>

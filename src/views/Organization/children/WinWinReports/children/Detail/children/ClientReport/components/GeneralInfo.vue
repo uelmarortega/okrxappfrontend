@@ -1,60 +1,60 @@
 <template>
-  <div class="w-full h-full bg-white rounded flex flex-col" :class="{ 'absolute': !isExport }">
+  <div class="w-full h-full bg-white rounded flex flex-col dark:bg-black-700" :class="{ 'absolute': !isExport }">
     <div class="flex flex-col items-center p-3 space-y-3">
       <div class="flex items-center">
         <UserAvatar v-if="user" :user="user" :size="120" />
       </div>
       <div class="flex flex-col justify-center w-3/4">
         <div>
-          <h1 class="text-xl font-bold text-center">{{ props.winWinReport.review_type }}</h1>
+          <h1 class="text-xl font-bold text-center dark:text-white">{{ props.winWinReport.review_type }}</h1>
         </div>
 
-        <div class="flex flex-col border-2 w-full mt-2">
-          <div class="flex border">
+        <div class="flex flex-col border-2 w-full mt-2 dark:border-gray-600">
+          <div class="flex border dark:border-gray-600">
             <div class="p-1 text-center bg-blue-500 text-white border-r basis-1/4">
               <p class="capitalize">Team Member</p>
             </div>
-            <div class="grow p-1 text-center text-gray-800">
+            <div class="grow p-1 text-center text-gray-800 dark:text-white">
               {{ member?.profile?.full_name }}
             </div>
           </div>
-          <div class="flex border">
+          <div class="flex border dark:border-gray-600">
             <div class="p-1 text-center bg-blue-500 text-white border-r basis-1/4">
               <p class="capitalize">Position</p>
             </div>
-            <div class="grow p-1 text-center text-gray-800">
+            <div class="grow p-1 text-center text-gray-800 dark:text-white">
               {{ member?.profile?.role }}
             </div>
           </div>
-          <div class="flex border">
+          <div class="flex border dark:border-gray-600">
             <div class="p-1 text-center bg-blue-500 text-white border-r basis-1/4">
               <p class="capitalize">Client Name</p>
             </div>
-            <div class="grow p-1 text-center text-gray-800">
+            <div class="grow p-1 text-center text-gray-800 dark:text-white">
               {{ client?.name || 'GoTeam Inc.' }}
             </div>
           </div>
-          <div class="flex border">
+          <div class="flex border dark:border-gray-600">
             <div class="p-1 text-center bg-blue-500 text-white border-r basis-1/4">
               <p class="capitalize">Reviewer Name</p>
             </div>
-            <div class="grow p-1 text-center text-gray-800">
+            <div class="grow p-1 text-center text-gray-800 dark:text-white">
               {{ facilitator }}
             </div>
           </div>
-          <div class="flex border">
+          <div class="flex border dark:border-gray-600">
             <div class="p-1 text-center bg-blue-500 text-white border-r basis-1/4">
               <p class="capitalize">Start date with the client</p>
             </div>
-            <div class="grow p-1 text-center text-gray-800">
+            <div class="grow p-1 text-center text-gray-800 dark:text-white">
               {{ useDateFormatter().formatDate(winWinReport.employment_date) }}
             </div>
           </div>
-          <div class="flex border">
+          <div class="flex border dark:border-gray-600">
             <div class="p-1 text-center bg-blue-500 text-white border-r basis-1/4">
               <p class="capitalize">Period Covered</p>
             </div>
-            <div class="grow p-1 text-center text-gray-800">
+            <div class="grow p-1 text-center text-gray-800 dark:text-white">
               <span>
                 {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} -
                 {{ useDateFormatter().formatDate(winWinReport.period_end_date) }}
