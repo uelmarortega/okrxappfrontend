@@ -121,7 +121,7 @@
         </div>
       </div>
       <div class="flex flex-col my-4" v-if="filterExportForm.clientReport">
-        <div class="border bg-white">
+        <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50">
           <div class="p-4 overflow-auto">
             <ClientReport :winWinReport="winWinReport" />
           </div>
