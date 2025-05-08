@@ -99,7 +99,7 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import SessionPopupInfo from './SessionPopupInfo.vue';
-import IntroductionTemplateModal from './Generated/components/IntroductionTemplateModal.vue';
+import IntroductionTemplateModal from './Generated/components/IntroductionTemplateModal/index.vue';
 
 const props = defineProps({
   session: {
