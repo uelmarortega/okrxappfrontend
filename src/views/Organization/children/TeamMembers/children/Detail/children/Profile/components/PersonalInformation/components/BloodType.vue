@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <p class="mb-1 text-gray-600">Blood Type</p>
+    <p class="mb-1 text-gray-600 dark:text-black-400">Blood Type</p>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">
         <spinner class="absolute left-[-21px]" />

@@ -1,10 +1,10 @@
 <template>
-  <div class="bg-white rounded">
+  <div class="bg-white rounded dark:bg-black-700/50 dark:text-white">
     <div class="p-4">
       <div>
         <div class="flex items-center space-x-2 mb-2">
-          <div class="font-semibold">Team Members</div> <span
-            class="text-xs font-semibold bg-gray-200 p-2 py-1 rounded">{{
+          <div class="font-semibold dark:text-black-400">Team Members</div> <span
+            class="text-xs font-semibold bg-gray-200 p-2 py-1 rounded dark:bg-black-800">{{
               memberHuddleUsers.length
             }}</span>
         </div>
@@ -12,7 +12,7 @@
           class="max-h-[500px]">
           <!-- <div v-for="(item, index) in memberHuddleUsers" :key="item.user_id || index"> -->
           <div v-for="(item, attendance) in sessionAttendancesMember" :key="item.session_attendance_id || attendance">
-            <div class="border rounded text-base py-2 px-4 my-2">
+            <div class="border rounded text-base py-2 px-4 my-2 dark:border-gray-600">
               <Participant :sessionAttendance="item" />
             </div>
           </div>
@@ -22,13 +22,13 @@
 
       <div class="mt-5">
         <div class="flex items-center space-x-2 mb-2">
-          <div class="font-semibold">Observers</div> <span class="text-xs font-semibold bg-gray-200 p-2 py-1 rounded">{{
+          <div class="font-semibold">Observers</div> <span class="text-xs font-semibold bg-gray-200 p-2 py-1 rounded dark:bg-black-800">{{
               observerHuddleUsers.length
             }}</span>
         </div>
         <!-- <div v-for="(item, index) in observerHuddleUsers" :key="item.user_id || index"> -->
         <div v-for="(item, attendance) in sessionAttendancesObserver" :key="item.session_attendance_id || attendance">
-          <div class="border rounded text-base py-2 px-4 my-2">
+          <div class="border rounded text-base py-2 px-4 my-2 dark:border-gray-600">
             <Participant :sessionAttendance="item" />
           </div>
         </div>

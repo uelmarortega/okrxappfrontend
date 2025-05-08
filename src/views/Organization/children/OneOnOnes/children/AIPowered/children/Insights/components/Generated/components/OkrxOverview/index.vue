@@ -2,8 +2,8 @@
   <div>
     <div class="flex items-center mb-3">
       <div class="mr-auto">
-        <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+        <div class="flex items-center font-semibold dark:text-black-400">
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" />
           Individual OKRx Scoreboard Overview
         </div>
       </div>

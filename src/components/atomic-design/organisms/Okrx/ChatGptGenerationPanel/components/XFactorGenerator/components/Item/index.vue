@@ -1,10 +1,10 @@
 <template>
-    <div class="__item border rounded bg-white hover-shadow relative">
+    <div class="__item border rounded bg-white hover:shadow relative dark:border-gray-600 dark:bg-black-600">
         <div class="flex px-2 py-1">
             <div class="mr-2 pt-1">
                 <XFactorIcon v-tippy="'XFactor'" />
             </div>
-            <div class="grow">
+            <div class="grow dark:text-white">
                 <span class="capitalize">{{xFactor.verb}}</span> {{xFactor.quantity}} {{xFactor.action}}, {{xFactor.quality}}, {{xFactor.consistency}}.
             </div>
         </div>

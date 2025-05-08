@@ -1,63 +1,63 @@
 <template>
-  <div class="flex flex-row justify-content-between displays p-3 mb-4 bg-white border border-b bg-[#F9FAFC] rounded-md">
+  <div class="flex flex-row justify-content-between displays p-3 mb-4 bg-white border border-b bg-[#F9FAFC] rounded-md dark:border-gray-600 dark:border-b-gray-600 dark:bg-black-700">
     <NumberHolder :value="statistics?.retrospectives_count" :loading="isLoading" value-class="midnight"
       :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
-        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+        <Fa :icon="['fal', 'info-circle']" class="text-primary dark:text-white" v-tippy="{
       content: `<div class='text-center text-sm'>Total number of Retrospective reports created and active</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> Total Retrospective meeting rooms </span>
+        <span class="card-desc-xs dark:text-black-400"> Total Retrospective meeting rooms </span>
       </div>
     </NumberHolder>
     <NumberHolder :value="statistics?.conducted_sessions_count" :loading="isLoading" value-class="midnight"
       :percentage="getPrevConducted" :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
-        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+        <Fa :icon="['fal', 'info-circle']" class="text-primary dark:text-white" v-tippy="{
       content: `<div class='text-center text-sm'>Total number of Retrospectives being conducted on </br> their scheduled date</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> Retrospective conducted as scheduled </span>
+        <span class="card-desc-xs dark:text-black-400"> Retrospective conducted as scheduled </span>
       </div>
     </NumberHolder>
     <NumberHolder :value="statistics?.missed_sessions_count" :loading="isLoading" value-class="midnight"
       :percentage="getPrevMissed" :stats-type="'missed'" :style="{ cursor: 'pointer' }" :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
-        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+        <Fa :icon="['fal', 'info-circle']" class="text-primary dark:text-white" v-tippy="{
       content: `<div class='text-center text-sm'>Total number of Retrospectives missed based on </br> their scheduled date</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> Missed Retrospective meetings </span>
+        <span class="card-desc-xs dark:text-black-400"> Missed Retrospective meetings </span>
       </div>
     </NumberHolder>
     <NumberHolder :value="0" :loading="isLoading" value-class="midnight" :style="{ cursor: 'pointer' }"
       :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
-        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+        <Fa :icon="['fal', 'info-circle']" class="text-primary dark:text-white" v-tippy="{
       content: `<div class='text-center text-sm'>Coming Soon</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> Re-scheduled Retrospective </span>
+        <span class="card-desc-xs dark:text-black-400"> Re-scheduled Retrospective </span>
       </div>
     </NumberHolder>
     <NumberHolder :value="0" :loading="isLoading" value-class="midnight" :style="{ cursor: 'pointer' }"
       :activeView="activeView">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
-        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+        <Fa :icon="['fal', 'info-circle']" class="text-primary dark:text-white" v-tippy="{
       content: `<div class='text-center text-sm'>Coming Soon</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> Meetings with action items </span>
+        <span class="card-desc-xs dark:text-black-400"> Meetings with action items </span>
       </div>
     </NumberHolder>
     <NumberHolder :value="getStatsAverageSession" :loading="isLoading" value-class="midnight"
       :style="{ cursor: 'pointer' }" :activeView="activeView" :border-class="'!border-none'">
       <div class="flex items-center justify-end" :style="{ columnGap: '5px' }">
-        <Fa :icon="['fal', 'info-circle']" class="text-primary" v-tippy="{
+        <Fa :icon="['fal', 'info-circle']" class="text-primary dark:text-white" v-tippy="{
       content: `<div class='text-center text-sm'>Average running time of the conducted Retrospectives</div>`,
       placement: 'bottom'
     }" />
-        <span class="card-desc-xs"> Average session duration </span>
+        <span class="card-desc-xs dark:text-black-400"> Average session duration </span>
       </div>
     </NumberHolder>
 

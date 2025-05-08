@@ -1,10 +1,10 @@
 <template>
-    <div class="__item border rounded bg-white hover:shadow">
-        <div class="flex px-2 py-1 border-b">
+    <div class="__item border rounded bg-white hover:shadow dark:border-gray-600 dark:bg-black-800">
+        <div class="flex px-2 py-1 border-b dark:border-b-gray-600">
             <div class="mr-2 pt-1">
                 <ObjectiveIcon v-tippy="'Objective'" />
             </div>
-            <div class="grow">
+            <div class="grow dark:text-white">
                 {{objectiveKeyResult.goal}}
             </div>
         </div>
@@ -12,7 +12,7 @@
             <div class="mr-2 pt-2">
                 <KeyResultIcon v-tippy="'Key Result'" />
             </div>
-            <div class="grow" v-html="objectiveKeyResult.outcome"></div>
+            <div class="grow dark:text-white" v-html="objectiveKeyResult.outcome"></div>
         </div>
         <div class="generate-xfactor-btn-container p-2">
             <button @click="generateXFactors" class="bg-primary text-white rounded px-3 py-2" v-tippy="'Generate XFactors'">

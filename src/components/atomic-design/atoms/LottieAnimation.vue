@@ -31,9 +31,7 @@ const lottieContainer = ref<HTMLElement | null>(null)
 let animationInstance: AnimationItem | null = null
 
 onMounted(() => {
-  console.log('Lottie Path:', props.path) // Check if path is correct
-  console.log('Lottie Container:', lottieContainer.value) // Check if the container is set
-
+  
   if (lottieContainer.value) {
     animationInstance = lottie.loadAnimation({
       container: lottieContainer.value,

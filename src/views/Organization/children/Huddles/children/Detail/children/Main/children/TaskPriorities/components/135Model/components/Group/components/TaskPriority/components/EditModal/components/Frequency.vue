@@ -1,18 +1,18 @@
 <template>
   <div>
     <div>
-      <p class="text-sm text-gray-600">Frequency</p>
+      <p class="text-sm text-gray-600 dark:text-black-400">Frequency</p>
       <Dropdown dontCloseOnContentClick align="right">
         <template #trigger>
           <div class="flex py-1">
             <div class="cursor-pointer flex">
               <!-- @vue-ignore -->
-              <div class="border border-blue-700 hover:bg-blue-700 hover:text-white  rounded-md flex items-center">
-                <div class="p-1 capitalize text-sm ">
+              <div class="border border-blue-700 hover:bg-blue-700 hover:text-white  rounded-md flex items-center dark:border-gray-600 dark:hover:bg-black-600">
+                <div class="p-1 capitalize text-sm dark:text-white">
                   {{ frequency }}
                 </div>
               
-                <div class="w-full h-full bg-blue-700 text-white p-1">
+                <div class="w-full h-full bg-blue-700 text-white p-1 dark:text-black-400 dark:hover:text-white dark:bg-black-700">
                   <Fa :icon="['fal', 'chevron-down']" class="b cursor-pointer" />
                 </div>
                 
@@ -21,26 +21,26 @@
           </div>
         </template>
         <template #content>
-          <div class="py-2">
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="setFrequency('weekly')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'weekly'}">
+          <div class="py-2 dark:text-black-400">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dakr:hover:text-white" @click="setFrequency('weekly')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'weekly'}">
                 <p>Weekly</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="setFrequency('fortnightly')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'fortnightly'}">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dakr:hover:text-white" @click="setFrequency('fortnightly')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'fortnightly'}">
                 <p>Fortnightly</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="setFrequency('monthly')"  :class="{'pointer-events-none text-gray-600': task?.frequency === 'monthly'}" >
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dakr:hover:text-white" @click="setFrequency('monthly')"  :class="{'pointer-events-none text-gray-600': task?.frequency === 'monthly'}" >
                 <p>Monthly</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="setFrequency('quarterly')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'quarterly'}" >
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dakr:hover:text-white" @click="setFrequency('quarterly')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'quarterly'}" >
                 <p>Quarterly</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="setFrequency('half-yearly')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'half-yearly'}">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dakr:hover:text-white" @click="setFrequency('half-yearly')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'half-yearly'}">
                 <p>Half-Yearly</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="setFrequency('annually')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'annually'}">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dakr:hover:text-white" @click="setFrequency('annually')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'annually'}">
                 <p>Annually</p>
               </div>
-              <div class="flex py-1 hover:bg-gray-200 px-8" @click="setFrequency('adhoc')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'adhoc'}">
+              <div class="flex py-1 hover:bg-gray-200 px-8 dark:hover:bg-black-700 dakr:hover:text-white" @click="setFrequency('adhoc')" :class="{'pointer-events-none text-gray-600': task?.frequency === 'adhoc'}">
                 <p>AdHoc</p>
               </div>
           </div>

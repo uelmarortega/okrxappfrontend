@@ -1,7 +1,7 @@
 <template>
   <div>
     <div ref="el"
-      class="team-canvas absolute overflow-hidden h-full w-full mt-[3px] left-0 right-0 bg-[url('@/assets/images/angle.png')]">
+      class="team-canvas absolute overflow-hidden h-full w-full mt-[3px] left-0 right-0 bg-[url('@/assets/images/angle.png')] dark:bg-black-400">
       <div class="node-container draggable zoomable">
         <div v-if="!canvasStartingPont">
           <Node v-for="huddle in topLevelTeams" :key="huddle.huddle_id" :huddle="huddle" />

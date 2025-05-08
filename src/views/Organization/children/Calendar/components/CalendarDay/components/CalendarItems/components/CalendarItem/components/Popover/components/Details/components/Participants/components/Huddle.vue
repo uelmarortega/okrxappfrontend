@@ -1,14 +1,14 @@
 <template>
   <div>
     <!-- huddle users -->
-    <div class="text-sm text-gray-500 mb-2 ">
-      <span class="text-primary font-semibold">{{ huddleUsers.length }}</span> Participants
+    <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
+      <span class="text-primary font-semibold dark:text-white">{{ huddleUsers.length }}</span> Participants
     </div>
     <MemberListView :members="huddleUsers" moduleType="huddle" />
 
     <!-- huddle observers -->
-    <div class="text-sm text-gray-500 mb-2 ">
-      <span class="text-primary font-semibold">{{ huddleObservers.length }}</span> Observers
+    <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
+      <span class="text-primary font-semibold dark:text-white">{{ huddleObservers.length }}</span> Observers
     </div>
     <MemberListView :members="huddleObservers" moduleType="huddle" />
   </div>

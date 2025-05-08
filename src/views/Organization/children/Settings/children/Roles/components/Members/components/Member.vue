@@ -31,6 +31,10 @@ export default {
         }
     }
 
+    .dark & .user-avatar {
+        border: 1px solid #787E95 !important;
+    }
+
     &:hover {
         z-index: 1;
     }

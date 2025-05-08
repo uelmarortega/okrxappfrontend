@@ -1,21 +1,21 @@
 <template>
   <Modal ref="createJobModal">
-    <div class="w-[500px] bg-white rounded">
-      <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Pick a date</p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+    <div class="w-[500px] bg-white rounded dark:bg-black-700">
+      <div class="flex items-center border-b px-6 py-4 dark:border-b-gray-600">
+        <p class="font-bold text-gray-900 dark:text-white">Pick a date</p>
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
       <div class="flex flex-col gap-y-4 px-6 py-4">
         <form @keydown="form.onKeydown($event)" @submit.prevent="submit">
           <datepicker
-            calendar-class="!shadow-none !w-full"
+            calendar-class="!shadow-none !w-full dark:bg-black-700 border dark:border-gray-600 dark:text-black-400"
             v-model="currentDate"
             :inline="true"
             name="priority_date"
           >
           </datepicker>
 
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between mt-3">
             <button
               type="button"
               @click="hide"

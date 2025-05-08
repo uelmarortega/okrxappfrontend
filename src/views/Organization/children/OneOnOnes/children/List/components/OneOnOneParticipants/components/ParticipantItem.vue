@@ -1,23 +1,18 @@
 <template>
   <div class="flex">
     <div class="member" v-if="user">
-      <UserAvatar
-        :id="oneOnOneUser.one_on_one_user_id"
-        class="rounded-full hover:ring-2 hover:ring-green-300"
-        :size="32"
-        :user="user"
-        v-tippy="{
+      <UserAvatar :id="oneOnOneUser.one_on_one_user_id" class="rounded-full hover:ring-2 hover:ring-green-300"
+        :size="32" :user="user" v-tippy="{
           content: `<span class='capitalize text-sm'>${user.profile?.full_name} </br>(${role}) </span>`,
           placement: 'top'
-        }"
-      />
+        }" />
     </div>
 
     <div class="ml-3" v-if="user">
-      <div class="font-medium text-left">
+      <div class="font-medium text-left dark:text-white">
         {{ user.profile?.full_name }}
       </div>
-      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left dark:text-black-400">
         {{ user.profile?.role || 'Unassigned' }}
       </div>
     </div>

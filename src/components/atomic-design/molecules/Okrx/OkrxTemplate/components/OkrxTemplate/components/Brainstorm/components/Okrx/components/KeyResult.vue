@@ -1,5 +1,5 @@
 <template>
-    <div class="relative">
+    <div class="relative dark:bg-gray-700 dark:text-white">
       <div class="absolute top-[50%] translate-y-[-50%] left-2 ">
         <KeyResultIcon v-tippy="'Key Result'" />
       </div>

@@ -3,12 +3,12 @@
         <Brainstorm :okrxs="item"/>
     </div>
     <div class="flex flex-col space-y-3" v-if="isLoaded">
-          <div class="h-2 bg-slate-300 rounded"></div>
+          <div class="h-2 bg-slate-300 rounded dark:bg-black-700"></div>
           <div class="grid grid-cols-3 gap-4">
-            <div class="h-2 bg-slate-300 rounded col-span-2"></div>
-            <div class="h-2 bg-slate-200 rounded col-span-1"></div>
+            <div class="h-2 bg-slate-300 rounded col-span-2 dark:bg-gray-700"></div>
+            <div class="h-2 bg-slate-200 rounded col-span-1 dark:bg-gray-700"></div>
           </div>
-      <div class="h-2 bg-slate-300 rounded"></div>
+      <div class="h-2 bg-slate-300 rounded dark:bg-black-700"></div>
     </div>
 </template>
 <script setup lang="ts">

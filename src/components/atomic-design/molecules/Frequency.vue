@@ -1,8 +1,8 @@
 <template>
   <div class="space-y-1">
     <RadioGroup v-model="form.is_recurring" :options="recurringOptions" name="is-recurring" />
-    <div class="bg-gray-100 p-4 space-y-2" v-if="form.is_recurring">
-      <p class="text-[.875rem] leading-normal text-gray-700 font-normal">Repeat Every</p>
+    <div class="bg-gray-100 p-4 space-y-2 dark:bg-black-800" v-if="form.is_recurring">
+      <p class="text-[.875rem] leading-normal text-gray-700 font-normal dark:text-black-400">Repeat Every</p>
       <div class="flex gap-x-2">
         <div class="w-20">
           <Select @change="$emit('change')" :disabled="frequency_selected === 'fortnightly'"

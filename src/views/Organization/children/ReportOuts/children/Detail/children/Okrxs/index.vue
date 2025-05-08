@@ -1,41 +1,33 @@
 <template>
   <div class="flex flex-col h-full">
     <div class="flex gap-2 px-4 py-3 items-center">
-      <Ownership v-if="reportOutReporter" :reportOutReporter="reportOutReporter"/>
+      <Ownership v-if="reportOutReporter" :reportOutReporter="reportOutReporter" />
 
       <div class="flex gap-4">
         <!-- @vue-ignore -->
-        <Radio id="referencing_scoreboards" @change="handleChange" class="w-[150px]" v-model="form.is_referencing_previous_scoreboards"
-          :value="true" label="Compare to previous" />
+        <Radio id="referencing_scoreboards" @change="handleChange" class="w-[150px]"
+          v-model="form.is_referencing_previous_scoreboards" :value="true" label="Compare to previous" />
         <!-- @vue-ignore -->
-        <Radio id="referencing_scoreboards" @change="handleChange" class="w-[120px]" v-model="form.is_referencing_previous_scoreboards" :value="false"
-          label="Current only" />
+        <Radio id="referencing_scoreboards" @change="handleChange" class="w-[120px]"
+          v-model="form.is_referencing_previous_scoreboards" :value="false" label="Current only" />
       </div>
 
       <div class="h-6 border border-left border-gray-500"></div>
 
       <div class="flex pl-4 items-center gap-4">
         <Radio id="okrx_status" @change="handleOkrxStatusChange" v-model="form.okrx_filter" value="all" label="All" />
-        <Radio id="okrx_status" @change="handleOkrxStatusChange" v-model="form.okrx_filter" value="active" label="Active" />
-        <Radio id="okrx_status" @change="handleOkrxStatusChange" v-model="form.okrx_filter" value="retired" label="Retired" />
+        <Radio id="okrx_status" @change="handleOkrxStatusChange" v-model="form.okrx_filter" value="active"
+          label="Active" />
+        <Radio id="okrx_status" @change="handleOkrxStatusChange" v-model="form.okrx_filter" value="retired"
+          label="Retired" />
       </div>
     </div>
 
-
     <div class="flex gap-4 grow px-4 pb-4" v-if="reportOutReporter">
-      <PreviousWins 
-        class="bg-white border rounded flex-1"
-        v-if="reportOutReporter.is_referencing_previous_scoreboards" 
-        :okrxStatus="form.okrx_filter" 
-        :reportOut="reportOut" 
-        :reportOutReporter="reportOutReporter" 
-      />
-      <CurrentWins 
-        class="bg-white border rounded flex-1" 
-        :okrxStatus="form.okrx_filter" 
-        :reportOut="reportOut" 
-        :reportOutReporter="reportOutReporter" 
-      />
+      <PreviousWins class="bg-white border rounded flex-1 dark:bg-black-800 dark:border-gray-600" v-if="reportOutReporter.is_referencing_previous_scoreboards"
+        :okrxStatus="form.okrx_filter" :reportOut="reportOut" :reportOutReporter="reportOutReporter" />
+      <CurrentWins class="bg-white border rounded flex-1 dark:bg-black-800 dark:border-gray-600" :okrxStatus="form.okrx_filter" :reportOut="reportOut"
+        :reportOutReporter="reportOutReporter" />
     </div>
   </div>
 </template>

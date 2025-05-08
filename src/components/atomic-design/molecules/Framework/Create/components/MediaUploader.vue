@@ -1,5 +1,5 @@
 <template>
-  <div ref="dropArea" class="flex items-center relative" @drop="handleDrop" @dragover="allowDrop"
+  <div ref="dropArea" class="flex items-center relative dark:bg-black-700" @drop="handleDrop" @dragover="allowDrop"
     @dragleave="isDraggingOver = false" @click="fileInput?.click()">
     <div class="upload-box mx-auto rounded text-center px-3 py-5">
       <div class="flex">
@@ -8,14 +8,14 @@
         </div>
       </div>
       <br>
-      Drag and drop file to upload.
+      <h6 class="dark:text-white">Drag and drop file to upload.</h6>
 
-      <div class="text-sm text-gray-500">
+      <div class="text-sm text-gray-500 dark:text-black-400">
         Accepts {{ acceptedFileType }}
       </div>
       <br>
       <div>
-        <button class="rounded p-2 border">Select File</button>
+        <button class="rounded p-2 border dark:text-white">Select File</button>
       </div>
     </div>
     <input @change="handleFile" ref="fileInput" type="file" :accept="acceptedFileType" style="display:none;">

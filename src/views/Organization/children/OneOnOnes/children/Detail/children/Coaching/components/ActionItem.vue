@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mb-2">
-      <label class="text-[.875rem] leading-normal text-gray-600 font-normal">Session Action Item</label>
+      <label class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Session Action Item</label>
     </div>
     <Select @update:model-value="handleChange" :disabled="form.busy || isAcknowledged" v-model="form.action_item"
       :options="options" size="sm" class="text-black" />

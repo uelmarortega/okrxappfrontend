@@ -1,17 +1,17 @@
 <template>
   <Modal ref="modal">
     <div class="w-96">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md dark:bg-black-700 dark:border-b-gray-600">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">Change Task Priority Format</h1>
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">Change Task Priority Format</h1>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none dark:text-black-400" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="w-full flex flex-col gap-y-4 items-center bg-white p-6 rounded-b-md">
+      <div class="w-full flex flex-col gap-y-4 items-center bg-white p-6 rounded-b-md dark:bg-black-700">
         <Select v-model="taskPriority" :options="taskPriorityFormatOptions" class="w-full" />
         <button type="button" @click="saveTaskPriority"
           class="text-white text-center flex justify-center rounded-3xl bg-green-400 hover:bg-green-500 shadow-sm px-3 py-2">

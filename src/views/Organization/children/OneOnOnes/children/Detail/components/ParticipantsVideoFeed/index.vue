@@ -1,11 +1,11 @@
 <template>
   <div class="p-3 flex gap-3">
-    <Participant v-if="leader" :oneOnOneUser="leader" class="bg-gray-300 flex-1 rounded border" />
+    <Participant v-if="leader" :oneOnOneUser="leader" class="bg-gray-300 flex-1 rounded border dark:border-gray-600 dark:bg-black-800/50" />
     <Participant
       role="Member"
       v-if="member"
       :oneOnOneUser="member"
-      class="bg-gray-300 flex-1 rounded border"
+      class="bg-gray-300 flex-1 rounded border dark:border-gray-600 dark:bg-black-800/50"
     />
   </div>
 </template>

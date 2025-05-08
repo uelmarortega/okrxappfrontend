@@ -2,21 +2,21 @@
   <div>
     <PerfectScrollbar class="!absolute w-full h-full pb-[300px]">
       <div class="flex p-3">
-        <div class="text-lg">
+        <div class="text-md dark:text-white capitalize">
           Key Performance Indicators
         </div>
         <div class="ml-auto">
           <Button size="sm" variant="primary" @click="createKPI"> + Add KPI </Button>
         </div>
       </div>
-      <div class="w-[162px] ml-3 mb-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
-        <button type="button" @click="view = 'team'" :class="{ 'bg-white text-primary': view === 'team' }"
-          class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors">
+      <div class="w-[157px] ml-3 mb-3 items-center bg-gray-300 border-2 border-gray-300 rounded dark:bg-black-600 dark:border-gray-600">
+        <button type="button" @click="view = 'team'" :class="{ 'bg-white text-primary dark:bg-black-900 dark:text-white': view === 'team' }"
+          class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors dark:text-white">
           <Fa :icon="['fal', 'users']" class="mr-1" />
           Team
         </button>
-        <button type="button" @click="view = 'individual'" :class="{ 'bg-white text-primary': view === 'individual' }"
-          class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors">
+        <button type="button" @click="view = 'individual'" :class="{ 'bg-white text-primary dark:bg-black-900 dark:text-white': view === 'individual' }"
+          class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors dark:text-white">
           <Fa :icon="['fal', 'user']" class="mr-1" />
           Individual
         </button>
@@ -37,10 +37,10 @@
       <div v-else class="h-full flex flex-col">
         <div class="my-auto text-center">
           <VKpi :is-active="true" class="!relative mb-20" width="100" />
-          <div>
+          <div class="dark:text-white">
             Key Performance Indicators
           </div>
-          <div class="text-muted text-sm">
+          <div class="text-muted text-sm dark:text-black-400">
             Data metrics that can be measured and reported in a table or graphical format.
           </div>
           <div class="my-3">

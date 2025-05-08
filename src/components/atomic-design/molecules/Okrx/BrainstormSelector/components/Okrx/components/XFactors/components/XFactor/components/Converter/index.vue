@@ -5,7 +5,7 @@
   <Modal ref="modal">
     <div class="w-[1100px] bg-white rounded">
       <div class="flex items-center border-b px-6 py-4">
-        <p class="font-bold text-gray-900">Convert XFactor to Scoreboard</p>
+        <p class="font-bold text-gray-900 dark:text-white">Convert XFactor to Scoreboard</p>
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
       </div>
       <div v-if="parentOkrx" class="border-b p-3">
@@ -17,7 +17,7 @@
                 <div class="pl-3">
                   <ObjectiveIcon />
                 </div>
-                <div class="py-2 px-3">
+                <div class="py-2 px-3 dark:text-white">
                   {{ parentOkrx.objective_statement }}
                 </div>
               </div>
@@ -25,12 +25,12 @@
                 <div class="pl-3">
                   <KeyResultIcon />
                 </div>
-                <div class="py-2 px-3">
+                <div class="py-2 px-3 dark:text-white">
                   {{ parentOkrx.key_result_statement }}
                 </div>
               </div>
             </div>
-            <div class="text-sm text-gray-500">
+            <div class="text-sm text-gray-500 dark:text-black-400">
               Stay focused on what it is your need to achieve.
             </div>
           </div>

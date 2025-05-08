@@ -78,16 +78,29 @@ defineProps({
 .custom-style {
   background-color: white;
 }
+
+.dark .custom-style {
+  background-color: #374151;
+}
   
 .custom-style:hover {
   background-color: ghostwhite;
 }
+
+.dark .custom-style:hover {
+  background-color: #1f2937;
+}
   
 .custom-style:focus {
-  border-color: #007bff;
+  border-color: #4D11F6;
   /* Change the border color when in focus */
   box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
   /* Add a shadow when in focus */
+}
+
+.dark .custom-style:focus {
+  border-color: #787E95;
+  box-shadow: #787E95;
 }
   
 .custom-style-disable-hover:hover {

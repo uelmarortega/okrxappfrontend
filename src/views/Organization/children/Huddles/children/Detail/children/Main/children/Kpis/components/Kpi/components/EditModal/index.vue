@@ -1,19 +1,19 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded px-4 py-5">
+    <div class="w-[1100px] bg-white rounded px-4 py-5 dark:bg-black-700">
       <div class="flex items-center pb-2">
-        <p class="text-[16px] text-gray-700 font-semibold">
+        <p class="text-[16px] text-gray-700 font-semibold dark:text-white">
           {{ kpi.objective_statement }}
         </p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
       </div>
       <div>
-        <div class="border-b">
+        <div class="border-b dark:border-b-gray-600">
           <!-- navigation -->
           <div class="flex">
             <div v-for="tab in tabs" :key="tab.view" @click="view = tab.view"
               class="py-3 text-base font-medium cursor-pointer"
-              :class="view == 'connections' ? 'border-b-2 border-primary text-primary' : 'text-gray-500'">
+              :class="view == 'connections' ? 'border-b-2 border-primary text-primary dark:text-white dark:border-b-white' : 'text-gray-500'">
               <Fa :icon="tab.icon" class="mr-2" />
               {{ tab.name }}
             </div>

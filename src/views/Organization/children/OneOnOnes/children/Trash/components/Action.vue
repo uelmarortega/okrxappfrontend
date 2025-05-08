@@ -1,13 +1,13 @@
 <template>
   <div class="flex items-center justify-center">
-    <Button @click="restore" variant="light" v-tippy="'Restore'">
+    <Button @click="restore" :variant="isDark ? 'primary' : 'light'" v-tippy="'Restore'">
       <Fa :icon="['fal', 'trash-can-arrow-up']"/>
     </Button>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType } from 'vue';
+import { computed, type PropType } from 'vue';
 import { useRouter } from 'vue-router';
 
 // types
@@ -15,6 +15,7 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
+import { useThemeStore } from '@/stores/theme/theme';
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue';
@@ -28,6 +29,7 @@ const props = defineProps({
 
 // state
 const router = useRouter()
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 // methods
 function restore() {
@@ -46,7 +48,9 @@ function restore() {
   }).then((result) => {
     if (result.isConfirmed) {
       router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.oneOnOne.one_on_one_id } })
-      toast.success('1-on-1 Meetings restored successfully')
+      toast.success('1-on-1 Meetings restored successfully', {
+        position: 'top-right',
+      })
     }
   })
 }

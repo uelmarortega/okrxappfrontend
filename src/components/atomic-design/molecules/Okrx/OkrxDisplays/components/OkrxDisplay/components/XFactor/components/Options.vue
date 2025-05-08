@@ -2,7 +2,7 @@
   <div>
     <dropdown text="Bottom" placement="left">
       <template #trigger>
-        <span class="cursor-pointer px-1">
+        <span class="cursor-pointer px-1 dark:text-black-400 dark:hover:text-white">
           <Fa :icon="['fas', 'ellipsis-v']"></Fa>
         </span>
       </template>
@@ -69,8 +69,8 @@ function remove() {
     text: 'You can put this back to display again.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

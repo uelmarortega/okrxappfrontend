@@ -1,17 +1,17 @@
 <template>
   <Modal ref="modal">
     <div class="">
-      <div class="bg-gray-50 p-2 flex justify-between items-center border-b rounded-t-md">
+      <div class="bg-gray-50 p-2 flex justify-between items-center border-b rounded-t-md dark:bg-black-700 dark:border-b-gray-600">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">{{ label }}</h1>
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">{{ label }}</h1>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none dark:text-black-400" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="flex flex-col gap-y-2 items-center justify-center bg-white px-4 py-4 rounded-b-md">
+      <div class="flex flex-col gap-y-2 items-center justify-center bg-white px-4 py-4 rounded-b-md dark:bg-black-700">
         <SearchSelect ref="changeUserRef" id="change_user" :label="placeholder" @selectedItem="handleSelectUser"
           @clearItem="handleRemoveUser" />
         <button type="button" @click="changeUser" :disabled="user === null"

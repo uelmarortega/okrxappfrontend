@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="mb-3">
+    <div class="mb-3 dark:text-black-400">
       Meeting Logs
     </div>
     <PerfectScrollbar class="left-panel" id="#left-panel"
@@ -11,19 +11,19 @@
       </div>
     </PerfectScrollbar>
 
-    <PerfectScrollbar class="right-panel bg-white" :class="{ 'border-l border-t': isShowRightPanel }"
+    <PerfectScrollbar class="right-panel bg-white dark:bg-black-900" :class="{ 'border-l border-t dark:border-l-gray-600 dark:border-t-gray-600': isShowRightPanel }"
       :style="`left: ${isShowRightPanel ? mainContentWidth + 'px' : '100%'};`" v-show="currentOneOnOne">
       <div class="px-4 py-3">
         <div class="flex header">
           <div class="ml-auto mb-2">
 
             <router-link class="text-primary mr-4" v-if="currentOneOnOne"
-              :to="{ name: 'one_on_one.main', params: { one_on_one_id: currentOneOnOne.one_on_one_id } }"
+              :to="{ name: 'one_on_one.overview', params: { one_on_one_id: currentOneOnOne.one_on_one_id } }"
               v-tippy="'Go To Room'">
-              <Fa class="text-primary" :icon="['fal', 'arrow-up-right-from-square']" />
+              <Fa class="text-primary dark:text-black-400 dark:hover:text-white" :icon="['fal', 'arrow-up-right-from-square']" />
             </router-link>
 
-            <button @click="closeRightPanel" class="btn" v-tippy="'Close'">
+            <button @click="closeRightPanel" class="btn dark:text-black-400 dark:hover:text-white" v-tippy="'Close'">
               <Fa :icon="['fal', 'times']" class=" cursor-pointer" />
             </button>
           </div>

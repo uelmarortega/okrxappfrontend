@@ -1,15 +1,15 @@
 <template>
   <div>
-    <h6 class="mb-4 font-normal text-gray-900 leading-normal">Report Overview</h6>
+    <h6 class="mb-4 font-normal text-gray-900 leading-normal dark:text-white">Report Overview</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="retro_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Retro Name
         </label>
         <FormInput :form="form" field="name" />
       </div>
       <div class="space-y-2">
-        <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Description (optional)
         </label>
         <FormTextarea :form="form" field="description" />
@@ -36,17 +36,17 @@
         </div> -->
       </div>
       <div class="space-y-2">
-        <label for="facilitator" class="text-[.875rem] leading-normal text-gray-600 font-normal">Facilitator</label>
-        <div class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1" v-if="form.facilitators.length">
-          <div class="flex items-center justify-between gap-x-2 bg-gray-200 px-2 py-1.5 rounded cursor-auto"
+        <label for="facilitator" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Facilitator</label>
+        <div class="grid grid-cols-2 items-center gap-1 border border-gray-300 rounded p-1 dark:border-gray-600" v-if="form.facilitators.length">
+          <div class="flex items-center justify-between gap-x-2 bg-gray-200 px-2 py-1.5 rounded cursor-auto dark:bg-black-600"
             v-for="facilitator in form.facilitators" :key="facilitator.user_id">
             <div class="flex items-center gap-x-1">
               <UserAvatar class="rounded-full" :size="40" :user="facilitator" />
               <div>
-                <p class="text-base font-normal leading-normal text-gray-600">
+                <p class="text-base font-normal leading-normal text-gray-600 dark:text-white">
                   {{ facilitator.profile?.full_name }}
                 </p>
-                <p class="text-sm font-normal leading-normal text-gray-600 break-words">
+                <p class="text-sm font-normal leading-normal text-gray-600 break-words dark:text-black-400">
                   {{ facilitator.profile?.role }}
                 </p>
               </div>
@@ -59,7 +59,7 @@
         </div>
         <SearchSelect ref="facilitatorSelect" label="Facilitators" @selectedItem="handleFacilitatorSelected"
           :exclude-user-ids="form.participants.map((participant: any) => participant.user_id)" :form="form" field="participants" />
-        <span class="text-gray-400 text-base font-normal">You can add multiple entries</span>
+        <span class="text-gray-400 text-base font-normal dark:text-black-400/80">You can add multiple entries</span>
       </div>
     </div>
   </div>

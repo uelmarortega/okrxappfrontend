@@ -1,15 +1,9 @@
 <template>
   <div
-    class="mx-auto flex justify-center items-center relative rounded-full overflow-hidden border border-solid border-1"
-    :class="[variant]"
-  >
-    <ImageContainer
-      contain
-      :class="[{ 'opacity-50': !isActive && !opacity }]"
-      :height="height"
-      :width="width"
-      :src="imgSrc"
-    />
+    class="mx-auto flex justify-center items-center relative rounded-full overflow-hidden border border-solid border-1 dark:border-gray-800"
+    :class="[variant]">
+    <ImageContainer contain :class="[{ 'opacity-50': !isActive && !opacity }]" :height="height" :width="width"
+      :src="imgSrc" />
   </div>
 </template>
 
@@ -54,6 +48,7 @@ export default {
 .opacity-50 {
   opacity: 0.5;
 }
+
 .badge-selected {
   position: absolute;
   top: -5px;
@@ -63,6 +58,7 @@ export default {
     font-size: 10px;
   }
 }
+
 .cursor-pointer {
   cursor: pointer;
 }

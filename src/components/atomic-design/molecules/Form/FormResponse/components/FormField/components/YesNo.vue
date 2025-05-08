@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <div class="p-2 bg-gray-100 rounded border">
+    <div class="p-2 bg-gray-100 rounded border dark:bg-black-600 dark:border-gray-600 dark:text-white">
       <RadioGroup
         :required="field.is_required"
         @change="handleChange"

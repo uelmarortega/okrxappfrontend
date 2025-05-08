@@ -1,6 +1,6 @@
 <template>
   <div class="mb-2 pb-4 text-sm">
-    <p class="text-gray-800" style="font-size: 15px">Personality Assessment</p>
+    <p class="text-gray-800 dark:text-white" style="font-size: 15px">Personality Assessment</p>
 
     <div class="flex items-center mt-4 mb-4">
       <div class="pb-4 text-sm w-full flex flex-row h-[75px]">

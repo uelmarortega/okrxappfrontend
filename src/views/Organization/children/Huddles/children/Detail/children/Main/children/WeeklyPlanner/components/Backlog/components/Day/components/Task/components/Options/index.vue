@@ -3,20 +3,20 @@
     <Popper ref="popper" @show="isShown = true" @hide="handleHide" trigger="click-to-toggle" placement="right-start"
       :popperProps="{ class: 'shadow-lg rounded z-20 no-arrow' }">
       <template #trigger>
-        <button ref="btn" class="btn btn-sm bg-white text-gray-800 px-1 rounded border">
-          <Fa :icon="['fas', 'ellipsis-h']" />
+        <button ref="btn" class="btn btn-sm bg-white text-gray-800 px-1 rounded border dark:bg-black-700 dark:border-gray-600">
+          <Fa :icon="['fas', 'ellipsis-h']" class="dark:text-black-400" />
         </button>
       </template>
       <template #default="{ close }">
         <div>
-          <list-group>
-            <list-group-item @click="$emit('done'); close();">
+          <list-group class="dark:!bg-black-700">
+            <list-group-item @click="$emit('done'); close();" class="dark:hover:!bg-gray-700">
               <template #prefix>
                 <Fa :icon="['fal', (isDone ? 'circle-check' : 'circle')]" />
               </template>
               Mark as {{!isDone ? 'Done' : 'Todo'}}
             </list-group-item>
-            <list-group-item @click="$emit('edit'); close()">
+            <list-group-item @click="$emit('edit'); close()" class="dark:hover:!bg-gray-700">
               <template #prefix>
                 <Fa :icon="['fal', 'pen']"></Fa>
               </template>
@@ -26,7 +26,7 @@
             <TransferToDate :task="task" @close="close" />
             <ColorOption :task="task" @close="close" /> 
             <DuplicateOption v-if="!dateHasPassed" :task="task" @duplicate="close()"/>
-            <list-group-item @click="remove" class="!text-danger">
+            <list-group-item @click="remove" class="!text-danger dark:hover:!bg-gray-700">
               <template #prefix>
                 <Fa :icon="['fal', 'trash-alt']"></Fa>
               </template>
@@ -96,8 +96,8 @@ function remove() {
     text: 'Remove this task.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

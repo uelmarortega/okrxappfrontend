@@ -1,8 +1,8 @@
 <template>
   <div>
     <div v-if="schedule" class="space-y-4">
-      <h6 class="font-normal text-gray-900">Schedule</h6>
-      <div class="text-gray-600 font-normal">
+      <h6 class="font-normal text-gray-900 dark:text-white">Schedule</h6>
+      <div class="text-gray-600 font-normal dark:text-black-400">
         Date, time and frequency that the 1on1 is happening
       </div>
       <div class="space-y-2">
@@ -16,14 +16,14 @@
         </div>
       </div>
       <div class="space-y-2">
-        <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Frequency
         </label>
         <div>
           <Frequency @change="updateSchedule" :form="form" />
         </div>
         <div v-if="schedule && !form.is_recurring" class="space-y-2 w-1/3">
-          <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+          <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
             Start Date
           </label>
           <DatePicker id="start_date" @dayClick="updateSchedule" :form="form" field="start_date" :min-date="new Date()" />

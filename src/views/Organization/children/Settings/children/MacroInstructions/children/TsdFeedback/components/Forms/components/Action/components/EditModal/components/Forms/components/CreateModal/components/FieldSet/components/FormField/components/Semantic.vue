@@ -1,10 +1,10 @@
 <template>
   <div>
-    <label>
+    <label class="dark:text-black-400">
       {{ field.label }}
     </label>
 
-    <div class="flex bg-gray-100 p-2 rounded border px-3">
+    <div class="flex bg-gray-100 p-2 rounded border px-3 dark:bg-black-600 dark:border-gray-600">
       <div class="mr-3">
         {{ option1.label }}
       </div>
@@ -19,11 +19,11 @@
           >
           </Radio>
         </div>
-        <div class="text-center">
+        <div class="text-center dark:text-black-400">
           {{ option.text }}
         </div>
       </div>
-      <div>
+      <div class="dark:text-black-400">
         {{ option2.label }}
       </div>
     </div>

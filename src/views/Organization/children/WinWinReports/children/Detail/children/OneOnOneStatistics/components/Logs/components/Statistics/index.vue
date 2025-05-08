@@ -1,7 +1,7 @@
 <template>
-  <div class="bg-white rounded shadow-xs border">
-    <div class="border-b flex py-2 px-3">
-      <div>Statistics</div>
+  <div class="bg-white rounded shadow-xs border dark:bg-black-700 dark:border-gray-600">
+    <div class="border-b flex py-2 px-3 dark:border-b-gray-600">
+      <div class="dark:text-white">Statistics</div>
       <div class="ml-auto flex items-center">
         <div class="mr-2">
           <QuarterlyFilter v-if="scope.scope == 'quarterly'" :scope="scope" />
@@ -15,7 +15,7 @@
     <div class="p-3 text-center">
       <div class="grid grid-cols-4 gap-4" v-if="!isLoading">
         <div class="col">
-          <div class="text-lg"> {{ total }}</div>
+          <div class="text-lg dark:text-black-400"> {{ total }}</div>
           <div class="text-gray-500">
             Total Sessions
           </div>

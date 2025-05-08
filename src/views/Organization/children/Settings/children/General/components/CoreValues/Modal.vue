@@ -1,27 +1,27 @@
 <template>
   <Modal ref="modal">
     <div class="w-[900px]">
-      <div class="bg-gray-50 p-4 flex justify-between items-center rounded-t-md">
+      <div class="bg-gray-50 dark:bg-black-700 dark:border-b dark:border-b-gray-600 p-4 flex justify-between items-center rounded-t-md">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal capitalize">
+          <h1 class="text-gray-700 dark:text-white text-md font-medium leading-normal capitalize">
             Edit Company Value
           </h1>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none mr-3" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none mr-3 dark:text-black-400" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="bg-white rounded-b-md">
+      <div class="bg-white dark:bg-black-700 rounded-b-md">
         <div class="min-h-[300px] px-3 pt-4">
           <div class="space-y-1 mb-5">
-            <label for="core_value_title" class="text-gray-800 text-base font-bold">Title</label>
+            <label for="core_value_title" class="text-gray-800 dark:text-black-400 text-base font-bold">Title</label>
             <Input ref="titleRef" id="core_value_title" v-model="selectCoreValueForm.title" />
             <HasError :form="selectCoreValueForm" field="title" />
           </div>
           <div class="space-y-1 mb-5">
-            <label for="core_value_description" class="text-gray-800 text-base font-bold">Description</label>
+            <label for="core_value_description" class="text-gray-800 dark:text-black-400 text-base font-bold">Description</label>
             <TipTapEditor v-model="selectCoreValueForm.description" placeholder="Description..." height="h-48"
               class="mb-5" hideFooter />
           </div>

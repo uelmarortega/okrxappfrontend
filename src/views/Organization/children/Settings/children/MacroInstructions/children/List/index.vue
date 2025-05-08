@@ -1,20 +1,20 @@
 <template>
   <div>
     <div class="mb-5">
-      <div class="text-lg font-semibold">Macro Instructions</div>
-      <div class="text-sm text-gray-500">
+      <div class="text-lg font-semibold dark:text-white">Macro Instructions</div>
+      <div class="text-sm text-gray-500 dark:text-black-400">
         Group of Instructions that have been compressed into a simpler form.
       </div>
     </div>
 
     <div class="space-y-2">
-      <div class="flex border rounded" v-for="instruction in instructions" :key="instruction.name">
-        <div class="p-3 px-5 border-r flex justify-center">
+      <div class="flex border dark:border-gray-600 rounded" v-for="instruction in instructions" :key="instruction.name">
+        <div class="p-3 px-5 border-r dark:border-r-gray-600 flex justify-center">
           <img class="block text-blue-600" :src="instruction.icon" />
         </div>
         <div class="grow p-3">
-          <div class="text-lg font-semibold">{{ instruction.name }}</div>
-          <div class="text-sm text-gray-500">
+          <div class="text-lg font-semibold dark:text-white">{{ instruction.name }}</div>
+          <div class="text-sm text-gray-500 dark:text-black-400">
             {{ instruction.description }}
           </div>
         </div>
@@ -24,7 +24,7 @@
               v-slot="{ href, navigate }"
               :to="{ name: instruction.link }"
             >
-              <Button :href="href" @click="navigate" size="sm" color="light"> Manage </Button>
+              <Button :href="href" @click="navigate" size="sm" color="light" class="dark:!bg-black-600 dark:focus:ring-0"> Manage </Button>
             </RouterLink>
           </div>
         </div>

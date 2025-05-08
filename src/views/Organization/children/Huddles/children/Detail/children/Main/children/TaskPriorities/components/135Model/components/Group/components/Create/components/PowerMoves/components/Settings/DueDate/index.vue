@@ -2,7 +2,7 @@
   <div>
     <button @click="showSetDate"
       v-tippy="{ content: form.due_date ? useDateFormatter().formatDate(form.due_date, 'eeee, MMMM do, yyyy') : 'Set Due Date' }"
-      :class="form.due_date ? 'text-primary' : ''">
+      :class="form.due_date ? 'text-primary dark:text-white' : 'dark:text-black-400'">
       <Fa :icon="['fal', 'calendar']" />
     </button>
     <SetDateModal ref="setDate" :form="form" />

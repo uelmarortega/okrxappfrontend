@@ -2,11 +2,11 @@
   <div class="p-4" v-if="!isLoadedOnce">
     <LoaderPlaceholder />
   </div>
-  <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" class="h-full" emptyLabel
-    autoScroll>
+  <RickTextEditor v-else :debounce="1000" @change="handleUpdated" v-model="form.text" class="h-full dark:text-white" emptyLabel
+    autoScroll disableToolbarCode>
     <template #prependToolbar>
       <div v-if="form.busy" class="flex mr-1 items-center">
-        <Spinner />
+        <Spinner color="purple" />
       </div>
     </template>
     <template #appendToolbar>

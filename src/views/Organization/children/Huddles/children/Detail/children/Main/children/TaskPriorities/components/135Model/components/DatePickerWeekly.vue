@@ -2,15 +2,15 @@
   <div>
     <Dropdown align="center" width="[300px]" :dont-close-on-content-click="isDateClicked">
       <template #trigger>
-        <button>
+        <button class="dark:text-white">
           {{ formattedWeekRange }}
         </button>
       </template>
 
       <template #content>
-        <div class="flex">
+        <div class="flex dark:bg-black-900">
           <VDatePicker v-model="selectedDate" @update:modelValue="handleUpdate" class="mx-auto" borderless mode="date"
-            :first-day-of-week="2" :max-date="maxDate" :attributes="[...weekAttributes, currentDateAttribute]" />
+            :first-day-of-week="2" :max-date="maxDate" :attributes="[...weekAttributes, currentDateAttribute]" :is-dark="isDark"/>
         </div>
       </template>
     </Dropdown>
@@ -23,6 +23,7 @@ import { format, startOfWeek, endOfWeek, subDays } from 'date-fns';
 
 // stores
 import { timerStore } from '@/stores/timer';
+import { useThemeStore } from '@/stores/theme/theme';
 
 // Common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue';
@@ -33,6 +34,7 @@ const isDateClicked = ref(true)
 
 // States
 const selectedDate = ref<Date | null>(null);
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 // Computed Properties
 const startOfSelectedWeek = computed(() =>

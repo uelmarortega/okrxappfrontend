@@ -1,20 +1,20 @@
 <template>
-  <div ref="target" class="bg-white rounded border">
+  <div ref="target" class="bg-white rounded border dark:border-gray-600 dark:bg-black-600">
     <div class="relative">
       <Input :debounce="500" ref="searchInput" v-model="search" class="w-full p-2 border-0 outline-none rounded-t"  @update:modelValue="ignoreSearch = false"
         placeholder="Select existing task" @click="isShowSearchResults = true" />
       <InfiniteScroll v-if="isShowSearchResults" :query="taskQuery" :store="taskStore()" identifier-field="task_id"
-        class="!absolute w-full max-h-[300px] top-full translate-y-[1px] bg-white z-20 shadow-sm">
+        class="!absolute w-full max-h-[300px] top-full translate-y-[1px] bg-white z-20 shadow-sm dark:bg-black-600">
         <template v-slot:body="item">
-          <TaskItem class="cursor-pointer hover:bg-gray-100" @click="handleSelectedTask(item)" :task="item" />
+          <TaskItem class="cursor-pointer hover:bg-gray-100 dark:text-black-400 dark:hover:bg-black-700 dark:hover:text-white" @click="handleSelectedTask(item)" :task="item" />
         </template>
       </InfiniteScroll>
     </div>
-    <div class="text-right p-2 border-t">
-      <button @click="$emit('cancel')" type="button" class="mr-2 p-1 text-sm border rounded text-gray-500 font-semibold">
+    <div class="text-right p-2 border-t dark:border-t-gray-600">
+      <button @click="$emit('cancel')" type="button" class="mr-2 p-1 text-sm border rounded text-gray-500 font-semibold dark:text-white dark:border-gray-600">
         Cancel
       </button>
-      <button :disabled="!selectedTask" @click="$emit('selected', selectedTask)" class="p-1 text-sm border rounded text-white bg-success font-semibold">
+      <button :disabled="!selectedTask" @click="$emit('selected', selectedTask)" class="p-1 text-sm border rounded text-white bg-success font-semibold dark:border-success">
         Create
       </button>
     </div>

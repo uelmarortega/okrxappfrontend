@@ -4,7 +4,7 @@
     class="absolute h-full w-full bg-gray-900/80 top-0 left-0 z-[1000] flex items-center"
   >
     <div v-if="status == 'connecting'" class="mx-auto text-white">
-      <Spinner class="mb-3 mx-auto" size="6" />
+      <Spinner color="purple" class="mb-3 mx-auto" size="6" />
       <div>Connecting to Video Room...</div>
     </div>
     <div v-else-if="status == 'disconnected'" class="mx-auto text-white text-center">

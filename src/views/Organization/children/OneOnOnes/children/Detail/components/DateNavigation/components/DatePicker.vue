@@ -1,8 +1,8 @@
 <template>
   <div>
-    <Dropdown dontCloseOnContentClick align="center" width="[300px]">
+    <Dropdown dontCloseOnContentClick align="center" width="[300px]" :content-classes="'dark:!bg-black-900'">
       <template #trigger>
-        <button class="text-primary">
+        <button class="text-primary dark:text-white">
           {{ useDateFormatter().formatDate(oneOnOneStore().currentDate, 'eeee, dd MMM yyyy') }}
         </button>
       </template>
@@ -15,16 +15,17 @@
             class="mx-auto"
             borderless
             mode="date"
+            :is-dark="isDark"
           />
         </div>
       </template>
     </Dropdown>
     <div
       v-if="!isToday"
-      class="text-gray-500 text-sm text-center cursor-pointer"
+      class="text-gray-500 text-sm text-center cursor-pointer dark:text-white"
       @click="setToToday"
     >
-      <Fa :icon="['fal', 'undo']" />
+      <Fa :icon="['fal', 'undo']" class="dark:text-white"/>
       return to current date
     </div>
   </div>
@@ -42,6 +43,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { timerStore } from '@/stores/timer'
+import { useThemeStore } from '@/stores/theme/theme'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -61,6 +63,7 @@ const router = useRouter()
 
 // states
 const currentDate = ref<Date>()
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 // computed
 const isToday = computed(() => isSameDay(timerStore().date, oneOnOneStore().currentDate))

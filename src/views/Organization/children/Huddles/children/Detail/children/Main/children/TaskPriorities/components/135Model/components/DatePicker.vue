@@ -2,7 +2,7 @@
   <div>
     <Dropdown align="center" width="[300px]" :dont-close-on-content-click="isDateClicked">
       <template #trigger>
-        <button>
+        <button class="dark:text-white">
           {{ formattedDate }}
         </button>
       </template>
@@ -10,7 +10,7 @@
       <template #content>
         <div class="flex">
           <VDatePicker @update:modelValue="handleUpdate" v-model="currentDate" class="mx-auto" borderless mode="date"
-            :max-date="maxDate" />
+            :max-date="maxDate" :is-dark="isDark" />
         </div>
       </template>
     </Dropdown>
@@ -27,10 +27,12 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 import { timerStore } from '@/stores/timer';
+import { useThemeStore } from '@/stores/theme/theme'
 
 const props = defineProps(['modelValue'])
 const isDateClicked = ref(true)
 const emits = defineEmits(['update:modelValue'])
+const isDark = computed(() => useThemeStore().theme === "dark")
 
 // states
 const currentDate = ref<Date>()

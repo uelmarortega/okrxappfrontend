@@ -3,7 +3,7 @@
     v-if="oneOnOneUser.role == OneOnOneUserRole.Leader && session.status != SessionStatus.InProgress && session.status != SessionStatus.Completed">
     <button @click="startSession()" type="button" :class="[
       'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
-      'text-white border border-[#1560F6] bg-[linear-gradient(110deg,#1560F6,45%,#0f4acb,55%,#1560F6)] bg-[length:200%_100%] animate-shimmer'
+      'text-white border border-[#4D11F6] bg-[linear-gradient(110deg,#4D11F6,45%,#0f4acb,55%,#4D11F6)] bg-[length:200%_100%] animate-shimmer'
     ]">
       <span>Proceed to Session</span>
       <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
@@ -48,16 +48,16 @@
   </div>
 
   <div v-else-if="session.status == SessionStatus.Pending && oneOnOneUser.role == OneOnOneUserRole.Member"
-    class="bg-gray-100 p-3 rounded text-gray-700 border flex">
+    class="bg-gray-100 p-3 rounded text-gray-700 border flex dark:bg-primary dark:border-gray-600 dark:text-white">
     <div class="mr-3 flex items-center">
       Please wait for the leader to start the
       session
     </div>
 
     <div class="flex items-center space-x-0.5">
-      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear"></div>
-      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-600"></div>
-      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-1200"></div>
+      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear dark:bg-white"></div>
+      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-600 dark:bg-white"></div>
+      <div class="bg-gray-700 rounded-full h-1 w-1 animate-appear animation-delay-1200 dark:bg-white"></div>
     </div>
   </div>
 </template>
@@ -106,8 +106,8 @@ function startSession(redo = false) {
     title: `${!redo ? 'Start' : 'Redo'} Session`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: `Yes, ${!redo ? 'Start' : 'Redo'} it!`,
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

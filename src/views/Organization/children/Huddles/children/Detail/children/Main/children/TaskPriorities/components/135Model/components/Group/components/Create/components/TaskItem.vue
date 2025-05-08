@@ -1,11 +1,11 @@
 <template>
-  <div class="flex items-center p-2 border-b">
+  <div class="flex items-center p-2 border-b dark:border-b-gray-600">
     <div class="mr-2">
       <TaskIcon v-if="task.type == 'task'" />
       <PowerMoveIcon v-else-if="task.type == 'power-move'" />
       <RoadBlockIcon v-else-if="task.type == 'road-block'" />
     </div>
-    <div>
+    <div class="dark:text-white">
       {{ task.title }}
     </div>
   </div>

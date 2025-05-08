@@ -1,14 +1,14 @@
 <template>
   <div class="flex items-start">
-    <div class="flex border rounded p-2 bg-white">
+    <div class="flex border rounded p-2 bg-white dark:bg-black-600 dark:border-gray-600">
       <div>
         <Switch @change="handleChange" v-model="isChecked" />
       </div>
       <div>
-        <div class="font-semibold">
+        <div class="font-semibold dark:text-white">
           {{ permission.name }}
         </div>
-        <div v-if="permission.description" class="text-gray-500 text-sm">
+        <div v-if="permission.description" class="text-gray-500 text-sm dark:text-black-400">
           {{ permission.description }}
         </div>
       </div>

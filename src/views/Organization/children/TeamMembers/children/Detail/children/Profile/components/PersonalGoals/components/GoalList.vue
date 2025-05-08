@@ -2,9 +2,9 @@
   <div v-for="(goal, index) in goals" :key="index" class="goals-list flex mb-1">
     <div class="flex w-full">
       <div class="flex items-center">
-        <Fa :icon="['fal', 'check']" class="text-primary mr-2" />
+        <Fa :icon="['fal', 'check']" class="text-primary mr-2 dark:text-white" />
         <p
-          class="mb-0 text-sm"
+          class="mb-0 text-sm dark:text-black-400"
           @click="editGoalItem(goal)"
           v-if="!editedGoal || editGoalId !== goal.user_personal_goal_id"
         >
@@ -62,14 +62,8 @@ function remove(id:number) {
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#df4740',
-    cancelButtonColor: '#e8e8e8',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
-    cancelButtonText: "<p style='color:#555; font-weight: bold'> Cancel </p>",
-    customClass: {
-      actions: 'my-actions',
-      cancelButton: 'order-1 right-gap',
-      confirmButton: 'order-2'
-    }
   }).then((result) => {
     if (result.isConfirmed) {
       userPersonalGoal().delete(id).then(() => {

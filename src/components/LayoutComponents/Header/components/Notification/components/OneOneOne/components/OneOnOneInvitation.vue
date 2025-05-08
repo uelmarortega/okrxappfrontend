@@ -9,9 +9,9 @@
             />
         </div>
         <div class="w-[310px]">
-            <span class="text-[0.78rem] text-[#535A78]"  v-if="notifier"><b>{{notifier.profile.full_name}}</b> created <b>{{notification.data.one_on_one.name}}</b> 1:1 meeting with you.</span>
-            <span class="text-[0.78rem] text-[#535A78]"  v-else>You have been assigned to a 1-on-1: <b>{{notification.data.one_on_one.name}}</b></span>
-            <div class="text-xs text-gray-500">{{currentDate}}</div>
+            <span class="text-[0.78rem] text-[#535A78] dark:text-white"  v-if="notifier"><b>{{notifier.profile.full_name}}</b> created <b>{{notification.data.one_on_one.name}}</b> 1:1 meeting with you.</span>
+            <span class="text-[0.78rem] text-[#535A78] dark:text-white"  v-else>You have been assigned to a 1-on-1: <b>{{notification.data.one_on_one.name}}</b></span>
+            <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
         </div>
     </router-link>
 </template>

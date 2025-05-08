@@ -1,7 +1,7 @@
 <template>
-  <div class="bg-white border-b flex">
+  <div class="bg-white border-b flex dark:bg-black-900 dark:border-gray-600">
     <div class="p-2">
-      <div class="bg-gray-100 text-gray-500 rounded px-2 py-1">
+      <div class="bg-gray-100 text-gray-500 rounded px-2 py-1 dark:bg-black-600 dark:text-black-400">
         <span v-if="reportOutReporter?.reporter_type == ReportOutReporterType.Department">
           Department
         </span>
@@ -13,7 +13,7 @@
         </span>
       </div>
     </div>
-    <div class="flex items-center pr-3">
+    <div class="flex items-center pr-3 dark:text-black-400">
       <div v-if="reportOutReporter?.reporter_type == ReportOutReporterType.Department">
         {{ department?.name }}
       </div>
@@ -32,35 +32,35 @@
       </div>
     </div>
 
-    <div class="border-l flex">
+    <div class="border-l dark:border-l-gray-600 flex">
       <router-link :to="{ name: 'report_outs.wins' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a class="block relative p-3" :href="href" @click="(evt) => {
+        <a class="block relative p-3 dark:text-black-400" :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
           " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <span> Wins </span>
-          <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
+          <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0 dark:bg-white"></div>
         </a>
       </router-link>
       <router-link :to="{ name: 'report_outs.okrxs' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a class="block relative p-3" :href="href" @click="(evt) => {
+        <a class="block relative p-3 dark:text-black-400" :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
           " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <span> Scoreboards </span>
-          <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
+          <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0 dark:bg-white"></div>
         </a>
       </router-link>
       <router-link v-if="canNavigateToKPI" :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
-        <a class="block relative p-3" :href="href" @click="(evt) => {
+        <a class="block relative p-3 dark:text-black-400" :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
           }
           " :class="macroControl.getClass(route.name) + (isActive ? ' text-primary' : '')">
           <span> KPIs </span>
-          <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0"></div>
+          <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0 dark:bg-white"></div>
         </a>
       </router-link>
     </div>

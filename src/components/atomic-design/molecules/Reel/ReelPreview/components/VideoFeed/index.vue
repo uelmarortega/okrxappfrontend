@@ -6,7 +6,7 @@
             </div>
 
             <div class="absolute-center">
-                <Spinner size="6" v-if="isWaiting" class="spinner" variant="light" label="Loading..." />
+                <Spinner color="purple" size="6" v-if="isWaiting" class="spinner" variant="light" label="Loading..." />
                 <button v-else-if="!isPlaying" class="play-btn rounded-full p-0">
                     <Fa :icon="['fal','circle-play']" class="h-full" />
                 </button>

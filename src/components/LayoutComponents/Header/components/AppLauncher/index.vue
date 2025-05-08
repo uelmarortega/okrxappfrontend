@@ -3,42 +3,43 @@
     <Dropdown dontCloseOnContentClick align="left" width="[300px]">
       <template #trigger>
         <button class="p-2">
-          <Fa :icon="['fas', 'fa-grid']" />
+          <Fa :icon="['fas', 'fa-grid']" class="dark:text-black-400 dark:hover:text-white" />
         </button>
       </template>
 
       <template #content>
         <div class="w-[300px]">
-          <div class="font-medium p-3">Current Desk</div>
+          <div class="font-medium p-3 dark:text-black-400">Current Desk</div>
 
           <!-- current organization -->
           <div class="p-3" v-if="currentOrganization">
             <OrganizationItem :organization="currentOrganization" :user="authStore().user" />
           </div>
-          <PerfectScrollbar class="border-t max-h-[400px]">
+          <PerfectScrollbar class="border-t max-h-[400px] dark:border-t-gray-600">
             <div v-if="otherOrganizations.length > 0 && authStore().user">
-              <div class="font-medium px-3 pt-3">Switch To</div>
+              <div class="font-medium px-3 pt-3 dark:text-black-400">Switch To</div>
               <button @click="
                 selectOrganization({ user_id: authStore().user?.user_id || 0 }, organization)
-                " class="block w-full hover:bg-gray-100 px-3 py-2" v-for="organization in otherOrganizations"
-                :key="organization.organization_id">
+                " class="block w-full hover:bg-gray-100 px-3 py-2 dark:hover:bg-black-600"
+                v-for="organization in otherOrganizations" :key="organization.organization_id">
                 <OrganizationItem :organization="organization" :user="authStore().user" />
               </button>
             </div>
             <div v-for="account in otherAuthenticatedAccounts" :key="account.user_id">
-              <div class="font-medium px-3 pt-3">
-                Access <span class="text-primary">{{ account.email }}</span>
+              <div class="font-medium px-3 pt-3 dark:text-black-400">
+                Access <span class="text-primary dark:text-white">{{ account.email }}</span>
               </div>
-              <button @click="selectOrganization(account, organization)" class="block w-full hover:bg-gray-100 px-3 py-2"
-                v-for="organization in account.organizations" :key="organization.organization_id">
+              <button @click="selectOrganization(account, organization)"
+                class="block w-full hover:bg-gray-100 px-3 py-2 dark:hover:bg-black-600" v-for="organization in account.organizations"
+                :key="organization.organization_id">
                 <OrganizationItem :organization="organization" :user="account" />
               </button>
             </div>
           </PerfectScrollbar>
-          <div class="border-t">
+          <div class="border-t dark:border-t-gray-600">
             <!-- @vue-ignore -->
             <RouterLink :to="{ name: 'login', query: { force: true } }" target="_blank"
-              class="block w-full hover:bg-gray-100 px-3 py-2">
+              class="block w-full hover:bg-gray-100 px-3 py-2 dark:text-white dark:hover:bg-black-700">
               Sign in another account
             </RouterLink>
           </div>

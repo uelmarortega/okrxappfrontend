@@ -4,13 +4,13 @@
             {{interimTranscript}}
         </div>
         <div class="mic-btn position-relative">
-            <button v-if="!inProgress" @click="start" class="btn shadow position-relative bg-white absolute-center text-primary">
+            <button v-if="!inProgress" @click="start" class="btn shadow position-relative bg-white absolute-center text-primary dark:bg-black-600 dark:text-white">
                 <div class="absolute-center">
                   <Fa :icon="['fal', 'microphone']" class="text-lg" />
                 </div>
             </button>
-            <button v-else @click="stop" class="btn shadow position-relative bg-white absolute-center">
-                <div class="absolute-center text-success">
+            <button v-else @click="stop" class="btn shadow position-relative bg-white absolute-center dark:bg-success">
+                <div class="absolute-center text-success dark:text-white">
                   <Fa :icon="['fal', 'microphone']" class="text-lg" />
                 </div>
             </button>

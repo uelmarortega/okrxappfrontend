@@ -1,18 +1,18 @@
 <template>
   <div>
-    <div class="border-b p-3">
-      <label class="mb-1 text-gray-600">Select Member</label>
+    <div class="border-b p-3 dark:border-b-gray-600">
+      <label class="mb-1 text-gray-600 dark:text-black-400">Select Member</label>
       <SearchSelect ref="searchSelect" @selectedItem="handleSelectedItem" @clearItem="removeSelectedItem" />
     </div>
 
     <div v-if="currentUser" class="p-3">
-      <label class="text-gray-600">Select from {{ currentUser.profile.first_name }}'s Scoreboard</label>
+      <label class="text-gray-600 dark:text-black-400">Select from {{ currentUser.profile.first_name }}'s Scoreboard</label>
       <BrainstormSelector ref="userBrainstorm" :okrxDisplayableId="huddle.huddle_id" :okrxDisplayableType="'huddle'"
         class="mt-4" :okrxDisplayType="OKrxDisplayType.User" :owner-id="currentUser.user_id" :form="form"
         :paginated="true" />
     </div>
     <div v-else class="p-3 text-muted text-center">
-      <div class="p-2 border-dashed rounded bg-light">
+      <div class="p-2 border-dashed rounded bg-light dark:bg-black-800/50 dark:text-black-400">
         Please select a team member
       </div>
     </div>

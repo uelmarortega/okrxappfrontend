@@ -5,15 +5,14 @@
       <div v-tippy="'Leader'"
           v-if="huddleUser.role === 'leader'"
           class="absolute w-5 h-5 bg-white shadow-md rounded-full top-[-7px] left-[-7px] border z-50">
-          <Fa :icon="['fal', 'flag']"
-            class="text-success text-[10px] absolute-center"></Fa>
+          <Fa :icon="['fal', 'flag']" class="text-success text-[10px] absolute-center dark:text-black-400"/>
         </div>
     </div>
-    <div class="ml-3">
+    <div class="ml-3 dark:text-white">
       {{ huddle.team_name }}
       <div class="flex">
-        <span class="text-xs text-gray-600 mr-4" v-if="members.length > 0">members({{members.length}})</span>
-        <span class="text-xs text-gray-600" v-if="observers.length > 0">observers({{observers.length}})</span>
+        <span class="text-xs text-gray-600 dark:text-black-400 mr-4" v-if="members.length > 0">members({{members.length}})</span>
+        <span class="text-xs text-gray-600 dark:text-black-400" v-if="observers.length > 0">observers({{observers.length}})</span>
       </div>
     </div>
   </div>

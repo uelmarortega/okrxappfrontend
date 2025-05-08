@@ -1,10 +1,10 @@
 <template>
   <div class="flex justify-center py-3">
-    <div class="text-center text-muted mr-3">
+    <div class="text-center text-muted dark:text-black-400 mr-3">
       <div class="target-line"></div>
       Target Values
     </div>
-    <div class="text-center text-muted">
+    <div class="text-center text-muted dark:text-black-400">
       <div class="progress-line">
         <div></div>
         <div></div>
@@ -18,7 +18,7 @@
 .target-line {
   width: 100px;
   height: 3px;
-  background: #1560f6;
+  background: #4D11F6;
 }
 
 .progress-line {

@@ -124,6 +124,11 @@ defineExpose({
     width: 1px;
   }
 
+  .dark &::before {
+    width: 2px;
+    background: #535A78;
+  }
+
   &.readonly {
     &::before {
       height: calc(100% - 143px);

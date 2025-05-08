@@ -10,7 +10,7 @@
     </svg>
 
     <div class="absolute inset-0 flex items-center justify-center">
-      <span class="text-[14px] font-semibold">{{ formatPercentage(completionPercentage) }}</span>
+      <span class="text-[14px] font-semibold dark:text-white">{{ formatPercentage(completionPercentage) }}</span>
     </div>
   </div>
 </template>

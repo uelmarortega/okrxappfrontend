@@ -1,13 +1,13 @@
 <template>
   <div class="pb-4 flex flex-col">
-    <div class="text-lg mb-3 px-4">Top Voted Entries</div>
+    <div class="text-lg mb-3 px-4 dark:text-white">Top Voted Entries</div>
 
     <div class="grow relative">
       <CustomScrollbar
         ref="customScrollbar"
         autoBorderTop
         autoBorderBottom
-        class="!absolute h-full w-full pb-4 px-4 border-gray-300"
+        class="!absolute h-full w-full pb-4 px-4 border-gray-300 dark:border-gray-600"
       >
         <Draggable
           class="relative h-full"

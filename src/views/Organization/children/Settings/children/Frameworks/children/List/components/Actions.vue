@@ -1,12 +1,11 @@
 <template>
   <div>
-    <Button @click="edit" class="mr-2" size="sm" variant="light">
-      <Fa :icon="['fal', 'pen']" />
-    </Button>
-    <Button @click="remove" class="hover:text-danger" size="sm" variant="light">
-      <Fa :icon="['fal', 'trash-alt']" />
-    </Button>
-
+    <button @click="edit" class="p-2 hover:text-primary dark:text-black-400 dark:hover:text-white">
+      <Fa :icon="['fal', 'pen']"></Fa>
+    </button>
+    <button @click="remove" class="p-2 hover:text-danger dark:text-black-400 dark:hover:text-white">
+      <Fa :icon="['fal', 'trash-alt']"></Fa>
+    </button>
     <Edit ref="editModal" />
   </div>
 </template>
@@ -19,9 +18,6 @@ import type { Framework } from '@/types/Framework/Framework';
 
 // stores
 import { frameworkStore } from '@/stores/framework/framework';
-
-// common components
-import Button from '@/components/atomic-design/atoms/Button.vue';
 
 // relative components
 import Edit from '@/components/atomic-design/molecules/Framework//Edit/index.vue'
@@ -48,8 +44,8 @@ function remove() {
     text: 'This cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, delete it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

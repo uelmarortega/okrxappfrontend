@@ -1,21 +1,21 @@
 <template>
   <div>
     <div class="mb-3" v-if="leader">
-      <div class="text-sm text-gray-500 mb-2 ">
+      <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
         Leader
       </div>
       <OneOnOneUser :oneOnOneUser="leader" />
     </div>
     <div v-if="member" class="mb-3">
-      <div class="text-sm text-gray-500 mb-2 ">
+      <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
         Member
       </div>
       <OneOnOneUser :oneOnOneUser="member" />
     </div>
 
     <!-- oneOnOne observers -->
-    <div class="text-sm text-gray-500 mb-2 ">
-      <span class="text-primary font-semibold">{{ oneOnOneObservers.length }}</span> Observers
+    <div class="text-sm text-gray-500 mb-2 dark:text-black-400">
+      <span class="text-primary font-semibold dark:text-white">{{ oneOnOneObservers.length }}</span> Observers
     </div>
     <MemberListView :members="oneOnOneObservers" moduleType="huddle" />
   </div>

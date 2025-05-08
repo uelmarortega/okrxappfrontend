@@ -6,7 +6,7 @@
     <defs>
       <linearGradient id="paint0_linear_837_15795" x1="6.14371" y1="0.000976562" x2="6.14371" y2="16.0009"
         gradientUnits="userSpaceOnUse">
-        <stop stop-color="#2D8FFF" />
+        <stop stop-color="#4D11F6" />
         <stop offset="1" stop-color="#2559FD" />
       </linearGradient>
     </defs>
@@ -25,7 +25,7 @@ path {
 
 .dark {
   path {
-    fill: #1d1d1d;
+    fill: #ffffff;
   }
 }
 
@@ -43,7 +43,7 @@ path {
 
 .primary {
   path {
-    fill: #1560f6;
+    fill: #4D11F6;
   }
 }
 </style>

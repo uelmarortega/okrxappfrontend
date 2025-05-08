@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center">
+  <div class="flex items-center dark:text-white">
     <div class="pl-1">
       <ObjectiveIcon v-tippy="'Objective'" />
     </div>

@@ -1,7 +1,7 @@
 <template>
     <div ref="el1" v-if="clipForReordering"  :id="'reorder-interface'">
         <OptionPanel :form="form" @handle-sorted="emits('performSort')"/>
-        <div v-if="clipForReordering" class="reorder-interface">
+        <div v-if="clipForReordering" class="reorder-interface dark:bg-black-600">
             <div class="node-container draggable zoomable">
                 <div class="flex">
                     <div>

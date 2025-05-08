@@ -3,8 +3,8 @@
   <div class="p-4">
     <div class="mb-3 flex">
       <div class="mb-2">
-        <div>Captions</div>
-        <div class="text-sm text-gray-500"> Select whether to display or hide captions in the video. </div>
+        <div class="dark:!text-white">Captions</div>
+        <div class="text-sm text-gray-500 dark:!text-black-400"> Select whether to display or hide captions in the video. </div>
       </div>
       <div class="ml-auto">
         <Toggle v-model="form.enable_caption" />
@@ -13,8 +13,8 @@
 
     <div class="mb-3">
       <div class="mb-2">
-        <div>Orientation</div>
-        <div class="text-sm text-gray-500">
+        <div class="dark:text-white">Orientation</div>
+        <div class="text-sm text-gray-500 dark:!text-black-400">
           Video reels are recommended to be in <u>portrait orientation</u>, otherwise, select how the video fits in the
           reels frame. Refer to the preview for reference.
         </div>

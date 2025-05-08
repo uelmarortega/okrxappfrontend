@@ -18,7 +18,7 @@
           <span class="text-warning">IN-PROGRESS</span>
         </div>
         <div v-else-if="day?.one_on_one_session?.status == 'completed'">
-          <span class="">Duration: {{
+          <span class="dark:text-white">Duration: {{
               day?.one_on_one_session?.timers.filter((i: any) => i.timerable_id ===
                 day?.one_on_one_session?.session_id)[0]?.time_run_in_milliseconds === 0 ?
                 '--' : useDateFormatter().humanReadableTimeStringV2(day?.one_on_one_session?.timers.filter((i: any) =>

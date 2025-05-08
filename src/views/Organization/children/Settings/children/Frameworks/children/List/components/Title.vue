@@ -1,9 +1,9 @@
 <template>
   <div>
-    <div>
+    <div class="dark-text-white">
       {{ storedFramework?.title }}
     </div>
-    <div class="text-sm text-gray-400 line-clamp-3">
+    <div class="text-sm text-gray-400 line-clamp-3 dark:text-black-400">
       {{ storedFramework?.description }}
     </div>
   </div>

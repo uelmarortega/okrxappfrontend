@@ -6,7 +6,7 @@
         type="text"
         v-if="selectedGroup === 'custom'"
         @keydown.enter.prevent="handleCustomSelect"
-        class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border border-gray-300 rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300"
+        class="block w-full h-[33.2px] px-2 py-1 text-sm text-gray-900 border border-gray-300 rounded-r-md focus:border-none focus-visible:outline-none focus:ring-2 focus:ring-blue-300 dark:bg-black-600 dark:text-white dark:border-gray-600 dark:focus:ring-1"
       />
       <SearchSelect
         v-if="selectedGroup === 'individual'"

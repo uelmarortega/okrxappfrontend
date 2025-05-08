@@ -5,17 +5,17 @@
         <BreadCrumb />
       </div>
       <div class="grow container">
-        <div class="bg-white shadow-xl rounded-md h-full flex flex-col">
-          <div class="border-b p-4 flex items-center">
-            <div class="text-lg text-gray-900 mb-0 mr-auto capitalize">Settings</div>
+        <div class="bg-white shadow-xl rounded-md h-full flex flex-col dark:bg-black-700">
+          <div class="border-b p-4 flex items-center dark:border-b-gray-600">
+            <div class="text-lg text-gray-900 mb-0 mr-auto capitalize dark:text-white">Settings</div>
           </div>
 
           <div class="flex grow">
-            <div class="border-r p-4 relative w-[260px]">
+            <div class="border-r p-4 relative w-[260px] dark:border-r-gray-600">
               <div class="listed-links">
                 <RouterLink v-for="(menu, index) in menus" v-admin="menu.admin_access" :key="index"
                   v-slot="{ href, isActive, navigate }" :to="{ name: menu.route }">
-                  <a :href="href" @click="navigate" :class="{ 'link-active': isActive }" class="rounded link-item flex">
+                  <a :href="href" @click="navigate" :class="{ 'link-active': isActive }" class="rounded link-item flex dark:text-black-400">
                     <div>{{ menu.label }}</div>
                   </a>
                 </RouterLink>

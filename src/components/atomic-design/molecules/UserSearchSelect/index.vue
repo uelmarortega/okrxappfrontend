@@ -8,16 +8,16 @@
               <UserAvatar v-if="selected" class="rounded-full" :size="32" :user="selected" />
               <Avatar v-else :src="noImage" :size="32" />
             </div>
-            <Input v-model="searchInput" class="text-sm border rounded-md pl-[50px] pr-[25px] h-[40px] px-3"
-              :class="form?.errors.has(field) ? 'border-red-500' : 'border-gray-300'" :placeholder="`Select a ${label}`"
+            <Input v-model="searchInput" class="text-sm border rounded-md pl-[50px] pr-[25px] h-[40px] px-3 dark:border-gray-600"
+              :class="form?.errors.has(field) ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'" :placeholder="`Select a ${label}`"
               :debounce="500" />
 
             <button v-if="selected" type="button" class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
               @click="clear">
-              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
+              <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" />
             </button>
             <button type="button" class="absolute inset-y-0 right-2 flex items-center" v-else>
-              <Fa :icon="['fal', 'chevron-down']" class="text-gray-600" />
+              <Fa :icon="['fal', 'chevron-down']" class="text-gray-600 dark:text-black-400" />
             </button>
           </div>
         </div>
@@ -28,7 +28,7 @@
           class="w-full max-h-[200px] top-full translate-y-[1px]">
           <template v-slot:body="item">
             <!-- item -->
-            <div class="flex px-3 py-1 items-center" @click="select(item)"
+            <div class="flex px-3 py-1 items-center dark:hover:bg-black-700" @click="select(item)"
               v-if="item.profile.first_name.toLowerCase().includes(searchInput.toLowerCase())">
               <slot v-if="useSlot" v-bind="item" />
             </div>

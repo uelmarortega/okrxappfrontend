@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="border-b p-3">
+    <div class="border-b dark:border-gray-600 p-3">
       <label class="mb-1 text-gray-600">Select Huddle</label>
       <HuddleSearchSelect ref="huddleSelect" id="client" @selectedItem="handleSelectedItem"
         @clearItem="removeSelectedItem" useSlot>
@@ -17,7 +17,7 @@
         :form="form" :isRecipient="isRecipient" :okrx="okrx"  @selected="selectedOkrxFinal"/>
     </div>
     <div v-else class="p-3 text-muted text-center">
-      <div class="p-2 border-dashed rounded bg-light">
+      <div class="p-2 border-dashed rounded bg-light dark:bg-gray-800 dark:text-white">
         Please select a huddle
       </div>
     </div>

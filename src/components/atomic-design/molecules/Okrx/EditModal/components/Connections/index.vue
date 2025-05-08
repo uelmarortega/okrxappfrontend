@@ -1,5 +1,5 @@
 <template>
-  <div ref="el" class="connections-canvas absolute w-full h-full overflow-hidden bg-light rounded-b bg-[url('@/assets/images/angle.png')]" v-if="okrx">
+  <div ref="el" class="connections-canvas absolute w-full h-full overflow-hidden bg-light dark:bg-black-400 rounded-b bg-[url('@/assets/images/angle.png')]" v-if="okrx">
     <div class="node-container draggable zoomable ">
       <AddRecepient v-if="addingRecipient" ref="add-recipient" :okrx="addingRecipient" />
       <Node isStartingPoint v-else :okrx="startPoint"/>

@@ -1,18 +1,18 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[1100px] bg-white rounded flex">
+    <div class="w-[1100px] bg-white dark:bg-black-700 rounded flex">
       <div v-if="file" class="h-full flex grow">
         <div class="flex-1 flex flex-col">
-          <div class="flex items-center px-4 py-4">
-            <p class="font-bold">
+          <div class="flex items-center px-4 py-4 border-b dark:border-b-gray-600">
+            <p class="font-bold dark:text-white">
               Create Framework
             </p>
-            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
           </div>
           <div class="grow relative flex flex-col">
             <Details :form="form" :file="file" :oneOnOne="oneOnOne" />
           </div>
-          <div class="flex p-3 border-t">
+          <div class="flex p-3 border-t dark:border-t-gray-600">
             <div>
               <button @click="hide" class="p-2 text-gray-500">
                 Cancel
@@ -20,13 +20,13 @@
             </div>
             <div class="ml-auto flex items-center">
               <div class="text-gray-500 mr-3" v-if="!fileUploaded">
-                <Spinner v-if="form.busy" class="mr-3" />
+                <Spinner color="purple" v-if="form.busy" class="mr-3" />
                 <span v-if="uploadProgress < 100"> {{ uploadProgress }}% - Uploading Video...</span>
                 <span v-else> Processing Video...</span>
               </div>
               <Button class="py-[0.5rem]" :disabled="form.busy || !fileUploaded" @click="submit">
                 <div class="flex">
-                  <Spinner v-if="form.busy" class="mr-3" />
+                  <Spinner color="purple" v-if="form.busy" class="mr-3" />
                   Save
                 </div>
               </Button>
@@ -37,13 +37,13 @@
           <Preview :file="file" :form="form" />
         </div>
       </div>
-      <div v-show="!file" class="grow">
+      <div v-show="!file" class="grow rounded">
         <div class="flex flex-col h-full">
-          <div class="flex items-center px-4 py-4 border-b">
-            <p class="font-bold">
+          <div class="flex rounded-t items-center px-4 py-4 border-b dark:bg-black-700 dark:border-b-gray-600">
+            <p class="font-bold dark:text-white">
               Upload Framework
             </p>
-            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+            <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
           </div>
           <MediaUploader @file="handleFile" @fileDetails="handleFileDetails" @thumbnail="handleThumbnail"
             @progress="handleProgress" @uploaded="handleUploaded" :form="form" class="h-[500px] grow" />
