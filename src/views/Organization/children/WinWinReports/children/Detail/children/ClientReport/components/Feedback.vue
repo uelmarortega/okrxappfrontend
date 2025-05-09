@@ -44,13 +44,13 @@
       </div>
 
       <div class="flex justify-between mt-5">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1">
           <h3 class="font-semibold text-lg dark:text-white">RECOMMENDATION:</h3>
           <p class="italic text-blue-500 dark:text-white">{{ recommendation }}</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1">
           <h3 class="font-semibold text-lg dark:text-white">NEXT COACHING SESSION:</h3>
-          <p class="italic text-center text-lg dark:text-white capitalize">{{ format(new Date(nextWinWin), 'MMMM d, yyyy') }}</p>
+          <p class="italic text-lg dark:text-white">{{ nextWinWin }}</p>
         </div>
       </div>
 
@@ -169,6 +169,8 @@ const remarks = computed(() => {
 const nextWinWin = computed(() => {
   const nextWinWin = winWinReportStore().entries.find((i) => i.parent_id === props.winWinReport.win_win_report_id)
 
-  return scheduleStore().entries.find((i) => i.scheduleable_id === nextWinWin?.win_win_report_id && i.scheduleable_type === 'win_win_report')?.start_date ?? 'N/A'
+  const schedule = scheduleStore().entries.find((i) => i.scheduleable_id === nextWinWin?.win_win_report_id && i.scheduleable_type === 'win_win_report')
+
+  return schedule ? format(new Date(schedule.start_date), 'MMMM d, yyyy') : 'N/A'
 })
 </script>
