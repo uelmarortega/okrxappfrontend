@@ -83,7 +83,7 @@
           <div class="macro">
             <h3 class="text-md font-semibold mb-3 dark:text-white macro">Website Activity</h3>
             <div v-if="isLoading.web_activities" class="animate-pulse p-3 mx-auto flex items-center justify-center">
-              <div class="mx-auto p-4">
+              <div class="mx-auto p-4 dark:text-white">
                 Initializing Website Activities...
               </div>
             </div>
