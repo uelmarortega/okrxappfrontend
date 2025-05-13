@@ -171,12 +171,18 @@ function fetchOneOnOne() {
           return (Object.keys(enumObj) as Array<keyof T>).find(key => enumObj[key] === value);
         }
 
-        for (let macro of one_on_one.macros.filter((macro: any) => ![MacroName.checkin, MacroName.agenda, MacroName.scoreboards].includes(macro.name))) {
+        for (let macro of one_on_one.macros) {
           const macroAlias = getEnumKeyByValue(MacroName, macro.name)
           if (macroAlias) {
+            let default_timer_in_minutes = null
+
+            if (macro.name === MacroName.checkin || macro.name === MacroName.agenda || macro.name === MacroName.scoreboards) {
+              default_timer_in_minutes = macro.meta?.default_timer_in_minutes ?? form.value.macros[macroAlias].default_timer_in_minutes
+            }
+
             form.value.macros[macroAlias] = {
               is_enabled: macro.is_enabled,
-              default_timer_in_minutes: null,
+              default_timer_in_minutes: default_timer_in_minutes,
             }
           }
         }

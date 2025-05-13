@@ -5,7 +5,7 @@
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
     </p>
     <div class="flex flex-col rounded mb-2 hover:bg-[#F3F4F7] dark:hover:bg-black-800"
-      :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200 dark:bg-black-800 dark:divide-gray-600': macro.default_timer_in_minutes }"
+      :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200 dark:bg-black-800 dark:divide-gray-600': macro.default_timer_in_minutes !== null }"
       v-for="(macro, index) in organization_macros" :key="index">
       <div class="flex items-center p-3">
         <div class="p-2">
@@ -31,7 +31,7 @@
           </label>
         </div>
       </div>
-      <div v-if="macro.default_timer_in_minutes" class="px-16 py-3">
+      <div v-if="macro.default_timer_in_minutes !== null" class="px-16 py-3">
         <div class="flex items-center justify-between w-[400px]">
           <h1 class="font-medium text-[13px] text-gray-800 leading-normal dark:text-white">
             Default Timer
@@ -179,11 +179,11 @@ function toggleEnableMacro(event: Event, alias: string) {
     })
   ).then(() => {
     props.form.macros[alias]['is_enabled'] = is_enabled
-    toast.success('Macro Updated', {
+    toast.success('Successfully updated macro', {
       position: 'top-right',
     })
   }).catch(() => {
-    toast.error('Something went wrong.', {
+    toast.error('Something went wrong. Please try again.', {
       position: 'top-right',
     })
   })
@@ -206,10 +206,12 @@ const updateTimer = useDebounceFn((name: string, timer: string) => {
         // action_items: 'Action Items',
       }
 
-      toast.success(`Default timer for ${macro[name as keyof typeof macro]} successfully updated`)
+      props.form.macros[name]['default_timer_in_minutes'] = timer
+
+      toast.success(`Default timer for ${macro[name as keyof typeof macro]} successfully updated`, { position: 'top-right' })
     })
     .catch(() => {
-      toast.error('Failed to update Macro Timer')
+      toast.error('Failed to update Macro Timer. Please try again.', { position: 'top-right' })
     })
 }, 800)
 </script>

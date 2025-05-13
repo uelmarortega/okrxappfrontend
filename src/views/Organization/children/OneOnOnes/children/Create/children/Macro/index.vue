@@ -5,7 +5,7 @@
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
     </p>
     <div class="flex flex-col rounded mb-2 hover:bg-[#F3F4F7] dark:hover:bg-black-800"
-      :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200 dark:bg-black-800 dark:divide-gray-600': macro.default_timer_in_minutes }"
+      :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200 dark:bg-black-800 dark:divide-gray-600': macro.default_timer_in_minutes !== null }"
       v-for="(macro, index) in macros" :key="index">
       <div class="flex items-center p-3">
         <div class="p-2">
@@ -31,7 +31,7 @@
           </label>
         </div>
       </div>
-      <div v-if="macro.default_timer_in_minutes" class="px-16 py-3">
+      <div v-if="macro.default_timer_in_minutes !== null" class="px-16 py-3">
         <div class="flex items-center justify-between w-[400px]">
           <h1 class="font-medium text-[13px] text-gray-800 leading-normal dark:text-white">
             Default Timer

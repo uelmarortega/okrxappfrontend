@@ -185,11 +185,11 @@ function toggleEnableMacro(macro: Macro | undefined, event: Event) {
     })
   ).then(() => {
     macro.is_enabled = is_enabled
-    toast.success('Macro Updated', {
+    toast.success('Successfully updated macro', {
       position: 'top-right',
     })
   }).catch(() => {
-    toast.error('Something went wrong.', {
+    toast.error('Something went wrong. Please try again.', {
       position: 'top-right',
     })
   })
