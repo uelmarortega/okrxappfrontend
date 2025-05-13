@@ -5,7 +5,7 @@
       Activate or de-activate macro-instruction available during your 1-on-1 meeting
     </p>
     <div class="flex flex-col rounded mb-2 hover:bg-[#F3F4F7] dark:hover:bg-black-800"
-      :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200 dark:bg-black-800 dark:divide-gray-600': macro.hasOwnProperty('default_timer_in_minutes') }"
+      :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200 dark:bg-black-800 dark:divide-gray-600': macro.default_timer_in_minutes }"
       v-for="(macro, index) in macros" :key="index">
       <div class="flex items-center p-3">
         <div class="p-2">
@@ -31,7 +31,7 @@
           </label>
         </div>
       </div>
-      <div v-if="macro.hasOwnProperty('default_timer_in_minutes')" class="px-16 py-3">
+      <div v-if="macro.default_timer_in_minutes" class="px-16 py-3">
         <div class="flex items-center justify-between w-[400px]">
           <h1 class="font-medium text-[13px] text-gray-800 leading-normal dark:text-white">
             Default Timer
@@ -73,92 +73,90 @@ const props = defineProps({
 
 const macros = ref()
 
+const macro_list = [
+  {
+    icon: markRaw(TeamMemberCheckInIcon),
+    title: 'Team Member Check-in',
+    alias: 'checkin',
+    description: "Get to know your team member's mood for the day",
+    disabled: true,
+  },
+  {
+    icon: markRaw(AgendaIcon),
+    title: 'Agenda',
+    alias: 'agenda',
+    description: 'List of important matters you need to discuss',
+    disabled: true,
+  },
+  {
+    icon: markRaw(OkrxIcon),
+    title: 'Scoreboards',
+    alias: 'scoreboards',
+    description: 'Goals and scoreboards to measure team members progress',
+    disabled: true,
+  },
+  {
+    icon: markRaw(TopPriorityIcon),
+    title: 'Task Priorities',
+    alias: 'top_priorities',
+    description: 'Big, medium and small things that team members must perform for the day',
+    disabled: false,
+  },
+  {
+    icon: markRaw(RetrospectiveIcon),
+    title: 'Retrospective Statistics',
+    alias: 'retro_stats',
+    description: 'Displays your personals retrospective statistics based solely on your own performance data ',
+    disabled: false
+  },
+  {
+    icon: markRaw(CoachingLogIcon),
+    title: 'Coaching Log',
+    alias: 'coaching_log',
+    description: 'Tracks individual coaching sessions with structured fields for discussion topics, outcomes and follow-ups',
+    disabled: false
+  },
+  {
+    icon: markRaw(FrameworksIcon),
+    title: 'Frameworks',
+    alias: 'frameworks',
+    description: 'Available helpful frameworks visible during your session as training guide',
+    disabled: false
+  },
+  {
+    icon: markRaw(PowerHourIcon),
+    title: 'Power Hour',
+    alias: 'power_hour',
+    description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
+    disabled: false
+  },
+  {
+    icon: markRaw(RoomHistoryIcon),
+    title: '1:1 Meeting Room History',
+    alias: 'room_history',
+    description: "Logs and organizes historical 1:1 meeting details",
+    disabled: false
+  },
+  {
+    icon: markRaw(TeramindIcon),
+    title: 'Teramind',
+    alias: 'teramind',
+    description: "Tracks user activity: hours worked, idle time and productivity status",
+    disabled: false
+  },
+]
+
 watchEffect(() => {
-  macros.value = [
-    {
-      icon: markRaw(TeamMemberCheckInIcon),
-      title: 'Team Member Check-in',
-      alias: 'checkin',
-      description: "Get to know your team member's mood for the day",
-      checked: props.form.macros.checkin.is_enabled,
-      disabled: true,
-      default_timer_in_minutes: props.form.macros.checkin.default_timer_in_minutes
-    },
-    {
-      icon: markRaw(AgendaIcon),
-      title: 'Agenda',
-      alias: 'agenda',
-      description: 'List of important matters you need to discuss',
-      checked: props.form.macros.agenda.is_enabled,
-      disabled: true,
-      default_timer_in_minutes: props.form.macros.agenda.default_timer_in_minutes
-    },
-    {
-      icon: markRaw(OkrxIcon),
-      title: 'Scoreboards',
-      alias: 'scoreboards',
-      description: 'Goals and scoreboards to measure team members progress',
-      checked: props.form.macros.scoreboards.is_enabled,
-      disabled: true,
-      default_timer_in_minutes: props.form.macros.scoreboards.default_timer_in_minutes
-    },
-    {
-      icon: markRaw(TopPriorityIcon),
-      title: 'Task Priorities',
-      alias: 'top_priorities',
-      description: 'Big, medium and small things that team members must perform for the day',
-      checked: props.form.macros.top_priorities.is_enabled,
-      disabled: false
-    },
-    {
-      icon: markRaw(RetrospectiveIcon),
-      title: 'Retrospective Statistics',
-      alias: 'retro_stats',
-      description: 'Displays your personals retrospective statistics based solely on your own performance data ',
-      checked: props.form.macros.retro_stats.is_enabled,
-      disabled: false
-    },
-    {
-      icon: markRaw(CoachingLogIcon),
-      title: 'Coaching Log',
-      alias: 'coaching_log',
-      description: 'Tracks individual coaching sessions with structured fields for discussion topics, outcomes and follow-ups',
-      checked: props.form.macros.coaching_log.is_enabled,
-      disabled: false
-    },
-    {
-      icon: markRaw(FrameworksIcon),
-      title: 'Frameworks',
-      alias: 'frameworks',
-      description: 'Available helpful frameworks visible during your session as training guide',
-      checked: props.form.macros.frameworks.is_enabled,
-      disabled: false
-    },
-    {
-      icon: markRaw(PowerHourIcon),
-      title: 'Power Hour',
-      alias: 'power_hour',
-      description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
-      checked: props.form.macros.power_hour.is_enabled,
-      disabled: false
-    },
-    {
-      icon: markRaw(RoomHistoryIcon),
-      title: '1:1 Meeting Room History',
-      alias: 'room_history',
-      description: "Logs and organizes historical 1:1 meeting details",
-      checked: props.form.macros.room_history.is_enabled,
-      disabled: false
-    },
-    {
-      icon: markRaw(TeramindIcon),
-      title: 'Teramind',
-      alias: 'teramind',
-      description: "Tracks user activity: hours worked, idle time and productivity status",
-      checked: props.form.macros.teramind.is_enabled,
-      disabled: false
-    },
-  ]
+  macros.value = []
+  for (const macro of macro_list) {
+    if (props.form.macros[`${macro.alias}`]) {
+      macros.value.push({
+        ...macro,
+        checked: props.form.macros[`${macro.alias}`].is_enabled,
+        default_timer_in_minutes: props.form.macros[`${macro.alias}`].default_timer_in_minutes,
+      })
+    }
+  }
 })
 
 function toggleEnableMacro(event: Event, alias: string) {

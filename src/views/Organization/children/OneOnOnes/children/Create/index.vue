@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
@@ -17,6 +17,8 @@ import { format } from 'date-fns'
 //store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { useRouter } from 'vue-router'
+import { macrosStore } from '@/stores/macro/macros'
+import MacroName from '@/enum/modules/macro/MacroName'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
@@ -108,7 +110,7 @@ const form: any = ref(
       }
     ],
     send_to: null,
-    
+
     macros: {
       checkin: {
         is_enabled: true,
@@ -122,34 +124,6 @@ const form: any = ref(
         is_enabled: true,
         default_timer_in_minutes: 15,
       },
-      retro_stats: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      frameworks: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      top_priorities: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      coaching_log: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      room_history: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      power_hour: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      teramind: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
     }
   })
 )
@@ -159,4 +133,34 @@ function redirect(data: any) {
   })
   router.push({ name: 'one_on_one', params: { one_on_one_id: data.one_on_one_id } })
 }
+
+function fetchMacros() {
+  macrosStore().get({
+    params: {
+      macroable_id: '',
+      macroable_type: '',
+      is_enabled: 1,
+      not_paginated: true,
+    }
+  })
+    .then((data) => {
+      const getEnumKeyByValue = <T extends Record<string, string>>(enumObj: T, value: string): keyof T | undefined => {
+        return (Object.keys(enumObj) as Array<keyof T>).find(key => enumObj[key] === value);
+      }
+
+      for (let macro of data.data.filter((macro: any) => ![MacroName.checkin, MacroName.agenda, MacroName.scoreboards].includes(macro.name))) {
+        const macroAlias = getEnumKeyByValue(MacroName, macro.name)
+        if (macroAlias) {
+          form.value.macros[macroAlias] = {
+            is_enabled: macro.is_enabled,
+            default_timer_in_minutes: null,
+          }
+        }
+      }
+    })
+}
+
+onMounted(() => {
+  fetchMacros()
+})
 </script>

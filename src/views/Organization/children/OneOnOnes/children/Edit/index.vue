@@ -19,6 +19,7 @@ import Swal from 'sweetalert2'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { useRoute, useRouter } from 'vue-router'
 import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integration'
+import { macrosStore } from '@/stores/macro/macros'
 
 //types
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
@@ -116,38 +117,6 @@ const form: any = ref(
         is_enabled: true,
         default_timer_in_minutes: 15,
       },
-      clear_a_path: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      frameworks: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      top_priorities: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      coaching_log: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      room_history: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      teramind: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      power_hour: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      retro_stats: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
     }
   })
 )
@@ -198,30 +167,19 @@ function fetchOneOnOne() {
       }
 
       if (one_on_one.macros) {
-        console.log(one_on_one.macros)
-        const macro_details = (macro_name: MacroName, default_values: { is_enabled: boolean, default_timer_in_minutes: number }) => {
-          const macro = one_on_one.macros.find((macro: { name: string }) => macro.name === macro_name)
-
-          if (!macro) {
-            return default_values
-          }
-
-          return {
-            is_enabled: macro['is_enabled'] ?? true,
-            default_timer_in_minutes: macro['meta']?.default_timer_in_minutes ?? default_values.default_timer_in_minutes
-          }
+        const getEnumKeyByValue = <T extends Record<string, string>>(enumObj: T, value: string): keyof T | undefined => {
+          return (Object.keys(enumObj) as Array<keyof T>).find(key => enumObj[key] === value);
         }
 
-        form.value.macros.agenda = macro_details(MacroName.agenda, form.value.macros.agenda)
-        form.value.macros.checkin = macro_details(MacroName.checkin, form.value.macros.checkin)
-        form.value.macros.scoreboards = macro_details(MacroName.scoreboards, form.value.macros.scoreboards)
-        form.value.macros.frameworks = macro_details(MacroName.frameworks, form.value.macros.frameworks)
-        form.value.macros.top_priorities = macro_details(MacroName.top_priorities, form.value.macros.top_priorities)
-        form.value.macros.coaching_log = macro_details(MacroName.coaching_log, form.value.macros.coaching_log)
-        form.value.macros.room_history = macro_details(MacroName.room_history, form.value.macros.room_history)
-        form.value.macros.retro_stats = macro_details(MacroName.retro_stats, form.value.macros.retro_stats)
-        form.value.macros.teramind = macro_details(MacroName.teramind, form.value.macros.teramind)
-        form.value.macros.power_hour = macro_details(MacroName.power_hour, form.value.macros.power_hour)
+        for (let macro of one_on_one.macros.filter((macro: any) => ![MacroName.checkin, MacroName.agenda, MacroName.scoreboards].includes(macro.name))) {
+          const macroAlias = getEnumKeyByValue(MacroName, macro.name)
+          if (macroAlias) {
+            form.value.macros[macroAlias] = {
+              is_enabled: macro.is_enabled,
+              default_timer_in_minutes: null,
+            }
+          }
+        }
       }
     })
     .catch((error: any) => {
@@ -255,5 +213,19 @@ function handleDelete() {
   })
 }
 
-onMounted(() => fetchOneOnOne())
+function organizationMacros() {
+  macrosStore().get({
+    params: {
+      macroable_id: '',
+      macroable_type: '',
+      not_paginated: true,
+    },
+    use_fetch_history: true,
+  })
+}
+
+onMounted(() => {
+  fetchOneOnOne()
+  organizationMacros()
+})
 </script>

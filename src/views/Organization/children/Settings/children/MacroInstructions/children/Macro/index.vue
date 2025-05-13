@@ -2,7 +2,8 @@
   <div class="p-2">
     <div class="flex items-center justify-between gap-2">
       <div class="flex space-x-4">
-        <Button class="dark:text-white dark:border-gray-600" @click="() => router.back()" size="sm" color="light" variant="light">
+        <Button class="dark:text-white dark:border-gray-600" @click="() => router.back()" size="sm" color="light"
+          variant="light">
           <Fa :icon="['fal', 'arrow-left']" size="lg" class="text-gray-700 dark:text-white" />
           Back
         </Button>
@@ -10,7 +11,8 @@
       </div>
     </div>
     <div class="flex flex-col gap-3 mt-5">
-      <div class="flex items-center border rounded dark:bg-black-800 dark:border-gray-600" v-for="macro in macros" :key="macro.alias">
+      <div class="flex items-center border rounded dark:bg-black-800 dark:border-gray-600" v-for="macro in macros"
+        :key="macro.alias">
         <div class="px-5 py-6 border-r flex justify-center dark:border-r-gray-600">
           <component :is="macro.icon" class="w-6 h-full my-auto block"></component>
         </div>
@@ -23,7 +25,8 @@
         <div class="pl-4 relative top-2 right-3">
           <label :for="'macro-' + macro.alias" class="relative inline-flex items-center mb-5 cursor-pointer">
             <input type="checkbox" :id="'macro-' + macro.alias" class="sr-only peer" v-model="macro.checked"
-              true-value="true" false-value="false" :disabled="macro.disabled" />
+              true-value="true" false-value="false" :disabled="macro.disabled"
+              @change="toggleEnableMacro(macro.details, $event)" />
             <div
               class="w-7 h-4 bg-gray-300 after:translate-x-[2px] peer-focus:outline-none peer-disabled:bg-blue-200 peer-disabled:border-blue-500 peer-focus:ring-3 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:-left-[1px] peer-checked:after:bg-white after:bg-white after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all peer-checked:bg-blue-600">
             </div>
@@ -36,7 +39,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { markRaw, ref } from 'vue'
+import { computed, markRaw, onMounted, ref } from 'vue'
 
 // components
 import TeamMemberCheckInIcon from '@/components/atomic-design/atoms/icons/macro/TeamMemberCheckIn.vue'
@@ -53,10 +56,20 @@ import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // router
 import { useRouter } from 'vue-router'
+import { macrosStore } from '@/stores/macro/macros'
+import { authStore } from '@/stores/auth'
+
+// types
+import type { Macro } from '@/types/Macro/Macro'
+
+// enums
+import MacroName from '@/enum/modules/macro/MacroName'
 
 const router = useRouter()
 
-const macros = ref([
+const organization_macros = ref<Macro[]>([])
+
+const macros = computed(() => [
   {
     icon: markRaw(TeamMemberCheckInIcon),
     title: 'Team Member Check-in',
@@ -86,7 +99,8 @@ const macros = ref([
     title: 'Task Priorities',
     alias: 'top_priorities',
     description: 'Big, medium and small things that team members must perform for the day',
-    checked: true,
+    checked: organization_macros.value.find((i) => i.name === MacroName.top_priorities)?.is_enabled === true,
+    details: organization_macros.value.find((i) => i.name === MacroName.top_priorities),
     disabled: false
   },
   {
@@ -94,7 +108,8 @@ const macros = ref([
     title: 'Retrospective Statistics',
     alias: 'retro_stats',
     description: 'Displays your personals retrospective statistics based solely on your own performance data ',
-    checked: true,
+    checked: organization_macros.value.find((i) => i.name === MacroName.retro_stats)?.is_enabled === true,
+    details: organization_macros.value.find((i) => i.name === MacroName.retro_stats),
     disabled: false
   },
   {
@@ -102,7 +117,8 @@ const macros = ref([
     title: 'Coaching Log',
     alias: 'coaching_log',
     description: 'Tracks individual coaching sessions with structured fields for discussion topics, outcomes and follow-ups',
-    checked: true,
+    checked: organization_macros.value.find((i) => i.name === MacroName.coaching_log)?.is_enabled === true,
+    details: organization_macros.value.find((i) => i.name === MacroName.coaching_log),
     disabled: false
   },
   {
@@ -110,7 +126,8 @@ const macros = ref([
     title: 'Frameworks',
     alias: 'frameworks',
     description: 'Available helpful frameworks visible during your session as training guide',
-    checked: true,
+    checked: organization_macros.value.find((i) => i.name === MacroName.frameworks)?.is_enabled === true,
+    details: organization_macros.value.find((i) => i.name === MacroName.frameworks),
     disabled: false
   },
   {
@@ -118,7 +135,8 @@ const macros = ref([
     title: 'Power Hour',
     alias: 'power_hour',
     description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
-    checked: true,
+    checked: organization_macros.value.find((i) => i.name === MacroName.power_hour)?.is_enabled === true,
+    details: organization_macros.value.find((i) => i.name === MacroName.power_hour),
     disabled: false
   },
   {
@@ -126,7 +144,8 @@ const macros = ref([
     title: '1:1 Meeting Room History',
     alias: 'room_history',
     description: "Logs and organizes historical 1:1 meeting details",
-    checked: true,
+    checked: organization_macros.value.find((i) => i.name === MacroName.room_history)?.is_enabled === true,
+    details: organization_macros.value.find((i) => i.name === MacroName.room_history),
     disabled: false
   },
   {
@@ -134,8 +153,49 @@ const macros = ref([
     title: 'Teramind',
     alias: 'teramind',
     description: "Tracks user activity: hours worked, idle time and productivity status",
-    checked: true,
+    checked: organization_macros.value.find((i) => i.name === MacroName.teramind)?.is_enabled === true,
+    details: organization_macros.value.find((i) => i.name === MacroName.teramind),
     disabled: false
   },
 ])
+
+function fetchMacros() {
+  macrosStore().get({
+    params: {
+      organization_id: authStore().currentOrganization?.organization_id,
+      macroable_id: '',
+      macroable_type: '',
+      not_paginated: true,
+    }
+  })
+    .then((data) => {
+      organization_macros.value = data.data
+    })
+}
+
+function toggleEnableMacro(macro: Macro | undefined, event: Event) {
+  if (!macro) return
+
+  const is_enabled = ((event.target as HTMLInputElement).checked)
+
+  macrosStore().patch(
+    macro.macro_id,
+    new Form({
+      is_enabled: is_enabled
+    })
+  ).then(() => {
+    macro.is_enabled = is_enabled
+    toast.success('Macro Updated', {
+      position: 'top-right',
+    })
+  }).catch(() => {
+    toast.error('Something went wrong.', {
+      position: 'top-right',
+    })
+  })
+}
+
+onMounted(() => {
+  fetchMacros()
+})
 </script>
