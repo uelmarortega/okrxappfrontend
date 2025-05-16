@@ -65,6 +65,14 @@ export default function useSession(crud: any, session: Ref<Session | null>) {
     },
     { immediate: true }
   )
+  watch(
+    () => sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view,
+    () => {
+      if (session.value?.meta) {
+        localMeta.value = meta.value
+      }
+    }
+  )
 
   return {
     localMeta,
