@@ -267,9 +267,9 @@ import {
   faEye as faEyeSolid,
   faA as faASolid,
   faUserMagnifyingGlass as faUserMagnifyingGlassSolid,
-  faArrowsRetweet as faArrowsRetweetSolid,
   faArrowRightToLine as faArrowRightToLineSolid,
-  faArrowLeftToLine as faArrowLeftToLineSolid
+  faArrowLeftToLine as faArrowLeftToLineSolid,
+  faArrowsRetweet as faArrowsRetweetSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
