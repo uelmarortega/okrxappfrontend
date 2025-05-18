@@ -8,42 +8,42 @@
   font-weight: 600;
 
   &.todo {
-    color: white;
-    background: #9ca0b1;
+    color: white !important;
+    background: #9ca0b1 !important;
   }
 
   &.this-week {
-    color: #c252f6;
-    border: 1px solid #c252f6;
-    background: rgba(#c252f6, 0.2);
+    color: #c252f6 !important;
+    border: 1px solid #c252f6 !important;
+    background: rgba(#c252f6, 0.2) !important;
   }
 
   &.today {
-    color: #4D11F6;
-    border: 1px solid #4D11F6;
-    background: #4d11f62e;
+    color: #4D11F6 !important;
+    border: 1px solid #4D11F6 !important;
+    background: #4d11f62e !important;
   }
 
   &.in-progress {
-    color: #ffa953;
-    border: 1px solid #ffa953;
-    background: #ffa95333;
+    color: #ffa953 !important;
+    border: 1px solid #ffa953 !important;
+    background: #ffa95333 !important;
   }
 
   &.for-review {
-    color: #77dc7d;
-    border: 1px solid #77dc7d;
-    background: rgba(#77dc7d, 0.2);
+    color: #77dc7d !important;
+    border: 1px solid #77dc7d !important;
+    background: rgba(#77dc7d, 0.2) !important;
   }
 
   &.done {
-    color: #34d188;
-    border: 1px solid #34d188;
-    background: #34d18833;
+    color: #34d188 !important;
+    border: 1px solid #34d188 !important;
+    background: #34d18833 !important;
   }
 
   &.completed {
-    color: white;
-    background: #4D11F6;
+    color: white !important;
+    background: #4D11F6 !important;
   }
 }
