@@ -4,8 +4,8 @@
       title
     }}</label>
     <select
-      class="appearance-none"
-      :class="[{ 'custom-style': style == 2 }, padding, { 'style-3': style == 3 }, widthSize]"
+      class="appearance-none dark:text-white dark:hover:!bg-black-600 dark:border dark:border-gray-600 dark:bg-black-600 dark:focus:ring-1 dark:focus:ring-primary pl-1"
+      :class="[{ 'rounded-md bg-white': style == 2 }, padding, { 'style-3': style == 3 }, widthSize]"
       :value="modelValue"
       style="font-size: small"
       @change="onChange(event)"
@@ -14,7 +14,8 @@
       <option
         v-for="(option, index) in options"
         :key="index"
-        :class="[{ 'bg-white text-primary': modelValue === option.value }]"
+        class="dark:bg-black-600"
+        :class="[{ 'bg-white text-primary dark:text-black-800': modelValue === option.value }]"
         style="font-size: small"
         :value="option.value"
       >
@@ -96,7 +97,7 @@ function onChange() {
 }
 
 .custom-style:focus {
-  border-color: #007bff;
+  border-color: #4D11F6;
   /* Change the border color when in focus */
   box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
   /* Add a shadow when in focus */

@@ -1,14 +1,14 @@
 <template>
   <div class="relative">
-    <div ref="waypointsTable" class="waypoints-table rounded border bg-white">
+    <div ref="waypointsTable" class="waypoints-table rounded border bg-white dark:bg-black-900 dark:border-gray-600">
       <thead>
-        <tr class="rounded-t bg-gray-100">
-          <td class="border-b border-r">Waypoint</td>
-          <td class="border-b border-r">Value (Y axis)</td>
-          <td class="border-b border-r" v-if="okrx.enable_stretch_target">
+        <tr class="rounded-t bg-gray-100 dark:bg-black-700 dark:text-black-400">
+          <td class="border-b border-r dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-700">Waypoint</td>
+          <td class="border-b border-r dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-700">Value (Y axis)</td>
+          <td class="border-b border-r dark:text-black-400 dark:border-r-gray-700 dark:border-b-gray-700" v-if="okrx.enable_stretch_target">
             Stretch Target Value (Y axis)
           </td>
-          <td class="border-b">Date (X axis)</td>
+          <td class="border-b dark:border-b-gray-700">Date (X axis)</td>
         </tr>
       </thead>
       <tbody>

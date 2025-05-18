@@ -5,7 +5,7 @@
     </Button>
     <div
       v-else-if="sessionMeta?.tsd_feedback_ai_summary_status == 'in-progress'"
-      class="animate-pulse text-sm"
+      class="animate-pulse text-sm dark:text-white"
     >
       <Fa :icon="['fal', 'wand-sparkles']" class="mr-1" /> Generating AI Summary...
     </div>

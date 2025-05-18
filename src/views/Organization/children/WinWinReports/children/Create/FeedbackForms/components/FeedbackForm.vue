@@ -1,7 +1,7 @@
 <template>
-  <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md">
-    <div class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300">
-      <div class="flex items-center justify-between">
+  <div class="py-2 flex items-center justify-between border border-gray-300 rounded-md dark:border-gray-600">
+    <div class="text-gray-700 px-3 py-1 w-full text-[.875rem] leading-normal border-r border-gray-300 dark:border-r-gray-600">
+      <div class="flex items-center justify-between dark:text-black-400">
         {{ tsdFeedBackForm.form?.title }}
         <div id="self_evaluation_member" v-if="!canAddAssignees"
           v-tippy="{ content: selfAssignUser?.profile?.full_name, placement: 'top' }">

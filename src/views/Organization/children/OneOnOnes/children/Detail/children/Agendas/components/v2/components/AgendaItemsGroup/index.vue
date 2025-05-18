@@ -1,8 +1,8 @@
 <template>
   <div v-if="!isLoading">
-    <div class="text-lg font-semibold mb-3">{{ title }}</div>
+    <div class="text-lg font-semibold mb-3 dark:text-white">{{ title }}</div>
 
-    <div class="relative agenda-item flex gap-3 mb-2">
+    <div class="relative agenda-item flex gap-3 mb-2 dark:text-white">
       <div class="flex-1">
         Items <span class="text-gray-500">({{ owner == 'leader' ? 'Leader' : 'Team Member' }} to complete)</span>
       </div>

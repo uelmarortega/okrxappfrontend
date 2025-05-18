@@ -5,20 +5,20 @@
     </div>
 
     <div v-else-if="summaryOverview">
-      <div v-if="summaryOverview" class="rounded border p-3 mb-3">
+      <div v-if="summaryOverview" class="rounded border p-3 mb-3 dark:border-gray-600 dark:text-black-400">
         <div class="mb-3">
-          <Fa class="text-primary mr-2" :icon="['fas', 'file-lines']" />
-          <span class="font-bold">
+          <Fa class="text-primary mr-2 dark:text-white" :icon="['fas', 'file-lines']" />
+          <span class="font-bold dark:text-black-400">
             Overview
           </span>
         </div>
         {{ summaryOverview }}
       </div>
 
-      <div v-if="keyInsights.length > 0" class="rounded border p-3 mb-3">
+      <div v-if="keyInsights.length > 0" class="rounded border p-3 mb-3 dark:border-gray-600 dark:text-black-400">
         <div class="mb-3">
-          <Fa class="text-primary mr-2" :icon="['fas', 'key']" />
-          <span class="font-bold">
+          <Fa class="text-primary mr-2 dark:text-white" :icon="['fas', 'key']" />
+          <span class="font-bold dark:text-black-400">
             Key Insights
           </span>
         </div>
@@ -29,10 +29,10 @@
         </ol>
       </div>
 
-      <div v-if="actionItems.length > 0" class="rounded border p-3 mb-3">
+      <div v-if="actionItems.length > 0" class="rounded border p-3 mb-3 dark:border-gray-600 dark:text-black-400">
         <div class="mb-3">
-          <Fa class="text-primary mr-2" :icon="['fas', 'bolt']" />
-          <span class="font-bold">
+          <Fa class="text-primary mr-2 dark:text-white" :icon="['fas', 'bolt']" />
+          <span class="font-bold dark:text-black-400">
             Action Items
           </span>
         </div>
@@ -44,7 +44,7 @@
       </div>
     </div>
     <div v-else>
-      <div class="text-gray-400 text-center">No Summary.</div>
+      <div class="text-gray-400 text-center dark:text-black-400">No Summary.</div>
     </div>
   </div>
 </template>

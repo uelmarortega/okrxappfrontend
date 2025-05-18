@@ -5,8 +5,8 @@
         :key="huddle_user.user.user_id" />
     </div>
     <Button type="button" @click="add" v-if="isAdding == false" outline color="light"
-      class="border rounded-[50px] bg-slate-50 hover:bg-slate-100 !px-3">
-      <Fa :icon="['fal', 'user-plus']" class="text-gray-600 mr-2" />Add Participant
+      class="border rounded-[50px] bg-slate-50 hover:bg-slate-100 !px-3 dark:bg-black-600 dark:border-gray-600 dark:text-white">
+      <Fa :icon="['fal', 'user-plus']" class="text-gray-600 mr-2 dark:text-white" />Add Participant
     </Button>
 
     <SearchSelect v-if="isAdding" ref="searchSelect" label="Participant" @selectedItem="handleSelected"

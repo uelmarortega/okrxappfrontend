@@ -1,9 +1,9 @@
 <template>
   <div class="flex flex-col relative">
-    <div class="grow flex flex-col rounded bg-gray-200">
+    <div class="grow flex flex-col rounded bg-gray-200 dark:bg-black-700">
       <div class="p-4">
-        <div class="text-lg">Action Items</div>
-        <div class="text-gray-500">
+        <div class="text-lg dark:text-white">Action Items</div>
+        <div class="text-gray-500 dark:text-black-400">
           To-do things that addresses your team member's comments/cards.
         </div>
       </div>
@@ -13,7 +13,7 @@
           ref="customScrollbar"
           autoBorderTop
           autoBorderBottom
-          class="!absolute h-full w-full px-4 border-gray-300"
+          class="!absolute h-full w-full px-4 border-gray-300 dark:border-gray-600"
         >
           <Draggable
             class="relative h-full"

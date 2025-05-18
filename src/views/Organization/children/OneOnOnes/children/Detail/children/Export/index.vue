@@ -1,9 +1,9 @@
 <template>
   <div>
     <div class="spinner-overlay" v-if="oneOnOneStore().isExportPdfDownloaded">
-      <Spinner size="10" />
+      <Spinner color="purple" size="10" />
       <div>
-        <h2 class="text-lg font-medium ml-2">Exporting...</h2>
+        <h2 class="text-lg font-medium ml-2 dark:text-white">Exporting...</h2>
       </div>
     </div>
     <div class="p-4 export" v-if="anyFilterTrue" ref="previewContainer">
@@ -16,9 +16,9 @@
       </div>
 
       <div class="flex flex-col mb-4 macro" v-if="filterExportForm.note">
-        <div class="border bg-white">
+        <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50">
           <div class="p-4 overflow-auto">
-            <h2 class="text-lg font-medium">
+            <h2 class="text-lg font-medium mb-2 dark:text-white">
               Keep Notes
             </h2>
             <Notes :oneOnOne="oneOnOne" :session="session" />
@@ -27,50 +27,50 @@
       </div>
       <div :class="{ 'grid-container grid grid-cols-2 gap-4': !oneOnOneStore().isExportPdfDownloaded }">
         <div class="flex flex-col space-y-4">
-          <div class="border bg-white macro" v-if="filterExportForm.checkIn">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.checkIn">
             <div class="p-4 overflow-auto">
               <CheckIn :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white macro scoreboards" v-if="filterExportForm.scoreboard">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro scoreboards" v-if="filterExportForm.scoreboard">
             <div class="p-4 overflow-auto">
               <Scoreboard :oneOnOne="oneOnOne" />
             </div>
           </div>
-          <!-- <div class="border bg-white macro action-item" v-if="filterExportForm.actionItem">
+          <!-- <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro action-item" v-if="filterExportForm.actionItem">
             <div class="p-4 overflow-auto">
               <ActionItem :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div> -->
-          <div class="border bg-white macro" v-if="filterExportForm.coachingLog">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.coachingLog">
             <div class="p-4 overflow-auto">
               <CoachingLog :oneOnOne="oneOnOne" :currentDate="currentDate" :session="session" />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.history">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.history">
             <div class="p-4 overflow-auto">
               <History :oneOnOne="oneOnOne" />
             </div>
           </div>
         </div>
         <div class="flex flex-col space-y-4" :class="{ 'pt-4': oneOnOneStore().isExportPdfDownloaded }">
-          <div class="border bg-white macro agenda" v-if="filterExportForm.agenda">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro agenda" v-if="filterExportForm.agenda">
             <div class="p-4 overflow-auto">
               <Agenda :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white macro task-priority" v-if="filterExportForm.taskPriority">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro task-priority" v-if="filterExportForm.taskPriority">
             <div class="p-4 overflow-auto">
               <TaskPriority :oneOnOne="oneOnOne" />
             </div>
           </div>
-          <div class="border bg-white macro" v-if="filterExportForm.retroStat">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.retroStat">
             <div class="p-4 overflow-auto">
               <RetroStat :oneOnOne="oneOnOne" />
             </div>
           </div>
 
-          <div class="border bg-white macro" v-if="filterExportForm.framework">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.framework">
             <div class="p-4 overflow-auto">
               <Framework :oneOnOne="oneOnOne" />
             </div>
@@ -78,8 +78,8 @@
         </div>
       </div>
     </div>
-    <div v-else class="absolute-center text-center">
-      <div class="text-gray-400 mb-3">
+    <div v-else class="absolute-center text-center dark:text-black-400">
+      <div class="text-gray-400 mb-3 dark:text-black-400">
         <Fa :icon="['fas', 'empty-set']" class="text-[50px]" />
       </div>
       <div>
@@ -172,9 +172,28 @@ const anyFilterTrue = computed(() => {
 function handleDownload() {
   busy.value = true;
 
-  // const element = previewContainer.value.$el;
   const element = document.querySelector<HTMLElement>('.export');
   const filename = `1-1-session-export_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date ? props.session?.session_date : 'session_unset'}.pdf`
+
+  // Store original classes
+  const originalClasses = new Map<HTMLElement, string>();
+  const darkModeElements = element?.querySelectorAll<HTMLElement>('[class*="dark:"]');
+  darkModeElements?.forEach((el: HTMLElement) => {
+    originalClasses.set(el, el.getAttribute('class') || '');
+    // Remove dark mode classes
+    const currentClass = el.getAttribute('class') || '';
+    el.setAttribute('class', currentClass.replace(/dark:[^\s]+/g, ''));
+  });
+
+  // Also handle dark mode classes in child elements
+  const allElements = element?.querySelectorAll<HTMLElement>('*');
+  allElements?.forEach((el: HTMLElement) => {
+    const currentClass = el.getAttribute('class') || '';
+    if (currentClass.includes('dark:')) {
+      originalClasses.set(el, currentClass);
+      el.setAttribute('class', currentClass.replace(/dark:[^\s]+/g, ''));
+    }
+  });
 
   const options = {
     filename: filename,
@@ -184,7 +203,6 @@ function handleDownload() {
     pagebreak: { after: ".macro" },
     margin: 20,
   };
-
 
   // Store original styles
   const originalStyles = {};
@@ -222,7 +240,6 @@ function handleDownload() {
     });
   };
 
-
   const restoreOriginalStyles = (elements: any) => {
     elements?.forEach((el: any) => {
       // @ts-ignore
@@ -232,7 +249,6 @@ function handleDownload() {
       }
     });
   };
-
 
   // Adjust CSS for input elements
   const inputElements = element?.querySelectorAll('input');
@@ -365,7 +381,6 @@ function handleDownload() {
     list.style.paddingBottom = '0.5rem'
   })
 
-
   spanListElements?.forEach(list => {
     // @ts-ignore
     list.style.paddingBottom = '0.75rem'
@@ -391,6 +406,11 @@ function handleDownload() {
     setTimeout(() => {
       busy.value = false
       oneOnOneStore().isExportPdfDownloaded = false
+
+      // Restore original classes
+      originalClasses.forEach((originalClass, el) => {
+        el.setAttribute('class', originalClass);
+      });
 
       restoreOriginalStyles(inputElements);
       restoreOriginalStyles(selectElements);
@@ -437,5 +457,10 @@ onMounted(() => {
   align-items: center;
   z-index: 9999;
   background-color: rgba(255, 255, 255, 0.878);
+}
+
+.dark .spinner-overlay {
+  background-color: #374151 !important;
+  opacity: 0.9 !important;
 }
 </style>

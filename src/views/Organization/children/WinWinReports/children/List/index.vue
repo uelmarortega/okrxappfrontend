@@ -2,7 +2,7 @@
   <div>
     <div class="px-3 my-[0.55rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'win_win_reports.list'">
       <div class="mr-auto flex items-center">
-        <h6 class="text-gray-700 font-semibold mb-0 mr-2">WIN:WIN Agreements</h6>
+        <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">WIN:WIN Agreements</h6>
       </div>
 
       <!-- Filters -->
@@ -24,51 +24,67 @@
       <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'win_win_reports'" identifierField="win_win_report_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r">
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Status
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Schedule
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Member</th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
+              Member</th>
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Type of Review
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[300px]">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base w-[300px] dark:text-black-400 dark:border-r-gray-700">
               Template
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Leader/Facilitator
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Client</th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
+              Client</th>
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Action
             </th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Status :status="row.status" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
-            <p class="whitespace-nowrap flex" v-if="row.schedule">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
+            <p class="whitespace-nowrap flex dark:text-black-400" v-if="row.schedule">
               {{ useDateFormatter().formatDate(row.schedule.start_date) }} @
               <TimeSchedule :time="row.schedule" class="ml-1" />
             </p>
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <WinWinParticipants :winWin="row" :participantId="row.user_id" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">{{ row.review_type }}</td>
-          <td class="border-r border-b text-base py-2 px-4">{{ row.tsd_feedback?.name }}</td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td
+            class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
+            {{
+              row.review_type }}</td>
+          <td
+            class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
+            {{
+              row.tsd_feedback?.name }}</td>
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <WinWinParticipants :winWin="row" :participantId="row.facilitator_id" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <ClientName :winWin="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
+          <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Action :winWinReport="row" @removed="reload" />
           </td>
         </template>

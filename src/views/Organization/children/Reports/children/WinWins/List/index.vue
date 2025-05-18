@@ -2,7 +2,7 @@
   <div class="h-full">
     <div class="p-3 page-report">
       <div class="flex items-center relative z-2">
-        <h5 class="page-title mr-3 flex mt-1">
+        <h5 class="page-title mr-3 flex mt-1 dark:text-white">
           WIN:WIN Agreements Overview
         </h5>
       </div>
@@ -23,12 +23,12 @@
 
       <div class="mb-5">
         <div class="content">
-          <div class="line-nav flex border-b">
+          <div class="line-nav flex border-b dark:border-b-gray-600">
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="resultView == 'team-members' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="resultView == 'team-members' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500'"
               @click="resultView = 'team-members'">Team Members</div>
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="resultView == 'win-win-reports' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="resultView == 'win-win-reports' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500'"
               @click="resultView = 'win-win-reports'">WIN:WIN Reports</div>
           </div>
 
@@ -41,7 +41,7 @@
 
             <div class="pt-0" v-if="resultView == 'win-win-reports'">
               <div class="flex mb-2 items-center mb-3">
-                <h6 class="font-regular">WIN:WIN Reports</h6>
+                <h6 class="font-regular dark:text-black-400">WIN:WIN Reports</h6>
                 <div class="relative flex ml-2">
                   <Input v-model="query.search"
                     class="text-sm border border-gray-300 rounded-md py-2 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 pr-7"
@@ -56,9 +56,10 @@
                   <ButtonGroup v-model="query.auth_role" :options="roleFilter" size="sm" class="mr-3" />
                   <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
                   <div class="input-group-append">
-                    <Button color="light" class="rounded-none rounded-r-md py-[0.45rem]" @click="switchOrder">
-                      {{ query.order_direction }}
-                    </Button>
+                    <Button color="light" class="rounded-none rounded-r-md py-[0.5rem] dark:!bg-black-600 dark:focus:ring-0"
+                      @click="switchOrder" size="xs">{{
+                        query.order_direction
+                      }}</Button>
                   </div>
 
                   <!-- <div v-tippy="'print table'" @click="print">
@@ -74,65 +75,65 @@
                     identifierField="win_win_report_id" @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded"
                     :tableClass="'reports-table'" id="printableTable">
                     <template v-slot:header>
-                      <tr class="bg-gray-50 text-center th:border-r">
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                      <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Status
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Schedule
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap dark:text-black-400 dark:border-r-gray-700">
                           Member
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap dark:text-black-400 dark:border-r-gray-700">
                           Leader/facilitator</th>
-                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Type of Review
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Client
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Average Time Display
                         </th>
-                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+                        <th class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                           Action
                         </th>
                       </tr>
                     </template>
 
                     <template v-slot:body="row">
-                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+                      <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                         <Status :status="row.status" />
                       </td>
-                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+                      <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                         <p class="whitespace-nowrap flex" v-if="row.schedule">
                           {{ useDateFormatter().formatDate(row.schedule.start_date) }} @
                           <TimeSchedule :time="row.schedule" class="ml-1" />
                         </p>
                       </td>
-                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+                      <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                         <WinWinParticipants :winWin="row" :participantId="row.user_id" />
                       </td>
-                      <td class="border-r border-b text-base py-2 px-4" @click="toggleView(row)">
+                      <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                         <WinWinParticipants :winWin="row" :participantId="row.facilitator_id" />
                       </td>
-                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+                      <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                         {{ row.review_type }}
                       </td>
-                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+                      <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                         <ClientName :winWin="row" />
                       </td>
-                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+                      <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                         {{ sessionDurationCalculation(row.average_session_duration) }}
                       </td>
-                      <td class="border-r border-b text-base text-center py-2 px-4" @click="toggleView(row)">
+                      <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700" @click="toggleView(row)">
                         <Action :winWinReport="row" @removed="reload" />
                       </td>
                     </template>
                   </Table>
                   <div v-else class="grow mb-20 flex flex-col justify-center items-center">
-                    <p class="text-center text-lg font-semibold">No WIN:WINs available.</p>
+                    <p class="text-center text-lg font-semibold dark:text-black-400">No WIN:WINs available.</p>
                   </div>
                 </PerfectScrollbar>
               </div>

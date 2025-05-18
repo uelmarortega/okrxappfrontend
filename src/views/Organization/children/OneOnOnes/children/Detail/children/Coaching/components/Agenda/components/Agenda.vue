@@ -1,5 +1,5 @@
 <template>
-  <div class="topic-item bg-white border rounded">
+  <div class="topic-item bg-white border rounded dark:bg-black-600 dark:border-gray-600 dark:text-white">
     <div class="flex items-center">
       <div class="pl-3 py-2 text-success">
         <Fa :icon="['fal', 'check']"></Fa>
@@ -61,8 +61,8 @@ function handleDelete() {
     text: 'You are about to remove an agenda.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()

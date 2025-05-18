@@ -194,9 +194,9 @@ export default function useSchedule() {
     switch (schedule.scheduleable_type) {
       case 'huddle':
         return {
-          border: '1px solid #2D8FFF',
-          background: !is_schedule_in_progress ? '#2d8fff42' : '#2D8FFF',
-          color: !is_schedule_in_progress ? '#2D8FFF' : 'white'
+          border: '1px solid #4D11F6',
+          background: !is_schedule_in_progress ? '#4d11f62e' : '#4D11F6',
+          color: !is_schedule_in_progress ? '#4D11F6' : 'white'
         }
       case 'one_on_one':
         return {

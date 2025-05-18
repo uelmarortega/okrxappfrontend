@@ -1,20 +1,20 @@
 <template>
   <Modal ref="modal">
     <div class="w-[60rem]">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t dark:bg-black-700 dark:border-b-gray-600">
         <div class="flex justify-between items-center">
           <div class="flex items-center space-x-2">
-            <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700" />
-            <h1 class="text-gray-700 text-md font-medium leading-normal">{{ sessionable?.name }}</h1>
+            <Fa :icon="['fas', 'circle-video']" class="text-md text-gray-700 dark:text-white" />
+            <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">{{ sessionable?.name }}</h1>
           </div>
         </div>
         <div>
-          <button type="button" class="outline-none ring-0 focus:outline-none" @click.prevent="hide">
+          <button type="button" class="outline-none ring-0 focus:outline-none dark:text-black-400 dark:hover:text-white" @click.prevent="hide">
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="w-full bg-white rounded-b">
+      <div class="w-full bg-white rounded-b dark:bg-black-700">
         <PerfectScrollbar class=" max-h-[calc(100vh-100px)] p-3">
           <Recorder class="p-6 pt-2" :session="session" :isModal="isModal" />
         </PerfectScrollbar>

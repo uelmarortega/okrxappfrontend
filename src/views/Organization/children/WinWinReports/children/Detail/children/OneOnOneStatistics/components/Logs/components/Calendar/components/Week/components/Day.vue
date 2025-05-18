@@ -3,7 +3,7 @@
     <DetailsPopover :day="day" v-if="day.one_on_one_session">
       {{ day.date.getDate() }}
     </DetailsPopover>
-    <div v-else>
+    <div v-else class="dark:text-white">
       {{ day.date.getDate() }}
     </div>
   </div>
@@ -26,7 +26,7 @@ const props = defineProps({
 const dayClass = computed(() => {
   switch (props.day.one_on_one_session?.status) {
     case 'in-progress':
-      return 'bg-warning-200 text-blue-800'
+      return 'bg-warning-200 text-indigo-800'
     case 'completed':
       return 'bg-green-200 text-success-800'
     case 'missed':

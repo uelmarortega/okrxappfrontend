@@ -1,10 +1,10 @@
 <template>
   <div class="line-text-input relative" :class="form.errors.has(field) ? 'is-invalid' : ''">
-    <div class="placeholder text-muted" :class="minimizeLabel ? 'minimize-placeholder' : ''">
+    <div class="placeholder text-muted dark:text-black-400" :class="minimizeLabel ? 'minimize-placeholder' : ''">
       {{ placeholder }}
     </div>
     <input
-      class="out outline-none !ring-0"
+      class="out outline-none !ring-0 dark:text-white dark:!border-b-gray-600"
       v-model="form[field]"
       :name="field"
       :type="type"
@@ -100,9 +100,9 @@ export default {
     padding-bottom: 2px;
     border-bottom: 1px solid #d1d3e2;
     background: transparent;
-
+    
     &:focus {
-      border-color: #1560f6;
+      border-color: #4D11F6;
     }
   }
 

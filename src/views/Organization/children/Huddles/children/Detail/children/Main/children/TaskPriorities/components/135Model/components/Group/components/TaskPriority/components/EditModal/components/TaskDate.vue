@@ -1,12 +1,12 @@
 <template>
   <div v-if="readOnly">
-    <div v-if="isNearOrDue">
+    <div v-if="isNearOrDue" class="dark:text-white">
       <span v-tippy="''" class="flex mt-1 items-center text-sm">
         <img src="/images/task/icon-clock-due.svg" class="w-4 h-4 mr-2" />
         {{ relativeFormat }}
       </span>
     </div>
-    <div v-else>
+    <div v-else class="dark:text-white">
       <span v-tippy="''" class="flex mt-1 items-center text-sm">
         <img src="/images/task/icon-clock.svg" class="w-4 h-4 mr-2" />
         <div v-if="showYear">{{ shortFormatWithYear }}</div>
@@ -14,7 +14,7 @@
       </span>
     </div>
   </div>
-  <div v-else>
+  <div v-else class="dark:text-white">
     <div v-if="isoDate">
       <div v-if="isNearOrDue">
         <span v-tippy="defaultDateFormat" class="flex mt-1 items-center text-sm">
@@ -30,7 +30,7 @@
         </span>
       </div>
     </div>
-    <div v-else class="flex items-center text-gray-500 mt-1" v-tippy="isEndDate ? 'Set due date' : 'Set start date'">
+    <div v-else class="flex items-center text-gray-500 mt-1 dark:text-white" v-tippy="isEndDate ? 'Set due date' : 'Set start date'">
       <Fa :icon="['fal', 'calendar']" size="lg" class="mr-1" /> Set
     </div>
   </div>

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="chart-container px-5">
+    <div class="chart-container px-5 dark:bg-black-800">
       <canvas ref="canvas" aria-label="Way Point Chart" role="img"></canvas>
     </div>
     <HowToReadGuide />

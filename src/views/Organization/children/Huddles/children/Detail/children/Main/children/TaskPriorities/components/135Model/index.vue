@@ -3,24 +3,26 @@
     <div>
       <!-- default daily -->
       <div class="flex p-3" v-if="huddle?.task_frequency == 'daily'">
-        <div class="font-medium" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span>
+        <div class="font-medium dark:text-white" v-if="isPrevious">Previous Day <span v-if="isToday" class="text-success">(Today)</span>
         </div>
-        <div class="font-medium" v-else>Selected Date <span v-if="isToday" class="text-success">(Today)</span> </div>
-        <div class="ml-auto font-medium" v-if="!isPrevious">
+        <div class="font-medium dark:text-white" v-else>Selected Date <span v-if="isToday"
+            class="text-success">(Today)</span> </div>
+        <div class="ml-auto font-medium dark:text-white" v-if="!isPrevious">
           {{ useDateFormatter().formatDate(currentDate) }}
         </div>
         <DatePicker class="ml-auto font-medium" v-else v-model="currentDate" @update:modelValue="fetch" />
       </div>
       <!-- weekly -->
       <div class="flex p-3" v-else>
-        <div class="font-medium" v-if="isPrevious">Previous Week
+        <div class="font-medium dark:text-white" v-if="isPrevious">Previous Week
           <span v-if="isThisWeekCheck" class="text-success">(This
             Week)</span>
         </div>
-        <div class="font-medium" v-else>Selected Week <span v-if="isThisWeekCheck" class="text-success">(This
+        <div class="font-medium dark:text-white" v-else>Selected Week <span v-if="isThisWeekCheck"
+            class="text-success">(This
             Week)</span>
         </div>
-        <div class="ml-auto font-medium" v-if="!isPrevious">
+        <div class="ml-auto font-medium dark:text-white" v-if="!isPrevious">
           {{ formattedWeekRange }}
         </div>
 
@@ -35,10 +37,10 @@
       :huddleUser="huddleUser" :huddleId="huddleId" v-else />
 
     <div v-if="!isLoading">
-      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser"
+      <Group class="mb-3 border-b dark:border-b-gray-600" :readOnly="isDatePassed" :limit="1" :huddleUser="huddleUser"
         :currentDate="currentDate" priority="1-big" label="1 Big Thing" :taskPriorities="taskPriorities"
         :firstDateInWeek="formattedFirstDay" :lastDateInWeek="formattedLastDay" />
-      <Group class="mb-3 border-b" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser"
+      <Group class="mb-3 border-b dark:border-b-gray-600" :readOnly="isDatePassed" :limit="3" :huddleUser="huddleUser"
         :currentDate="currentDate" priority="3-medium" label="3 Medium Things" :taskPriorities="taskPriorities"
         :firstDateInWeek="formattedFirstDay" :lastDateInWeek="formattedLastDay" />
       <Group :readOnly="isDatePassed" :limit="5" :huddleUser="huddleUser" :currentDate="currentDate" priority="5-small"

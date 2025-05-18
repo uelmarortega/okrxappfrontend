@@ -2,7 +2,7 @@
   <div>
     <div class="flex items-start space-x-2 mb-2">
       <div class="w-2/5 space-y-2">
-        <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Schedule
         </label>
         <div class="flex-grow">
@@ -16,7 +16,7 @@
         </div>
       </div>
       <div class="space-y-2">
-        <label for="time_slot" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="time_slot" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Time Slot
         </label>
         <div>
@@ -25,7 +25,7 @@
       </div>
     </div>
     <div class="space-y-2">
-      <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+      <label for="frequency" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
         Frequency
       </label>
       <div>

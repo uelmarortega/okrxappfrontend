@@ -1,6 +1,6 @@
 <template>
   <div class="mx-4 mb-5">
-    <div class="text-md mb-3" v-if="nextSchedule">{{ isToday ? "Today's" : 'Next' }} 1:1 Meeting Schedule</div>
+    <div class="text-md mb-3 dark:text-white" v-if="nextSchedule">{{ isToday ? "Today's" : 'Next' }} 1:1 Meeting Schedule</div>
 
     <div class="bg-blue-600 text-white rounded py-4 px-6">
       <div class="flex">
@@ -8,7 +8,7 @@
           <h1 class="font-weight-normal text-5xl">{{ reviewDay }}</h1>
           <p class="text-[16px]">{{ reviewMonthYear }}</p>
         </div>
-        <div class="flex flex-col justify-center border-l px-4">
+        <div class="flex flex-col justify-center border-l px-4 dark:border-l-gray-600">
           <p class="text-md font-semibold">{{ oneOnOne.name }}</p>
           <p class="whitespace-nowrap" v-if="oneOnOne.schedule">
             <TimeSchedule :time="oneOnOne.schedule" />
@@ -135,8 +135,8 @@ const handleCheckIn = () => {
       text: 'Do you want to proceed?',
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      confirmButtonColor: '#4D11F6',
+      cancelButtonColor: '#9ca3af',
       confirmButtonText: 'Confirm',
       showLoaderOnConfirm: true,
       allowOutsideClick: () => !Swal.isLoading()

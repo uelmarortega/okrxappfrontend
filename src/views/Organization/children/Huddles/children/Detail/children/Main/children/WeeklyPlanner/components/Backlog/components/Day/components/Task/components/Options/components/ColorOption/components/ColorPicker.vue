@@ -2,9 +2,9 @@
   <Popper ref="popper" trigger="click-to-toggle" placement="right-start"
     :popperProps="{ class: 'shadow-lg rounded z-20 no-arrow' }">
     <template #trigger>
-      <button class="border flex w-full">
-        <div class="mr-2 p-1 border-r">
-          <div class="rounded-full h-[20px] w-[20px] border" :style="{ background: form.color }"></div>
+      <button class="border flex w-full dark:border-gray-600">
+        <div class="mr-2 p-1 border-r dark:border-r-gray-600">
+          <div class="rounded-full h-[20px] w-[20px] border dark:border-gray-600" :style="{ background: form.color }"></div>
         </div>
         <div class="flex-1 p-2 text-left">
           {{ form.color }}
@@ -14,7 +14,7 @@
     <template #default="{ close }">
       <div @click.stop="() => { }" class="bg-white rounded">
         <ColorPicker v-model="color" class=" !shadow-none" />
-        <div class="flex p-3 border-t">
+        <div class="flex p-3 border-t dark:border-t-gray-600">
           <Button @click="submit(); close()" class="ml-auto" size="sm">
             Save
           </Button>

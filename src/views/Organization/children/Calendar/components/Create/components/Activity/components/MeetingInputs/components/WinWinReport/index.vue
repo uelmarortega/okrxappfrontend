@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="py-2">
-      <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+      <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
         Name
       </label>
       <FormInput :form="form" field="title" />
@@ -9,7 +9,7 @@
 
     <div class="flex">
       <div class="py-2 w-[50%] mr-4">
-        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Employee Name
         </label>
         <SearchSelect ref="leaderSearchSelect" label="Team Member" :form="form" field="user_id"
@@ -19,7 +19,7 @@
       </div>
 
       <div class="py-2 w-[50%]">
-        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Reviewer/Facilitator
         </label>
         <SearchSelect ref="searchSelect" label="Team Member" :form="form" field="facilitator_id"
@@ -31,33 +31,30 @@
 
     <div class="flex">
       <div class="py-2 w-[50%] mr-4">
-        <label for="role" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="role" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Role Position
         </label>
         <FormInput :form="form" field="role" />
       </div>
 
       <div class="py-2 w-[50%]">
-        <label for="employment_date" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="employment_date"
+          class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Employment Start Date
         </label>
-
-        <FormInput :form="form" field="employment_date" type="date"
-          class="bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem]" />
+        <DatePicker id="employment_date" :form="form" field="employment_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" isFormInput/>
       </div>
     </div>
 
     <div class="flex">
       <div class="py-2 w-[50%]">
-        <label for="period_covered" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="period_covered" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Period Covered <span class="text-gray-500">(for this report)</span>
         </label>
 
         <div class="flex">
-          <FormInput :form="form" field="period_start_date" type="date"
-            class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-4" />
-          <FormInput :form="form" field="period_end_date" type="date"
-            class="w-[50%] bg-white bg-white border-gray-300 text-gray-900 text-base rounded-[0.35rem] mr-2" />
+          <DatePicker id="period_start_date" :form="form" field="period_start_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="mr-4 w-[50%]" isFormInput/>
+          <DatePicker id="period_end_date" :form="form" field="period_end_date" :format="'MM/dd/yyyy'" :placeholder="'mm/dd/yyyy'" class="mr-2 w-[50%]" isFormInput/>
         </div>
       </div>
     </div>
@@ -70,6 +67,7 @@
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import SearchSelect from '@/components/atomic-design/molecules/User/SearchSelect.vue'
+import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
 // relative components
 import DateTime from '../../../../../DateTime/index.vue'

@@ -2,7 +2,7 @@
   <div>
     <div class="px-3 my-[0.55rem] flex items-center whitespace-nowrap" v-if="currentRoute == 'huddles.list'">
       <div class="mr-auto flex items-center">
-        <h6 class="text-gray-700 font-semibold mb-0 mr-2">Huddles</h6>
+        <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">Huddles</h6>
       </div>
 
       <Filters :query="query" />
@@ -23,66 +23,77 @@
       <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'huddles'" identifierField="huddle_id"
         @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
         <template v-slot:header>
-          <tr class="bg-gray-50 text-center th:border-r">
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Huddle Name
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Department
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base whitespace-nowrap dark:text-black-400 dark:border-r-gray-700">
               Team
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">Client</th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
+              Client</th>
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Team Members
             </th>
-            <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+            <th
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Frequency
             </th>
-            <th style="width: 110px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th style="width: 110px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Time
             </th>
-            <th style="width: 150px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th style="width: 150px"
+              class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Attendance
             </th>
-            <th style="width: 170px" class="px-4 py-2 text-gray-700 text-center font-bold text-base">
+            <th style="width: 170px"
+              class="px-4 py-2 text-gray-700 text-center font-bold text-base dark:text-black-400 dark:border-r-gray-700">
               Action
             </th>
           </tr>
         </template>
         <template v-slot:body="row">
-          <td class="border-r border-b text-base py-2 px-4">
-            <router-link :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
+            <router-link class="dark:text-white" :to="{ name: 'huddle', params: { huddle_id: row.huddle_id } }">
               {{ row.name }}
             </router-link>
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
-            <p class="whitespace-nowrap" v-if="row.department">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
+            <p class="whitespace-nowrap dark:text-black-400" v-if="row.department">
               {{ row.department.name }}
             </p>
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td
+            class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
             {{ row.team_name }}
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <ClientName :huddle="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Members :huddle="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
+          <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <DaysInput :value="getFrequencyDays(row)" readOnly />
           </td>
-          <td class="border-r border-b text-base text-center py-2 px-4">
-            <p class="whitespace-nowrap" v-if="row.schedule">
+          <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
+            <p class="whitespace-nowrap dark:text-black-400" v-if="row.schedule">
               <TimeSchedule :time="row.schedule" class="ml-1" />
             </p>
           </td>
-          <td class="border-r border-b text-base py-2 px-4 text-center">
+          <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
             <Attendance :huddle="row" />
           </td>
-          <td class="border-r border-b text-base py-2 px-4">
+          <td class="border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
             <Action :huddle="row" @removed="reload" />
           </td>
         </template>

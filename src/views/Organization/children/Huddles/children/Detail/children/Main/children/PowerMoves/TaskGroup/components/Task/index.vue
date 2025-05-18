@@ -1,25 +1,25 @@
 <template>
-  <div class="handle border-b flex">
+  <div class="handle border-b flex dark:border-b-gray-600">
     <div class="p-2 px-3 task-main-info">
       <div class="flex">
         <div class="mr-2" v-if="task.type == 'power-move'">
           <PowerMoveIcon class="!relative" width="10" />
         </div>
-        <div class="point-this truncate hover:text-primary">
+        <div class="point-this truncate hover:text-primary dark:text-white">
           {{ task.title }}
         </div>
       </div>
     </div>
-    <div class=" okrx-column border-l p-2">
-      <span class="text-muted" v-if="powerMoves.length == 0">No OKRx</span>
+    <div class=" okrx-column border-l p-2 dark:border-l-gray-600">
+      <span class="text-muted dark:text-black-400" v-if="powerMoves.length == 0">No OKRx</span>
       <div v-else>
         <PowerMove class="mr-4 mb-2" v-for="power_move in powerMoves" :key="power_move.power_move_id"
           :powerMove="power_move" />
       </div>
     </div>
     <div class="frequency-column p-2">
-      <span v-if="task.frequency">{{ task.frequency }}</span>
-      <span class="text-muted" v-else>No Frequency</span>
+      <span class="dark:text-black-400" v-if="task.frequency">{{ task.frequency }}</span>
+      <span class="text-muted dark:text-black-400" v-else>No Frequency</span>
     </div>
     <div class="assignee-column p-2">
       <div class="flex">
@@ -35,19 +35,19 @@
     <div class="option-column p-2">
       <Dropdown align="right">
         <template #trigger>
-          <button class="hover:text-gray-700 text-gray-500">
+          <button class="hover:text-gray-700 text-gray-500 dark:text-black-400 dark:hover:text-white">
             <Fa :icon="['fas', 'ellipsis-h']"></Fa>
           </button>
         </template>
         <template #content>
           <list-group>
-            <list-group-item @click="edit">
+            <list-group-item @click="edit" class="dark:bg-black-600">
               <template #prefix>
                 <Fa :icon="['fal', 'pen']"></Fa>
               </template>
               Edit
             </list-group-item>
-            <list-group-item @click="remove" class="!text-danger">
+            <list-group-item @click="remove" class="!text-danger dark:bg-black-600">
               <template #prefix>
                 <Fa :icon="['fal', 'trash-alt']"></Fa>
               </template>
@@ -104,8 +104,8 @@ function remove() {
     text: 'You can still add this task to your priorities.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, remove it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

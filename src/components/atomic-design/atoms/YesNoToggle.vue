@@ -17,7 +17,7 @@
         {{ modelValue ? 'Yes' : 'No' }}
       </div>
     </div>
-    <span class="ml-2 text-base font-normal text-black leading-normal" v-if="label">{{
+    <span class="ml-2 text-base font-normal text-black leading-normal dark:text-black-400" v-if="label">{{
       label
     }}</span>
   </label>

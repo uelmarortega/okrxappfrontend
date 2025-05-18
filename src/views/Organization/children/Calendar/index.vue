@@ -1,16 +1,16 @@
 <template>
   <div class="flex flex-col">
     <div class="grow flex items-stretch h-full">
-      <div class="bg-white border-r w-[300px]">
+      <div class="bg-white border-r w-[300px] dark:bg-black-900 dark:border-r-gray-600">
         <CalendarPreview :view="view" />
-        <div class="border-t">
+        <div class="border-t dark:border-t-gray-600">
           <ActivityFilters :filter="filter" />
         </div>
       </div>
 
       <div class="grow relative flex flex-col">
-        <div class="flex bg-white border-b items-center px-3">
-          <h6 class="text-gray-700 font-semibold mb-0 mr-2">Calendar</h6>
+        <div class="flex bg-white border-b items-center px-3 dark:border-b-gray-600 dark:bg-black-900">
+          <h6 class="text-gray-700 font-semibold mb-0 mr-2 dark:text-white">Calendar</h6>
           <div class="grow text-center py-2">
             <DateNavigation :view="view" />
           </div>

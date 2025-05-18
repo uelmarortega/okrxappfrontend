@@ -1,8 +1,8 @@
 <template>
   <div class="w-[50%] relative">
-    <p class="mb-1 text-gray-600">
+    <p class="mb-1 text-gray-600 dark:text-black-400">
       Mobile Number
-      <span class="text-sm text-gray-400">(press enter to update)</span>
+      <span class="text-sm text-gray-400 dark:text-gray-600">(press enter to update)</span>
     </p>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">
@@ -12,6 +12,8 @@
         :preferredCountries="['US', 'AU', 'ID', 'PH']"
         v-model="form.mobile_number"
         mode="international"
+        styleClasses="dark:!bg-black-600 rounded"
+        :inputOptions="{styleClasses: 'dark:!bg-black-600 dark:text-white dark:hover:!bg-black-600'}"
         class="vue-tel-input"
         autoFormat
         validCharactersOnly
@@ -74,5 +76,27 @@ onMounted(async () => {
   width: 280px;
   height: 30px;
   border: none;
+}
+</style>
+
+<style lang="scss">
+.dark .vti__dropdown-list {
+  border-color: #787E95;
+  background-color: #4b5563;
+  color: #ffffff;
+}
+
+.dark .vti__dropdown {
+  &:hover {
+    background: #4b5563;
+  }
+}
+
+.dark .open {
+  background: #4b5563;
+}
+
+.dark .vti__dropdown-item.highlighted {
+  background-color: #374151;
 }
 </style>

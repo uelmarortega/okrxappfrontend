@@ -1,8 +1,8 @@
 <template>
   <div class="w-full mx-auto py-[50px] px-60"
     v-permission="'Team Members.view-all|Team Members.view-own'">
-    <p class="sub-content-label mb-1 text-black-900 font-semibold text-[15px]">Compensation and Benefits</p>
-    <span class="text-gray-600"
+    <p class="sub-content-label mb-1 text-black-900 font-semibold text-[15px] dark:text-white">Compensation and Benefits</p>
+    <span class="text-gray-600 dark:text-black-400"
       >Only authorized administrators have the ability to edit these fields.</span
     >
     <EmployeeLeaves :current_member="current_member" :employmentLeaves="employmentLeaves" />

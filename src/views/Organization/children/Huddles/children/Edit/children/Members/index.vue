@@ -1,15 +1,15 @@
 <template>
   <div class="">
-    <h6 class="font-normal text-gray-900">Members</h6>
-    <h6 class="font-normal text-gray-600 mb-2">Main Participants of the huddle</h6>
+    <h6 class="font-normal text-gray-900 dark:text-white">Members</h6>
+    <h6 class="font-normal text-gray-600 mb-2 dark:text-black-400">Main Participants of the huddle</h6>
     <ParticipantList id="member-list" :participants="members" @remove-participant="handleRemoveParticipant"
       @change-role="handleChangeRole" @resend-invitation="handleResendInvitation" @sorted="handleSorted" />
     <AddParticipant label="Add Member" :selectedUsers="selectedUsers"
       @user-select="handleAddParticipant($event, 'member')" />
 
     <div class="mt-10">
-      <h6 class="font-normal text-gray-900">Observers</h6>
-      <h6 class="font-normal text-gray-600 mb-2">
+      <h6 class="font-normal text-gray-900 dark:text-white">Observers</h6>
+      <h6 class="font-normal text-gray-600 mb-2 dark:text-black-400">
         Observers can join and listen to the huddle, but usually do not take part on
         reporting/presenting their own priorities.
       </h6>

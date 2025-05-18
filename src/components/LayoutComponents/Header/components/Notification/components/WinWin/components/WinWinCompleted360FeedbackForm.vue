@@ -9,8 +9,8 @@
           />
   </div>
   <div class="w-[310px]">
-      <span class="text-[0.78rem] text-[#535A78]"> <b>{{ reviewer.profile.full_name}}</b>  completed the "360 Degree Feedback" form for <b>{{ teamMember.profile.full_name }} </b>'s WIN:WIN Report. *View Form*</span>
-      <div class="text-xs text-gray-500">{{currentDate}}</div>
+      <span class="text-[0.78rem] text-[#535A78] dark:text-white"> <b>{{ reviewer.profile.full_name}}</b>  completed the "360 Degree Feedback" form for <b>{{ teamMember.profile.full_name }} </b>'s WIN:WIN Report. *View Form*</span>
+      <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
   </div>
 </router-link>
 </template>

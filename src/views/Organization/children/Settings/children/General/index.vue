@@ -6,34 +6,34 @@
           <ImageUploader :organization="currentOrganization" />
         </div>
         <div class="px-3 mb-4">
-          <h5 class="text-xl font-semibold capitalize">{{ currentOrganization.name }}</h5>
+          <h5 class="text-xl font-semibold capitalize dark:text-white">{{ currentOrganization.name }}</h5>
         </div>
       </div>
       <div>
         <div class="space-y-5">
           <div>
-            <h5 class="text-gray-800 text-lg font-bold">Business Information</h5>
-            <p class="text-base text-gray-700">Business details can only be updated by the owner or authorized team member
+            <div class="text-gray-800 dark:text-black-400 text-md font-bold">Business Information</div>
+            <p class="text-base dark:text-black-400 text-gray-700">Business details can only be updated by the owner or authorized team member
             </p>
           </div>
           <div class="space-y-4">
             <div class="space-y-1">
-              <label for="company_name" class="text-gray-800 text-base font-bold">Company Name</label>
+              <label for="company_name" class="text-gray-800 dark:text-black-400 text-base font-bold">Company Name</label>
               <input type="text" :value="currentOrganization.name" :disabled="isUpdatingOrganization"
                 @keydown.enter.prevent="updateOrganizationName"
-                class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:bg-gray-300">
+                class="block w-full h-[33.2px] sm:text-[13px] text-gray-900 border border-gray-300 dark:bg-black-600 dark:border-gray-600 dark:text-white dark:focus:ring-0 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:bg-gray-300">
             </div>
             <div class="space-y-1">
-              <label for="industry" class="text-gray-800 text-base font-bold">Industry</label>
+              <label for="industry" class="text-gray-800 dark:text-black-400 text-base font-bold">Industry</label>
               <div class="flex flex-wrap gap-1" v-if="industries">
                 <div v-for="industry in industries" :key="industry.industry_id"
-                  class="flex items-center justify-between rounded-xl text-sm bg-gray-100 text-gray-700 font-medium px-2 py-1">
+                  class="flex items-center justify-between rounded-xl text-sm bg-gray-100 dark:bg-black-600 dark:text-white text-gray-700 font-medium px-2 py-1">
                   <div class="pr-3">
                     <p>{{ industry.primary_name }}</p>
                   </div>
                   <div>
                     <button type="button" @click="handleRemoveIndustry(industry)"
-                      class="flex items-center justify-between rounded-full px-1 py-0.5 bg-white border border-gray-100">
+                      class="flex items-center justify-between rounded-full px-1 py-0.5 bg-white border border-gray-100 dark:bg-black-600 dark:border-gray-600">
                       <Fa :icon="['fal', 'times']" class="text-red-500" />
                     </button>
                   </div>
@@ -42,25 +42,25 @@
               <Select id="industry" :options="industriesOption" @change="handleAddIndustry" />
             </div>
           </div>
-          <div class="border border-b-gray-300 mb-5"></div>
+          <div class="border-b border-b-gray-300 mb-5 dark:!border-b-gray-600"></div>
         </div>
 
         <div class="mt-5 space-y-4 w-[50rem]">
           <div class="space-y-1">
-            <label for="mission" class="text-gray-800 text-base font-bold">Mission</label>
+            <label for="mission" class="text-gray-800 dark:text-black-400 text-base font-bold">Mission</label>
             <TextEdit :text="visionMission.mission" placeholder="mission" @updated-value="handleUpdatedMission" />
           </div>
           <div class="space-y-1">
-            <label for="vision" class="text-gray-800 text-base font-bold">Vision</label>
+            <label for="vision" class="text-gray-800 dark:text-black-400 text-base font-bold">Vision</label>
             <TextEdit :text="visionMission.vision" placeholder="vision" @updated-value="handleUpdatedVision" />
           </div>
           <div class="space-y-1">
-            <label for="mission" class="text-gray-800 text-base font-bold">Values</label>
+            <label for="mission" class="text-gray-800 dark:text-black-400 text-base font-bold">Values</label>
             <div class="space-y-2" v-if="coreValues">
               <CoreValuesList :core-values="coreValues" @select-core-value="openCoreValueModal"
                 @delete-core-value="handleDeleteCoreValue" @sorted="handleSorted" />
             </div>
-            <button type="button" @click="openCoreValueModal" class="flex items-center text-blue-500 text-base">
+            <button type="button" @click="openCoreValueModal" class="flex items-center text-indigo-500 text-base dark:text-white">
               + Add Values
             </button>
           </div>
@@ -197,8 +197,8 @@ function handleDeleteCoreValue(coreValue: CoreValue) {
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()

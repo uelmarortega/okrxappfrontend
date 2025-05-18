@@ -5,12 +5,12 @@
       <Fa v-else-if="area == 'communication'" :icon="['fad', 'comments']" class="text-green-600" />
       <Fa v-else-if="area == 'work'" :icon="['fas', 'briefcase']" class="text-green-600" />
       <Fa v-else-if="area == 'motivation'" :icon="['fas', 'fa-heart-circle-check']" class="text-green-600" />
-      <span class="ml-2 capitalize font-bold">{{ focusArea.area }}</span>
+      <span class="ml-2 capitalize font-bold dark:text-black-400">{{ focusArea.area }}</span>
     </div>
 
-    <ol class="list-disc pl-10 mt-1 mb-5">
-      <li class="mb-3">
-        <span class="font-bold">Insight:</span>
+    <ol class="list-disc pl-10 mt-1 mb-5 dark:text-black-400">
+      <li class="mb-3 dark:text-black-400">
+        <span class="font-bold dark:text-black-400">Insight:</span>
         <div v-if="isEditing">
           <Textarea rows="1" debounce="500" @change="updateInsight" v-model="currentInsightInput" class="mt-1" />
         </div>
@@ -19,15 +19,15 @@
         </span>
       </li>
       <li>
-        <div class="font-bold">AI-Suggested Questions</div>
-        <ol class="list-disc pl-10" v-if="isEditing">
+        <div class="font-bold dark:text-black-400">AI-Suggested Questions</div>
+        <ol class="list-disc pl-10 dark:text-black-400" v-if="isEditing">
           <!-- @vue-ignore -->
           <li v-for="(discussion, index) in currentSuggestionsInput" :key="index">
             <Textarea rows="1" debounce="500" v-model="currentSuggestionsInput[index]" class="mt-1"
               @change="updateSuggestions" />
           </li>
         </ol>
-        <ol class="list-disc pl-10" v-else>
+        <ol class="list-disc pl-10 dark:text-black-400" v-else>
           <li v-for="(discussion, index) in focusAreaDiscussionSuggestions" :key="index">
             <div>
               {{ discussion }}

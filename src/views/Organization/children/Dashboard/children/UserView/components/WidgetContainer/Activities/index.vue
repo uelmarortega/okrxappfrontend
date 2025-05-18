@@ -1,7 +1,7 @@
 <template>
   <div>
     <Accordion title="Upcoming Activities">
-      <div class="space-y-2 bg-white rounded">
+      <div class="space-y-2 bg-white rounded dark:bg-black-700">
         <div class="w-full">
           <!-- @vue-ignore -->
           <DateActivities :current_member="current_member" class="py-4" :filter="filter" />

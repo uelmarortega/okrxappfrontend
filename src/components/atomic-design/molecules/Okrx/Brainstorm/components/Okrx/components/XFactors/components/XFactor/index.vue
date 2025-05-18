@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="border border-gray-300 bg-white rounded w-full">
+    <div class="border border-gray-300 bg-white dark:bg-black-600 dark:border-gray-600 rounded w-full">
       <div class="relative xfactor" :class="{ 'xfactorConnectorOverflow': isMultipleScoreboardDashboard }">
         <div class="absolute top-[50%] translate-y-[-50%] left-2">
           <XFactorIcon v-tippy="'XFactor'" />
@@ -95,6 +95,10 @@ const paddingRight = computed(() => {
     background: rgb(216 219 226 / var(--tw-border-opacity));
     height: 1px;
     width: 14px;
+  }
+
+  .dark &::before {
+    background: #535A78;
   }
 }
 

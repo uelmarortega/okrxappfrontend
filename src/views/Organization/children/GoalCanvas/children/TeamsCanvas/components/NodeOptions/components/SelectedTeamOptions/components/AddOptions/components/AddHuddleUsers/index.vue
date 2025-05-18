@@ -1,16 +1,16 @@
 <template>
     <Modal ref="modal">
-        <div class="w-[520px] bg-white rounded">
-            <div class="p-4 border-b-2 flex w-full h-[55px]">
-                <div class="w-full text-md font-semibold">Add new {{ addDetails }} for {{ selectedHuddle.team_name }}</div>
+        <div class="w-[520px] bg-white rounded dark:bg-black-700">
+            <div class="p-4 border-b-2 flex w-full h-[55px] dark:border-b-gray-600">
+                <div class="w-full text-md font-semibold dark:text-white">Add new {{ addDetails }} for {{ selectedHuddle.team_name }}</div>
                 <div class="w-[5px] flex justify-end items-center">
-                    <Fa :icon="['fal', 'times']" @click="hide" />
+                    <Fa :icon="['fal', 'times']" @click="hide" class="dark:text-black-400" />
                 </div>
             </div>
             <div class="p-4 w-full">
                 <div class="mb-4">
-                    <span class="text-sm leading-normal text-gray-700 font-bold">Team Members</span>
-                    <span class="text-sm leading-normal text-gray-400 font-bold" v-if="form.items.length > 0">({{ form.items.length }})</span>
+                    <span class="text-sm leading-normal text-gray-700 font-bold dark:text-black-400">Team Members</span>
+                    <span class="text-sm leading-normal text-gray-400 font-bold dark:text-black-400" v-if="form.items.length > 0">({{ form.items.length }})</span>
                 </div>
                 <Members :huddle-users="form.items" :form="form"/>
                 <AddMember label="Add Member" ref="handleAdd" :selectedUsers="selectedUsers"

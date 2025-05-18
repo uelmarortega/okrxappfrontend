@@ -1,6 +1,6 @@
 <template>
-  <div class="calendar-row border-b flex" :style="{ height: rowHeight + 'px' }">
-    <Day class="day" :filter="filter" :day="day" v-for="day in days" :key="day.getTime()" />
+  <div class="calendar-row border-b flex dark:!border-b-gray-600" :style="{ height: rowHeight + 'px' }">
+    <Day class="day dark:!border-r-gray-600" :filter="filter" :day="day" v-for="day in days" :key="day.getTime()" />
   </div>
 </template>
 
@@ -48,11 +48,11 @@ const days = computed(() => {
 .calendar-row {
   position: relative;
   min-height: 100px;
-  border-color: #dbdbdb !important;
+  border-color: #dbdbdb;
 
   .day {
     width: calc(100% / 7);
-    border-right: 1px solid #dbdbdb !important;
+    border-right: 1px solid #dbdbdb;
 
     &:last-child {
       border-right: none;

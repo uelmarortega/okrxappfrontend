@@ -1,12 +1,12 @@
 <template>
   <Modal ref="modal">
-    <div class="w-[500px] bg-white rounded">
+    <div class="w-[500px] bg-white rounded dark:bg-black-700">
       <div class="flex px-4 py-4 items-center gap-3" v-if="task">
-        <div class="font-bold text-gray-900">
+        <div class="font-bold text-gray-900 dark:text-white">
           {{ formattedDate }}
         </div>
         <DoneBtnVue class="ml-auto" v-if="computedTask" :task="computedTask" :taskPriority="taskPriority" />
-        <Fa :icon="['fal', 'times']" class="cursor-pointer" @click="hide" />
+        <Fa :icon="['fal', 'times']" class="cursor-pointer dark:text-black-400" @click="hide" />
       </div>
       <div v-if="task" class="p-4">
         <div>

@@ -1,10 +1,10 @@
 <template>
-  <div class="p-4 border-b">
+  <div class="p-4 border-b dark:border-b-gray-600">
     <div class="flex items-center mb-2">
       <div>
         <UserAvatarGroup :users="users" />
       </div>
-      <div class="text-lg ml-3">
+      <div class="text-lg ml-3 dark:text-white">
         {{ huddle.name }}
       </div>
     </div>

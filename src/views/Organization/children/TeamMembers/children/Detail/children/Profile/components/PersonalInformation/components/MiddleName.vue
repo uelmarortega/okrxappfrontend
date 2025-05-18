@@ -1,6 +1,6 @@
 <template>
   <div class="pr-5 w-1/4" role="group">
-    <label class="text-gray-600">Middle Name</label>
+    <label class="text-gray-600 dark:text-black-400">Middle Name</label>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">
         <spinner class="absolute left-[-21px]" />

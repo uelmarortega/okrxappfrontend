@@ -2,13 +2,13 @@
   <div>
     <div v-if="form.busy" class="flex">
       <div class="mx-auto">
-        <Spinner />
+        <Spinner color="purple" />
       </div>
     </div>
     <button v-else @click="createSession" :disabled="form.busy" type="button"
       class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg bg-primary text-white hover:bg-blue-800">
       {{ label }}
-      <Spinner v-if="form.busy" class="ml-2" />
+      <Spinner color="purple" v-if="form.busy" class="ml-2" />
       <Fa v-else class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
     </button>
 

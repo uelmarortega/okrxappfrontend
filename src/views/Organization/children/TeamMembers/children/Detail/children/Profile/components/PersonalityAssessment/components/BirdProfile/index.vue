@@ -1,7 +1,7 @@
 <template>
   <div class="w-[50%]">
     <div class="w-[230px]">
-      <p class="text-gray-600 mb-1">Tick Bird Profile</p>
+      <p class="text-gray-600 mb-1 dark:text-black-400">Tick Bird Profile</p>
       <Dropdown dontCloseOnContentClick align="right" width="[220px]">
         <template #trigger>
           <div v-if="hasBirdProfile && (form.primary || form.secondary)" class="flex py-1">
@@ -33,25 +33,25 @@
         </template>
         <template #content>
           <div class="pt-2">
-            <p class="px-2 text-gray-600 mb-1 text-[14px]">
+            <p class="px-2 text-gray-600 mb-1 text-[14px] dark:text-white">
               Add scores to determine primary and secondary
             </p>
-            <div class="text-sm w-full hover:bg-gray-300">
+            <div class="text-sm w-full hover:bg-gray-300 dark:hover:bg-gray-700">
               <div class="flex p-3 w-full">
                 <Eagle :birdProfile="birdProfile" @updateScore="updatePrimarySecondary" />
               </div>
             </div>
-            <div class="text-sm w-full flex flex-row hover:bg-gray-300">
+            <div class="text-sm w-full flex flex-row hover:bg-gray-300 dark:hover:bg-gray-700">
               <div class="flex p-3 w-full">
                 <Peacock :birdProfile="birdProfile" @updateScore="updatePrimarySecondary" />
               </div>
             </div>
-            <div class="text-sm w-full flex flex-row hover:bg-gray-300">
+            <div class="text-sm w-full flex flex-row hover:bg-gray-300 dark:hover:bg-gray-700">
               <div class="flex p-3 w-full">
                 <Owl :birdProfile="birdProfile" @updateScore="updatePrimarySecondary" />
               </div>
             </div>
-            <div class="text-sm w-full flex flex-row hover:bg-gray-300">
+            <div class="text-sm w-full flex flex-row hover:bg-gray-300 dark:hover:bg-gray-700">
               <div class="flex p-3 w-full">
                 <Dove :birdProfile="birdProfile" @updateScore="updatePrimarySecondary" />
               </div>

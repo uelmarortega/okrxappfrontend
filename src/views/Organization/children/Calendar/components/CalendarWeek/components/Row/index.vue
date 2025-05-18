@@ -1,7 +1,7 @@
 <template>
-  <div class="calendar-row border-b" :style="{ height: rowHeight + 'px' }">
-    <div class="row-time flex flex-col">
-      <div class="time py-1">
+  <div class="calendar-row border-b dark:border-b-gray-600" :style="{ height: rowHeight + 'px' }">
+    <div class="row-time flex flex-col dark:!border-gray-600">
+      <div class="time py-1 dark:text-white">
         {{ time.text }}
       </div>
     </div>
@@ -35,12 +35,13 @@ defineProps({
 <style lang="scss" scoped>
 .calendar-row {
   position: relative;
+
   .row-time {
     position: absolute;
     right: 0px;
     height: 100%;
     width: calc(100% + 100px);
-    border-color: #dbdbdb !important;
+    border-color: #dbdbdb;
   }
 
   .middle-mark {

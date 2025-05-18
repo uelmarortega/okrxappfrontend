@@ -1,6 +1,6 @@
 <template>
   <div v-if="!isLoading">
-    <div class="text-lg font-semibold mb-5">Meeting Agenda</div>
+    <div class="text-lg font-semibold mb-5 dark:text-white">Meeting Agenda</div>
 
     <Draggable class="relative" :list="agendaItems" @sorted="handleSorted" :group="'agenda_items'" handleButtonTop="5px"
       identifier-field="okrx_id">

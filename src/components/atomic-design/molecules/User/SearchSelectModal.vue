@@ -1,12 +1,12 @@
 <!-- this modal selector is used to select multiple users -->
 <template>
   <Modal ref="modal">
-    <div class="w-[600px] bg-white rounded">
+    <div class="w-[600px] bg-white rounded dark:bg-black-700">
       <div class="flex px-4 py-4">
         <div>
-          <h3 class="text-2xl font-bold">{{ label }}</h3>
+          <h3 class="text-lg font-bold dark:text-white">{{ label }}</h3>
         </div>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" @click="hide" />
+        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400 dark:hover:text-white" @click="hide" />
       </div>
       <div>
         <div class="p-4">
@@ -16,7 +16,7 @@
             :exclude-user-ids="computedExcludeUserIds"
           />
         </div>
-        <div class="flex mt-5 p-3 border-t">
+        <div class="flex mt-5 p-3 border-t dark:border-t-gray-600">
           <div class="ml-auto">
             <button class="mr-5" @click="hide">Cancel</button>
             <Button :disabled="!selectedUser" @click="submit" variant="primary">

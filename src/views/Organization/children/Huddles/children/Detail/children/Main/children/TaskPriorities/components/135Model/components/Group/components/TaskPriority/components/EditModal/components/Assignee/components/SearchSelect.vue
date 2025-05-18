@@ -20,12 +20,12 @@
             <button
               v-if="selected"
               type="button"
-              class="absolute inset-y-0 right-2 flex items-center hover:text-red-500"
+              class="absolute inset-y-0 right-2 flex items-center hover:text-red-500 dark:hover:text-white"
               @click="clear"
             >
               <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
             </button>
-            <button type="button" class="absolute inset-y-0 right-2 flex items-center" v-else>
+            <button type="button" class="absolute inset-y-0 right-2 flex items-center dark:hover:text-white" v-else>
               <Fa :icon="['fal', 'chevron-down']" class="text-gray-600" />
             </button>
           </div>
@@ -44,14 +44,14 @@
           <template v-slot:body="item">
             <!-- item -->
             <div
-              class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer border-b-4"
+              class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer border-b-4 dark:hover:bg-black-700 dark:!border-b-0 dark:pb-2"
               @click="select(item)"
             >
               <slot v-if="useSlot" v-bind="item" />
               <div v-else class="flex items-center">
                 <UserAvatar :user="item" class="w-[35px] h-[35px]  rounded-full" :size="35" />
                 <div class="ml-3">
-                  <div class=" text-blue-700 font-semibold">
+                  <div class=" text-indigo-700 font-semibold dark:text-white">
                     {{ item.profile.full_name }}
                   </div>
                 </div>
@@ -59,11 +59,11 @@
             </div>
           </template>
           <template v-slot:remove v-if="selected">
-            <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer border-b-4" @click="clear">
+            <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer border-b-4 dark:hover:bg-black-700 dark:!border-b-0 dark:pb-2" @click="clear">
               <Avatar
                 :size="35"
                 class="w-[35px] h-[35px] items-center mr-3"/>
-                <p class="text-blue-700 font-semibold">Remove Assignment</p>
+                <p class="text-indigo-700 font-semibold dark:text-white">Remove Assignment</p>
             </div>
 
           </template>

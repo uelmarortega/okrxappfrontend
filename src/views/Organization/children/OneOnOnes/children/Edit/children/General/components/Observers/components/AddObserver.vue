@@ -1,9 +1,9 @@
 <template>
   <div v-if="!form.busy">
-    <div v-if="!showAddObserver" class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer"
+    <div v-if="!showAddObserver" class="p-4 bg-gray-200 flex items-center gap-x-2 rounded-md cursor-pointer dark:bg-black-900/50"
       @click="showAddObserver = !showAddObserver">
-      <Fa :icon="['fal', 'user-plus']" class="text-gray-700" />
-      <h6 class="text-gray-700">Add Observer</h6>
+      <Fa :icon="['fal', 'user-plus']" class="text-gray-700 dark:text-black-400" />
+      <h6 class="text-gray-700 dark:text-black-400">Add Observer</h6>
     </div>
 
     <SearchSelect v-if="showAddObserver" ref="selectObserver" label="Observer" @selectedItem="addObserver"

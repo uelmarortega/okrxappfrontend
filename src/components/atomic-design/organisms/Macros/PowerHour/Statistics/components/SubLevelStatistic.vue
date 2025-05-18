@@ -1,5 +1,5 @@
 <template>
-  <div class="border bg-white w-full rounded mb-3 shadow-md cursor-pointer">
+  <div class="border bg-white w-full rounded mb-3 shadow-md cursor-pointer dark:bg-black-600 dark:border-gray-600">
     <div class="flex">
       <div class="p-2 flex items-center justify-center">
         <div class="p-[10px] w-[60px] h-[60px] image rounded-full flex items-center justify-center"
@@ -11,13 +11,13 @@
         </div>
       </div>
       <div class="w-full pl-0 p-2">
-        <div class="text-gray-700 font-semibold">{{ label }}</div>
+        <div class="text-gray-700 font-semibold dark:text-white">{{ label }}</div>
         <div class="flex items-center">
           <div class="text-base">
 
             <span class="font-bold text-[32px]" :class="textStatisticColors" v-if="!isLoading">
               {{ value }}<span :class="{ 'hidden': label !== StatisticLabels.Attendance }">%</span>
-              <span class="text-gray-400 text-[24px]" :class="{ 'hidden': label !== StatisticLabels.TaskCompletion }">/
+              <span class="text-gray-400 text-[24px] dark:text-black-400" :class="{ 'hidden': label !== StatisticLabels.TaskCompletion }">/
                 {{
                   performance?.stats?.task_committed }}</span>
             </span>
@@ -116,7 +116,7 @@ const textStatisticColors = computed(() => {
   } else if (props.label == StatisticLabels.Attendance) {
     color = `${cssClass.value}`
   } else if (props.label == StatisticLabels.TaskCompletion) {
-    color = 'text-midnight'
+    color = 'text-midnight dark:text-white'
   }
   return color
 })

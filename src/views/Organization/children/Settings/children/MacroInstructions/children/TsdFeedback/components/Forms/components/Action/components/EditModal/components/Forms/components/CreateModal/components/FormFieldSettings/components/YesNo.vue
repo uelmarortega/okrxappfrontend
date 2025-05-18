@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mb-3">
-      <div class="mb-1">Input Label</div>
+      <div class="mb-1 dark:text-black-400">Input Label</div>
       <FormTextarea @keydown="update" :form="form" field="label" />
     </div>
   </div>

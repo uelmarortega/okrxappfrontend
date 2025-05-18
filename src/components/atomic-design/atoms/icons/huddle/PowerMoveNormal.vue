@@ -32,7 +32,7 @@
 
 .primary {
   path {
-    fill: #1560f6;
+    fill: #4D11F6;
   }
 }
 </style>

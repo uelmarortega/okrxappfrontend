@@ -10,8 +10,8 @@
         navigate(evt)
         macroControl.updateCurrentPage(route.name)
       }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' primary' : '')">
-          <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
+      " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
+        <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'primary white' : 'gray'" width="50" />
         </a>
       </router-link>
       <router-link :to="{ name: 'huddle.main.power_moves' }" custom v-slot="{ isActive, href, navigate, route }">
@@ -20,24 +20,24 @@
         navigate(evt)
         macroControl.updateCurrentPage(route.name)
       }
-        " :class="macroControl.getClass(route.name) + (isActive ? ' warning' : '')">
-          <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark" width="50" />
+        " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : 'warning')">
+          <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'white' : 'default'" width="50" />
         </a>
       </router-link>
       <router-link :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'KPIs', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
         navigate(evt)
-        macroControl.updateCurrentPage(route.name)
+        macroControl.updateCurrentPage(route.name)  
       }
-        " :class="macroControl.getClass(route.name)">
-          <Kpi :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
+        " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : '')">
+          <Kpi :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
             width="20" />
         </a>
       </router-link>
       <button v-tippy="{ content: 'Team Chat', placement: 'left' }"
-        :class="[{ 'text-primary': chatStore().isWidgetExpanded }, `${macroableType}-${macroableId}-chat-indicator`]"
-        @click="expandWidget()" class="block relative w-full h-[40px] rounded mb-2 text-lg">
+        :class="[{ 'text-primary dark:text-white': chatStore().isWidgetExpanded }, `${macroableType}-${macroableId}-chat-indicator`]"
+        @click="expandWidget()" class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400">
         <Fa :icon="['fas', 'message-lines']" class="absolute-center" />
         <div v-if="unreadChatsCount > 0"
           class="absolute top-[0px] right-[-0px] rounded text-sm text-white bg-danger px-1">
@@ -45,22 +45,23 @@
         </div>
       </button>
       <button v-tippy="{ content: 'Keep Notes Widget', placement: 'left' }"
-        :class="[{ 'text-primary': isKeepNoteWidgetExpanded }]" @click="expandNoteWidget()"
-        class="block relative w-full h-[40px] rounded mb-2 text-lg" v-if="hasPermission(authStore().user?.user_id)">
+        :class="[{ 'text-primary dark:text-white': isKeepNoteWidgetExpanded }]" @click="expandNoteWidget()"
+        class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400" v-if="hasPermission(authStore().user?.user_id)">
         <Fa :icon="['fas', 'notes']" class="absolute-center" />
       </button>
-      <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ href, navigate, route }">
+      <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'Huddle History', placement: 'left' }"
-          class="block relative w-full h-[40px] rounded mb-2 text-lg" :href="href" @click="(evt) => {
+          class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400" :href="href" @click="(evt) => {
         navigate(evt)
         macroControl.updateCurrentPage(route.name)
       }
-        " :class="macroControl.getClass(route.name)">
+        " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600 dark:text-white' : '')"
+        >
           <Fa :icon="['fas', 'clock']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
-      <div class="border-t"></div>
-      <Okrx :macroControl="macroControl" />
+      <div class="border-t dark:border-t-gray-600"></div>
+      <Okrx :macroControl="macroControl" class="mt-2"/>
     </PerfectScrollbar>
   </div>
 </template>

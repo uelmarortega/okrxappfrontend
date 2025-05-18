@@ -18,9 +18,9 @@
 
 
         <div class="flex items-center space-x-2">
-          <label for="date-range" class="text-midnight text-base">Date Range:</label>
+          <label for="date-range" class="text-midnight text-base dark:text-black-400">Date Range:</label>
           <select id="date-range" v-model="selectedRange"
-            class="border border-gray-300 bg-white text-midnight text-base rounded-md py-1 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300">
+            class="border border-gray-300 bg-white text-midnight text-base rounded-md py-1 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 dark:bg-black-600 dark:text-white dark:focus:ring-0 dark:focus:border-gray-600 dark:border-gray-600">
             <option v-for="option in dateRangeOptions" :key="option.value" :value="option.value">
               {{ option.label }}
             </option>
@@ -40,27 +40,27 @@
           :performances="computedPerformances" />
       </div>
 
-      <div class="relative border border-b-0 my-4">
+      <div class="relative border border-b-0 my-4 dark:border-gray-700 dark:!border-b-0">
         <PerfectScrollbar class="w-full"
           :class="{ 'pt-2 pr-3 h-[400px]': !isLoading && query.limit != 10 && computedPerformances.session_history.length > 10 }">
           <Table ref="table" :items="computedPerformances.session_history" :identifier-field="'meeting_id'"
-            v-if="!isLoading">
+            v-if="!isLoading" class="dark:bg-black-900">
             <template v-slot:header>
-              <tr class="bg-gray-50 text-left th:border-r">
-                <th class="px-4 py-2 text-gray-700  border-r font-bold text-base w-[300px]">
+              <tr class="bg-gray-50 text-left th:border-r dark:bg-black-700 dark:text-black-400">
+                <th class="px-4 py-2 text-gray-700  border-r font-bold text-base w-[300px]  dark:text-black-400 dark:border-r-gray-700">
                   Sessions
                 </th>
-                <th class="px-4 py-2 text-gray-700  border-r font-bold text-base">
+                <th class="px-4 py-2 text-gray-700  border-r font-bold text-base  dark:text-black-400 dark:border-r-gray-700">
                   Session Date
                 </th>
-                <th style="width: 170px" class="px-4 py-2 text-center text-gray-700  font-bold text-base">
+                <th style="width: 170px" class="px-4 py-2 text-center text-gray-700  font-bold text-base  dark:text-black-400">
                   Status
                 </th>
               </tr>
             </template>
 
             <template v-slot:body="row">
-              <td class="border-r border-b text-base py-2 px-4">
+              <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
                 <div class="flex items-center">
                   <div><img class="activity-icon mr-3 w-[24px]" src="/images/powerhour/zoom.svg" /></div>
                   <div>
@@ -69,12 +69,12 @@
                   </div>
                 </div>
               </td>
-              <td class="border-r border-b text-base py-2 px-4">
+              <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
                 <p class="whitespace-nowrap">
                   {{ row.schedule }}
                 </p>
               </td>
-              <td class="border-r border-b text-base py-2 px-4 text-center">
+              <td class="border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:text-black-400">
                 <div class="text-center font-medium capitalize text-sm p-1 rounded"
                   :class="`${getSessionStatus(row.status)}`">{{
                     row.status
@@ -84,22 +84,22 @@
             </template>
           </Table>
         </PerfectScrollbar>
-        <div v-if="isLoading" class="flex bg-white border-b">
+        <div v-if="isLoading" class="flex bg-white border-b dark:border-b-gray-600 dark:bg-black-600">
           <div class="mx-auto p-4">
-            <Spinner size="10" />
+            <Spinner color="purple" size="10" />
           </div>
         </div>
         <div v-else-if="computedPerformances.session_history.length === 0 && !isLoading"
-          class="text-center p-8 text-gray-600 text-base border-b bg-white">
+          class="text-center p-8 text-gray-600 text-base border-b bg-white dark:bg-black-700 dark:text-black-400 dark:border-b-gray-700">
           No sessions found
         </div>
       </div>
 
       <div class="flex justify-end">
         <div class="flex items-center space-x-2">
-          <label for="date-range" class="text-midnight text-base">Show:</label>
+          <label for="date-range" class="text-midnight text-base dark:text-black-400">Show:</label>
           <select id="date-range" v-model="selectedLimit"
-            class="border border-gray-300 bg-white text-midnight text-base rounded-md py-1 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300">
+            class="border border-gray-300 bg-white text-midnight text-base rounded-md py-1 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 dark:bg-black-600 dark:text-white dark:focus:ring-0 dark:focus:border-gray-600 dark:border-gray-600">
             <option v-for="option in limitRangeOptions" :key="option.value" :value="option.value">
               {{ option.label }}
             </option>

@@ -1,11 +1,11 @@
 <template>
   <Teleport to="body">
-    <div :class="{ 'absolute z-[100] top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl ': onClick }">
-      <div class="absolute z-[100] top-0 right-0 h-full w-[400px] bg-white flex-col flex" ref="notificationPanel"
+    <div :class="{ 'absolute z-[100] top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl': onClick }">
+      <div class="absolute z-[100] top-0 right-0 h-full w-[400px] bg-white flex-col flex dark:bg-black-700" ref="notificationPanel"
         :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]" :style="{ opacity: mounted ? '1' : '0' }">
-        <div class="p-4 border-b-2">
-          <span class="font-bold">Notifications</span>
-          <Fa :icon="['fal', 'times']" class="text-gray-600 cursor-pointer float-right hover:text-gray-800 "
+        <div class="p-4 border-b-2 dark:border-b-gray-600 dark:border-b">
+          <span class="font-bold dark:!text-white">Notifications</span>
+          <Fa :icon="['fal', 'times']" class="text-gray-600 cursor-pointer float-right hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
             @click="onClick = false" />
         </div>
 
@@ -26,7 +26,7 @@
               <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
             </div>
             <div class="p-4" v-else>
-              <span class="text-gray-600 text-[14px]">No Notifications</span>
+              <span class="text-gray-600 text-[14px] dark:text-black-400">No Notifications</span>
             </div>
           </div>
           <div v-else>

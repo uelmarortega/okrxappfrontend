@@ -1,20 +1,20 @@
 <template>
   <div v-if="(isDatePassed && topWin) || isEditable" class="px-3">
-    <div class="font-medium text-gray-600 mb-3">
+    <div class="font-medium text-gray-600 mb-3 dark:text-white">
       Top Wins
     </div>
     <div :class="[
-      'relative flex flex-col bg-white border rounded',
-      { 'border-primary': isFocused }
+      'relative flex flex-col bg-white border rounded dark:bg-black-600 dark:border-gray-600',
+      { 'border-primary dark:border-white': isFocused }
     ]">
       <div v-if="!isLoading" class="grow">
         <div v-if="topWin && !isEditable" class="min-h-[200px]">
           <PerfectScrollbar id="calendar-scrollbar" class="w-full h-full flex flex-col !absolute">
-            <div v-html="form.win" class="px-3 py-2"></div>
+            <div v-html="form.win" class="px-3 py-2 dark:text-white"></div>
           </PerfectScrollbar>
         </div>
         <RichTextEditor ref="richTextEditor" v-else-if="topWin && isEditable" :debounce="1000" @change="handleUpdated"
-          @blur="handleBlur" @focus="handleFocus" autoScroll applyMaxWidth v-model="form.win" class="h-[200px]"
+          @blur="handleBlur" @focus="handleFocus" autoScroll applyMaxWidth v-model="form.win" class="h-[200px] dark:bg-black-600 dark:text-white"
           :class="{ 'cursor-progress': form.busy, '!fixed !h-full w-full left-0 top-0 bg-white z-[100]': isEditorExpanded }"
           :disableToolbarCode="!isEditorExpanded" :disableToolbarStrike="!isEditorExpanded"
           :disableToolbarUnderline="!isEditorExpanded" :disableToolbarLink="!isEditorExpanded"

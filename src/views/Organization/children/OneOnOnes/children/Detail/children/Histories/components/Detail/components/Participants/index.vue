@@ -1,16 +1,16 @@
 <template>
   <div class="mt-3">
-    <div class="text-[14px] font-semibold pr-3 text-gray-900 mb-2">Selected Room Info</div>
-    <table class="border w-full">
+    <div class="text-[14px] font-semibold pr-3 text-gray-900 mb-2 dark:text-black-400">Selected Room Info</div>
+    <table class="border w-full dark:border-gray-600">
       <tr>
         <td>
-          <div class="text-gray-700 font-semibold text-[14px] pt-3 pl-3">Leader</div>
+          <div class="text-gray-700 font-semibold text-[14px] pt-3 pl-3 dark:text-black-400">Leader</div>
         </td>
         <td>
-          <div class="text-gray-700 font-semibold text-[14px] pt-3 pl-3">Team Member</div>
+          <div class="text-gray-700 font-semibold text-[14px] pt-3 pl-3 dark:text-black-400">Team Member</div>
         </td>
         <td width="30%">
-          <div class="text-gray-700 font-semibold text-[14px] pt-3 pl-3">Schedule</div>
+          <div class="text-gray-700 font-semibold text-[14px] pt-3 pl-3 dark:text-black-400">Schedule</div>
         </td>
       </tr>
       <tr>
@@ -25,7 +25,7 @@
           </div>
         </td>
         <td>
-          <div class="pl-3 mb-3 flex">
+          <div class="pl-3 mb-3 flex dark:text-black-400">
             <Frequency isDefaultWeekly :oneOnOne="oneOnOne" class="mr-1" /> <span class="mr-1">@</span>
             <!-- @vue-ignore -->
             <TimeSchedule :time="oneOnOne.schedule" class="font-bold" />

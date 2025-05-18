@@ -2,14 +2,14 @@
   <div>
     <div class="flex items-center">
       <div class="py-3 px-4">
-        <div class="mb-1">OKRx Scoreboards</div>
+        <div class="mb-1 dark:text-white">OKRx Scoreboards</div>
         <FilterByOwnership :scoreboardsDisplay="huddle.scoreboards_display" :huddleId="huddle.huddle_id" />
       </div>
 
       <div class="ml-auto px-4 z-20 relative flex items-center space-x-1">
         <Create :huddle="huddle" />
-        <button class="text-base py-1 px-2 bg-white rounded border hover:text-primary hover:border-primary"
-          :class="{ 'border-primary text-primary': isOkrxDisplayExpand }" @click="expandOkrxDisplay"
+        <button class="text-base py-1 px-2 bg-white rounded border hover:text-primary hover:border-primary dark:bg-black-600 dark:text-white dark:hover:border-white"
+          :class="{ 'border-primary text-primary dark:border-white': isOkrxDisplayExpand }" @click="expandOkrxDisplay"
           v-tippy="`${isOkrxDisplayExpand ? 'Collapse' : 'Expand'} Scoreboard`">
           <Fa :icon="['fal', 'arrow-right-to-line']" v-if="!isOkrxDisplayExpand" />
           <Fa :icon="['fal', 'arrow-left-to-line']" v-else />
@@ -20,23 +20,23 @@
 
     <div class="p-4" v-if="displayReferenceScoreboards">
       <div>
-        <span class="text-sm"> Reference Scoreboards </span>
+        <span class="text-sm dark:text-black-400"> Reference Scoreboards </span>
       </div>
       <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle"
         :okrxDisplayType="OkrxDisplayType.Reference" />
     </div>
 
-    <div class="border-t p-4" v-if="displaySubTeamReferenceScoreboards">
+    <div class="border-t p-4 dark:border-t-gray-600" v-if="displaySubTeamReferenceScoreboards">
       <div>
-        <span class="text-sm"> Sub-Team Reference Scoreboards </span>
+        <span class="text-sm dark:text-black-400"> Sub-Team Reference Scoreboards </span>
       </div>
       <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle"
         :okrxDisplayType="OkrxDisplayType.SubTeamReference" :ownerId="sessionStore().meta?.current_user_id" />
     </div>
 
-    <div class="border-t p-4" v-if="displayTeamScoreboards">
+    <div class="border-t p-4 dark:border-t-gray-600" v-if="displayTeamScoreboards">
       <div>
-        <span class="text-sm"> Team Scoreboards </span>
+        <span class="text-sm dark:text-black-400"> Team Scoreboards </span>
       </div>
       <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle"
         :okrxDisplayType="OkrxDisplayType.Team" />
@@ -45,9 +45,9 @@
     <SubTeamScoreboards :ownerId="sessionStore().meta?.current_user_id" :huddle-id="huddle.huddle_id"
       v-if="displayTeamScoreboards" />
 
-    <div class="border-t p-4" v-if="displayIndividualScoreboards">
+    <div class="border-t p-4 dark:border-t-gray-600" v-if="displayIndividualScoreboards">
       <div>
-        <span class="text-sm"> Individual Scoreboards </span>
+        <span class="text-sm dark:text-black-400"> Individual Scoreboards </span>
       </div>
       <OkrxDisplays class="mt-3" :okrxDisplayableId="huddle.huddle_id" okrxDisplayableType="huddle"
         :okrxDisplayType="OkrxDisplayType.User" :ownerId="sessionStore().meta?.current_user_id" />

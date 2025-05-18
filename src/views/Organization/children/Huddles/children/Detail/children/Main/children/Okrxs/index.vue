@@ -1,9 +1,9 @@
 <template>
   <div class="flex h-full">
     <div class="grow flex flex-col h-full max-w-[1065px] mx-auto">
-      <div class="pt-4 border-b border-gray-300 flex relative px-4">
+      <div class="pt-4 border-b border-gray-300 flex relative px-4 dark:border-b-gray-600">
         <div class="pb-2 flex items-center">
-          <div class="text-xl">OKRx and Scoreboards</div>
+          <div class="text-xl dark:text-white">OKRx and Scoreboards</div>
           <div class="ml-3">
             <Button size="sm" variant="primary" @click="create"> + Add New </Button>
           </div>
@@ -14,16 +14,16 @@
         </div>
         <TimerProgressLine :timerable-id="huddle.huddle_id" :timerable-type="Model.Huddle" />
       </div>
-      <div class="border-b border-gray-300 flex items-center px-4">
+      <div class="border-b border-gray-300 flex items-center px-4 dark:border-b-gray-600">
         <OkrxableSelector :filter="filter" @option-selected="create" />
-        <div class="ml-3 items-center bg-gray-300 border-2 border-gray-300 rounded">
-          <button @click="view = 'active'" :class="{ 'bg-white text-primary': view === 'active' }"
-            class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors">
+        <div class="ml-3 items-center bg-gray-300 border-2 border-gray-300 rounded dark:border-gray-600">
+          <button @click="view = 'active'" :class="{ 'bg-white text-primary dark:text-white dark:bg-black-900': view === 'active' }"
+            class="px-2 py-1 h-full text-sm rounded-l whitespace-nowrap transition-colors dark:bg-black-600 dark:text-white">
             <Fa :icon="['fal', 'chart-line']" />
             Active
           </button>
-          <button @click="view = 'retired'" :class="{ 'bg-white text-primary': view === 'retired' }"
-            class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors">
+          <button @click="view = 'retired'" :class="{ 'bg-white text-primary dark:text-white dark:bg-black-900': view === 'retired' }"
+            class="px-2 py-1 h-full text-sm text-gray-700 rounded-r whitespace-nowrap transition-colors dark:bg-black-600 dark:text-white">
             <Fa :icon="['fad', 'box-archive']" />
             Retired
           </button>
@@ -38,7 +38,7 @@
           <TopLevelOkrs :huddle="huddle" ref="top_level_okrs" />
         </div>
         <CustomScrollbar ref="customScrollbar" v-show="view == 'active'"
-          class="!absolute w-full h-full pr-[5px] border-gray-300">
+          class="!absolute w-full h-full pr-[5px] border-gray-300 dark:border-gray-600">
           <div class="pb-[500px] p-3">
             <Brainstorm v-if="huddle.huddle_id" v-show="filter.okrxable_type === 'team'" ref="huddleBrainstorm"
               :okrxable-id="huddle.huddle_id" okrxable-type="huddle" :mode="brainstormMode" displayable
@@ -53,7 +53,7 @@
           :okrxable-type="filter.okrxable_type === 'team' ? 'huddle' : 'user'" />
       </div>
     </div>
-    <div class="ml-auto bg-white border-l w-[350px] xxl:w-[400px] sidebar-content">
+    <div class="ml-auto bg-white border-l w-[350px] xxl:w-[400px] sidebar-content dark:border-l-gray-600 dark:bg-black-700">
       <ChatGptGenerationPanel class="h-full" :okrxableType="filter.okrxable_type === 'team' ? 'huddle' : 'user'"
         :huddle="huddle" v-if="currentSidebarContent === 'chatgpt'" />
       <OkrxTemplate v-else-if="currentSidebarContent === 'template'" class="z-50"

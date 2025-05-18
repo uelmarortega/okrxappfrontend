@@ -1,5 +1,5 @@
 <template>
-  <div class="border border-gray-300 bg-white rounded">
+  <div class="border border-gray-300 bg-white rounded dark:bg-black-600 dark:text-white dark:border-gray-600">
     <div class="relative xfactor">
       <div class="absolute top-[50%] translate-y-[-50%] left-2">
         <XFactorIcon v-tippy="'XFactor'" />
@@ -10,8 +10,8 @@
         v-model="form.xfactor_statement"
         type="text"
         :style="{ paddingRight: `${paddingRight}px` }"
-        :class="okrx.status != Status.Draft ? 'rounded-t border-b border-gray-300' : 'rounded'"
-        class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3"
+        :class="okrx.status != Status.Draft ? 'rounded-t border-b dark:border-b-gray-600 border-gray-300' : 'rounded'"
+        class="pl-8 border-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-1 px-3 dark:bg-black-600 dark:text-white dark:focus:ring-0"
         placeholder="Type your XFactor here"
         required
       />

@@ -1,6 +1,6 @@
 <template> 
     <div class="flex flex-col relative text-sm">
-        <label class="text-gray-600 mb-3">Personal Mission Statement</label>
+        <label class="text-gray-600 mb-3 dark:text-black-400">Personal Mission Statement</label>
         <div class="flex flex-row">
             <div class="flex relative" v-if="isSpinner">
                 <spinner class="absolute left-[-21px] top-[8px]" />
@@ -53,7 +53,7 @@ const isSpinner = ref(false)
   background-color: ghostwhite;
 }
 .custom-style:focus {
-  border-color: #007bff; /* Change the border color when in focus */
+  border-color: #4D11F6; /* Change the border color when in focus */
   box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Add a shadow when in focus */
 }
 </style>

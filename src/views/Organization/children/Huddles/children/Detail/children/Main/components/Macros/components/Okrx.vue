@@ -5,7 +5,7 @@
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
-        " :class="macroControl.getClass(route.name)">
+        " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : '')">
       <OKRxIcon :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] dark"
           width="20" />
       </a>
@@ -21,8 +21,8 @@
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
         }
-        " :class="isActive && $route.query?.sub === 'chatgpt' ? macroControl.getClass(route.name) : ''">
-        <ChatGptIcon class="absolute-center" :class="isActive && $route.query?.sub === 'chatgpt' ? 'success' : 'dark'" />
+        " :class="isActive && $route.query?.sub === 'chatgpt' ? macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : 'success') : ''">
+        <ChatGptIcon class="absolute-center" :class="isActive && $route.query?.sub === 'chatgpt' ? 'white' : 'default'" />
       </a>
     </router-link>
   </div>

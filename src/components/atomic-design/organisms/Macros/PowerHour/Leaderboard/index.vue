@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="text-gray-500 mb-3">
+    <div class="text-gray-500 mb-3 dark:text-black-400">
       Flow state ranking of all team members in your organization.
     </div>
 
@@ -20,7 +20,7 @@
       <div class="flex items-center space-x-2">
         <label for="date-range" class="text-midnight text-base">Rank By:</label>
         <select id="date-range" v-model="selectedRange"
-          class="border border-gray-300 bg-white text-midnight text-base rounded-md py-1 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300">
+          class="border border-gray-300 bg-white text-midnight text-base rounded-md py-1 px-3 focus:ring focus:ring-blue-300 focus:border-blue-300 dark:bg-black-600 dark:text-white dark:focus:ring-0 dark:focus:border-gray-600 dark:border-gray-600">
           <option v-for="option in topRangeOptions" :key="option.value" :value="option.value">
             {{ option.label }}
           </option>
@@ -28,24 +28,24 @@
       </div>
     </div>
 
-    <div class="relative border border-b-0 my-4">
+    <div class="relative border border-b-0 my-4 dark:border-gray-700 dark:!border-b-0">
       <PerfectScrollbar class="w-full" :class="{ 'pt-2 pr-3 h-[600px]': !isLoading && query.top != 10 }">
-        <Table :items="rankings" :identifier-field="'id'" v-if="!isLoading" isUniqueFirstRow>
+        <Table :items="rankings" :identifier-field="'id'" v-if="!isLoading" isUniqueFirstRow class="dark:bg-black-900">
           <template v-slot:header>
-            <tr class="bg-gray-50 text-left th:border-r">
-              <th class="px-4 py-2 text-gray-700  border-r font-bold text-base w-[100px] text-center">
+            <tr class="bg-gray-50 text-left th:border-r dark:bg-black-700 dark:text-black-400">
+              <th class="px-4 py-2 text-gray-700  border-r font-bold text-base w-[100px] text-center dark:text-black-400 dark:border-r-gray-700">
                 Rank
               </th>
-              <th class="px-4 py-2 text-gray-700  border-r font-bold text-base w-[350px]">
+              <th class="px-4 py-2 text-gray-700  border-r font-bold text-base w-[350px] dark:text-black-400 dark:border-r-gray-700">
                 Team Member
               </th>
-              <th class="px-4 py-2 text-center border-r  text-gray-700  font-bold text-base">
+              <th class="px-4 py-2 text-center border-r  text-gray-700  font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                 Client
               </th>
-              <th class="px-4 py-2 text-center border-r text-gray-700  font-bold text-base">
+              <th class="px-4 py-2 text-center border-r text-gray-700  font-bold text-base dark:text-black-400 dark:border-r-gray-700">
                 Attendance
               </th>
-              <th class="px-4 py-2 text-center text-gray-700  font-bold text-base">
+              <th class="px-4 py-2 text-center text-gray-700  font-bold text-base dark:text-black-400">
                 FFS
               </th>
             </tr>
@@ -53,9 +53,9 @@
 
           <!-- user rank -->
           <template v-slot:uniqueRow v-if="isUserConnected">
-            <td class="border-r text-base py-2 px-4 text-center bg-blue-100">
+            <td class="border-r text-base py-2 px-4 text-center bg-blue-100 dark:border-r-gray-700 dark:text-black-400 dark:bg-secondary">
               <div class="flex justify-center">
-                <div class="font-bold text-md text-primary text-center">
+                <div class="font-bold text-md text-primary text-center dark:text-white">
                   <!-- @vue-ignore -->
                   <Fa :icon="['fas', 'caret-down']" class="mr-1 text-[15px] text-danger" v-if="!userRank?.promoted" />
                   <Fa :icon="['fas', 'caret-up']" class="mr-1 text-[15px] text-success" v-else />
@@ -63,7 +63,7 @@
                 </div>
               </div>
             </td>
-            <td class="border-r border-b text-base py-2 px-4 bg-blue-100">
+            <td class="border-r border-b text-base py-2 px-4 bg-blue-100 dark:bg-secondary dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
               <div class="flex">
                 <div class="member-list flex items-center">
                   <div class="flex">
@@ -79,10 +79,10 @@
                       </div>
                     </div>
                     <div class="ml-3">
-                      <div class="font-medium text-left">
+                      <div class="font-medium text-left dark:text-white">
                         {{ userRank?.name }}
                       </div>
-                      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+                      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left dark:text-black-400">
                         {{ userRank?.position || 'Unassigned' }}
                       </div>
                     </div>
@@ -90,23 +90,23 @@
                 </div>
               </div>
             </td>
-            <td class="border-r border-b text-base py-2 px-4 bg-blue-100">
+            <td class="border-r border-b text-base py-2 px-4 bg-blue-100 dark:bg-secondary dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
               <div class=" flex justify-center">
                 <img class="w-full h-full !w-[24px]" src="/images/goteam/goteam.svg" alt="GoTeam" />
               </div>
             </td>
-            <td class="border-r border-b text-base py-2 px-4 text-center font-medium bg-blue-100"
+            <td class="border-r border-b text-base py-2 px-4 text-center font-medium bg-blue-100 dark:bg-secondary dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400"
               :class="`${cssClass(userRank?.attendance)}`">
               {{ userRank?.attendance }}
             </td>
-            <td class="border-r border-b text-base text-center py-2 px-4 bg-blue-100">
+            <td class="border-r border-b text-base text-center py-2 px-4 bg-blue-100 dark:bg-secondary dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
               {{ userRank?.ffs }}
             </td>
           </template>
 
           <!-- members ranking -->
           <template v-slot:body="row">
-            <td class="border-r text-base py-3 px-4 text-center">
+            <td class="border-r text-base py-3 px-4 text-center dark:border-r-gray-700 dark:text-black-400">
               <div class="flex justify-center">
                 <img class="w-full h-full rounded !w-[30px]" :src="RankingUser.First" alt="First" v-if="row.rank == 1" />
                 <img class="w-full h-full rounded !w-[30px]" :src="RankingUser.Second" alt="Second"
@@ -114,7 +114,7 @@
                 <img class="w-full h-full rounded !w-[30px]" :src="RankingUser.Third" alt="Third"
                   v-else-if="row.rank == 3" />
 
-                <div v-else class="font-medium text-md text-gray-400 text-center">
+                <div v-else class="font-medium text-md text-gray-400 text-center dark:text-black-400">
                   <Fa :icon="['fas', 'caret-down']" class="mr-1 text-[15px] text-danger" v-if="!row.promoted" />
                   <Fa :icon="['fas', 'caret-up']" class="mr-1 text-[15px] text-success" v-else />
                   {{ row.rank
@@ -122,7 +122,7 @@
                 </div>
               </div>
             </td>
-            <td class="border-r border-b text-base py-2 px-4">
+            <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
               <div class="flex">
                 <div class="member-list flex items-center">
                   <div class="flex">
@@ -138,10 +138,10 @@
                       </div>
                     </div>
                     <div class="ml-3">
-                      <div class="font-medium text-left">
+                      <div class="font-medium text-left dark:text-white">
                         {{ row.name }}
                       </div>
-                      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+                      <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left dark:text-black-400">
                         {{ row.position || 'Unassigned' }}
                       </div>
                     </div>
@@ -149,29 +149,29 @@
                 </div>
               </div>
             </td>
-            <td class="border-r border-b text-base py-2 px-4">
+            <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
               <div class=" flex justify-center">
                 <img class="w-full h-full !w-[24px]" src="/images/goteam/goteam.svg" alt="GoTeam" />
               </div>
             </td>
-            <td class="border-r border-b text-base py-2 px-4 text-center font-medium"
+            <td class="border-r border-b text-base py-2 px-4 text-center font-medium dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400"
               :class="`${cssClass(row.attendance)}`">
               {{ row.attendance }}
             </td>
-            <td class="border-r border-b text-base text-center py-2 px-4">
+            <td class="border-r border-b text-base text-center py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700 dark:text-black-400">
               {{ row.ffs }}
             </td>
           </template>
         </Table>
       </PerfectScrollbar>
-      <div v-if="isLoading" class="flex bg-white border-b">
+      <div v-if="isLoading" class="flex bg-white border-b dark:border-b-gray-600 dark:bg-black-600">
         <div class="mx-auto p-4">
-          <Spinner size="10" />
+          <Spinner color="purple" size="10" />
         </div>
       </div>
       <div v-else-if="rankingStore.length === 0 && !isLoading"
-        class="text-center p-8 text-gray-600 text-base border-b bg-white">
-        No ranking found
+      class="text-center p-8 text-gray-600 text-base border-b bg-white dark:bg-black-700 dark:text-black-400 dark:border-b-gray-700">
+       No ranking found
       </div>
     </div>
   </div>

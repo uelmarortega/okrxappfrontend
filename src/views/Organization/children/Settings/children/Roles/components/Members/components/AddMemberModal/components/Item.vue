@@ -5,10 +5,10 @@
         <UserAvatar :user="user" />
       </div>
       <div class="max-w-[200px]">
-        <div class="text-ellipsis whitespace-nowrap overflow-hidden">
+        <div class="text-ellipsis whitespace-nowrap overflow-hidden dark:text-white">
           {{ user.profile?.full_name }}
         </div>
-        <div class="text-sm text-gray-500 text-ellipsis whitespace-nowrap overflow-hidden">
+        <div class="text-sm text-gray-500 text-ellipsis whitespace-nowrap overflow-hidden dark:text-black-400">
           {{ user.profile?.role }}
         </div>
       </div>

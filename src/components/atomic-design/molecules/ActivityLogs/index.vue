@@ -9,9 +9,9 @@
     <!-- Custom noResult slot -->
     <template v-slot:noResult>
       <div class="flex items-center text-center text-gray-500 p-2">
-        <div class="flex-grow border-t border-[#e0e0e0]"></div>
-        <span class="px-2">No Activity Logs</span>
-        <div class="flex-grow border-t border-[#e0e0e0]"></div>
+        <div class="flex-grow border-t border-[#e0e0e0] dark:border-t-gray-600"></div>
+        <span class="px-2 dark:text-black-400">No Activity Logs</span>
+        <div class="flex-grow border-t border-[#e0e0e0] dark:border-t-gray-600"></div>
       </div>
     </template>
   </InfiniteScroll>

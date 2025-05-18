@@ -1,5 +1,5 @@
 <template>
-  <Button v-if="!readonly" @click="submit" v-tippy="{ content: 'Start Session' }" variant="transparent">
+  <Button v-if="!readonly" @click="submit" v-tippy="{ content: 'Start Session' }" variant="transparent" class="dark:!bg-black-600 dark:focus:ring-0 dark:border-gray-600 dark:text-white">
     <Fa :icon="['fal', 'video']" />
   </Button>
 </template>
@@ -63,8 +63,8 @@ function submit() {
     text: `Start Session`,
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Yes, Start it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),

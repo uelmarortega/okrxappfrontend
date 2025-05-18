@@ -1,8 +1,10 @@
 <template>
   <div>
     <PerfectScrollbar class="!absolute w-full h-full">
-      <div class="p-4 container !max-w-[1200px] mx-auto">
-        <h6 class="font-bold capitalize text-gray-700">Power Move Tasks</h6>
+      <div class="p-3 container !max-w-[1200px] mx-auto">
+        <div class="text-md dark:text-white capitalize dark:text-white">
+          Power Move Tasks
+        </div>
         <div v-if="currentHuddleUser" class="pt-2">
           <TaskGroup class="mb-3" v-for="status in statuses" :key="status.status" :user-id="currentHuddleUser.user_id"
             :not-paginated="status.not_paginated" :status="status.status" :label="status.label"

@@ -1,14 +1,14 @@
 <template>
   <div>
     <div class="py-2">
-      <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+      <label for="name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
         Name
       </label>
       <FormInput :form="form" field="title" />
     </div>
 
     <div class="py-2">
-      <label for="participants" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+      <label for="participants" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
         Participants
       </label>
       <Participants :form="form" :participants="participants" />
@@ -16,7 +16,7 @@
 
     <DateTime :form="form" />
     <div class="py-2">
-      <label class="text-[.875rem] leading-normal text-gray-600 font-normal"> Frequency </label>
+      <label class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400"> Frequency </label>
       <Frequency :form="form" />
     </div>
   </div>

@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <div class="flex bg-gray-100 p-2 rounded border px-3">
+    <div class="flex bg-gray-100 p-2 rounded border px-3 dark:bg-black-600 dark:border-gray-600 dark:text-white">
       <div class="mr-3">
         {{ option1.label }}
       </div>

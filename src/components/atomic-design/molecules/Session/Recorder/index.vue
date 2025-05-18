@@ -3,15 +3,15 @@
     <!-- video playback -->
     <VideoPlayback v-if="session.recording_status == SessionRecordingStatus.Completed"
       :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal" :start-time="startTimeDuration" />
-    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
+    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500 dark:bg-black-800">
       No Playback Video Available
     </div>
 
     <!-- menu -->
-    <div class="line-nav flex border-b relative my-5">
-      <div v-for="(item, index) in navItems" :key="index" class="nav-item px-3 py-2 cursor-pointer" :class="view === item.view ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'
+    <div class="line-nav flex border-b relative my-5 dark:border-b-gray-600">
+      <div v-for="(item, index) in navItems" :key="index" class="nav-item px-3 py-2 cursor-pointer" :class="view === item.view ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500'
         " @click="view = item.view">
-        <Fa :icon="item.icon" class="text-gray-400 mr-1" :class="[{ 'text-primary': view === item.view }]" />
+        <Fa :icon="item.icon" class="text-gray-400 mr-1 dark:text-black-400" :class="[{ 'text-primary dark:text-white': view === item.view }]" />
         {{ item.label }}
       </div>
     </div>
@@ -23,10 +23,10 @@
     ">
       <div id="unable-to-access-page">
         <div class="text-center mb-1 animate-pulse">
-          <Fa :icon="['fal', 'comment-dots']" size="5x" />
+          <Fa :icon="['fal', 'comment-dots']" size="5x" class="dark:text-black-400" />
         </div>
         <div class="text-center">
-          <div class="text-semibold">Transcription is in progress. Please wait...</div>
+          <div class="text-semibold dark:text-black-400">Transcription is in progress. Please wait...</div>
         </div>
       </div>
     </div>
@@ -37,11 +37,11 @@
     ">
       <div id="unable-to-access-page">
         <div class="text-center mb-1 text-danger/50">
-          <Fa :icon="['fas', 'heart-crack']" size="5x" />
+          <Fa :icon="['fas', 'heart-crack']" size="5x" class="dark:text-black-400" />
         </div>
         <div class="text-center">
-          <div class="text-semibold">Transcription has failed.</div>
-          <div class="text-gray-500">We apologize for this error</div>
+          <div class="text-semibold dark:text-black-400">Transcription has failed.</div>
+          <div class="text-gray-500 dark:text-black-400">We apologize for this error</div>
         </div>
       </div>
     </div>
@@ -97,7 +97,7 @@
           <Transcript :session="session" @start-duration="redirectDuration"
             v-if="session.recording_status === SessionRecordingStatus.Completed" />
 
-          <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
+          <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500 dark:bg-black-800 dark:text-black-400">
             No transcript available. The members have not recorded the session.
           </div>
 

@@ -4,14 +4,14 @@
       <div
         v-if="isVisible"
         @click="isVisible = false"
-        class="fixed z-50 bg-gray-950/50 h-full w-full top-0 left-0"
+        class="fixed z-50 bg-gray-950/50 h-full w-full top-0 left-0 dark:bg-black-800/50"
       ></div>
     </Transition>
     <Transition name="slide">
-      <div v-if="isVisible" class="fixed h-full w-[360px] bg-white shadow right-0 top-0 z-50">
-        <div class="flex justify-between items-center mb-5 border-b p-4">
-          <div class="text-xl font-bold">Change Background</div>
-          <div class="cursor-pointer" @click="isVisible = false">
+      <div v-if="isVisible" class="fixed h-full w-[360px] bg-white shadow right-0 top-0 z-50 dark:bg-black-700">
+        <div class="flex justify-between items-center mb-5 border-b p-4 dark:border-b-gray-600">
+          <div class="text-lg font-bold dark:text-white">Change Background</div>
+          <div class="cursor-pointer dark:text-black-400 dark:hover:text-white" @click="isVisible = false">
             <Fa :icon="['fal', 'times']" />
           </div>
         </div>
@@ -21,7 +21,7 @@
             class="h-[220px] w-[330px] mb-5"
           />
 
-          <div class="mb-3">Select a background</div>
+          <div class="mb-3 dark:text-black-400">Select a background</div>
           <BackgroundItem
             class="inline-block mr-2 mb-4"
             :background="background"

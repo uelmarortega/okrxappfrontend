@@ -1,7 +1,7 @@
 <template>
-  <div class="h-full flex flex-col bg-yellow-50">
+  <div class="bg-yellow-50 min-h-[200px] h-full border rounded-b relative dark:bg-black-600 dark:border-gray-600 dark:text-white">
     <div class="h-full flex flex-col" v-if="session">
-      <div class="flex border-b items-center">
+      <div class="flex border-b items-center dark:border-b-gray-600">
         <div class="flex items-center p-3">
           <div class="text-lg pr-3">
             <Fa :icon="['fad', 'notes']" />

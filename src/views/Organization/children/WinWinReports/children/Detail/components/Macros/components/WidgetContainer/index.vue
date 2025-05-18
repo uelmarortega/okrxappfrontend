@@ -1,6 +1,6 @@
 <template>
   <div ref="expandPanel"
-    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-50">
+    class="transition-all duration-500 absolute h-full w-0 bg-white right-full border-l shadow-lg z-50 dark:border-l-gray-600">
     <div v-if="displayedInitially" class="content w-[400px] h-full absolute">
       <NoteWidget v-if="activeWidget === 'note'" ref="noteWidget" @close="handleClose" class="grow"
         :winWinReport="winWinReport" :winWinReportId="winWinReport.win_win_report_id" :session="currentSession" />

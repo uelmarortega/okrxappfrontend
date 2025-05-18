@@ -1,5 +1,5 @@
 <template>
-  <Dropdown dontCloseOnContentClick align="center" width="[350px]">
+  <Dropdown dontCloseOnContentClick align="center" width="[350px] dark:bg-black-700">
     <template #trigger>
       <Button class="py-[0.5rem] !text-lg border-0" color="light">
         <Fa :icon="['fal', 'timer']" class="mr-2" />
@@ -10,10 +10,10 @@
     <template #content="{ close }">
       <div class="w-[350px]">
         <div class="flex items-center">
-          <div class="font-regular p-3">Timer Set-up</div>
+          <div class="font-regular p-3 dark:text-white">Timer Set-up</div>
           <div class="ml-auto">
             <button class="p-3" @click.stop="close">
-              <Fa :icon="['fal', 'close']" />
+              <Fa :icon="['fal', 'close']" class="dark:text-black-400" />
             </button>
           </div>
         </div>

@@ -9,7 +9,7 @@
     </div>
     <div class="h-full flex justify-center">
         <div class="absolute bottom-0">
-          <p class="text-sm">Already have an account? <a href="/login" class="text-blue-500">Login Here</a></p>
+          <p class="text-sm">Already have an account? <a href="/login" class="text-indigo-500">Login Here</a></p>
         </div>
       </div>
 </template>

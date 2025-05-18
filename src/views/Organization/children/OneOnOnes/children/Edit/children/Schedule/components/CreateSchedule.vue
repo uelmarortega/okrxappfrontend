@@ -30,7 +30,7 @@
           <p @click="isAddingSchedule = false" class="cursor-pointer text-gray-500 mb-0 ml-auto mr-3">Cancel</p>
           <Button type="button" class="!text-base !px-2 !py-1 !rounded" @click="submit"
             :disabled="form.busy">
-            <Spinner class="inline-block mr-2" v-if="form.busy" />
+            <Spinner color="purple" class="inline-block mr-2" v-if="form.busy" />
             Save
           </Button>
         </div>

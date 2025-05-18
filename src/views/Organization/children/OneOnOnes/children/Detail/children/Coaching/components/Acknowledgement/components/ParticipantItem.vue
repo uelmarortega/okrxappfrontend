@@ -4,9 +4,9 @@
       <div class="mr-2">
         <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser || !session"
           @click="handleAcknowledgement"
-          :class="isAcknowledged && acknowledgedAt ? 'text-white bg-success hover:bg-green-600 focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 hover:bg-gray-300'">
+          :class="isAcknowledged && acknowledgedAt ? '!text-white !bg-success !hover:bg-green-600 !focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 hover:bg-gray-300 dark:!text-white dark:!bg-black-600 dark:focus:ring-0 dark:hover:!bg-primary dark:hover:!text-white'">
           <Fa class="mr-1" :icon="['fal', 'check']" v-if="isAcknowledged" />
-          <Spinner v-else-if="isCurrentUser && props.form.busy" class="mr-1 !inline" /> Acknowledge
+          <Spinner color="purple" v-else-if="isCurrentUser && props.form.busy" class="mr-1 !inline" /> Acknowledge
         </Button>
       </div>
 
@@ -20,16 +20,16 @@
         </div>
 
         <div class="ml-3" v-if="user">
-          <div class="font-medium text-left">
+          <div class="font-medium text-left dark:text-white">
             {{ user.profile?.full_name }}
           </div>
-          <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left">
+          <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left dark:text-black-400">
             {{ user.profile?.role || 'Unassigned' }}
           </div>
         </div>
       </div>
     </div>
-    <div v-if="isAcknowledged && acknowledgedAt" class="text-sm"> {{ acknowledgedAt }}</div>
+    <div v-if="isAcknowledged && acknowledgedAt" class="text-sm dark:text-black-400"> {{ acknowledgedAt }}</div>
 
     <SignatureModal ref="signature" @truly-signed="approve" />
 
@@ -129,8 +129,8 @@ function acknowledge() {
     text: 'Are you sure to acknowledge this coaching?',
     icon: 'info',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()
@@ -150,8 +150,8 @@ function unacknowledge() {
     text: 'Are you sure to unacknowledge this coaching?',
     icon: 'info',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading()

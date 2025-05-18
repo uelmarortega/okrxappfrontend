@@ -10,12 +10,12 @@
       </div>
     </div>
     <div v-else class="text-center" :class="{ 'absolute-center': !isExport }">
-      <div class="text-primary mb-3">
+      <div class="text-primary mb-3 dark:text-black-400">
         <Fa :icon="['fal', 'circle-o']" class="text-[50px]" />
       </div>
       <div>
-        <div class="text-lg">Meeting Agendas</div>
-        <div class="text-sm mb-3">
+        <div class="text-lg dark:text-white">Meeting Agendas</div>
+        <div class="text-sm mb-3 dark:text-black-400">
           The agenda helps ensure that your meeting stays focused and on track.
         </div>
         <CreateSession label="Write meeting agenda" :one-on-one="oneOnOne" />

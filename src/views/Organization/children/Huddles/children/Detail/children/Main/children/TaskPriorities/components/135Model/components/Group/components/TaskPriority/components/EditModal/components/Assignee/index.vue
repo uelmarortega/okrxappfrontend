@@ -1,7 +1,7 @@
 <template>
   <div>
     <div>
-      <p class="text-sm text-gray-600" v-if="!isTaskPreview">Assignee</p>
+      <p class="text-sm text-gray-600 dark:text-black-400" v-if="!isTaskPreview">Assignee</p>
       <Dropdown dontCloseOnContentClick :align="isTaskPreview ? 'right' : 'left'" width="280px">
         <template #trigger>
           <div class="flex py-1">

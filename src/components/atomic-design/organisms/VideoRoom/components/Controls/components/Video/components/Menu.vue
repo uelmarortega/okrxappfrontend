@@ -6,15 +6,15 @@
           <Fa :icon="['fal', 'chevron-up']"></Fa>
         </span>
       </template>
-      <div class="whitespace-nowrap">
-        <div class="border-b p-3">
-          <div class="text-gray-500 text-sm mb-2">Cameras</div>
+      <div class="whitespace-nowrap dark:bg-black-600">
+        <div class="border-b p-3 dark:border-b-gray-600">
+          <div class="text-gray-500 text-sm mb-2 dark:text-black-400">Cameras</div>
           <div
             @click="changeCamera(camera)"
             v-for="camera in cameras"
             :key="camera.label"
-            class="hover:bg-gray-200 cursor-pointer p-1 rounded relative pl-6"
-            :class="{ 'font-semibold': currentCamera?.deviceId == camera.deviceId }"
+            class="hover:bg-gray-200 cursor-pointer p-1 rounded relative pl-6 dark:text-black-400 dark:hover:bg-black-700 dark:hover:text-white"
+            :class="{ 'font-semibold dark:text-white': currentCamera?.deviceId == camera.deviceId }"
           >
             <Fa
               v-if="currentCamera?.deviceId == camera.deviceId"
@@ -24,9 +24,9 @@
             {{ camera.label }}
           </div>
         </div>
-        <div class="border-b p-3">
-          <div class="text-gray-500 text-sm mb-2">Virtual Background</div>
-          <div @click="showBackgroundSelector" class="font-semibold cursor-pointer">
+        <div class="border-b p-3 dark:border-b-gray-600">
+          <div class="text-gray-500 text-sm mb-2 dark:text-black-400">Virtual Background</div>
+          <div @click="showBackgroundSelector" class="font-semibold cursor-pointer dark:p-1 dark:rounded dark:pl-2 dark:text-black-400 dark:hover:bg-black-700 dark:hover:text-white">
             Change Background
           </div>
         </div>

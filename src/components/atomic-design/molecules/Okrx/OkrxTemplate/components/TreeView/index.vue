@@ -1,10 +1,10 @@
 <template>
-    <div class="bg-white border-r border-l flex flex-col h-full on-top ">
-        <div class="border-b flex items-center justify-between pr-2">
-            <div class="py-2 px-3">
+    <div class="bg-white border-r border-l flex flex-col h-full on-top dark:border-r-gray-600 dark:border-l-gray-600 dark:bg-black-700">
+        <div class="border-b flex items-center justify-between pr-2 dark:border-b-gray-600">
+            <div class="py-2 px-3 dark:text-white">
                 Tree View
             </div>
-            <div @click="$emit('closeTreeView')">
+            <div @click="$emit('closeTreeView')" class="dark:text-black-400 dark:hover:text-white">
                 <Fa :icon="['fal', 'times']"  />
             </div>
         </div>

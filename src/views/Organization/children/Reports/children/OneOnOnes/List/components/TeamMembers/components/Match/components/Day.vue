@@ -98,4 +98,8 @@ const dayClass = computed(() => {
   color: #F9FAFB !important;
   background-color: #E5E7EB;
 }
+
+.dark .gray {
+  background-color: #1f2937; // dark:bg-black-800
+}
 </style>

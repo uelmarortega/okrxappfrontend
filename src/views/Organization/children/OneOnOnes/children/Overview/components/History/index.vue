@@ -2,7 +2,7 @@
   <div class="mx-4">
 
     <div class="flex justify-between mb-4">
-      <div class="text-md">1:1 Meeting Room History</div>
+      <div class="text-md dark:text-white">1:1 Meeting Room History</div>
 
       <ButtonGroup v-model="initialSelection" :options="selections" size="sm" class="h-[30px]" />
     </div>
@@ -10,38 +10,38 @@
     <Table v-if="!noData" ref="table" :query="query" :ajaxUrl="'sessions'" identifierField="session_id"
       @initialLoaded="handleWhenLoaded" @loaded="mergeLoaded">
       <template v-slot:header>
-        <tr class="bg-gray-50 text-center th:border-r">
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+        <tr class="bg-gray-50 text-center th:border-r dark:bg-black-700 dark:text-black-400">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
             Date
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
             Status
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
             Attendees
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700">
             Duration
           </th>
-          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" style="width: 300px">
+          <th class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700" style="width: 300px">
             Action
           </th>
-          <th v-if="hasAbilityToFetchCost" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base" style="width: 300px">
+          <th v-if="hasAbilityToFetchCost" class="px-4 py-2 text-gray-700 text-center border-r font-bold text-base dark:text-black-400 dark:border-r-gray-700" style="width: 300px">
             Cost
           </th>
         </tr>
       </template>
       <template v-slot:body="row">
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
           {{ format(parseISO(row.session_date), 'dd MMM yyyy') }}
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
           <Status :session="row" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
           <Attendance :session="row" />
         </td>
-        <td class="border-r border-b text-base py-2 px-4 text-center">
+        <td class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
           <div class="text-gray-600"
             :class="{ '!text-danger': row.status == 'missed', '!text-warning': row.status == 'stopped' || row.status == 'in-progress' }"
             v-if="row.status != 'pending'">
@@ -53,7 +53,7 @@
             <div v-if="row.status == 'missed'" class="capitalize">no duration</div>
           </div>
         </td>
-        <td class="border-r border-b text-base py-2 px-4">
+        <td class="border-r border-b text-base py-2 px-4 dark:border-b-gray-700 dark:border-r-gray-700">
           <div class="flex space-x-1 items-center justify-center">
             <Action :one-on-one="oneOnOne" :session="row" v-tippy="'View Session'" />
             <div class="flex items-center">
@@ -63,13 +63,13 @@
               <div>
                 <div v-if="row.status != 'missed'">
                   <div v-tippy="'Export 1on1 Session'"
-                    class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white"
+                    class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white dark:bg-black-600 dark:text-white dark:border-gray-600"
                     @click="exportSession(row)">
                     <Fa :icon="['fal', 'download']"></Fa>
                   </div>
                 </div>
                 <div v-else>
-                  <div v-tippy="'Export Unavailable'" class="px-3 py-1 ml-2 rounded border bg-gray-100 text-gray-500">
+                  <div v-tippy="'Export Unavailable'" class="px-3 py-1 ml-2 rounded border bg-gray-100 text-gray-500 dark:bg-black-900 dark:border-gray-600 dark:text-black-400">
                     <Fa :icon="['fal', 'download']"></Fa>
                   </div>
                 </div>
@@ -77,7 +77,7 @@
             </div>
           </div>
         </td>
-        <td v-if="hasAbilityToFetchCost" class="border-r border-b text-base py-2 px-4 text-center">
+        <td v-if="hasAbilityToFetchCost" class="border-r border-b text-base py-2 px-4 text-center dark:border-b-gray-700 dark:border-r-gray-700">
           <Cost :session="row" />
         </td>
       </template>

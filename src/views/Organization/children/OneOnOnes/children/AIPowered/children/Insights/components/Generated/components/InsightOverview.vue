@@ -1,25 +1,25 @@
 <template>
   <!-- Overview -->
-  <div :class="{ 'border-b py-5': route.name === 'one_on_one.ai_powered.insights' }">
+  <div :class="{ 'border-b py-5 dark:border-b-gray-600': route.name === 'one_on_one.ai_powered.insights' }">
 
     <div class="flex items-center mb-3">
       <div class="mr-auto">
-        <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> AI Insights Overview
+        <div class="flex items-center font-semibold dark:text-black-400">
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" /> AI Insights Overview
         </div>
       </div>
 
       <!-- Edit and Action Buttons -->
       <div v-if="oneOnOneUser">
-        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
-          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
-          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">Cancel</Button>
+          <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md dark:border dark:!border-gray-600">
             <span class="inline-flex items-center">
               Save
-              <Spinner v-if="isSaving" class="ml-1" size="3" />
+              <Spinner color="purple" v-if="isSaving" class="ml-1" size="3" />
             </span>
           </Button>
         </div>
@@ -30,7 +30,7 @@
     <div v-if="isEditing" class="text-base">
       <Textarea rows="2" debounce="500" v-model="form.content" autoResize />
     </div>
-    <div v-else class="text-base">
+    <div v-else class="text-base dark:text-black-400">
       {{ aiInsight?.content }}
     </div>
 

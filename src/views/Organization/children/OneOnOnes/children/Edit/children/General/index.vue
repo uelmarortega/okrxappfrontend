@@ -1,83 +1,83 @@
 <template>
   <div>
-    <h6 class="mb-4 font-normal text-gray-900">General Details</h6>
+    <h6 class="mb-4 font-normal text-gray-900 dark:text-white">General Details</h6>
     <div class="space-y-4">
       <div class="space-y-2">
-        <label for="custom_room_name" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="custom_room_name" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Custom Room Name
         </label>
         <FormInput id="custom_room_name" :form="form" field="name" @input="handleEditedName" />
       </div>
 
       <div class="space-y-2">
-        <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="description" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Description
         </label>
         <FormTextarea id="description" :form="form" field="description" @input="handleEditedDescription" />
       </div>
 
       <div class="space-y-2" v-if="authStore().isCurrentOrganizationGoTeam">
-        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal">Client</label>
+        <label for="client" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Client</label>
         <ClientSearchSelect ref="clientRef" id="client" @selected-item="addClient" @clearItem="removeClient" useSlot>
           <template v-slot:default="item">
             {{ item.name }}
           </template>
         </ClientSearchSelect>
-        <div class="text-gray-500 text-sm">
+        <div class="text-gray-500 text-sm dark:text-black-400">
           This 1-on-1 will appear on the client instance you select
         </div>
       </div>
 
       <div class="space-y-2">
-        <label for="participants" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+        <label for="participants" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Participants
         </label>
         <div class="flex space-x-4">
           <div class="space-y-2 w-full">
-            <label for="leader" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="leader" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Leader
             </label>
-            <div class="flex items-center justify-between border border-gray-200 p-1.5 rounded-md">
+            <div class="flex items-center justify-between border border-gray-200 p-1.5 rounded-md dark:border-gray-600">
               <div class="flex items-start gap-x-2">
                 <UserAvatar id="huddle-members" class="text-base font-semibold !text-gray-500" :size="42"
                   :user="form.leader.user" />
                 <div>
-                  <p class="text-gray-900 font-semibold leading-normal">
+                  <p class="text-gray-900 font-semibold leading-normal dark:text-white">
                     {{ form.leader.user.profile?.full_name }}
                   </p>
-                  <p class="text-sm text-gray-500">
+                  <p class="text-sm text-gray-500 dark:text-black-400">
                     {{ form.leader.user.profile?.role ?? 'Unassigned' }}
                   </p>
                 </div>
               </div>
               <div>
                 <button type="button" @click="openChangeLeaderModal(form.leader.user)" v-tippy="'Change'"
-                  class="rounded-full border border-gray-300 inline-flex items-center justify-center p-1.5">
+                  class="rounded-full border border-gray-300 inline-flex items-center justify-center p-1.5 dark:text-black-400  dark:border-gray-600">
                   <Fa :icon="['fal', 'pen']" />
                 </button>
               </div>
             </div>
           </div>
           <div class="space-y-2 w-full">
-            <label for="member" class="text-[.875rem] leading-normal text-gray-600 font-normal">
+            <label for="member" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Team Member
             </label>
-            <div class="flex items-center justify-between border border-gray-200 p-1.5 rounded-md">
+            <div class="flex items-center justify-between border border-gray-200 p-1.5 rounded-md dark:border-gray-600">
               <div class="flex items-start gap-x-2">
                 <UserAvatar id="huddle-members" class="text-base font-semibold !text-gray-500" :size="42"
                   :user="form.member.user" />
                 <div>
-                  <p class="text-gray-900 font-semibold leading-normal">
+                  <p class="text-gray-900 font-semibold leading-normal dark:text-white">
                     {{ form.member.user.profile?.full_name }}
                   </p>
-                  <p class="text-sm text-gray-500">
+                  <p class="text-sm text-gray-500 dark:text-black-400">
                     {{ form.member.user.profile?.role ?? 'Unassigned' }}
                   </p>
                 </div>
               </div>
               <div>
                 <button type="button" @click="openChangeMemberModal(form.member.user)" v-tippy="'Change'"
-                  class="rounded-full border border-gray-300 inline-flex items-center justify-center p-1.5">
+                  class="rounded-full border border-gray-300 inline-flex items-center justify-center p-1.5 dark:text-black-400 dark:border-gray-600">
                   <Fa :icon="['fal', 'pen']" />
                 </button>
               </div>

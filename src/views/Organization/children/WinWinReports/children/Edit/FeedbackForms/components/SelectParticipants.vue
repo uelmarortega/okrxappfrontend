@@ -1,30 +1,30 @@
 <template>
   <Modal ref="modal">
     <div class="w-[900px]">
-      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md">
+      <div class="bg-gray-50 p-4 flex justify-between items-center border-b rounded-t-md dark:bg-black-700 dark:border-b-gray-600">
         <div>
-          <h1 class="text-gray-700 text-md font-medium leading-normal">
+          <h1 class="text-gray-700 text-md font-medium leading-normal dark:text-white">
             Select Multiple Team Members
           </h1>
         </div>
-        <div>
+        <div> 
           <button
             type="button"
-            class="outline-none ring-0 focus:outline-none"
+            class="outline-none ring-0 focus:outline-none dark:text-black-400 dark:hover:text-white"
             @click.prevent="hide"
           >
             <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer" />
           </button>
         </div>
       </div>
-      <div class="bg-white rounded-b-md">
+      <div class="bg-white rounded-b-md dark:bg-black-700">
         <div class="p-4 min-h-[300px]">
-          <div class="w-fit relative inline-flex align-middle mb-5 border border-gray-200 rounded">
+          <div class="w-fit relative inline-flex align-middle mb-5 border border-gray-200 rounded dark:border-gray-600">
             <button
               type="button"
               class="px-2 py-1.5 text-[11px] relative flex-auto"
               :class="[
-                selectedType === 'team_member' ? 'text-blue-500' : ' bg-gray-200 text-gray-500'
+                selectedType === 'team_member' ? 'text-indigo-500 dark:text-white dark:bg-black-700' : ' bg-gray-200 text-gray-500 dark:text-white dark:bg-black-600'
               ]"
               @click="selectedType = 'team_member'"
             >
@@ -33,7 +33,7 @@
             <button
               type="button"
               class="px-2 py-1.5 text-[11px] -ml-[1px]"
-              :class="[selectedType === 'huddle' ? 'text-blue-500' : ' bg-gray-200 text-gray-500']"
+              :class="[selectedType === 'huddle' ? 'text-indigo-500 dark:text-white dark:bg-black-700' : ' bg-gray-200 text-gray-500 dark:text-white dark:bg-black-600']"
               @click="selectedType = 'huddle'"
             >
               Huddle
@@ -56,15 +56,15 @@
               >
                 <template v-slot:default="item">
                   <div class="block space-y-1">
-                    <p class="text-sm">{{ item.name }}</p>
-                    <p class="text-sm text-gray-500">{{ item.huddle_users.length }} team members</p>
+                    <p class="text-sm dark:text-white">{{ item.name }}</p>
+                    <p class="text-sm text-gray-500 dark:text-black-400">{{ item.huddle_users.length }} team members</p>
                   </div>
                 </template>
               </HuddleSearchSelect>
             </div>
 
             <div class="mt-3" v-if="selectedUsers.length > 0">
-              <div class="text-sm text-gray-600 mb-2">Selected Users</div>
+              <div class="text-sm text-gray-600 mb-2 dark:text-black-400">Selected Users</div>
 
               <Item
                 class="mr-3 mb-3"

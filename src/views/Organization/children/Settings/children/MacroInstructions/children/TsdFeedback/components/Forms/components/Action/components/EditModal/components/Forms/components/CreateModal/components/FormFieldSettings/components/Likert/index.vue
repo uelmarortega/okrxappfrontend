@@ -1,19 +1,19 @@
 <template>
   <div>
     <div class="mb-3">
-      <div class="mb-1">Input Label</div>
+      <div class="mb-1 dark:text-black-400">Input Label</div>
       <FormTextarea @keydown="update" :form="form" field="label" />
     </div>
 
     <div>
-      <div class="mb-2">Selectable Items</div>
+      <div class="mb-2 dark:text-black-400">Selectable Items</div>
 
       <div>
         <Item class="mb-2" v-for="option in options" :key="option.id" :option="option" @updated="handleOptionUpdated"
           @removed="handleOptionRemoved" />
       </div>
       <div class="mb-3">
-        <button v-if="!isCreating" @click="isCreating = true" class="text-primary">
+        <button v-if="!isCreating" @click="isCreating = true" class="text-primary dark:text-white">
           + Add Item
         </button>
       </div>
@@ -22,7 +22,7 @@
     </div>
 
     <div class="mb-3 flex">
-      <div>Set as required</div>
+      <div class="dark:text-black-400">Set as required</div>
       <div class="ml-auto">
         <Toggle @change="update" v-model="form.is_required" />
       </div>

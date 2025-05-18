@@ -8,8 +8,8 @@
             />
         </div>
         <div class="w-[310px]">
-            <span class="text-[0.78rem] text-[#535A78]"><b>{{notifier.profile.first_name}} {{notifier.profile.last_name}}</b> added you as an observer in <b>{{notification.data.huddle_name}}</b></span>
-            <div class="text-xs text-gray-500">{{currentDate}}</div>
+            <span class="text-[0.78rem] text-[#535A78] dark:text-white"><b>{{notifier.profile.first_name}} {{notifier.profile.last_name}}</b> added you as an observer in <b>{{notification.data.huddle_name}}</b></span>
+            <div class="text-xs text-gray-500 dark:text-black-400">{{currentDate}}</div>
         </div>
     </router-link>
 </template>

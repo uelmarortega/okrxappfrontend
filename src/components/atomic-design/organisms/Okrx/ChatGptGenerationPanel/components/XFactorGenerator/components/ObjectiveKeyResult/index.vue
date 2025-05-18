@@ -3,12 +3,12 @@
         itemsNoMarginBottom hideHandle :group="sortGroup" dragButtonTop="20px">
         <template v-slot:body="{ item }">
             <div class="drag-objective_key_result cursor-grab">
-                <div class="__item border rounded bg-white hover-shadow relative">
-                    <div class="flex items-center px-2 py-1 border-b">
+                <div class="__item border rounded bg-white hover-shadow relative dark:bg-black-700 dark:border-gray-600">
+                    <div class="flex items-center px-2 py-1 border-b dark:border-b-gray-600">
                         <div class="mr-2">
                             <ObjectiveIcon v-tippy="'Objective'" />
                         </div>
-                        <div class="grow">
+                        <div class="grow dark:text-white">
                             {{ item.goal }}
                         </div>
                     </div>
@@ -16,7 +16,7 @@
                         <div class="mr-2 pt-2">
                             <KeyResultIcon v-tippy="'Key Result'" />
                         </div>
-                        <div class="grow" v-html="item.outcome"></div>
+                        <div class="grow dark:text-white" v-html="item.outcome"></div>
                     </div>
                 </div>
             </div>

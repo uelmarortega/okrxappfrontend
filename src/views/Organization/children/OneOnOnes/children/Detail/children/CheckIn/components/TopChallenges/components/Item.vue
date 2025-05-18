@@ -1,5 +1,5 @@
 <template>
-  <div class="item flex gap-3 p-3 border-b hover:bg-gray-100 rounded relative">
+  <div class="item flex gap-3 p-3 border-b hover:bg-gray-100 rounded relative dark:hover:bg-black-600 dark:border-b-gray-600">
     <div class="flex-1">
       <Textarea :class="item.id" rows="2" debounce="500" @change="handleChange" inputClass="text-sm" v-model="form.top_challenge" emitChangeOnModelUpdate autoResize />
     </div>
@@ -49,8 +49,8 @@ function remove() {
     text: 'Are you sure?',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Confirm',
     showLoaderOnConfirm: true,
   }).then((result) => {

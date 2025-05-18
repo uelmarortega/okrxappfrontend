@@ -1,8 +1,8 @@
 <template>
-  <div class="flex flex-col">
-    <div class="border-b px-3 py-2 font-semibold">
+  <div class="flex flex-col dark:bg-black-700">
+    <div class="flex items-center border-b dark:border-b-gray-600 px-3 py-2 font-semibold">
       <OKRx class="inline-block dark mr-2" isActive width="20" />
-      Scoreboards Display
+      <p class="dark:text-white">Scoreboards Display</p>
     </div>
     <div class="grow relative">
       <PerfectScrollbar class="!absolute w-full h-full pt-4 px-4 pb-5">

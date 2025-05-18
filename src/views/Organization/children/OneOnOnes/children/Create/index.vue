@@ -163,7 +163,9 @@ const form: any = ref(
   })
 )
 function redirect(data: any) {
-  toast.success('1-on-1 Meeting Room Created')
+  toast.success('1-on-1 Meeting Room Created', {
+    position: 'top-right',
+  })
   router.push({ name: 'one_on_one', params: { one_on_one_id: data.one_on_one_id } })
 }
 </script>

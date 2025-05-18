@@ -5,13 +5,16 @@
       height: `${props.size}px`,
     }" v-show="user && user.profile?.avatar && isImageLoaded" :value="user?.profile?.avatar" />
     <div v-if="!(user && user.profile?.avatar && isImageLoaded)"
-      class="flex rounded-full bg-slate-50 border text-slate-950" :style="{
+      class="flex rounded-full bg-slate-50 border text-slate-950 dark:bg-black-600 dark:text-white dark:border-gray-600" :style="{
         width: `${props.size}px`,
         height: `${props.size}px`,
         fontSize: `${props.size / 2.5}px`
       }">
-      <div v-if="user && user.profile" class="absolute-center font-semibold uppercase">
-        {{ user.profile?.initials }}
+      <div v-if="user.profile" class="absolute-center font-semibold uppercase">
+        <span v-if="!user.is_dummy">
+          {{ user.profile?.initials }}
+        </span>
+        <Fa v-else :icon="['fas', 'user-magnifying-glass']" />
       </div>
     </div>
 

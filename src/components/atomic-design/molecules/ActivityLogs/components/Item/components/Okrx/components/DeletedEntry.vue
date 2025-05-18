@@ -1,6 +1,6 @@
 <template>
   <div>
-    <span class="text-gray-500" v-html="generateActivityDescription(activity.properties)"></span>
+    <span class="text-gray-500 dark:text-black-400" v-html="generateActivityDescription(activity.properties)"></span>
   </div>
 </template>
 
@@ -27,7 +27,7 @@ function generateActivityDescription(properties: LogProperties): string {
   const formattedDate = format(new Date(old.date), 'MMMM d');
 
   // Generate the description for a deletion event
-  return `Deleted the <span class="text-gray-700">Progress</span> value for <span class="text-gray-700">${formattedDate}</span>.`;
+  return `Deleted the <span class="text-gray-700 dark:text-white">Progress</span> value for <span class="text-gray-700 dark:text-white">${formattedDate}</span>.`;
 }
 
 </script>

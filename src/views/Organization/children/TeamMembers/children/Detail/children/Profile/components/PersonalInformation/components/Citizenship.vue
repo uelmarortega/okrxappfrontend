@@ -1,6 +1,6 @@
 <template>
   <div class="relative" role="group">
-    <p class="mb-3 text-gray-600">Citizenship</p>
+    <p class="mb-3 text-gray-600 dark:text-black-400">Citizenship</p>
     <div class="flex flex-row">
       <div class="flex items-center relative" v-if="form.busy">
         <spinner class="absolute left-[-21px]" />

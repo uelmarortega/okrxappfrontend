@@ -1,7 +1,9 @@
 <template>
-  <div class="day flex flex-col">
-    <div @click="createSchedule(0)" class="timeslot point-this" :class="{ 'bg-[#ffffffab]': isActive }"></div>
-    <div @click="createSchedule(1)" class="timeslot point-this" :class="{ 'bg-[#ffffffab]': isActive }"></div>
+  <div class="day flex flex-col dark:!border-r-gray-600">
+    <div @click="createSchedule(0)" class="timeslot point-this"
+      :class="{ 'bg-[#ffffffab] dark:bg-black-800': isActive }"></div>
+    <div @click="createSchedule(1)" class="timeslot point-this"
+      :class="{ 'bg-[#ffffffab] dark:bg-black-800': isActive }"></div>
     <Create ref="createRef" />
   </div>
 </template>
@@ -52,7 +54,7 @@ const timeslots = computed<{
 
 function createSchedule(index: any) {
   var timeslot = timeslots.value[index]
-  
+
   createRef.value?.show({
     start_date: timeslot.date,
     end_date: timeslot.date,
@@ -71,6 +73,10 @@ function createSchedule(index: any) {
 
 .timeslot {
   height: 50%;
+
+  .dark &:hover {
+    background: #1f2937;
+  }
 
   &:hover {
     background: #eeeeee;

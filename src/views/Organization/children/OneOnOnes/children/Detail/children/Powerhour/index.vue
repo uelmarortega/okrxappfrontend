@@ -1,16 +1,16 @@
 <template>
   <div class="p-4">
     <div class="container" v-if="oneOnOne">
-      <div class="text-lg font-semibold mb-5">Power Hour</div>
+      <div class="text-lg font-semibold mb-5 dark:text-white">Power Hour</div>
 
       <div class="mb-5">
         <div class="content">
-          <div class="line-nav flex border-b">
+          <div class="line-nav flex border-b dark:border-b-gray-600">
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="view == 'statistics' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="view == 'statistics' ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'"
               @click="view = 'statistics'">Statistics</div>
             <div class="nav-item px-3 py-2 cursor-pointer"
-              :class="view == 'leaderboard' ? 'active text-primary border-b-2 border-primary' : 'text-gray-500'"
+              :class="view == 'leaderboard' ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'"
               @click="view = 'leaderboard'">Leaderboard</div>
           </div>
 

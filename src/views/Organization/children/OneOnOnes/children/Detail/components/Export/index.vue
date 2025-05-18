@@ -9,11 +9,11 @@
         <!-- @vue-ignore -->
         <div class="w-[300px]" v-if="oneOnOneStore().isExportPdfExpanded">
           <div class="flex items-center p-2">
-            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap">
+            <h6 class="mb-0 font-semibold text-ellipsis overflow-hidden whitespace-nowrap dark:text-black-400">
               1:1 Meetings
             </h6>
             <div class="ml-auto flex">
-              <button @click="close" class="p-2">
+              <button @click="close" class="p-2 dark:text-black-400 dark:hover:text-white">
                 <Fa :icon="['fal', 'close']" />
               </button>
             </div>

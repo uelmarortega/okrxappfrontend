@@ -1,6 +1,6 @@
 <template>
   <div class="grid grid-cols-5 gap-4 mt-3">
-    <div class="col-span-1 py-3">Quantity</div>
+    <div class="col-span-1 py-3 dark:text-black-400">Quantity</div>
     <div class="col-span-4">
       <div class="flex w-[300px]">
         <!-- @vue-ignore -->
@@ -23,7 +23,7 @@
             field="start_value"
             placeholder="From X value"
           />
-          <div class="ml-2">To</div>
+          <div class="ml-2 dark:text-black-400">To</div>
         </div>
         <div class="col-span-3">
           <FormInput

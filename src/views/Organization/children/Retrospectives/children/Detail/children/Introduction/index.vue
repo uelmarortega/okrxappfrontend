@@ -1,13 +1,13 @@
 <template>
   <PerfectScrollbar class="absolute w-full h-full flex flex-col justify-center">
-    <div class="bg-white rounded shadow border w-[530px] mx-auto p-5">
-      <div class="mb-5 text-center text-5xl text-primary">
+    <div class="bg-white rounded shadow border w-[530px] mx-auto p-5 dark:bg-black-700 dark:border-gray-600">
+      <div class="mb-5 text-center text-5xl text-primary dark:text-white">
         <Fa :icon="['fad', 'comments-question']" />
       </div>
       <Question v-if="questionForm" :form="questionForm" />
 
       <div class="text-center mb-3">
-        <Button @click="generateQuestion" size="md" outlined> Generate Question </Button>
+        <Button @click="generateQuestion" size="md" outlined class="dark:bg-primary dark:text-white"> Generate Question </Button>
       </div>
 
       <div v-if="questionForm">

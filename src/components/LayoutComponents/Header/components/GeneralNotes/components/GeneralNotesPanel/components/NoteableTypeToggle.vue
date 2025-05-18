@@ -1,6 +1,6 @@
 <template>
     <div class="activities-filter px-3 pt-2">
-    <div>Activities</div>
+    <div class="dark:text-black-400">Activities</div>
     <div class="pt-1">
       <div class="flex w-full items-center mb-1">
         <Switch v-model="filter.showHuddles">Daily Huddles</Switch>
@@ -41,12 +41,12 @@ defineProps({
   height: 15px;
   width: 15px;
   border-radius: 3px;
-  border: 1px solid #1560f6;
-  background: #2d8fff42;
+  border: 1px solid #4D11F6;
+  background: #4d11f62e;
 
   &.huddle {
-    border: 1px solid #1560f6;
-    background: #2d8fff42;
+    border: 1px solid #4D11F6;
+    background: #4d11f62e;
   }
 
   &.one_on_one {

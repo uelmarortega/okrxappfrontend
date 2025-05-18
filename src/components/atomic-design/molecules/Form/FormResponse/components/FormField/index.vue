@@ -1,6 +1,6 @@
 <template>
   <div v-if="vFormField">
-    <label class="block mb-2" for="">
+    <label class="block mb-2 dark:text-black-400" for="">
       {{ vFormField.label }}
     </label>
     <div v-if="formResponse">
@@ -26,7 +26,7 @@
         :field="vFormField"
       />
     </div>
-    <div v-else class="p-3 text-gray-500 bg-gray-100 rounded">No Response.</div>
+    <div v-else class="p-3 text-gray-500 bg-gray-100 rounded dark:text-black-400">No Response.</div>
   </div>
 </template>
 <script setup lang="ts">
