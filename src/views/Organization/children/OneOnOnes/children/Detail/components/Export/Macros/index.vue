@@ -25,7 +25,7 @@
         <OKRx class="absolute top-[50%] translate-y-[-50%] dark" width="15" />
         <span class="ml-[24px]">Scoreboards</span>
       </Switch>
-      <Switch v-model="filterExport.taskPriority" class="my-1">
+      <Switch v-model="filterExport.taskPriority" class="my-1" v-if="isMacroEnabled(MacroName.top_priorities)">
         <TaskPriority :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">Task Priorities</span>
       </Switch>
@@ -34,20 +34,20 @@
         Action Items
       </Switch> -->
       <Switch v-model="filterExport.retroStat" class="my-1"
-        v-tippy="{ content: `${filterExport.retroStat ? '' : 'Retro stats disabled by default due to pagination'}`, placement: 'left' }">
+        v-tippy="{ content: `${filterExport.retroStat ? '' : 'Retro stats disabled by default due to pagination'}`, placement: 'left' }" v-if="isMacroEnabled(MacroName.retro_stats)">
         <RetrospectiveStatistic :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">Retro Stats</span>
       </Switch>
-      <Switch v-model="filterExport.coachingLog" class="my-1">>
+      <Switch v-model="filterExport.coachingLog" class="my-1" v-if="isMacroEnabled(MacroName.coaching_log)">
         <Coaching :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">Coaching Log</span>
       </Switch>
       <Switch v-model="filterExport.framework" class="my-1"
-        v-tippy="{ content: `${filterExport.framework ? '' : 'Frameworks disabled by default due to pagination'}`, placement: 'left' }">
+        v-tippy="{ content: `${filterExport.framework ? '' : 'Frameworks disabled by default due to pagination'}`, placement: 'left' }" v-if="isMacroEnabled(MacroName.frameworks)">
         <Framework :width="15" class="absolute top-[50%] translate-y-[-50%]" :class="{'gray' : isDark}"/>  
         <span class="ml-[24px]">Frameworks</span>
       </Switch>
-      <Switch v-model="filterExport.history" class="my-1">
+      <Switch v-model="filterExport.history" class="my-1" v-if="isMacroEnabled(MacroName.room_history)">
         <History class="absolute top-[50%] translate-y-[-50%]" :width="15" :is-dark="isDark" />
         <span class="ml-[24px]">1:1 History</span>
       </Switch>
@@ -74,6 +74,7 @@ import { useRoute } from 'vue-router'
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { useThemeStore } from '@/stores/theme/theme'
+import { macrosStore } from '@/stores/macro/macros'
 
 // common components
 import Switch from '@/components/atomic-design/atoms/Switch.vue'
@@ -84,6 +85,10 @@ import History from '@/components/atomic-design/atoms/icons/oneOnOne/History.vue
 import Framework from '@/components/atomic-design/atoms/icons/oneOnOne/Framework.vue'
 import Coaching from '@/components/atomic-design/atoms/icons/oneOnOne/Coaching.vue'
 import RetrospectiveStatistic from '@/components/atomic-design/atoms/icons/retrospective/RetrospectiveStatistic.vue'
+
+// enums
+import Model from '@/enum/modules/Model'
+import MacroName from '@/enum/modules/macro/MacroName'
 
 const route = useRoute()
 const emits = defineEmits(['filterFormExport'])
@@ -110,6 +115,19 @@ const anyFilterTrue = computed(() => {
   return false;
 });
 const isDark = computed(() => useThemeStore().theme === "dark")
+const macros = computed(() => macrosStore().entries.filter((i) => i.macroable_type === Model.OneOnOne && i.macroable_id === parseInt(route.params.one_on_one_id as string)))
+
+function isMacroEnabled(name: string) {
+  if (!macros.value) return true
+
+  const macro = macros.value.find((i) => i.name === name)
+  console.log('marcro', macro)
+  if (!macro) {
+    return false
+  }
+  console.log('marcro is_enabled', macro.is_enabled)
+  return macro.is_enabled
+}
 
 function download() {
   // @ts-ignore
