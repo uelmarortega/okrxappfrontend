@@ -35,19 +35,23 @@
 <script setup lang="ts">
 // npm dependencies
 import { Button } from 'flowbite-vue'
-import { ref } from 'vue'; 
+import { ref } from 'vue'
+
+// assets
+import TsdFeedbackIcon from '@/assets/images/macros/tsd-feedback.svg'
+import OneOnOneMacrosIcon from '@/assets/images/macros/1-1-macros.svg'
 
 const instructions = ref([
   {
     name: '360 Degree Feedback',
     description: 'Team members receive feedback from the people who work around them.',
-    icon: '/src/assets/images/macros/tsd-feedback.svg',
+    icon: TsdFeedbackIcon,
     link: 'settings.macro_instructions.tsd_feedback'
   },
   {
     name: '1:1 Macros',
     description: 'Streamline your workflow by customizing and organizing macros tailored to your 1:1 sessions',
-    icon: '/src/assets/images/macros/1-1-macros.svg',
+    icon: OneOnOneMacrosIcon,
     link: 'settings.macro_instructions.macros'
   }
 ])  
