@@ -32,9 +32,9 @@
             <div class="self-end">
               <Dropdown text="left" placement="left">
                 <template #trigger>
-                  <span class="cursor-pointer px-1">
+                  <button class="px-1">
                     <Fa :icon="['fas', 'ellipsis']" class="text-gray-600 dark:text-black-400" />
-                  </span>
+                  </button>
                 </template>
                 <ListGroup class="w-[17rem] absolute -left-60 top-[20px] flex flex-col dark:!bg-black-600">
                   <ListGroupItem @click="openEditReportMinuteModal(participant)"

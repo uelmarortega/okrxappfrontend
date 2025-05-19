@@ -28,8 +28,10 @@
           class="w-full max-h-[200px] top-full">
           <template v-slot:body="item">
             <!-- item -->
-            <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer dark:hover:bg-black-700"
-              @click="select(item)">
+            <button
+              class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer dark:hover:bg-black-700 w-full text-left"
+              @click="select(item)"
+            >
               <slot v-if="useSlot" v-bind="item" />
               <div v-else class="flex">
                 <UserAvatar :user="item" class="rounded-full" :size="32" />
@@ -42,7 +44,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </button>
           </template>
         </InfiniteScroll>
       </template>

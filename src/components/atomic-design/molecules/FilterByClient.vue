@@ -36,10 +36,10 @@
             identifier-field="organization_id" class="max-h-[350px] bg-white border-t dark:border-t-gray-600 dark:bg-black-600">
             <template v-slot:body="item">
               <!-- Filter clients based on search input -->
-              <div class="cursor-pointer px-3 py-1 hover:bg-gray-200 text-ellipsis whitespace-nowrap overflow-hidden dark:text-black-400 dark:hover:bg-black-700"
+              <button class="w-full text-left px-3 py-1 hover:bg-gray-200 text-ellipsis whitespace-nowrap overflow-hidden dark:text-black-400 dark:hover:bg-black-700"
                 v-tippy="{ content: `${item.name}`, placement: 'left' }" @click="selectClient(item)">
                 {{ item.name }}
-              </div>
+              </button>
             </template>
           </InfiniteScroll>
         </div>

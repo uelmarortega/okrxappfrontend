@@ -11,13 +11,13 @@
 
       <template #content>
         <div class="text-left px-4">
-          <div class="cursor-pointer px-3 py-1 dark:text-white" @click="selectStatus('all')">None</div>
-          <div class="cursor-pointer px-3 py-1" @click="selectStatus('active')">
+          <button class="block w-full text-left px-3 py-1 dark:text-white" @click="selectStatus('all')">None</button>
+          <button class="block w-full text-left px-3 py-1" @click="selectStatus('active')">
             <span class="text-success">Active</span>
-          </div>
-          <div class="cursor-pointer px-3 py-1" @click="selectStatus('deactivated')">
+          </button>
+          <button class="block w-full text-left px-3 py-1" @click="selectStatus('deactivated')">
             <span class="text-danger">Deactivated</span>
-          </div>
+          </button>
         </div>
       </template>
     </Dropdown>

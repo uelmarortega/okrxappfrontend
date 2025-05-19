@@ -43,8 +43,8 @@
         >
           <template v-slot:body="item">
             <!-- item -->
-            <div
-              class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer border-b-4 dark:hover:bg-black-700 dark:!border-b-0 dark:pb-2"
+            <button
+              class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer border-b-4 dark:hover:bg-black-700 dark:!border-b-0 dark:pb-2 w-full text-left"
               @click="select(item)"
             >
               <slot v-if="useSlot" v-bind="item" />
@@ -56,15 +56,15 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </button>
           </template>
           <template v-slot:remove v-if="selected">
-            <div class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer border-b-4 dark:hover:bg-black-700 dark:!border-b-0 dark:pb-2" @click="clear">
+            <button class="flex px-3 py-1 items-center hover:bg-gray-100 cursor-pointer border-b-4 dark:hover:bg-black-700 dark:!border-b-0 dark:pb-2 w-full text-left" @click="clear">
               <Avatar
                 :size="35"
                 class="w-[35px] h-[35px] items-center mr-3"/>
                 <p class="text-indigo-700 font-semibold dark:text-white">Remove Assignment</p>
-            </div>
+            </button>
 
           </template>
         </InfiniteScroll>
