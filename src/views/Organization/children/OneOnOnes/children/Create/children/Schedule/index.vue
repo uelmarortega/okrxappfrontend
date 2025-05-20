@@ -8,7 +8,8 @@
         </label>
         <div class="flex items-start space-x-2" id="date_time">
           <div class="">
-            <DatePicker :form="form" field="start_date" :expanded="false" :min-date="new Date()" isFormInput/>
+            <!-- <DatePicker :form="form" field="start_date" :expanded="false" :min-date="new Date()" isFormInput/> -->
+            <FormInput :form="form" field="start_date" :min="new Date().toISOString().split('T')[0]" type="date" />
           </div>
           <div class="">
             <TimeSelect v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
@@ -46,8 +47,9 @@ import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
-import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+// import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 
 defineProps({
   form: {

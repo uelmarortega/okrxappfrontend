@@ -1,6 +1,7 @@
 <template>
-  <label class="relative inline-flex items-center">
+  <button type="button" class="relative inline-flex items-center" @click="checkbox.click()">
     <input
+      ref="checkbox"
       type="checkbox"
       value=""
       class="sr-only peer"
@@ -17,13 +18,17 @@
         {{ modelValue ? 'Yes' : 'No' }}
       </div>
     </div>
-    <span class="ml-2 text-base font-normal text-black leading-normal dark:text-black-400" v-if="label">{{
-      label
-    }}</span>
-  </label>
+    <span
+      class="ml-2 text-base font-normal text-black leading-normal dark:text-black-400"
+      v-if="label"
+      >{{ label }}</span
+    >
+  </button>
 </template>
 
 <script setup>
+import { ref } from 'vue';
+
 defineProps({
   label: {
     type: String
@@ -33,4 +38,6 @@ defineProps({
     required: true
   }
 })
+
+const checkbox = ref<HTMLInputElement>(null);
 </script>

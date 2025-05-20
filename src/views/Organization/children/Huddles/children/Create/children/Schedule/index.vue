@@ -9,7 +9,8 @@
         <label for="start_date" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
           Start Date
         </label>
-        <DatePicker id="start_date" :form="form" field="start_date" :min-date="new Date()" isFormInput/>
+        <!-- <DatePicker id="start_date" :form="form" field="start_date" :min-date="new Date()" isFormInput/> -->
+        <FormInput :form="form" field="start_date" :min="new Date().toISOString().split('T')[0]" type="date" />
       </div>
 
       <div class="space-y-2">
@@ -70,11 +71,12 @@
 
 <script setup lang="ts">
 // components
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import InputMinute from '@/components/atomic-design/molecules/InputMinute.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Frequency from '@/components/atomic-design/molecules/Frequency.vue'
-import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+// import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
 // @ts-ignore
 import { HasError } from 'vform/src/components/tailwind'
