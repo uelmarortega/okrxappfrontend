@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <div :class="{ 'absolute z-[100] top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl': onClick }">
-      <div class="absolute z-[100] top-0 right-0 h-full w-[400px] bg-white flex-col flex dark:bg-black-700" ref="notificationPanel"
+      <div v-if="isVisible" class="absolute z-[100] top-0 right-0 h-full w-[400px] bg-white flex-col flex dark:bg-black-700" ref="notificationPanel"
         :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]" :style="{ opacity: mounted ? '1' : '0' }">
         <div class="p-4 border-b-2 dark:border-b-gray-600 dark:border-b">
           <span class="font-bold dark:!text-white">Notifications</span>
@@ -60,6 +60,7 @@ const isChecked = ref(false)
 const onClick = ref(false)
 const dataCount = ref(0)
 const mounted = ref(false)
+const isVisible = ref(false)
 
 function fetch() {
   if (dataCount.value == 15 || dataCount.value == 0 || isFromWebsocket.value) {
@@ -126,12 +127,20 @@ defineExpose({
   notificationShow
 })
 
+let setVisibleTimeout: any = null
 watch(() => onClick.value, () => {
+  clearTimeout(setVisibleTimeout)
   if (onClick.value) {
     if (notificationStore().unread_notifications_count > 0) {
       notificationStore().markAllAsRead()
       dataCount.value = 0
     }
+
+    isVisible.value = true
+  } else {
+    setVisibleTimeout = setTimeout(() => {
+      isVisible.value = false
+    }, 300);
   }
 })
 
