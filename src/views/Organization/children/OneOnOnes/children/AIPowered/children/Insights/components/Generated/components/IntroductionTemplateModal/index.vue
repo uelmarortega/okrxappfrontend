@@ -99,6 +99,7 @@ import PredefinedTemplates from './components/PredefinedTemplates.vue'
 import GenerateWithAI from './components/GenerateWithAI.vue'
 import ProceedButton from './components/ProceedButton.vue'
 import GenerateButton from './components/GenerateButton.vue'
+import { openAiStore } from '@/stores/open_ai/open_ai';
 
 const props = defineProps({
   session: {
@@ -187,7 +188,22 @@ function hidePopover() {
 }
 
 function generateTone() {
-  // Implement AI tone generation logic
+  let prompt = `using the non-violent communication principle, generate a intro warmer for a team member for a 1:1 session with a ${form.value.tone} tone. 
+  the name of the team member is sally. You will only return MARKDOWN formatted responses and do not return in HTML formatted response. 
+  direct the message into the hello ${props.userMember?.profile?.first_name} part.
+  the message should be 100 words or less.
+  the message should be in the following format:
+  # Hello ${props.userMember?.profile?.first_name}
+  {message}
+  `
+
+  openAiStore().generateCompletion(prompt)
+    .then((response: any) => {
+      console.log(response)
+    })
+    .catch((error: any) => {
+      console.error(error)
+    })
 }
 
 watch(view, (newValue) => {
