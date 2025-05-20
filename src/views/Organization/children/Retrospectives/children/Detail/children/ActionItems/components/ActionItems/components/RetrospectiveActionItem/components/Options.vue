@@ -1,7 +1,7 @@
 <template>
   <dropdown text="Bottom" placement="left">
     <template #trigger>
-      <button class="cursor-pointer px-1 dark:text-black-400 dark:hover:text-white">
+      <button class="px-1 dark:text-black-400 dark:hover:text-white">
         <Fa :icon="['fas', 'ellipsis-v']"></Fa>
       </button>
     </template>

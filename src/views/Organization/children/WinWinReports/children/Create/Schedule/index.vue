@@ -33,13 +33,14 @@
           <label for="review_date" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
             Review Date
           </label>
-          <DatePicker
+          <!-- <DatePicker
             id="start_date"
             :form="form"
             field="start_date"
             :disabled-dates="disabledDates"
             isFormInput
-          />
+          /> -->
+          <FormInput :form="form" field="start_date" :min="new Date().toISOString().split('T')[0]" type="date" />
         </div>
         <div class="space-y-1">
           <label for="time_slot" class="text-[.875rem] text-gray-600 font-normal leading-normal dark:text-black-400">
@@ -79,9 +80,10 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
 import TimeSelect from '@/components/atomic-design/molecules/TimeSelect.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
-import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
+// import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 import OneOnOneSearchSelect from '@/components/atomic-design/molecules/OneOnOneSearchSelect.vue'
 import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
+import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
 
 // relative components
 import Recurrences from './components/Recurrences/index.vue'

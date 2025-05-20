@@ -18,7 +18,7 @@
         <template #content>
           <div class="py-2 dark:text-black-400">
               <p class="text-sm text-gray-600 px-8 mb-2 dark:text-black-400">Task Type</p>
-              <button class="flex py-1 hover:bg-gray-200 dark:hover:bg-black-700 dark:text-white px-4 cursor-pointer w-full text-left" @click="updateTaskType('task')">
+              <button class="flex py-1 hover:bg-gray-200 dark:hover:bg-black-700 dark:text-white px-4 w-full text-left" @click="updateTaskType('task')">
                 <img
                   :id="'2'"
                   class="border mr-2 dark:border-gray-600"
@@ -26,7 +26,7 @@
                 />
                 <p>Task</p>
               </button>
-              <button class="flex py-1 hover:bg-gray-200 dark:hover:bg-black-700 dark:text-white px-4 cursor-pointer w-full text-left" @click="updateTaskType('power-move')">
+              <button class="flex py-1 hover:bg-gray-200 dark:hover:bg-black-700 dark:text-white px-4 w-full text-left" @click="updateTaskType('power-move')">
                 <img
                   :id="'3'"
                   class="border mr-2 dark:border-gray-600"
@@ -34,7 +34,7 @@
                 />
                 <p>Power Move</p>
               </button>
-              <button class="flex py-1 hover:bg-gray-200 px-4 dark:hover:bg-black-700 dark:text-white cursor-pointer w-full text-left"  @click="updateTaskType('road-block')">
+              <button class="flex py-1 hover:bg-gray-200 px-4 dark:hover:bg-black-700 dark:text-white w-full text-left"  @click="updateTaskType('road-block')">
                 <img
                   :id="'4'"
                   class="border mr-2 dark:border-gray-600"
