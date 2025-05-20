@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <div :class="{ 'absolute z-[2000] top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl ': onClick }">
-      <div class="absolute z-50 top-0 right-0 h-full w-[400px] bg-white flex flex-col dark:bg-black-700" ref="notificationPanel"
+      <div v-if="isVisible" class="absolute z-50 top-0 right-0 h-full w-[400px] bg-white flex flex-col dark:bg-black-700" ref="notificationPanel"
         :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]" :style="{ opacity: mounted ? '1' : '0' }">
         <div class="p-4 border-b-2 dark:border-b-gray-600 dark:border-b">
           <span class="font-bold dark:text-white">Keep Notes</span>
@@ -70,6 +70,7 @@ const mounted = ref(false)
 const noteList = ref<any>([])
 const meta: any = ref(null)
 const noteableType = ref(['huddle','session','win_win_report'])
+const isVisible = ref(false)
 
 const hasKeepNotes = computed(() => {
   return noteStore().entries.length > 0
@@ -187,6 +188,17 @@ watch(() => query.value.search, () => {
   noteList.value = []
   meta.value = null
     fetch()
+})
+let setVisibleTimeout: any = null
+watch(() => onClick.value, () => {
+  clearTimeout(setVisibleTimeout)
+  if (onClick.value) {
+    isVisible.value = true
+  } else {
+    setVisibleTimeout = setTimeout(() => {
+      isVisible.value = false
+    }, 300);
+  }
 })
 
 onUpdated(() => {
