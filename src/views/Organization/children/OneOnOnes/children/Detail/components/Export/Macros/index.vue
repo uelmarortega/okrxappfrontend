@@ -121,11 +121,11 @@ function isMacroEnabled(name: string) {
   if (!macros.value) return true
 
   const macro = macros.value.find((i) => i.name === name)
-  console.log('marcro', macro)
+
   if (!macro) {
     return false
   }
-  console.log('marcro is_enabled', macro.is_enabled)
+  
   return macro.is_enabled
 }
 
