@@ -1,9 +1,22 @@
 <template>
   <div>
-    <h6 class="font-normal text-black dark:text-white">Macro Instructions</h6>
-    <p class="text-sm mb-5 dark:text-black-400">
-      Activate or de-activate macro-instruction available during your 1-on-1 meeting
-    </p>
+    <div class="mb-5">
+      <h6 class="font-normal text-black dark:text-white">Macro Instructions</h6>
+      <p class="text-sm dark:text-black-400">
+        Activate or de-activate macro-instruction available during your 1-on-1 meeting
+      </p>
+
+      <Alert v-if="show_alert" icon type="warning" class="mt-2">
+        <h6 class="font-normal text-black dark:text-white">Quick Note About Macros in Your 1:1 Session</h6>
+        <p class="text-sm dark:text-black-400">
+          Macro availability in this 1:1 session may be limited due to client-specific settings in GoTeam. Only default
+          macros (Check-in, Agenda, Scoreboards)
+          may appear—custom macros must be managed in the GoTeam instance where the session was created.
+          If options seem missing, inform the client to adjust settings in GoTeam directly.
+        </p>
+      </Alert>
+    </div>
+
     <div class="flex flex-col rounded mb-2 hover:bg-[#F3F4F7] dark:hover:bg-black-800"
       :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200 dark:bg-black-800 dark:divide-gray-600': macro.default_timer_in_minutes !== null }"
       v-for="(macro, index) in organization_macros" :key="index">
@@ -69,6 +82,9 @@ import { useRoute } from 'vue-router'
 //type
 import { macrosStore } from '@/stores/macro/macros'
 import { useDebounceFn } from '@vueuse/core'
+import { Alert } from 'flowbite-vue'
+import { authStore } from '@/stores/auth'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 const props = defineProps({
   form: {
@@ -166,6 +182,8 @@ const organization_macros = computed(() => {
 
   return macros
 })
+
+const show_alert = computed(() => !authStore().isCurrentOrganizationGoTeam && props.form.client_id !== 1)
 
 function toggleEnableMacro(event: Event, alias: string) {
   const is_enabled = ((event.target as HTMLInputElement).checked)
