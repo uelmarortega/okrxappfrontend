@@ -1,0 +1,119 @@
+import axios from 'axios'
+import { defineStore } from 'pinia'
+import { ref } from 'vue'
+
+export const coursesStore = defineStore('courses', () => {
+  const courses = ref<Course[]>([])
+  const isLoading = ref(false)
+  const hasMore = ref(true)
+  const currentPage = ref(1)
+
+  async function fetchCourses(params: {
+    per_page?: number;
+    page?: number;
+    additionalParams?: Record<string, string | number | boolean>;
+  } = {}) {
+    if (!hasMore.value && params.page !== 1) return
+    
+    isLoading.value = true
+    try {
+      const { per_page = 15, page = 1, additionalParams = {} } = params;
+      
+      // Build query parameters
+      const queryParams = new URLSearchParams();
+      queryParams.append('status', 'assigned_to_me');
+      queryParams.append('per_page', per_page.toString());
+      queryParams.append('page', page.toString());
+      queryParams.append('sort_order', 'desc');
+      
+      // Add load[] parameters
+      ['author.profile', 'ratings', 'contributors.profile'].forEach(load => {
+        queryParams.append('load[]', load);
+      });
+
+      // Add additional parameters
+      Object.entries(additionalParams).forEach(([key, value]) => {
+        queryParams.append(key, value.toString());
+      });
+
+      const response = await fetch({
+        url: '/api/courses',
+        queryParams
+      })
+      
+      // If it's the first page, replace the courses array
+      // Otherwise, append the new courses
+      if (page === 1) {
+        courses.value = response.data.data
+        currentPage.value = 1
+      } else {
+        courses.value = [...courses.value, ...response.data.data]
+        currentPage.value = page
+      }
+
+      // Check if we've reached the last page
+      hasMore.value = response.data.data.length === per_page
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  async function fetchCoursesNoPagination() {
+    const queryParams = new URLSearchParams();
+    queryParams.append('status', 'assigned_to_me');
+    queryParams.append('nopagination', '1');
+    queryParams.append('unhidden_only', '1');
+
+    const response = await fetch({
+      url: '/api/courses',
+      queryParams
+    })
+
+    return response.data.data
+  }
+
+  async function fetch(params: {
+    url: string;
+    queryParams: URLSearchParams;
+  }) {
+    return await axios.get(
+      `${import.meta.env.VITE_DOTHIS_URL}${params.url}?${params.queryParams.toString()}`,
+      {
+        headers: {
+          Accept: 'application/json',
+          'X-DTT-ORG': 'goteam',
+          Authorization:
+            'Bearer 1915445|oY9AdH0pLjqZnr34RpJtP625HGkTDctB8F75aFEX22996236'
+        }
+      }
+    )
+  }
+
+  return {
+    courses,
+    isLoading,
+    hasMore,
+    currentPage,
+    fetchCourses,
+    fetchCoursesNoPagination
+  }
+})
+
+interface Course {
+  course_id: number
+  title: string
+  image_url: string
+  author: {
+    name: string
+  }
+  date_created: string
+  total_lessons: number
+  total_topics: number
+  is_enrolled: {
+    completion: number
+    progress: {
+      total_lessons: number
+      done_lessons: number
+    }
+  }
+}
