@@ -9,6 +9,7 @@ enum MacroName {
     coaching = 'Coaching History',
     room_history = 'Room History',
     notes = 'Keep Notes',
+    linkedin_learning = 'LinkedIn Learning',
   }
   
   export default MacroName

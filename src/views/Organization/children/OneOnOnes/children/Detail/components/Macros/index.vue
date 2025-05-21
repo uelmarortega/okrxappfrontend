@@ -121,6 +121,19 @@
         </a>
       </router-link>
 
+      <router-link :to="{ name: 'one_on_one.linkedin_learning' }" custom v-slot="{ route, isActive, href, navigate }">
+        <a v-tippy="{ content: 'LinkedIn Learning', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
+          :href="href" @click="(evt) => {
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+          " :class="macroControl.getClass(route.name)">
+          <!-- different case of icon due to multiple preset color -->
+          <LinkedInLearning :is-active="isActive" :is-dark="isDark"
+            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
+        </a>
+      </router-link>
+
       <router-link :to="{ name: 'one_on_one.histories', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: '1on1 History', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
@@ -197,6 +210,7 @@ import Coaching from '@/components/atomic-design/atoms/icons/oneOnOne/Coaching.v
 import RetrospectiveStatistic from '@/components/atomic-design/atoms/icons/retrospective/RetrospectiveStatistic.vue'
 import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
 import Powerhour from '@/components/atomic-design/atoms/icons/oneOnOne/PowerHour.vue'
+import LinkedInLearning from '@/components/atomic-design/atoms/icons/oneOnOne/LinkedInLearning.vue'
 
 // state
 const macroControl = useMacroControl()

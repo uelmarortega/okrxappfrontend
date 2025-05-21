@@ -158,6 +158,7 @@ import {
   faTrophy,
   faSunBright,
   faMoon,
+  faGraduationCap,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -565,6 +566,7 @@ library.add(
   faTrophy,
   faSunBright,
   faMoon,
+  faGraduationCap,
 )
 
 export default {

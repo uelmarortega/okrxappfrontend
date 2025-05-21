@@ -515,6 +515,14 @@ export default <RouteRecordRaw[]>[
                     '@/views/Organization/children/OneOnOnes/children/Detail/children/Powerhour/index.vue'
                   )
               },
+              {
+                path: 'linkedin_learning',
+                name: 'one_on_one.linkedin_learning',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/LinkedinLearning/index.vue'
+                  )
+              },
             ]
           }
         ]
