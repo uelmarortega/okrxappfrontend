@@ -6,7 +6,7 @@
         Activate or de-activate macro-instruction available during your 1-on-1 meeting
       </p>
 
-      <Alert v-if="show_alert" icon type="warning" class="mt-2">
+      <Alert v-if="is_on_another_organization" icon type="warning" class="mt-2">
         <h6 class="font-normal text-black dark:text-white">Quick Note About Macros in Your 1:1 Session</h6>
         <p class="text-sm dark:text-black-400">
           Macro availability in this 1:1 session may be limited due to client-specific settings in GoTeam. Only default
@@ -74,15 +74,15 @@ import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHi
 import PowerHourIcon from '@/components/atomic-design/atoms/icons/macro/PowerHour.vue'
 import TeramindIcon from '@/components/atomic-design/atoms/icons/macro/Teramind.vue'
 import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/macro/Retrospective.vue'
+import { Alert } from 'flowbite-vue'
 
 //utils
 import { computed, markRaw } from 'vue'
 import { useRoute } from 'vue-router'
-
-//type
-import { macrosStore } from '@/stores/macro/macros'
 import { useDebounceFn } from '@vueuse/core'
-import { Alert } from 'flowbite-vue'
+
+//stores
+import { macrosStore } from '@/stores/macro/macros'
 import { authStore } from '@/stores/auth'
 
 const props = defineProps({
@@ -93,6 +93,10 @@ const props = defineProps({
 })
 
 const route = useRoute()
+
+// this will check if the 1:1 is viewed from another organization but created in GoTeam
+const is_on_another_organization = computed(() => !authStore().isCurrentOrganizationGoTeam && props.form.client_id !== 1)
+
 const macro_list = [
   {
     icon: markRaw(TeamMemberCheckInIcon),
@@ -124,7 +128,7 @@ const macro_list = [
     alias: 'top_priorities',
     description: 'Big, medium and small things that team members must perform for the day',
     disabled: false,
-    is_visible: true,
+    is_visible: !is_on_another_organization.value,
   },
   {
     icon: markRaw(RetrospectiveIcon),
@@ -132,7 +136,7 @@ const macro_list = [
     alias: 'retro_stats',
     description: 'Displays your personals retrospective statistics based solely on your own performance data ',
     disabled: false,
-    is_visible: true,
+    is_visible: !is_on_another_organization.value,
   },
   {
     icon: markRaw(CoachingLogIcon),
@@ -140,7 +144,7 @@ const macro_list = [
     alias: 'coaching_log',
     description: 'Tracks individual coaching sessions with structured fields for discussion topics, outcomes and follow-ups',
     disabled: false,
-    is_visible: true,
+    is_visible: !is_on_another_organization.value,
   },
   {
     icon: markRaw(FrameworksIcon),
@@ -148,7 +152,7 @@ const macro_list = [
     alias: 'frameworks',
     description: 'Available helpful frameworks visible during your session as training guide',
     disabled: false,
-    is_visible: true,
+    is_visible: !is_on_another_organization.value,
   },
   {
     icon: markRaw(PowerHourIcon),
@@ -164,7 +168,7 @@ const macro_list = [
     alias: 'room_history',
     description: "Logs and organizes historical 1:1 meeting details",
     disabled: false,
-    is_visible: true,
+    is_visible: !is_on_another_organization.value,
   },
   {
     icon: markRaw(TeramindIcon),
@@ -172,7 +176,7 @@ const macro_list = [
     alias: 'teramind',
     description: "Tracks user activity: hours worked, idle time and productivity status",
     disabled: false,
-    is_visible: true,
+    is_visible: !is_on_another_organization.value,
   },
 ]
 
@@ -191,8 +195,6 @@ const organization_macros = computed(() => {
 
   return macros
 })
-
-const show_alert = computed(() => !authStore().isCurrentOrganizationGoTeam && props.form.client_id !== 1)
 
 function toggleEnableMacro(event: Event, alias: string) {
   const is_enabled = ((event.target as HTMLInputElement).checked)
