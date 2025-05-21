@@ -11,7 +11,7 @@
       </div>
     </div>
     <div class="flex flex-col gap-3 mt-5">
-      <div class="flex items-center border rounded dark:bg-black-800 dark:border-gray-600" v-for="macro in macros"
+      <div class="flex items-center border rounded dark:bg-black-800 dark:border-gray-600" v-for="macro in macros.filter((macro) => macro.is_visible)"
         :key="macro.alias">
         <div class="px-5 py-6 border-r flex justify-center dark:border-r-gray-600">
           <component :is="macro.icon" class="w-6 h-full my-auto block"></component>
@@ -77,6 +77,7 @@ const macros = computed(() => [
     description: "Get to know your team member's mood for the day",
     checked: true,
     disabled: true,
+    is_visible: true,
   },
   {
     icon: markRaw(AgendaIcon),
@@ -85,6 +86,7 @@ const macros = computed(() => [
     description: 'List of important matters you need to discuss',
     checked: true,
     disabled: true,
+    is_visible: true,
   },
   {
     icon: markRaw(OkrxIcon),
@@ -93,6 +95,7 @@ const macros = computed(() => [
     description: 'Goals and scoreboards to measure team members progress',
     checked: true,
     disabled: true,
+    is_visible: true,
   },
   {
     icon: markRaw(TopPriorityIcon),
@@ -101,7 +104,8 @@ const macros = computed(() => [
     description: 'Big, medium and small things that team members must perform for the day',
     checked: organization_macros.value.find((i) => i.name === MacroName.top_priorities)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.top_priorities),
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(RetrospectiveIcon),
@@ -110,7 +114,8 @@ const macros = computed(() => [
     description: 'Displays your personals retrospective statistics based solely on your own performance data ',
     checked: organization_macros.value.find((i) => i.name === MacroName.retro_stats)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.retro_stats),
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(CoachingLogIcon),
@@ -119,7 +124,8 @@ const macros = computed(() => [
     description: 'Tracks individual coaching sessions with structured fields for discussion topics, outcomes and follow-ups',
     checked: organization_macros.value.find((i) => i.name === MacroName.coaching_log)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.coaching_log),
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(FrameworksIcon),
@@ -128,7 +134,8 @@ const macros = computed(() => [
     description: 'Available helpful frameworks visible during your session as training guide',
     checked: organization_macros.value.find((i) => i.name === MacroName.frameworks)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.frameworks),
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(PowerHourIcon),
@@ -137,7 +144,8 @@ const macros = computed(() => [
     description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
     checked: organization_macros.value.find((i) => i.name === MacroName.power_hour)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.power_hour),
-    disabled: false
+    disabled: false,
+    is_visible: authStore().currentOrganization?.organization_id === 1,
   },
   {
     icon: markRaw(RoomHistoryIcon),
@@ -146,7 +154,8 @@ const macros = computed(() => [
     description: "Logs and organizes historical 1:1 meeting details",
     checked: organization_macros.value.find((i) => i.name === MacroName.room_history)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.room_history),
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(TeramindIcon),
@@ -155,7 +164,8 @@ const macros = computed(() => [
     description: "Tracks user activity: hours worked, idle time and productivity status",
     checked: organization_macros.value.find((i) => i.name === MacroName.teramind)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.teramind),
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
 ])
 
