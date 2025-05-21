@@ -19,7 +19,7 @@
 
     <div class="flex flex-col rounded mb-2 hover:bg-[#F3F4F7] dark:hover:bg-black-800"
       :class="{ 'bg-gray-50 divide-y-2 divide-gray-100 hover:divide-gray-200 dark:bg-black-800 dark:divide-gray-600': macro.default_timer_in_minutes !== null }"
-      v-for="(macro, index) in organization_macros" :key="index">
+      v-for="(macro, index) in organization_macros.filter((macro) => macro.is_visible)" :key="index">
       <div class="flex items-center p-3">
         <div class="p-2">
           <component :is="macro.icon" class="w-6 h-full my-auto block"></component>
@@ -84,7 +84,6 @@ import { macrosStore } from '@/stores/macro/macros'
 import { useDebounceFn } from '@vueuse/core'
 import { Alert } from 'flowbite-vue'
 import { authStore } from '@/stores/auth'
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 const props = defineProps({
   form: {
@@ -101,6 +100,7 @@ const macro_list = [
     alias: 'checkin',
     description: "Get to know your team member's mood for the day",
     disabled: true,
+    is_visible: true,
   },
   {
     icon: markRaw(AgendaIcon),
@@ -108,6 +108,7 @@ const macro_list = [
     alias: 'agenda',
     description: 'List of important matters you need to discuss',
     disabled: true,
+    is_visible: true,
   },
   {
     icon: markRaw(OkrxIcon),
@@ -115,55 +116,63 @@ const macro_list = [
     alias: 'scoreboards',
     description: 'Goals and scoreboards to measure team members progress',
     disabled: true,
+    is_visible: true,
   },
   {
     icon: markRaw(TopPriorityIcon),
     title: 'Task Priorities',
     alias: 'top_priorities',
     description: 'Big, medium and small things that team members must perform for the day',
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(RetrospectiveIcon),
     title: 'Retrospective Statistics',
     alias: 'retro_stats',
     description: 'Displays your personals retrospective statistics based solely on your own performance data ',
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(CoachingLogIcon),
     title: 'Coaching Log',
     alias: 'coaching_log',
     description: 'Tracks individual coaching sessions with structured fields for discussion topics, outcomes and follow-ups',
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(FrameworksIcon),
     title: 'Frameworks',
     alias: 'frameworks',
     description: 'Available helpful frameworks visible during your session as training guide',
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(PowerHourIcon),
     title: 'Power Hour',
     alias: 'power_hour',
     description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
-    disabled: false
+    disabled: false,
+    is_visible: authStore().currentOrganization?.organization_id === 1,
   },
   {
     icon: markRaw(RoomHistoryIcon),
     title: 'Room History',
     alias: 'room_history',
     description: "Logs and organizes historical 1:1 meeting details",
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
   {
     icon: markRaw(TeramindIcon),
     title: 'Teramind',
     alias: 'teramind',
     description: "Tracks user activity: hours worked, idle time and productivity status",
-    disabled: false
+    disabled: false,
+    is_visible: true,
   },
 ]
 
