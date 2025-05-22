@@ -2,8 +2,8 @@
   <IconSvg>
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="17"
-      height="13.548"
+      :width="width"
+      :height="height"
       viewBox="0 0 17 13.548"
       :class="$attrs.class"
     >
@@ -54,5 +54,16 @@ import IconSvg from '@/components/atomic-design/atoms/IconSvg.vue'
 
 defineOptions({
   inheritAttrs: false
+})
+
+defineProps({
+  height: {
+    type: String,
+    default: '17'
+  },
+  width: {
+    type: String,
+    default: '13.548'
+  }
 })
 </script>
