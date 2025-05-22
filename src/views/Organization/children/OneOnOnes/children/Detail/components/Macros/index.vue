@@ -47,7 +47,7 @@
             width="20" />
         </a>
       </router-link>
-      <router-link :to="{ name: 'one_on_one.task_priorities', query: routeRedirection.query }" custom
+      <router-link v-if="isMacroEnabled(MacroName.top_priorities)" :to="{ name: 'one_on_one.task_priorities', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Task Priorities', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
@@ -71,7 +71,7 @@
         </a>
       </router-link> -->
 
-      <router-link :to="{ name: 'one_on_one.retrospective_stats', query: routeRedirection.query }" custom
+      <router-link v-if="isMacroEnabled(MacroName.retro_stats)" :to="{ name: 'one_on_one.retrospective_stats', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Retrospective Statistics', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
@@ -83,7 +83,7 @@
         </a>
       </router-link>
 
-      <router-link :to="{ name: 'one_on_one.coaching', query: routeRedirection.query }" custom
+      <router-link v-if="isMacroEnabled(MacroName.coaching_log)" :to="{ name: 'one_on_one.coaching', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Coaching Log', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
@@ -94,7 +94,7 @@
           <Coaching :width="20" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'primary white' : 'gray'"/>  
         </a>
       </router-link>
-      <router-link :to="{ name: 'one_on_one.frameworks', query: routeRedirection.query }" custom
+      <router-link v-if="isMacroEnabled(MacroName.frameworks)" :to="{ name: 'one_on_one.frameworks', query: routeRedirection.query }" custom
         v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Frameworks', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
@@ -108,7 +108,7 @@
 
       <!-- specifically for goteam instance only for now -->
       <router-link :to="{ name: 'one_on_one.powerhour' }" custom v-slot="{ route, isActive, href, navigate }"
-        v-if="authStore().currentOrganization?.organization_id === 1">
+        v-if="authStore().currentOrganization?.organization_id === 1 && isMacroEnabled(MacroName.power_hour)">
         <a v-tippy="{ content: 'Power Hour', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
             navigate(evt)
@@ -148,7 +148,7 @@
         </a>
       </router-link>
 
-      <router-link :to="{ name: 'one_on_one.teramind' }" custom v-slot="{ route, isActive, href, navigate }">
+      <router-link v-if="isMacroEnabled(MacroName.teramind)" :to="{ name: 'one_on_one.teramind' }" custom v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Teramind', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
             navigate(evt)
@@ -196,7 +196,12 @@ import type { Session } from '@/types/Session/Session'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { copilotSessionStore } from '@/stores/ai/copilot_session'
 import { authStore } from '@/stores/auth'
+import { macrosStore } from '@/stores/macro/macros'
+
+// enums
+import Model from '@/enum/modules/Model'
 import { useThemeStore } from '@/stores/theme/theme'
+import MacroName from '@/enum/modules/macro/MacroName'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
@@ -211,7 +216,6 @@ import RetrospectiveStatistic from '@/components/atomic-design/atoms/icons/retro
 import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
 import Powerhour from '@/components/atomic-design/atoms/icons/oneOnOne/PowerHour.vue'
 import LinkedInLearning from '@/components/atomic-design/atoms/icons/oneOnOne/LinkedInLearning.vue'
-
 // state
 const macroControl = useMacroControl()
 const routeRedirection = useRoute()
@@ -223,6 +227,20 @@ defineProps({
     type: Object as PropType<Session>,
   },
 })
+
+const macros = computed(() => macrosStore().entries.filter((i) => i.macroable_type === Model.OneOnOne && i.macroable_id === parseInt(route.params.one_on_one_id as string)))
+
+function isMacroEnabled(name: string) {
+  if (!macros.value) return true
+
+  const macro = macros.value.find((i) => i.name === name)
+
+  if (!macro) {
+    return false
+  }
+
+  return macro.is_enabled
+}
 
 watch(
   () => route.params.one_on_one_id,

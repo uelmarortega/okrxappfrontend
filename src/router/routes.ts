@@ -1340,6 +1340,14 @@ export default <RouteRecordRaw[]>[
                   import(
                     '@/views/Organization/children/Settings/children/MacroInstructions/children/TsdFeedback/index.vue'
                   )
+              },
+              {
+                path: 'macros',
+                name: 'settings.macro_instructions.macros',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Settings/children/MacroInstructions/children/Macro/index.vue'
+                  )
               }
             ]
           },
