@@ -69,7 +69,7 @@ export default function useSession(crud: any, session: Ref<Session | null>) {
     () => sessionAttendanceStore().authSessionAttendance?.meta?.is_in_control_view,
     () => {
       if (session.value?.meta) {
-        localMeta.value = meta.value
+        localMeta.value = session.value?.meta
       }
     }
   )
