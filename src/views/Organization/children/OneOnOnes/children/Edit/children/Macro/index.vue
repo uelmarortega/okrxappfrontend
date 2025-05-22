@@ -84,6 +84,7 @@ import { useDebounceFn } from '@vueuse/core'
 //stores
 import { macrosStore } from '@/stores/macro/macros'
 import { authStore } from '@/stores/auth'
+import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 
 const props = defineProps({
   form: {
@@ -93,9 +94,9 @@ const props = defineProps({
 })
 
 const route = useRoute()
-
+const one_on_one = computed(() => oneOnOneStore().entries.find(i => i.one_on_one_id === Number(route.params.one_on_one_id)))
 // this will check if the 1:1 is viewed from another organization but created in GoTeam
-const is_on_another_organization = computed(() => !authStore().isCurrentOrganizationGoTeam && props.form.client_id !== 1)
+const is_on_another_organization = computed(() => !authStore().isCurrentOrganizationGoTeam && one_on_one.value?.organization_id === 1)
 
 const macro_list = [
   {
