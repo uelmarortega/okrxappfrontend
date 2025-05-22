@@ -35,11 +35,11 @@
           </div>
           <!-- Right Image -->
           <div class="flex-1">
-            <img 
+            <!-- <img 
               src="@/assets/images/stressed-employee.jpg" 
               alt="Stressed employee" 
               class="rounded-2xl shadow-lg w-full"
-            />
+            /> -->
           </div>
         </div>
       </div>
