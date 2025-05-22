@@ -4,6 +4,7 @@ import { ref } from 'vue'
 
 export const coursesStore = defineStore('courses', () => {
   const courses = ref<Course[]>([])
+  const stats = ref<Stats>({enrolled: 0, completed: 0, in_progress: 0})
   const isLoading = ref(false)
   const hasMore = ref(true)
   const currentPage = ref(1)
@@ -58,7 +59,7 @@ export const coursesStore = defineStore('courses', () => {
     }
   }
 
-  async function fetchCoursesNoPagination() {
+  async function fetchStatNumbers() {
     const queryParams = new URLSearchParams();
     queryParams.append('status', 'assigned_to_me');
     queryParams.append('nopagination', '1');
@@ -69,7 +70,13 @@ export const coursesStore = defineStore('courses', () => {
       queryParams: queryParams
     })
 
-    return response.data.data
+    const data = response.data.data
+
+    stats.value = {
+      enrolled: data.length,
+      completed: data.filter((course: Course) => course.is_enrolled.status === 'completed').length,
+      in_progress: data.filter((course: Course) => course.is_enrolled.status === 'in-progress').length
+    }
   }
 
   async function fetch(params: {
@@ -91,11 +98,12 @@ export const coursesStore = defineStore('courses', () => {
 
   return {
     courses,
+    stats,
     isLoading,
     hasMore,
     currentPage,
     fetchCourses,
-    fetchCoursesNoPagination
+    fetchStatNumbers
   }
 })
 
@@ -110,10 +118,17 @@ interface Course {
   total_lessons: number
   total_topics: number
   is_enrolled: {
+    status: string
     completion: number
     progress: {
       total_lessons: number
       done_lessons: number
     }
   }
+}
+
+interface Stats {
+  enrolled: number
+  completed: number
+  in_progress: number
 }
