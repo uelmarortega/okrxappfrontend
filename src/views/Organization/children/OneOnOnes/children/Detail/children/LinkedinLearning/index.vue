@@ -48,10 +48,10 @@
 
     <div class="mt-5">
       <h5 class="text-gray-700 font-semibold dark:text-white mb-5">Courses Enrolled</h5>
-
-      <div class="overflow-y-auto max-h-[670px]">
+<!-- 
+      <div class="overflow-y-auto max-h-[670px]"> -->
         <div v-if="!coursesApi.courses.length && coursesApi.isLoading">
-          <h1 class="text-center text-gray-700 font-semibold dark:text-white">Fetching enrolled courses...</h1>
+          <h1 class="text-center text-gray-700 font-semibold dark:text-white animate-pulse">Fetching enrolled courses...</h1>
         </div>
         <div v-else class="space-y-3">
           <template v-if="coursesApi.courses.length > 0">
@@ -81,7 +81,7 @@
                       </div>
                       <div class="flex items-center">
                         <p class="text-gray-600 text-sm"
-                          :class="`text-${getProgressColor(course.is_enrolled.completion)}`">{{
+                          :class="`text-${getProgressColor(course.is_enrolled.completion)}-400`">{{
                             course.is_enrolled.completion }}%</p>
                         <span class="mx-2 text-gray-600">•</span>
                         <p class="text-gray-600 text-sm dark:text-black-400">
@@ -91,7 +91,8 @@
                       </div>
                     </div>
                     <div class="bg-gray-300 dark:bg-black-600">
-                      <div :class="`bg-${getProgressColor(course.is_enrolled.completion)}`" class="h-3"
+                      <!-- bg-orange-400 bg-green-400 -->
+                      <div :class="`bg-${getProgressColor(course.is_enrolled.completion)}-400`" class="h-3"
                         :style="{ width: `${course.is_enrolled.completion}%` }"></div>
                     </div>
                   </div>
@@ -99,7 +100,7 @@
               </div>
             </div>
             <div ref="target" class="h-10 flex items-center justify-center">
-              <div v-if="isLoadingMore" class="text-gray-600 dark:text-gray-400">Loading more courses...</div>
+              <div v-if="isLoadingMore" class="text-gray-600 dark:text-gray-400 animate-pulse">Loading more courses...</div>
               <div v-else-if="!coursesApi.hasMore" class="text-gray-600 dark:text-gray-400">No more courses to load</div>
             </div>
           </template>
@@ -107,7 +108,7 @@
             <h1 class="text-center text-gray-700 font-semibold dark:text-white">No courses enrolled</h1>
           </template>
         </div>
-      </div>
+      <!-- </div> -->
     </div>
   </div>
 </template>
@@ -126,8 +127,8 @@ const isLoadingMore = ref(false)
 const target = ref<HTMLElement | null>(null)
 
 function getProgressColor(progress: number) {
-  if (progress === 100) return 'green-400'
-  if (progress >= 1) return 'orange-400'
+  if (progress === 100) return 'green'
+  if (progress >= 1) return 'orange'
   return ''
 }
 

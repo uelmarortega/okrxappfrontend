@@ -66,7 +66,7 @@ export const coursesStore = defineStore('courses', () => {
 
     const response = await fetch({
       url: '/api/courses',
-      queryParams
+      queryParams: queryParams
     })
 
     return response.data.data
