@@ -110,7 +110,7 @@
                     </div>
                     <div class="flex items-center">
                       <p class="text-gray-600 text-sm"
-                        :class="`text-${getProgressColor(course.is_enrolled.completion)}-400`">{{
+                        :class="`text-${getProgressColor(course.is_enrolled.completion)}-500`">{{
                           course.is_enrolled.completion }}%</p>
                       <span class="mx-2 text-gray-600">•</span>
                       <p class="text-gray-600 text-sm dark:text-black-400">
@@ -120,8 +120,8 @@
                     </div>
                   </div>
                   <div class="bg-gray-300 dark:bg-black-600">
-                    <!-- bg-orange-400 bg-green-400 -->
-                    <div :class="`bg-${getProgressColor(course.is_enrolled.completion)}-400`" class="h-3"
+                    <!-- bg-orange-500 bg-green-500 -->
+                    <div :class="`bg-${getProgressColor(course.is_enrolled.completion)}-500`" class="h-3"
                       :style="{ width: `${course.is_enrolled.completion}%` }"></div>
                   </div>
                 </div>
@@ -157,7 +157,8 @@ const target = ref<HTMLElement | null>(null)
 
 function getProgressColor(progress: number) {
   if (progress === 100) return 'green'
-  if (progress >= 1) return 'orange'
+  if (progress >= 60) return 'orange'
+  if (progress < 60) return 'red'
   return ''
 }
 
