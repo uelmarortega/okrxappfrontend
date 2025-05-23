@@ -172,7 +172,7 @@ const macro_list: Macro[] = [
     icon: markRaw(LinkedInLearningIcon),
     title: 'LinkedIn Learning',
     alias: 'linkedin_learning',
-    description: 'View enrolled LinkedIn Learning courses and track progress',
+    description: 'View enrolled LinkedIn Learning courses',
     disabled: false,
     is_visible: true,
   },

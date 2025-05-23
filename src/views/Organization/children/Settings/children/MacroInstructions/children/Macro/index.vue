@@ -172,7 +172,7 @@ const macros = computed(() => [
     icon: markRaw(LinkedInLearningIcon),
     title: 'LinkedIn Learning',
     alias: 'linkedin_learning',
-    description: 'View enrolled LinkedIn Learning courses and track progress',
+    description: 'View enrolled LinkedIn Learning courses',
     checked: organization_macros.value.find((i) => i.name === MacroName.linkedin_learning)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.linkedin_learning),
     disabled: false,
