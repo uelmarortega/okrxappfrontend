@@ -4,18 +4,23 @@
 
     <div class="flex items-center mb-3">
       <div class="mr-auto">
-        <div class="flex items-center font-semibold">
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" /> Introduction
+        <div class="flex items-center font-semibold dark:text-black-400">
+          <Fa :icon="['fal', 'message-lines']" class="text-primary dark:text-white mr-3" v-if="viewTemplate === 'predefined' && selectedTemplateData" v-tippy="'Predefined Template'"/>
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary dark:text-white mr-3 animate-pulse" v-else />
+          Introduction
         </div>
       </div>
 
       <!-- Edit and Action Buttons -->
       <div v-if="oneOnOneUser && hasContent">
-        <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
+        <Button v-if="!isEditing && selectedTemplateData && aiInsight" @click="switchView" size="xs" color="light" class="rounded-md mr-1 dark:!bg-black-600 dark:focus:ring-0">
+          <Fa :icon="['fal', 'rotate']" class="mr-1"></Fa> Switch to {{ viewTemplate == 'insights' ? 'Predefined Template' : 'AI Generated' }}
+        </Button>
+        <Button v-if="!isEditing && viewTemplate === 'insights'" @click="startEditing" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
-          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md">Cancel</Button>
+          <Button @click="cancelEdit" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">Cancel</Button>
           <Button @click="saveEdit" :disabled="!isChanged" size="xs" color="default" class="rounded-md">
             <span class="inline-flex items-center">
               Save
@@ -30,9 +35,9 @@
     <div v-if="isEditing" class="text-base">
       <Textarea rows="2" debounce="500" v-model="form.content" autoResize />
     </div>
-    <div v-else-if="hasContent" class="text-base" v-html="generatedTemplateData || selectedTemplateData?.template_description">
+    <div v-else-if="hasContent" class="text-base dark:text-black-400" v-html="templateHTMLData">
     </div>
-    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
+    <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500 dark:bg-black-800 dark:text-black-400">
       No pre-defined selection or AI-generated introduction available
     </div>
 
@@ -43,10 +48,6 @@
 import { ref, computed, type PropType } from 'vue';
 import { Button, Spinner } from 'flowbite-vue';
 import { useRoute } from 'vue-router'
-
-// enums
-import AiInsightType from '@/enum/modules/ai/AiInsightType';
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 
 // types
 import type { AiInsight } from '@/types/AI/AiInsight';
@@ -92,6 +93,8 @@ const formMeta = ref<Form>(
   })
 )
 
+const viewTemplate = ref('insights')
+
 const originalContent = ref('');
 
 const selectedTemplateData = computed(() => props.session.meta?.predefined_template)
@@ -134,4 +137,23 @@ function saveEdit() {
       });
   }
 }
+
+
+const templateHTMLData = computed(() => {
+  if (aiInsight.value && selectedTemplateData.value) {
+    // Both exist - respect the toggle view
+    return viewTemplate.value === 'insights' ? aiInsight.value : selectedTemplateData.value?.template_description
+  } else if (selectedTemplateData.value) {
+    // Only selectedTemplateData exists
+    return selectedTemplateData.value?.template_description
+  } else {
+    // Only aiInsight exists or neither exists
+    return aiInsight.value
+  }
+})
+
+function switchView() {
+  viewTemplate.value = viewTemplate.value === 'predefined' ? 'insights' : 'predefined'
+}
+
 </script>

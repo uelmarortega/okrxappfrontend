@@ -87,9 +87,6 @@ import Swal from 'sweetalert2'
 import type { Session } from '@/types/Session/Session';
 import type { User } from '@/types/User/User';
 
-// stores
-import { sessionStore } from '@/stores/session/session'
-
 // lib
 import Form from '@/lib/Form'
 

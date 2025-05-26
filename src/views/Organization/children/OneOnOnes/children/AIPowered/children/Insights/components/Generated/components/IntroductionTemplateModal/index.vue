@@ -93,11 +93,7 @@ import type { Session } from '@/types/Session/Session';
 // lib
 import Form from '@/lib/Form'
 
-// enums
-import AiInsightType from '@/enum/modules/ai/AiInsightType'
-
 // stores
-import { aiInsightStore } from '@/stores/ai/ai_insight'
 import { sessionStore } from '@/stores/session/session'
 
 // components
