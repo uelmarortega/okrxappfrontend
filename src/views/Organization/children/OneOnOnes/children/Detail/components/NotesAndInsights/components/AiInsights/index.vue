@@ -56,7 +56,7 @@
 </template>
 <script lang="ts" setup>
 // npm dependencies
-import { computed, onMounted, ref, type PropType } from 'vue';
+import { computed, onMounted, ref, type PropType, watch } from 'vue';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
@@ -102,12 +102,12 @@ const props = defineProps({
 
 // refs
 const view = ref('AI Insights Overview')
+
 const isLoaded = ref(false)
 
 // computed
 const aiInsights = computed(() => aiInsightStore().entries.filter(i => i.ai_insightable_id === props.session?.session_id && i.ai_insightable_type === 'session'))
 const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.user_id === authStore().user?.user_id))
-
 
 const insightLabels = ref([
   { icon: 'message-lines', label: 'Introduction' }, 
@@ -148,6 +148,17 @@ function fetch() {
       isLoaded.value = true
     })
 }
+
+// Watch for template changes
+watch(
+  () => [props.session?.meta?.generated_template, props.session?.meta?.predefined_template],
+  ([generatedTemplate, predefinedTemplate]) => {
+    view.value = generatedTemplate || predefinedTemplate ? 'Introduction' : 'AI Insights Overview'
+  },
+  { immediate: true }
+)
+
+
 
 onMounted(async () => {
   await aiInsightStore().listen(props.session?.session_id, 'session')

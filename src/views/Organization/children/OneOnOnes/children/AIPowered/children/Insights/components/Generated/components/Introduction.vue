@@ -10,7 +10,7 @@
       </div>
 
       <!-- Edit and Action Buttons -->
-      <div v-if="oneOnOneUser">
+      <div v-if="oneOnOneUser && hasContent">
         <Button v-if="!isEditing" @click="startEditing" size="xs" color="light" class="rounded-md">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
@@ -30,7 +30,7 @@
     <div v-if="isEditing" class="text-base">
       <Textarea rows="2" debounce="500" v-model="form.content" autoResize />
     </div>
-    <div v-else-if="hasContent" class="text-base" v-html="aiInsight?.content || selectedTemplateData?.template_description">
+    <div v-else-if="hasContent" class="text-base" v-html="generatedTemplateData || selectedTemplateData?.template_description">
     </div>
     <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500">
       No pre-defined selection or AI-generated introduction available
@@ -55,7 +55,7 @@ import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
 import type { Session } from '@/types/Session/Session';
 
 // stores
-import { aiInsightStore } from '@/stores/ai/ai_insight';
+import { sessionStore } from '@/stores/session/session';
 
 // common components
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue';
@@ -86,18 +86,25 @@ const form = ref<Form>(
     content: null
   })
 )
+const formMeta = ref<Form>(
+  new Form({
+    meta: null
+  })
+)
+
 const originalContent = ref('');
 
 const selectedTemplateData = computed(() => props.session.meta?.predefined_template)
-const aiInsight = computed(() => props.aiInsights.find(i => i.type === AiInsightType.CustomIntroductionTemplateSuggestion));
-const hasContent = computed(() => aiInsight.value?.content || selectedTemplateData.value?.template_description);
+const generatedTemplateData = computed(() => props.session.meta?.generated_template)
+const aiInsight = computed(() => props.session.meta?.generated_template);
+const hasContent = computed(() => generatedTemplateData.value || selectedTemplateData.value?.template_description);
 const isChanged = computed(() => form.value.content !== originalContent.value);
 
 function startEditing() {
   if (aiInsight.value) {
     // Make sure to load the data when editing starts
-    form.value.content = aiInsight.value.content;
-    originalContent.value = aiInsight.value.content;
+    form.value.content = aiInsight.value;
+    originalContent.value = aiInsight.value;
   }
   isEditing.value = true;
 }
@@ -110,7 +117,13 @@ function cancelEdit() {
 function saveEdit() {
   if (aiInsight.value) {
     isSaving.value = true
-    aiInsightStore().patch(aiInsight.value.ai_insight_id, form.value)
+
+    formMeta.value.meta = {
+      ...props.session.meta,
+      generated_template: form.value.content
+    }
+
+    sessionStore().patch(props.session.session_id, formMeta.value, null, true)
       .then(() => {
         originalContent.value = form.value.content;
 

@@ -40,9 +40,15 @@
           <GenerateWithAI 
             v-else 
             :userMember="userMember" 
-            :aiInsight="aiInsight" 
+            :aiInsight="aiInsight"
+            :session="session"
             :form="form"
+            :formMeta="formMeta"
             @generate-tone="generateTone" 
+            @startEditing="isEditing = true"
+            @cancelEditing="isEditing = false"
+            @saveEdit="saveEdit"
+            @startRegenerating="startRegenerating"
           />
         </div>
         
@@ -50,12 +56,15 @@
           <GenerateButton 
             v-if="view === 'insights' && !aiInsight" 
             :form="form" 
+            :isGenerating="isGenerating"
             @generate="generateTone" 
           />
 
           <ProceedButton 
-            v-if="view === 'templates' || (form.tone && aiInsight)" 
+            v-if="(view === 'templates' || aiInsight) && !isEditing"
+            :generatedTemplate="selectedGeneratedTemplate"
             :selectedTemplate="selectedTemplate" 
+            :view="view"
             :isVisible="isVisible" 
             @start-session="startSession" 
             @hide-popover="hidePopover" 
@@ -118,6 +127,8 @@ let abortController: AbortController
 const view = ref('templates')
 const modal = ref<typeof Modal | null>(null)
 const isVisible = ref(true)
+const isGenerating = ref(false)
+const isEditing = ref(false)
 
 const formMeta = ref<Form>(
   new Form({
@@ -133,16 +144,14 @@ const form = ref<Form>(
 )
 
 const aiInsight = computed(() =>
-  aiInsightStore().entries.find(
-    (i) =>
-      i.ai_insightable_id == props.session.session_id &&
-      i.ai_insightable_type == 'session' &&
-      i.type == AiInsightType.CustomIntroductionTemplateSuggestion 
-  )
+  props.session.meta?.generated_template
 )
 
 const selectedTemplate = ref<Template | null>(null)
 const selectedTemplateData = computed(() => props.session.meta?.predefined_template)
+const selectedGeneratedTemplate = ref<string | null>()
+const generatedTemplateData = computed(() => props.session.meta?.generated_template)
+
 
 //functions
 function show() {
@@ -157,7 +166,7 @@ function hide() {
 }
 
 async function startSession() {
-  if (view.value == 'templates' && selectedTemplate.value) {
+  if ((view.value == 'templates' && selectedTemplate.value) || (view.value == 'insights' && selectedGeneratedTemplate.value)) {
     if (abortController) {
       abortController.abort()
     }
@@ -166,7 +175,8 @@ async function startSession() {
 
     formMeta.value.meta = {
       ...props.session.meta,
-      predefined_template: selectedTemplate.value
+      predefined_template: selectedTemplate.value,
+      generated_template: selectedGeneratedTemplate.value
     }
 
     await sessionStore().patch(props.session.session_id, formMeta.value, abortController, true)
@@ -188,22 +198,84 @@ function hidePopover() {
 }
 
 function generateTone() {
+  isGenerating.value = true
+
   let prompt = `using the non-violent communication principle, generate a intro warmer for a team member for a 1:1 session with a ${form.value.tone} tone. 
-  the name of the team member is sally. You will only return MARKDOWN formatted responses and do not return in HTML formatted response. 
+  the name of the team member is ${props.userMember?.profile?.first_name}. You will only return MARKDOWN formatted responses and do not return in HTML formatted response. 
   direct the message into the hello ${props.userMember?.profile?.first_name} part.
   the message should be 100 words or less.
   the message should be in the following format:
-  # Hello ${props.userMember?.profile?.first_name}
+  Hello ${props.userMember?.profile?.first_name}
   {message}
   `
 
   openAiStore().generateCompletion(prompt)
     .then((response: any) => {
-      console.log("log response", response)
+      selectedGeneratedTemplate.value = response
+
+      if (abortController) {
+        abortController.abort()
+      }
+
+      abortController = new AbortController()
+
+      formMeta.value.meta = {
+        ...props.session.meta,
+        generated_template: selectedGeneratedTemplate.value
+      }
+
+      sessionStore().patch(props.session.session_id, formMeta.value, abortController, true)
+
+      isGenerating.value = false
     })
     .catch((error: any) => {
       console.error(error)
+      isGenerating.value = false
     })
+}
+
+async function saveEdit(content: Form) {
+  if (abortController) {
+      abortController.abort()
+    }
+
+    abortController = new AbortController()
+
+    formMeta.value.meta = {
+      ...props.session.meta,
+      predefined_template: selectedTemplate.value,
+      generated_template: content.content
+    }
+
+    await sessionStore().patch(props.session.session_id, formMeta.value, abortController, true)
+
+    nextTick(() => {
+      setTimeout(() => {
+        isEditing.value = false
+      }, 1000)
+    })
+}
+
+function startRegenerating() {
+  selectedGeneratedTemplate.value = null
+
+  if (abortController) {
+    abortController.abort()
+  }
+
+  abortController = new AbortController()
+
+  formMeta.value.meta = {
+    ...props.session.meta,
+    generated_template: null
+  }
+
+  sessionStore().patch(props.session.session_id, formMeta.value, abortController, true)
+
+  nextTick(() => {
+    form.value.key_points = null
+    form.value.tone = null
+  })
 }
 
 watch(view, (newValue) => {
@@ -219,6 +291,15 @@ watch(
   },
   { immediate: true }
 )
+
+watch(
+  () => generatedTemplateData.value,
+  () => {
+    selectedGeneratedTemplate.value = generatedTemplateData.value
+  },
+  { immediate: true }
+)
+
 
 defineExpose({
   show,
