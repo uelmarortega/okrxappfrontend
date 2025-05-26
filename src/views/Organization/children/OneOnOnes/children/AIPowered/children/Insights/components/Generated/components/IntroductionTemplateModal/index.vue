@@ -199,7 +199,7 @@ function generateTone() {
 
   openAiStore().generateCompletion(prompt)
     .then((response: any) => {
-      console.log(response)
+      console.log("log response", response)
     })
     .catch((error: any) => {
       console.error(error)
