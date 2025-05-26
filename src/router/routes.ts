@@ -2,6 +2,15 @@ import { type RouteRecordRaw } from 'vue-router'
 
 export default <RouteRecordRaw[]>[
   {
+    path: '/landing',
+    name: 'landing',
+    component: () => import('../views/Landing/index.vue'),
+    meta: {
+      layout: 'landing-page',
+      middleware: []
+    }
+  },
+  {
     path: '/',
     name: 'login',
     component: () => import('../views/Auth/Login.vue')
@@ -1331,6 +1340,14 @@ export default <RouteRecordRaw[]>[
                 component: () =>
                   import(
                     '@/views/Organization/children/Settings/children/MacroInstructions/children/TsdFeedback/index.vue'
+                  )
+              },
+              {
+                path: 'macros',
+                name: 'settings.macro_instructions.macros',
+                component: () =>
+                  import(
+                    '@/views/Organization/children/Settings/children/MacroInstructions/children/Macro/index.vue'
                   )
               }
             ]

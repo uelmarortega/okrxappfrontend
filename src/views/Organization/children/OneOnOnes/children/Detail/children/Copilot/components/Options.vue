@@ -4,7 +4,7 @@
       <template #trigger>
         <div class="relative" @click="isLoaded = true">
 
-          <div class="border rounded p-1 px-2 w-[270px]">
+          <button class="border rounded p-1 px-2 w-[270px]">
 
             <div class="flex">
               <!-- @vue-ignore -->
@@ -12,7 +12,7 @@
               <!-- @vue-ignore -->
               {{ selected.label }}
             </div>
-          </div>
+          </button>
 
           <button type="button" class="absolute inset-y-0 right-2 flex items-center">
             <Fa :icon="['fal', 'chevron-down']" class="text-gray-600" />
@@ -22,7 +22,7 @@
 
       <template #content>
         <div v-for="(item, index) in options" :key="index">
-          <div class="flex px-3 items-start py-1 cursor-pointer hover:bg-gray-100" @click="select(item)">
+          <button class="flex px-3 items-start py-1 cursor-pointer hover:bg-gray-100 w-full text-left" @click="select(item)">
 
 
             <Fa :icon="['fas', `${item.icon}`]" class="pt-1 mr-2 text-gray-500" />
@@ -31,7 +31,7 @@
               <div class="font-semibold">{{ item.label }}</div>
               <div class="text-sm text-gray-500">{{ item.description }}</div>
             </div>
-          </div>
+          </button>
         </div>
       </template>
     </Dropdown>

@@ -37,9 +37,9 @@
             :store="departmentStore()" identifier-field="department_id" class="max-h-[350px] bg-white border-t dark:border-t-gray-600 dark:bg-black-600">
             <template v-slot:body="item">
               <!-- Filter departments based on search input -->
-              <div class="cursor-pointer px-3 py-1 hover:bg-gray-200 dark:text-black-400 dark:hover:bg-black-700" @click="selectDepartment(item)">
+              <button class="w-full text-left px-3 py-1 hover:bg-gray-200 dark:text-black-400 dark:hover:bg-black-700" @click="selectDepartment(item)">
                 {{ item.name }}
-              </div>
+              </button>
             </template>
           </InfiniteScroll>
         </div>

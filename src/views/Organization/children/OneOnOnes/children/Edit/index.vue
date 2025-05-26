@@ -19,6 +19,7 @@ import Swal from 'sweetalert2'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { useRoute, useRouter } from 'vue-router'
 import { scheduleIntegrationStore } from '@/stores/schedule/schedule_integration'
+import { macrosStore } from '@/stores/macro/macros'
 
 //types
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
@@ -50,33 +51,23 @@ menuItems.value = [
   },
   {
     name: 'Macro',
-    link: 'one_on_ones.edit.macro_timer',
+    link: 'one_on_ones.edit.macro',
     fields: [
-      'macro.checkin.default_timer_in_minutes',
-      'macro.agenda.default_timer_in_minutes',
-      'macro.scoreboards.default_timer_in_minutes',
-      // 'macro.action_items.default_timer_in_minutes',
+      'macros.agenda.is_enabled',
+      'macros.checkin.is_enabled',
+      'macros.scoreboards.is_enabled',
+      'macros.retro_stats.is_enabled',
+      'macros.top_priorities.is_enabled',
+      'macros.frameworks.is_enabled',
+      'macros.coaching_log.is_enabled',
+      'macros.power_hour.is_enabled',
+      'macros.room_history.is_enabled',
+      'macros.teramind.is_enabled',
+      'macros.checkin.default_timer_in_minutes',
+      'macros.agenda.default_timer_in_minutes',
+      'macros.scoreboards.default_timer_in_minutes',
     ]
   },
-  // Disabling Macros Settings for now.
-  // {
-  //   name: 'Macro',
-  //   link: 'one_on_ones.edit.macro',
-  //   fields: [
-  //     'macros.agenda',
-  //     'macros.checkin',
-  //     'macros.scoreboards',
-  //     'macros.top_priorities',
-  //     'macros.clear_a_path',
-  //     'macros.notes',
-  //     'macros.coaching',
-  //     'macros.room_history',
-  //     'macros.frameworks',
-  //     'macros.kpi',
-  //     'macros.power_moves',
-  //     'macros.calendar'
-  //   ]
-  // }
 ]
 
 const route = useRoute()
@@ -126,34 +117,6 @@ const form: any = ref(
         is_enabled: true,
         default_timer_in_minutes: 15,
       },
-      action_items: {
-        is_enabled: true,
-        default_timer_in_minutes: 5,
-      },
-      clear_a_path: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      frameworks: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      top_priorities: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      coaching: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      room_history: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      notes: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
     }
   })
 )
@@ -175,7 +138,6 @@ function fetchOneOnOne() {
       ]
     })
     .then((one_on_one: any) => {
-      isLoaded.value = true
       form.value.id = one_on_one.one_on_one_id
       form.value.name = one_on_one.name
       form.value.description = one_on_one.description
@@ -205,29 +167,32 @@ function fetchOneOnOne() {
       }
 
       if (one_on_one.macros) {
-        const macro_details = (macro_name: MacroName, default_timer: number) => {
-          const macro = one_on_one.macros.find((macro: { name: string }) => macro.name === macro_name)
-
-          return {
-            is_enabled: macro['is_enabled'],
-            default_timer_in_minutes: macro['meta']['default_timer_in_minutes'] ?? default_timer
-          }
+        const getEnumKeyByValue = <T extends Record<string, string>>(enumObj: T, value: string): keyof T | undefined => {
+          return (Object.keys(enumObj) as Array<keyof T>).find(key => enumObj[key] === value);
         }
 
-        form.value.macros.agenda = macro_details(MacroName.agenda, form.value.macros.agenda.default_timer_in_minutes)
-        form.value.macros.checkin = macro_details(MacroName.checkin, form.value.macros.checkin.default_timer_in_minutes)
-        form.value.macros.scoreboards = macro_details(MacroName.scoreboards, form.value.macros.scoreboards.default_timer_in_minutes)
-        form.value.macros.action_items = macro_details(MacroName.action_items, form.value.macros.action_items.default_timer_in_minutes)
-        form.value.macros.clear_a_path = macro_details(MacroName.clear_a_path, form.value.macros.clear_a_path.default_timer_in_minutes)
-        form.value.macros.frameworks = macro_details(MacroName.frameworks, form.value.macros.frameworks.default_timer_in_minutes)
-        form.value.macros.top_priorities = macro_details(MacroName.top_priorities, form.value.macros.top_priorities.default_timer_in_minutes)
-        form.value.macros.coaching = macro_details(MacroName.coaching, form.value.macros.coaching.default_timer_in_minutes)
-        form.value.macros.room_history = macro_details(MacroName.room_history, form.value.macros.room_history.default_timer_in_minutes)
-        form.value.macros.notes = macro_details(MacroName.notes, form.value.macros.notes.default_timer_in_minutes)
+        for (let macro of one_on_one.macros) {
+          const macroAlias = getEnumKeyByValue(MacroName, macro.name)
+          if (macroAlias) {
+            let default_timer_in_minutes = null
+
+            if (macro.name === MacroName.checkin || macro.name === MacroName.agenda || macro.name === MacroName.scoreboards) {
+              default_timer_in_minutes = macro.meta?.default_timer_in_minutes ?? form.value.macros[macroAlias].default_timer_in_minutes
+            }
+
+            form.value.macros[macroAlias] = {
+              is_enabled: macro.is_enabled,
+              default_timer_in_minutes: default_timer_in_minutes,
+            }
+          }
+        }
       }
     })
     .catch((error: any) => {
       console.error('error fetching 1:1', error)
+    })
+    .finally(() => {
+      isLoaded.value = true
     })
 }
 
@@ -254,5 +219,19 @@ function handleDelete() {
   })
 }
 
-onMounted(() => fetchOneOnOne())
+function organizationMacros() {
+  macrosStore().get({
+    params: {
+      macroable_id: '',
+      macroable_type: '',
+      not_paginated: true,
+    },
+    use_fetch_history: true,
+  })
+}
+
+onMounted(() => {
+  fetchOneOnOne()
+  organizationMacros()
+})
 </script>

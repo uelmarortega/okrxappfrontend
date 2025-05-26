@@ -1,6 +1,6 @@
 <template>
   <IconSvg>
-    <svg xmlns="http://www.w3.org/2000/svg" width="16.405" height="16.405" viewBox="0 0 16.405 16.405"
+    <svg xmlns="http://www.w3.org/2000/svg" :width="size" :height="size" viewBox="0 0 16.405 16.405"
       :class="$attrs.class">
       <g id="icon-huddle" transform="translate(-0.297 -3.306)">
         <circle id="Ellipse_609" data-name="Ellipse 609" cx="3.702" cy="3.702" r="3.702"
@@ -27,6 +27,10 @@ defineOptions({
 
 defineProps({
   isMinimized: Boolean,
-  isActive: Boolean
+  isActive: Boolean,
+  size: {
+    type: String,
+    default: '16.405'
+  }
 })
 </script>

@@ -158,6 +158,12 @@ import {
   faTrophy,
   faSunBright,
   faMoon,
+  faChevronsUp,
+  faHeart,
+  faRocket,
+  faAward,
+  faChartSimpleHorizontal,
+  faMinus,
   faArrowsRotate,
 } from '@fortawesome/pro-light-svg-icons'
 
@@ -271,6 +277,7 @@ import {
   faArrowRightToLine as faArrowRightToLineSolid,
   faArrowLeftToLine as faArrowLeftToLineSolid,
   faArrowsRetweet as faArrowsRetweetSolid,
+  faChevronsUp as faChevronsUpSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -527,6 +534,7 @@ library.add(
   faSparklesSolid,
   faMessageSlashSolid,
   faSquareCheckSolid,
+  faBarsFilter,
   faRotate,
   faCircleXmark,
   faListSolid,
@@ -558,14 +566,21 @@ library.add(
   faEyeSolid,
   faASolid,
   faUserMagnifyingGlassSolid,
+  faArrowsRetweetSolid,
   faArrowRightToLine,
   faArrowRightToLineSolid,
   faArrowLeftToLine,
   faArrowLeftToLineSolid,
-  faArrowsRetweetSolid,
   faTrophy,
   faSunBright,
   faMoon,
+  faChevronsUp,
+  faChevronsUpSolid,
+  faHeart,
+  faRocket,
+  faAward,
+  faChartSimpleHorizontal,
+  faMinus,
   faArrowsRotate
 )
 

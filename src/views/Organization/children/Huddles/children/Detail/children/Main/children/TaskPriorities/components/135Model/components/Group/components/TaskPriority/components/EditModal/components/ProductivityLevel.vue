@@ -22,26 +22,26 @@
         </template>
         <template #content>
           <div class="py-2 dark:bg-black-600 dark:text-black-400">
-              <div class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white" :class="{'pointer-events-none text-gray-600': task?.productivity_level === 0}" @click="submitProductivityLevel(0)">
+              <button class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white w-full text-left" :class="{'pointer-events-none text-gray-600': task?.productivity_level === 0}" @click="submitProductivityLevel(0)">
                 <span class="bg-gray-300 px-1 text-sm rounded-sm">Level 0</span>
                 <p class="ml-2">Unspecified</p>
-              </div>
-              <div class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white"  :class="{'pointer-events-none text-gray-600': task?.productivity_level === 1}" @click="submitProductivityLevel(1)">
+              </button>
+              <button class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white w-full text-left"  :class="{'pointer-events-none text-gray-600': task?.productivity_level === 1}" @click="submitProductivityLevel(1)">
                 <span class="bg-[#6189DA] px-1 text-sm rounded-sm text-white">Level 1</span>
                 <p class="ml-2">Result</p>
-              </div>
-              <div class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white" :class="{'pointer-events-none text-gray-600': task?.productivity_level === 2}" @click="submitProductivityLevel(2)">
+              </button>
+              <button class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white w-full text-left" :class="{'pointer-events-none text-gray-600': task?.productivity_level === 2}" @click="submitProductivityLevel(2)">
                 <span class="bg-[#c252f6] px-1 text-sm rounded-sm text-white">Level 2</span>
                 <p class="ml-2">Strategic</p>
-              </div>
-              <div class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white"  :class="{'pointer-events-none text-gray-600': task?.productivity_level === 3}" @click="submitProductivityLevel(3)">
+              </button>
+              <button class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white w-full text-left"  :class="{'pointer-events-none text-gray-600': task?.productivity_level === 3}" @click="submitProductivityLevel(3)">
                 <span class="bg-[#FA4D95] px-1 text-sm rounded-sm text-white">Level 3</span>
                 <p class="ml-2">Repeatable</p>
-              </div>
-              <div class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white"  :class="{'pointer-events-none text-gray-600': task?.productivity_level === 4}" @click="submitProductivityLevel(4)">
+              </button>
+              <button class="flex py-1 hover:bg-gray-200 px-6 items-center dark:hover:bg-black-700 dark:hover:text-white w-full text-left"  :class="{'pointer-events-none text-gray-600': task?.productivity_level === 4}" @click="submitProductivityLevel(4)">
                 <span class="bg-[#1A1B1C] px-1 text-sm rounded-sm text-white">Level 4</span>
                 <p class="ml-2">Automation</p>
-              </div>
+              </button>
           </div>
         </template>
       </Dropdown>

@@ -77,5 +77,6 @@ export default {
 </script>
 
 <template>
-  <component markRaw :is="layout" v-if="layout" />
+  <router-view v-if="$route.meta?.layout === 'landing-page'" />
+  <component markRaw :is="layout" v-else-if="layout" />
 </template>
