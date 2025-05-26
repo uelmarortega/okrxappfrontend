@@ -7,7 +7,8 @@
     <div class="flex items-center p-4 border-b dark:border-b-gray-600">
       <div class="text-lg mr-auto dark:text-white">Pre-meeting Insights</div>
       <div class="flex">
-
+        
+        <!-- @vue-ignore -->
         <SessionButton v-if="authOneOnOneUser && session.meta?.pre_meeting_insight_status == 'completed'"
           :session="session" :oneOnOneUser="authOneOnOneUser" :userMember="userMember" />
       </div>
