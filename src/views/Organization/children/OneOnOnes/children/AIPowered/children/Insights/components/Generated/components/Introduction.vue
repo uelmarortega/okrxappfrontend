@@ -35,7 +35,7 @@
     <div v-if="isEditing" class="text-base">
       <Textarea rows="2" debounce="500" v-model="form.content" autoResize />
     </div>
-    <div v-else-if="hasContent" class="text-base dark:text-black-400" v-html="templateHTMLData">
+    <div v-else-if="hasContent" class="text-base dark:text-black-400 whitespace-pre-line" v-html="templateHTMLData">
     </div>
     <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500 dark:bg-black-800 dark:text-black-400">
       No pre-defined selection or AI-generated introduction available
