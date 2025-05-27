@@ -37,9 +37,6 @@ enum AiInsightType {
   TimelinesAndFollowUps = 'timelines-and-follow-ups',
 
   TsdFeedbackAISummary = 'tsd-feedback-ai-summary',
-
-  // Pre-Meeting
-  CustomIntroductionTemplateSuggestion = 'custom-introduction-template-suggestion'
 }
 
 export default AiInsightType

@@ -40,8 +40,7 @@ const props = defineProps({
     required: true
   },
   selectedTemplate: {
-    type: Object as PropType<Template>,
-    required: false,
+    type: Object as PropType<Template | null>,
     default: null
   }
 });
