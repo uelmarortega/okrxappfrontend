@@ -21,13 +21,15 @@
           Monthly
         </button>
         <button 
-          class="px-8 py-3 rounded-md text-xl transition-all text-gray-900 bg-white hover:text-primary flex items-center gap-4 dark:bg-black-900"
+          class="px-8 py-3 rounded-md text-xl transition-all text-gray-900 bg-white hover:text-primary flex items-center gap-4 dark:bg-black-900 relative"
           size="xl"
           :class="billing === 'annual' ? '!text-white bg-primary dark:text-white' : 'text-gray-900 dark:text-black-400'"
           @click="billing = 'annual'"
         >
           Annual
-          <span class="bg-blue-400 text-white p-2 rounded-xl text-base">Save up to 20%</span>
+          <span class="bg-blue-400 text-white p-2 rounded-xl text-base absolute top-[-1.5rem] right-[-2.5rem] md:static md:top-0 md:right-0"
+          :class="billing === 'annual' ? 'inline-block' : 'hidden md:inline-block'"
+          >Save up to 20%</span>
         </button>
       </div>
 
@@ -39,7 +41,7 @@
             <h3 class="text-3xl font-semibold mb-4 text-gray-900 group-hover:text-white dark:text-white">Essential</h3>
             <p class="text-gray-500 text-lg mb-4 group-hover:text-white dark:text-black-400">Small Business:<br/>10-100 users</p>
             <div class="flex items-center justify-center gap-1 mb-4">
-              <h3 class="text-5xl font-semibold text-gray-900 group-hover:text-white dark:text-white">$10</h3>
+              <h3 class="text-5xl font-semibold text-gray-900 group-hover:text-white dark:text-white">{{ billing === 'annual' ? '$10' : '$11' }}</h3>
               <span class="text-gray-900 text-md mb-1 group-hover:text-white font-semibold dark:text-black-400">/ user</span>
             </div>
           </div>
@@ -79,7 +81,7 @@
             <h3 class="text-3xl font-semibold mb-4">Advanced</h3>
             <p class="text-white text-lg mb-4">Medium Business:<br/>100-500 users</p>
             <div class="flex items-center justify-center gap-1 mb-4">
-              <h3 class="text-5xl font-semibold">$15</h3>
+              <h3 class="text-5xl font-semibold">{{ billing === 'annual' ? '$15' : '$16' }}</h3>
               <span class="text-white text-md mb-1 font-semibold">/ user</span>
             </div>
             <div class="text-md text-white">Save $12 a year</div>
@@ -124,7 +126,7 @@
             <h3 class="text-3xl font-semibold mb-4 text-gray-900 group-hover:text-white dark:text-white">Enterprise</h3>
             <p class="text-gray-500 text-lg mb-4 group-hover:text-white dark:text-black-400">Large Enterprises:<br/>500+ users</p>
             <div class="flex items-center justify-center gap-1 mb-4">
-              <h3 class="text-5xl font-semibold text-gray-900 group-hover:text-white dark:text-white">$20</h3>
+              <h3 class="text-5xl font-semibold text-gray-900 group-hover:text-white dark:text-white">{{ billing === 'annual' ? '$20' : '$22' }}</h3>
               <span class="text-gray-900 text-md font-semibold mb-1 group-hover:text-white dark:text-black-400">/ user</span>
             </div>
           </div>
