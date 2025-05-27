@@ -201,7 +201,7 @@ function generateTone() {
   direct the message into the hello ${props.userMember?.profile?.first_name} part.
   the message should be 100 words or less.
   the message should be in the following format:
-  Hello ${props.userMember?.profile?.first_name}
+  Hello ${props.userMember?.profile?.first_name}, 
   {message}
   `
 
