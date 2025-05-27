@@ -23,7 +23,7 @@
       </div>
 
       <div class="mt-5">
-        <label class="mb-2 block text-base" for="">
+        <label class="mb-2 block text-base dark:text-black-400" for="">
           <Fa :icon="['fas', 'list-ul']" />
           Key points (optional)
         </label>

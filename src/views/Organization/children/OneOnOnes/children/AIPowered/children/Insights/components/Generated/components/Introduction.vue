@@ -16,7 +16,7 @@
         <Button v-if="!isEditing && selectedTemplateData && aiInsight" @click="switchView" size="xs" color="light" class="rounded-md mr-1 dark:!bg-black-600 dark:focus:ring-0">
           <Fa :icon="['fal', 'rotate']" class="mr-1"></Fa> Switch to {{ viewTemplate == 'insights' ? 'Predefined Template' : 'AI Generated' }}
         </Button>
-        <Button v-if="!isEditing && viewTemplate === 'insights'" @click="startEditing" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">
+        <Button v-if="!isEditing && viewTemplate === 'insights' && aiInsight" @click="startEditing" size="xs" color="light" class="rounded-md dark:!bg-black-600 dark:focus:ring-0">
           <Fa :icon="['fal', 'pen']" class="mr-1"></Fa> Edit
         </Button>
         <div v-if="isEditing" class="flex space-x-2">
