@@ -15,6 +15,10 @@
         </div>
       </div>
       <div class="flex-1 p-4">
+        <!-- Introduction -->
+        <Introduction v-show="view == 'Introduction'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
+          :oneOnOneUser="authOneOnOneUser" :session="session" />
+
         <!-- Overview -->
         <InsightOverview v-show="view == 'AI Insights Overview'" :one-on-one="oneOnOne" :ai-insights="aiInsights"
           :oneOnOneUser="authOneOnOneUser" />
@@ -52,7 +56,7 @@
 </template>
 <script lang="ts" setup>
 // npm dependencies
-import { computed, onMounted, ref, type PropType } from 'vue';
+import { computed, onMounted, ref, type PropType, watch } from 'vue';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
@@ -74,6 +78,7 @@ import { authStore } from '@/stores/auth';
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue';
 
 // relative components
+import Introduction from '../../../../../AIPowered/children/Insights/components/Generated/components/Introduction.vue';
 import InsightOverview from '../../../../../AIPowered/children/Insights/components/Generated/components/InsightOverview.vue';
 import EmotionalReflection from '../../../../../AIPowered/children/Insights/components/Generated/components/EmotionalReflection.vue';
 import NvcGuide from '../../../../../AIPowered/children/Insights/components/Generated/components/NvcGuide.vue';
@@ -97,14 +102,15 @@ const props = defineProps({
 
 // refs
 const view = ref('AI Insights Overview')
+
 const isLoaded = ref(false)
 
 // computed
 const aiInsights = computed(() => aiInsightStore().entries.filter(i => i.ai_insightable_id === props.session?.session_id && i.ai_insightable_type === 'session'))
 const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.user_id === authStore().user?.user_id))
 
-
 const insightLabels = ref([
+  { icon: 'message-lines', label: 'Introduction' }, 
   { icon: 'memo-pad', label: 'AI Insights Overview' },
   { icon: 'face-smile', label: 'Emotional Reflection' },
   { icon: 'handshake', label: 'NVC Guide' },
@@ -118,7 +124,7 @@ const insightLabels = ref([
 const filteredInsightLabels = computed(() => {
   return insightLabels.value.filter(option => {
     // Allow 'Coaching Log' only if the user is Leader or Admin, excluding Members
-    if (option.label === 'Coaching Log') {
+    if (option.label === 'Coaching Log' || option.label === 'Introduction') {
       return (
         authOneOnOneUser.value?.role === OneOnOneUserRole.Leader ||
         (usePermission().isAdmin() && authOneOnOneUser.value?.role !== OneOnOneUserRole.Member)
@@ -142,6 +148,17 @@ function fetch() {
       isLoaded.value = true
     })
 }
+
+// Watch for template changes
+watch(
+  () => [props.session?.meta?.generated_template, props.session?.meta?.predefined_template],
+  ([generatedTemplate, predefinedTemplate]) => {
+    view.value = generatedTemplate || predefinedTemplate ? 'Introduction' : 'AI Insights Overview'
+  },
+  { immediate: true }
+)
+
+
 
 onMounted(async () => {
   await aiInsightStore().listen(props.session?.session_id, 'session')

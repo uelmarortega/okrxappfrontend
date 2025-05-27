@@ -1,7 +1,11 @@
 <template>
+
+  <!-- for leader view only -->
+  <IntroductionTemplateModal ref="introductionTemplateModal" :userMember="userMember" :session="session" @startSession="startSession()" />
+
   <div class="relative inline-block"
     v-if="oneOnOneUser.role == OneOnOneUserRole.Leader && session.status != SessionStatus.InProgress && session.status != SessionStatus.Completed">
-    <button @click="startSession()" type="button" :class="[
+    <!-- <button @click="templateSelection" type="button" :class="[
       'px-3 py-2 text-base font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300',
       'text-white border border-[#4D11F6] bg-[linear-gradient(110deg,#4D11F6,45%,#0f4acb,55%,#4D11F6)] bg-[length:200%_100%] animate-shimmer'
     ]">
@@ -14,7 +18,16 @@
         <Fa :icon="['fal', 'chevron-up']" class="text-white relative inline-flex h-3 w-3" @click="hidePopover"
           v-tippy="'Close'" />
       </template>
-    </SessionPopupInfo>
+    </SessionPopupInfo> -->
+
+    <Button @click="templateSelection" variant="primary" class="rounded-md">
+      <div class="flex items-center">
+          <span>Proceed to Introduction Templates</span>
+          <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
+      </div>
+    </Button>
+
+
   </div>
 
   <div v-else-if="session.status == SessionStatus.Completed">
@@ -63,7 +76,7 @@
 </template>
 <script lang="ts" setup>
 // npm dependencies
-import { ref, type PropType } from 'vue';
+import { ref, type PropType, computed } from 'vue';
 import { useRouter } from 'vue-router';
 
 // enums
@@ -71,15 +84,22 @@ import SessionStatus from '@/enum/modules/session/SessionStatus';
 
 // stores
 import { sessionStore } from '@/stores/session/session';
+import { authStore } from '@/stores/auth';
 
 // types
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
 import type { Session } from '@/types/Session/Session';
 import { videoRoomStore } from '@/stores/video_room/video_room';
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
+import type { User } from '@/types/User/User';
+
+
+// common components
+import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // relative components
 import SessionPopupInfo from './SessionPopupInfo.vue';
+import IntroductionTemplateModal from './Generated/components/IntroductionTemplateModal/index.vue';
 
 const props = defineProps({
   session: {
@@ -90,10 +110,26 @@ const props = defineProps({
     type: Object as PropType<OneOnOneUser>,
     required: true
   },
+  userMember: {
+    type: Object as PropType<User>,
+    required: true
+  },
 })
 
 const router = useRouter()
 const isVisible = ref(true)
+
+const preMeetingInsightStatus = computed(() => props.session?.meta?.pre_meeting_insight_status)
+const introductionTemplateModal = ref<InstanceType<typeof IntroductionTemplateModal>>()
+
+function templateSelection() {
+  if (introductionTemplateModal.value && preMeetingInsightStatus.value == 'completed') {
+    if (props.oneOnOneUser?.user_id == authStore().user_id) {
+      introductionTemplateModal.value.show()
+    }
+  }
+}
+
 
 // functions
 function startSession(redo = false) {

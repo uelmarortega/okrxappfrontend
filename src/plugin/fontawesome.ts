@@ -164,6 +164,7 @@ import {
   faAward,
   faChartSimpleHorizontal,
   faMinus,
+  faArrowsRotate,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -579,7 +580,8 @@ library.add(
   faRocket,
   faAward,
   faChartSimpleHorizontal,
-  faMinus
+  faMinus,
+  faArrowsRotate
 )
 
 export default {
