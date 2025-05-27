@@ -15,6 +15,7 @@
           :variant="form.tone === tone.name ? 'primary' : 'light'"
           size="sm"
           class="dark:text-white"
+          :class="{ 'dark:!bg-black-900 dark:focus:ring-white dark:focus:ring-opacity-50 dark:focus:ring-2 dark:border-white dark:border': form.tone === tone.name }"
           @click="form.tone = tone.name"
         >
           {{ tone.label }}
@@ -38,12 +39,12 @@
     <div v-else>
      
       <div class="flex">
-        <div class="font-medium text-base">Generated Introduction Preview</div>
+        <div class="font-medium text-base dark:text-black-400">Generated Introduction Preview</div>
         <div class="ml-auto flex items-center gap-1" v-if="!isEditing">
-          <Button @click="startEditing" color="light" size="sm" class="border-none" v-tippy="'Edit the introduction'">
+          <Button @click="startEditing" color="light" size="sm" class="border-none dark:!bg-black-600 dark:focus:ring-0" v-tippy="'Edit the introduction'">
             <Fa :icon="['fal', 'pen']"></Fa>
           </Button>
-          <Button @click="startRegenerating" color="light" size="sm" class="border-none" v-tippy="'Regenerate the introduction'">
+          <Button @click="startRegenerating" color="light" size="sm" class="border-none dark:!bg-black-600 dark:focus:ring-0" v-tippy="'Regenerate the introduction'">
             <Fa :icon="['fal', 'arrows-rotate']" />
           </Button>
         </div>
@@ -62,13 +63,13 @@
         <Textarea rows="2" debounce="500" v-model="formGenerated.content" autoResize />
       </div>
 
-      <div v-else class="flex rounded border border-[#6e3cfd] p-4 bg-[#6e3cfd17] mt-3">
+      <div v-else class="flex rounded border border-[#6e3cfd] p-4 bg-[#6e3cfd17] mt-3 dark:border-white">
         <div>
-          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse" />
+          <Fa :icon="['fal', 'wand-sparkles']" class="text-primary mr-3 animate-pulse dark:text-white" />
         </div>
         <div>
           <!-- <div class="font-semibold">Generated Template</div> -->
-          <div class="mb-4">
+          <div class="mb-4 dark:text-white">
             {{ aiInsight }}
           </div>
         </div>
