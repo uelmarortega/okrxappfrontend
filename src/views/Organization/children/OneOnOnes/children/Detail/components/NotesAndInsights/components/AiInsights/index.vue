@@ -153,7 +153,11 @@ function fetch() {
 watch(
   () => [props.session?.meta?.generated_template, props.session?.meta?.predefined_template],
   ([generatedTemplate, predefinedTemplate]) => {
-    view.value = generatedTemplate || predefinedTemplate ? 'Introduction' : 'AI Insights Overview'
+    if (authOneOnOneUser.value?.role === OneOnOneUserRole.Member) {
+      view.value = 'AI Insights Overview'
+    } else {
+      view.value = generatedTemplate || predefinedTemplate ? 'Introduction' : 'AI Insights Overview'
+    }
   },
   { immediate: true }
 )
