@@ -19,7 +19,7 @@
           class="flex flex-col items-center md:items-start group rounded-t-xl p-2 md:p-4 gap-0 cursor-pointer transition-all duration-300 ease-in-out"
           :class="[
             tabBackgroundColor(tab.id),
-            'w-[65px] md:w-[207px]'
+            'w-[55px] md:w-[207px]'
           ]"
         >
           <div 
