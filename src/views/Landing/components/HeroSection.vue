@@ -1,6 +1,6 @@
 <template>
   <section 
-    class="relative min-h-[90vh] flex flex-col items-center justify-center pb-4 py-16 px-6 overflow-hidden bg-no-repeat bg-cover" 
+    class="relative min-h-[90vh] flex flex-col items-center justify-center md:pb-4 pb-16 py-12 px-6 overflow-hidden bg-no-repeat bg-cover" 
     :style="{
       backgroundImage: `url(${backgroundImage})`,
       backgroundPosition: '0 15%'
