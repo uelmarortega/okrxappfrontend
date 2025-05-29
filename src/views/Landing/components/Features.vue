@@ -96,10 +96,10 @@
 
       <div class="flex flex-col md:flex-row gap-8" v-if="activeTab === 'one_on_one'">
         <div class="w-full md:w-2/5 pr-6">
-          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">Align teams with Scoreboards and Daily Huddles</div>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">A daily huddle is a daily check-in for members of a team. It is a method to communicate and measure progress of a team's work plan. Daily huddles allow members to tackle problems prior to missing goals. </p>  
+          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">1:1 Meeting with AI Coach</div>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">The 1:1 Meeting feature provides a private, uncluttered space for you and your leader. It now includes an intelligent AI coach, silently helping to guide conversations and offer smart tips for both of you.</p>  
           <br>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">They also allow the team to review accomplishments from the previous day and to set expectations for the coming day.</p>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">This makes every meeting feel more focused and valuable. The simple interface ensures you can easily schedule and jump into discussions, getting the most out of your personal growth time.</p>
         </div>
         <div class="w-full md:w-3/5">
           <img :src="''" alt="''" class="rounded-xl shadow-lg w-full" />
@@ -108,10 +108,10 @@
       
       <div class="flex flex-col md:flex-row gap-8" v-if="activeTab === 'win_win'">
         <div class="w-full md:w-2/5 pr-6">
-          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">Align teams with Scoreboards and Daily Huddles</div>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">A daily huddle is a daily check-in for members of a team. It is a method to communicate and measure progress of a team's work plan. Daily huddles allow members to tackle problems prior to missing goals. </p>  
+          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">WIN:WIN Agreements</div>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">WIN:WIN Agreements offer a super simple way to set goals that work for everyone. The interface clearly shows expectations, making it easy to see how your work contributes to big wins.</p>  
           <br>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">They also allow the team to review accomplishments from the previous day and to set expectations for the coming day.</p>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">This feature makes setting targets feel fair and exciting. It's designed to inspire you, showing your path to success in a clear, encouraging way.</p>
         </div>
         <div class="w-full md:w-3/5">
           <img :src="''" alt="''" class="rounded-xl shadow-lg w-full" />
@@ -120,10 +120,10 @@
 
       <div class="flex flex-col md:flex-row gap-8" v-if="activeTab === 'retrospectives'">
         <div class="w-full md:w-2/5 pr-6">
-          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">Align teams with Scoreboards and Daily Huddles</div>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">A daily huddle is a daily check-in for members of a team. It is a method to communicate and measure progress of a team's work plan. Daily huddles allow members to tackle problems prior to missing goals. </p>  
+          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">Retrospectives</div>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">Retrospectives give your team an easy space to look back and learn. The design helps you quickly share ideas about what went well and what could be better, making improvements clear and actionable.</p>  
           <br>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">They also allow the team to review accomplishments from the previous day and to set expectations for the coming day.</p>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">This feature makes getting better a natural part of your work. It's built for easy sharing and decision-making, turning past experiences into clear steps for a smoother future.</p>
         </div>
         <div class="w-full md:w-3/5">
           <img :src="''" alt="''" class="rounded-xl shadow-lg w-full" />
@@ -132,10 +132,10 @@
 
       <div class="flex flex-col md:flex-row gap-8" v-if="activeTab === 'goal_canvas'">
         <div class="w-full md:w-2/5 pr-6">
-          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">Align teams with Scoreboards and Daily Huddles</div>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">A daily huddle is a daily check-in for members of a team. It is a method to communicate and measure progress of a team's work plan. Daily huddles allow members to tackle problems prior to missing goals. </p>  
+          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">Goal Canvas</div>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">The Goal Canvas is a visual map that simply shows how your daily tasks lead to big results. It's laid out clearly, so you can easily see your goals, milestones, and the steps to get there.</p>  
           <br>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">They also allow the team to review accomplishments from the previous day and to set expectations for the coming day.</p>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">This feature makes complex goals feel approachable and manageable. It's an intuitive way to keep everyone focused on what truly matters, guiding your team to success.</p>
         </div>
         <div class="w-full md:w-3/5">
           <img :src="''" alt="''" class="rounded-xl shadow-lg w-full" />
@@ -144,10 +144,10 @@
 
       <div class="flex flex-col md:flex-row gap-8" v-if="activeTab === 'reports'">
         <div class="w-full md:w-2/5 pr-6">
-          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">Align teams with Scoreboards and Daily Huddles</div>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">A daily huddle is a daily check-in for members of a team. It is a method to communicate and measure progress of a team's work plan. Daily huddles allow members to tackle problems prior to missing goals. </p>  
+          <div class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white pr-20">Reports Out</div>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">Reports Out give you fast, easy-to-understand insights into your progress. The clean interface lets you quickly review performance and see where changes are needed.</p>  
           <br>
-          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">They also allow the team to review accomplishments from the previous day and to set expectations for the coming day.</p>
+          <p class="text-md text-gray-900 dark:text-black-400 leading-relaxed">This feature helps you make smart decisions fast. It's designed to keep your plans flexible and relevant, ensuring you're always heading in the right direction.</p>
         </div>
         <div class="w-full md:w-3/5">
           <img :src="''" alt="''" class="rounded-xl shadow-lg w-full" />
