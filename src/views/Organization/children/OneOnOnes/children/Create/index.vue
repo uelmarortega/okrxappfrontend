@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 // common components
 import Create from '@/components/atomic-design/molecules/Create/index.vue'
@@ -17,6 +17,8 @@ import { format } from 'date-fns'
 //store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { useRouter } from 'vue-router'
+import { macrosStore } from '@/stores/macro/macros'
+import MacroName from '@/enum/modules/macro/MacroName'
 
 const menuItems = ref<{ name: String; link: String; fields: Array<string> }[]>([])
 menuItems.value = [
@@ -38,37 +40,28 @@ menuItems.value = [
       'frequency_days'
     ]
   },
-  {
-    name: 'Macro',
-    link: 'one_on_ones.create.macro_timer',
-    fields: [
-      'macro.checkin.default_timer_in_minutes',
-      'macro.agenda.default_timer_in_minutes',
-      'macro.scoreboards.default_timer_in_minutes',
-      // 'macro.action_items.default_timer_in_minutes',
-    ]
-  },
   /**
    * Disabling macros settings for now.
    */
-  // {
-  //   name: 'Macro',
-  //   link: 'one_on_ones.create.macro',
-  //   fields: [
-  //     'macros.agenda',
-  //     'macros.checkin',
-  //     'macros.scoreboards',
-  //     'macros.top_priorities',
-  //     'macros.clear_a_path',
-  //     'macros.notes',
-  //     'macros.coaching',
-  //     'macros.room_history',
-  //     'macros.frameworks',
-  //     'macros.kpi',
-  //     'macros.power_moves',
-  //     'macros.calendar'
-  //   ]
-  // }
+  {
+    name: 'Macro',
+    link: 'one_on_ones.create.macro',
+    fields: [
+      'macros.agenda.is_enabled',
+      'macros.checkin.is_enabled',
+      'macros.scoreboards.is_enabled',
+      'macros.retro_stats.is_enabled',
+      'macros.top_priorities.is_enabled',
+      'macros.frameworks.is_enabled',
+      'macros.coaching_log.is_enabled',
+      'macros.power_hour.is_enabled',
+      'macros.room_history.is_enabled',
+      'macros.teramind.is_enabled',
+      'macros.checkin.default_timer_in_minutes',
+      'macros.agenda.default_timer_in_minutes',
+      'macros.scoreboards.default_timer_in_minutes',
+    ]
+  },
 ]
 
 const router = useRouter()
@@ -117,7 +110,7 @@ const form: any = ref(
       }
     ],
     send_to: null,
-    
+
     macros: {
       checkin: {
         is_enabled: true,
@@ -131,34 +124,6 @@ const form: any = ref(
         is_enabled: true,
         default_timer_in_minutes: 15,
       },
-      // action_items: {
-      //   is_enabled: true,
-      //   default_timer_in_minutes: 5,
-      // },
-      clear_a_path: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      frameworks: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      top_priorities: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      coaching: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      room_history: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
-      notes: {
-        is_enabled: true,
-        default_timer_in_minutes: null,
-      },
     }
   })
 )
@@ -168,4 +133,34 @@ function redirect(data: any) {
   })
   router.push({ name: 'one_on_one', params: { one_on_one_id: data.one_on_one_id } })
 }
+
+function fetchMacros() {
+  macrosStore().get({
+    params: {
+      macroable_id: '',
+      macroable_type: '',
+      is_enabled: 1,
+      not_paginated: true,
+    }
+  })
+    .then((data) => {
+      const getEnumKeyByValue = <T extends Record<string, string>>(enumObj: T, value: string): keyof T | undefined => {
+        return (Object.keys(enumObj) as Array<keyof T>).find(key => enumObj[key] === value);
+      }
+
+      for (let macro of data.data.filter((macro: any) => ![MacroName.checkin, MacroName.agenda, MacroName.scoreboards].includes(macro.name))) {
+        const macroAlias = getEnumKeyByValue(MacroName, macro.name)
+        if (macroAlias) {
+          form.value.macros[macroAlias] = {
+            is_enabled: macro.is_enabled,
+            default_timer_in_minutes: null,
+          }
+        }
+      }
+    })
+}
+
+onMounted(() => {
+  fetchMacros()
+})
 </script>
