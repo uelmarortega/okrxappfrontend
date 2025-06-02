@@ -182,7 +182,7 @@ const memberSegmentStyles = computed(() => {
 const memberSpeakingPercentage = computed(() => Math.round(100 - leaderSpeakingPercentage.value))
 
 const message = computed(() => {
-  if (!leaderSpeakingPercentage.value || !memberSpeakingPercentage.value) {
+  if (!leaderSpeakingPercentage.value && !memberSpeakingPercentage.value) {
     return {
       type: 'warning',
       message: 'No data available'
