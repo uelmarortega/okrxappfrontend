@@ -15,13 +15,13 @@
         <div class="md:flex gap-4">
           <div class="flex items-center gap-1">
             <div class="w-3 h-3 rounded-full bg-[#4D11F6] text-sm" />
-            <span class="text-sm dark:text-black-400">{{ leaderName?.profile?.first_name }}</span>
-            <span class="font-semibold">{{ leaderSpeakingPercentage ? leaderSpeakingPercentage : 0 }}%</span>
+            <span class="text-sm dark:text-white">{{ leaderName?.profile?.first_name }}</span>
+            <span class="font-semibold dark:text-white">{{ leaderSpeakingPercentage ? leaderSpeakingPercentage : 0 }}%</span>
           </div>
           <div class="flex items-center gap-1">
             <div class="w-3 h-3 rounded-full bg-[#f97316]" />
-            <span class="text-sm dark:text-black-400">{{ memberName?.profile?.first_name }}</span>
-            <span class="font-semibold">{{ memberSpeakingPercentage ? memberSpeakingPercentage : 0 }}%</span>
+            <span class="text-sm dark:text-white">{{ memberName?.profile?.first_name }}</span>
+            <span class="font-semibold dark:text-white">{{ memberSpeakingPercentage ? memberSpeakingPercentage : 0 }}%</span>
           </div>
         </div>
       </div>
@@ -35,7 +35,7 @@
                   class="absolute top-0 h-full rounded-full bg-primary"
                   :style="{ left: segment.left, width: segment.width }"></div>
               </div>
-              <span class="text-[14px] font-semibold">{{ leaderSpeakingPercentage ? leaderSpeakingPercentage : 0
+              <span class="text-[14px] font-semibold dark:text-white">{{ leaderSpeakingPercentage ? leaderSpeakingPercentage : 0
                 }}%</span>
             </div>
           </div>
@@ -47,7 +47,7 @@
                   class="absolute top-0 h-full rounded-full bg-orange-500"
                   :style="{ left: segment.left, width: segment.width }"></div>
               </div>
-              <span class="text-[14px] font-semibold">{{ memberSpeakingPercentage ? memberSpeakingPercentage : 0
+              <span class="text-[14px] font-semibold dark:text-white">{{ memberSpeakingPercentage ? memberSpeakingPercentage : 0
                 }}%</span>
             </div>
           </div>
