@@ -7,6 +7,8 @@
       No Playback Video Available
     </div>
 
+    <Participation :session="session" v-if="session.sessionable_type === Model.OneOnOne" />
+
     <!-- menu -->
     <div class="line-nav flex border-b relative my-5 dark:border-b-gray-600">
       <div v-for="(item, index) in navItems" :key="index" class="nav-item px-3 py-2 cursor-pointer" :class="view === item.view ? 'active text-primary border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500'
@@ -123,6 +125,7 @@ import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // enums
 import TranscriptionStatus from '@/enum/modules/session/TranscriptionStatus'
+import Model from '@/enum/modules/Model'
 
 // common components
 import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholder.vue'
@@ -132,6 +135,7 @@ import VideoPlayback from './components/VideoPlayback.vue'
 import Transcript from './components/Transcript/index.vue'
 import Summary from './components/Summary/index.vue'
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
+import Participation from './components/Participation/index.vue'
 
 const props = defineProps({
   session: {
