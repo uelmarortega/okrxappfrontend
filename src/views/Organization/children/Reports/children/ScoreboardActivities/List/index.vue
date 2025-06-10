@@ -348,6 +348,7 @@ const query = ref({
   okrxable_type: 'user', // by default
   okrxable_id: null,
   search: null,
+  activity_date: null,
   order_by: null,
   order_direction: 'ASC',
   type: 'okr', // by default
