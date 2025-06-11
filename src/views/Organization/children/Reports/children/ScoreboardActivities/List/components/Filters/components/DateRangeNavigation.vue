@@ -7,7 +7,7 @@
       </div>
       <div>
         <div id="date-string"
-          class="pl-8 pr-2 py-2 text-[.7rem] text-gray-800 border border-gray-200 bg-white rounded-md dark:bg-black-600 dark:border-gray-600 min-w-[200px] w-fit"
+          class="pl-8 pr-2 py-2 text-[.7rem] text-gray-800 border border-gray-200 bg-white rounded-md dark:text-white dark:bg-black-600 dark:border-gray-600 min-w-[200px] w-fit"
           :class="[
             isOpen ? 'ring-2 ring-primary' : '',
             range.start === null || range.end === null ? 'text-gray-500' : 'text-gray-900 ',
