@@ -42,7 +42,7 @@ function handleChange() {
     showCancelButton: true,
     confirmButtonColor: '#4D11F6',
     cancelButtonColor: '#9ca3af',
-    confirmButtonText: 'Yes, remove it!',
+    confirmButtonText: isPublished.value ? 'Yes, publish it!' : 'Yes, draft it!',
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {

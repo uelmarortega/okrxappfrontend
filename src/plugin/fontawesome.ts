@@ -158,6 +158,7 @@ import {
   faTrophy,
   faSunBright,
   faMoon,
+  faArrowsRotate,
   faGraduationCap,
 } from '@fortawesome/pro-light-svg-icons'
 
@@ -566,6 +567,7 @@ library.add(
   faTrophy,
   faSunBright,
   faMoon,
+  faArrowsRotate
   faGraduationCap,
 )
 

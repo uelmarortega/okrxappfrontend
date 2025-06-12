@@ -7,9 +7,10 @@
     <div class="flex items-center p-4 border-b dark:border-b-gray-600">
       <div class="text-lg mr-auto dark:text-white">Pre-meeting Insights</div>
       <div class="flex">
-
+        
+        <!-- @vue-ignore -->
         <SessionButton v-if="authOneOnOneUser && session.meta?.pre_meeting_insight_status == 'completed'"
-          :session="session" :oneOnOneUser="authOneOnOneUser" />
+          :session="session" :oneOnOneUser="authOneOnOneUser" :userMember="userMemberTyped" />
       </div>
     </div>
 
@@ -232,6 +233,7 @@ import Model from '@/enum/modules/Model'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { User } from '@/types/User/User'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
@@ -303,6 +305,8 @@ const timeSlot = computed(() => {
   var startTime = GetZonedTimeToUtc(props.oneOnOne?.schedule, props.oneOnOne?.schedule?.start_time)
   return format(startTime, 'h:mm a')
 })
+
+const userMemberTyped = computed<User>(() => userMember.value as User)
 
 // functions
 function reload() {
