@@ -90,7 +90,7 @@
             <div class="flex flex-col grow">
               <div class="px-5 mt-4">
                 <h3 class="text-gray-800 font-semibold dark:text-white">{{ course.title }}</h3>
-                <p class="text-gray-600 text-sm dark:text-black-400">by {{ course.author.name }} on {{ format(new
+                <p v-if="course.author" class="text-gray-600 text-sm dark:text-black-400">by {{ course.author.name }} on {{ format(new
                   Date(course.date_created), 'MMM d, yyyy') }}</p>
               </div>
               <div class="flex items-center mt-6 mb-3 px-5">

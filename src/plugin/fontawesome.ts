@@ -567,7 +567,7 @@ library.add(
   faTrophy,
   faSunBright,
   faMoon,
-  faArrowsRotate
+  faArrowsRotate,
   faGraduationCap,
 )
 
