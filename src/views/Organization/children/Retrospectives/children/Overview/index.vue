@@ -3,6 +3,9 @@
     <div class="border-b bg-white flex items-center dark:bg-black-900 dark:border-b-gray-800">
       <div class="mr-auto text-lg p-3 font-semibold dark:text-white">
         {{ retrospective.name }}
+        <span v-if="retrospective.deleted_at" class="text-red-500">
+          (Archived)
+        </span>
       </div>
     </div>
     <div class="relative grow">
@@ -53,6 +56,7 @@ const isViewable = computed(() => {
 function fetch() {
   return retrospectiveStore()
     .find(route.params.retrospective_id.toString(), {
+      ...(route.query.trashed && { trashed: route.query.trashed }),
       eager_loads: [
         'retrospectiveUsers.user.profile',
         'videoRoom',
