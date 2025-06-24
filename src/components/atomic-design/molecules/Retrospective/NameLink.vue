@@ -1,5 +1,9 @@
 <template>
-  <router-link :to="{ name: redirectRouteName, params: { retrospective_id: retrospective.retrospective_id } }">
+  <router-link :to="{ 
+    name: redirectRouteName, 
+    params: { retrospective_id: retrospective.retrospective_id },
+    ...(trashed ? { query: { trashed } } : {})
+  }">
     <slot></slot>
   </router-link>
 </template>
@@ -15,6 +19,10 @@ const props = defineProps({
   retrospective: {
     type: Object as PropType<Retrospective>,
     required: true
+  },
+  trashed: {
+    type: Boolean as PropType<boolean | null>,
+    default: null
   }
 })
 
