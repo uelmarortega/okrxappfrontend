@@ -13,7 +13,7 @@
         {{ retrospectiveActionItem.title }}
       </div>
       <div class="ml-auto pl-3">
-        <Options @edit="handleEdit" :retrospective-action-item="retrospectiveActionItem" />
+        <Options v-if="!retrospective?.deleted_at" @edit="handleEdit" :retrospective-action-item="retrospectiveActionItem" />
       </div>
     </div>
     <div class="flex">
@@ -63,6 +63,7 @@ import type { RetrospectiveActionItem } from '@/types/Retrospective/Retrospectiv
 // stores
 import { userStore } from '@/stores/user'
 import { retrospectiveActionItemStore } from '@/stores/retrospective/retrospective_action_item'
+import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 
 // common components
 import TaskPriorityIcon from '@/components/atomic-design/atoms/icons/huddle/TaskPriority.vue'
@@ -99,6 +100,10 @@ const vTextarea = ref<InstanceType<typeof Textarea>>()
 // computed
 const user = computed(() =>
   userStore().entries.find((i) => i.user_id === props.retrospectiveActionItem.user_id)
+)
+
+const retrospective = computed(() =>
+  retrospectiveStore().entries.find((i) => i.retrospective_id === props.retrospectiveActionItem.retrospective_id)
 )
 
 // methods

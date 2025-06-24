@@ -7,7 +7,7 @@
       <div class="dark:text-black-400">
         {{ retrospectiveEntry.title }}
       </div>
-      <div class="ml-auto pl-3">
+      <div v-if="!retrospective.deleted_at" class="ml-auto pl-3">
         <Options @edit="handleEdit" :retrospective-entry="retrospectiveEntry" />
       </div>
     </div>
@@ -38,6 +38,7 @@ import { Button } from 'flowbite-vue'
 
 // types
 import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
 
 // stores
 import { userStore } from '@/stores/user'
@@ -53,6 +54,10 @@ import { retrospectiveEntryStore } from '@/stores/retrospective/retrospective_en
 const props = defineProps({
   retrospectiveEntry: {
     type: Object as PropType<RetrospectiveEntry>,
+    required: true
+  },
+  retrospective: {
+    type: Object as PropType<Retrospective>,
     required: true
   }
 })

@@ -1,13 +1,18 @@
 <template>
   <div v-if="isViewable && retrospective" class="h-full flex flex-col">
     <div class="border-b bg-white flex items-center my-[0.03rem] dark:bg-black-900 dark:border-b-gray-800">
-      <div class="p-3">
+      <div class="p-3 flex items-center space-x-2">
         <div class="text-lg font-semibold dark:text-white">
           {{ retrospective.name }}
         </div>
+        <template v-if="retrospective.deleted_at">
+          <div class="text-red-500 mr-2">
+            (Archived)
+          </div>
+        </template>
       </div>
       <div class="mx-auto">
-        <CountdownTimer :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
+        <CountdownTimer v-if="!retrospective.deleted_at" :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
       </div>
       <div class="flex px-3 items-center">
         <RetrospectiveUserControls :retrospective="retrospective" class="border-r mr-3 dark:border-gray-600" />
@@ -127,11 +132,11 @@ const handleViewRecording = () => {
   sessionRecorderModal.value?.show();
 };
 
-
 // methods
 function fetch() {
   retrospectiveStore()
     .find(route.params.retrospective_id.toString(), {
+      ...(route.query.trashed && { trashed: route.query.trashed }),
       eager_loads: [
         'retrospectiveUsers.user.profile',
         'videoRoom',
