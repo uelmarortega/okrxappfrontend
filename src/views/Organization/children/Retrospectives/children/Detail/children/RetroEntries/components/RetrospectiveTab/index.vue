@@ -46,6 +46,7 @@
       class="mt-4"
       :retrospectiveTab="retrospectiveTab"
       :retrospectiveEntries="retrospectiveEntries"
+      :retrospective="retrospective"
     />
   </div>
 </template>
