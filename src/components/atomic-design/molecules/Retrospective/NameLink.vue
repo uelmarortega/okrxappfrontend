@@ -2,7 +2,7 @@
   <router-link :to="{ 
     name: redirectRouteName, 
     params: { retrospective_id: retrospective.retrospective_id },
-    query: trashed ? { trashed } : undefined
+    ...(trashed ? { query: { trashed: `${trashed}` } } : {})
   }">
     <slot></slot>
   </router-link>
