@@ -15,7 +15,7 @@
         <CountdownTimer v-if="!retrospective.deleted_at" :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
       </div>
       <div class="flex px-3 items-center">
-        <RetrospectiveUserControls :retrospective="retrospective" class="border-r mr-3 dark:border-gray-600" />
+        <RetrospectiveUserControls v-if="!retrospective.deleted_at" :retrospective="retrospective" class="border-r mr-3 dark:border-gray-600" />
         <SessionTimer class="mr-3" />
 
         <!-- session recorder -->

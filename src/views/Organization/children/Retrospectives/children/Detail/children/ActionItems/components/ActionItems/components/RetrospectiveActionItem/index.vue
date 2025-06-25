@@ -20,7 +20,7 @@
       <div v-if="user" class="flex mt-3 items-center">
         <Assignee :retrospectiveActionItem="retrospectiveActionItem" :original-assignee="user" />
       </div>
-      <div v-if="!isEditing && retrospectiveActionItem.action_itemable_type == null" class="ml-auto mt-2 flex items-center">
+      <div v-if="!isEditing && retrospectiveActionItem.action_itemable_type == null && !retrospective?.deleted_at" class="ml-auto mt-2 flex items-center">
         <div>
           <button @click="convertToTaskPriority" v-tippy="'Convert to Task Priority'" class="p-1">
             <TaskPriorityIcon />
