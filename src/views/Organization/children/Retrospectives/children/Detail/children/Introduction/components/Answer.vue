@@ -2,7 +2,7 @@
   <div>
     <div class="mb-1 text-gray-500 dark:text-black-400">Your Answer</div>
     <div>
-      <Textarea ref="textarea" :disabled="vform.busy || !isEditing" v-model="vform.value" />
+      <Textarea ref="textarea" :disabled="vform.busy || !isEditing || retrospective.deleted_at" v-model="vform.value" />
     </div>
     <div class="text-sm text-gray-500 dark:text-black-400">
       You can keep it short/brief. The facilitator will initiate the discussion.
@@ -31,6 +31,7 @@ import { Spinner } from 'flowbite-vue'
 
 // types
 import { type Form as FormType } from '@/types/Form/Form'
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
 
 // stores
 import { formFieldStore } from '@/stores/form/form_field'
@@ -44,6 +45,10 @@ import { formResponseStore } from '@/stores/form/form_response'
 const props = defineProps({
   form: {
     type: Object as PropType<FormType>,
+    required: true
+  },
+  retrospective: {
+    type: Object as PropType<Retrospective>,
     required: true
   }
 })

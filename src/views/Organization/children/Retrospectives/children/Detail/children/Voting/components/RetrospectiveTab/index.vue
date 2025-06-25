@@ -25,6 +25,7 @@
           class="!absolute h-full w-full px-4 pb-4 border-gray-300 dark:border-gray-600"
         >
           <VRetrospectiveEntry
+            :retrospective="retrospective"
             :retrospective-entry="retrospective_entry"
             :isVoteAllocationReached="isVoteAllocationReached"
             v-for="retrospective_entry in filterRetrospectiveEntries"

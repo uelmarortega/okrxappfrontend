@@ -10,6 +10,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, type PropType } from 'vue';
+import { useRoute } from 'vue-router';
 
 // types
 import type { Retrospective } from '@/types/Retrospective/Retrospective';
@@ -21,8 +22,10 @@ const props = defineProps({
   },
 })
 
+const route = useRoute()
+
 const sessionRedirect = computed(() => {
-  return { name: 'retrospective', params: { retrospective_id: props.retrospective.retrospective_id } }
+  return { name: 'retrospective', params: { retrospective_id: props.retrospective.retrospective_id }, ...(route.query.trashed ? { query: { trashed: `${route.query.trashed}` } } : {}) }
 })
 
 </script>

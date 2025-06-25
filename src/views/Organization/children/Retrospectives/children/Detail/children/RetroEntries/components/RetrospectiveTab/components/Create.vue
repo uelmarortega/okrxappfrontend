@@ -7,6 +7,7 @@
         v-model="form.title"
         :placeholder="retrospectiveTab.placeholder"
         class="border-0 rounded-b-none relative"
+        :disabled="retrospective.deleted_at"
       />
     </div>
     <div class="border-t flex p-2 dark:border-t-gray-600">
@@ -38,6 +39,7 @@ import { Button, Spinner } from 'flowbite-vue'
 // types
 import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
 import type { RetrospectiveTab } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveTab'
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
 
 // stores
 import { authStore } from '@/stores/auth'
@@ -54,6 +56,10 @@ const props = defineProps({
   },
   retrospectiveEntries: {
     type: Array as PropType<RetrospectiveEntry[]>,
+    required: true
+  },
+  retrospective: {
+    type: Object as PropType<Retrospective>,
     required: true
   }
 })
