@@ -10,7 +10,7 @@
           {{ buttonText }} to Session Room
           <Fa class="ml-2" :icon="['fal', 'arrow-right']" v-if="buttonText == 'Go'" />
         </router-link>
-        <router-link :to="{ name: 'one_on_one.overview' }" v-tippy="'View 1:1 Overview'"
+        <router-link :to="{ name: 'one_on_one.overview', ...(route.query.trashed ? { query: { trashed: route.query.trashed } } : {}) }" v-tippy="'View 1:1 Overview'"
           class="whitespace-nowrap px-3 py-2 rounded-md text-white bg-blue-600 ml-2 font-medium hover:bg-blue-700">
           <Fa :icon="['fal', 'table-list']" />
         </router-link>
@@ -343,7 +343,7 @@ const sessionRedirect = computed(() => {
   return {
     name: 'one_on_one',
     params: { one_on_one_id: props.session.sessionable_id },
-    query: { session_date: props.session.session_date }
+    query: { session_date: props.session.session_date, ...(route.query.trashed && { trashed: route.query.trashed }) }
   }
 })
 

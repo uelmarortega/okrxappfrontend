@@ -19,7 +19,7 @@
   </div>
   <div v-else>
     <div v-tippy="'View AI Insights'"
-      class="px-3 py-1 ml-2 cursor-pointer rounded border text-primary bg-white cursor-pointer dark:bg-black-600 dark:text-white dark:border-gray-600"
+      class="px-3 py-1 ml-2 cursor-pointer rounded border text-primary bg-white dark:bg-black-600 dark:text-white dark:border-gray-600"
       @click="handleViewPostMeeting">
       <Fa :icon="['fas', 'sparkles']" />
     </div>
@@ -30,7 +30,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import Cookies from 'js-cookie'
 
 // types
@@ -55,6 +55,7 @@ const props = defineProps({
   }
 })
 
+const route = useRoute()
 const router = useRouter()
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 
@@ -85,7 +86,7 @@ function handleViewRecording() {
 }
 
 function handleViewPostMeeting() {
-  router.push({ name: 'one_on_one.ai_powered.wrap_up', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } })
+  router.push({ name: 'one_on_one.ai_powered.wrap_up', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date, ...(route.query.trashed && { trashed: route.query.trashed }) } })
   setTimeout(() => {
     Cookies.set('wrap_up_from', 'overview', { expires: 365 })
   })

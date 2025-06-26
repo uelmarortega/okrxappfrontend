@@ -10,7 +10,7 @@
       </div>
     </div>
     <Info :one-on-one="oneOnOne" />
-    <NextSchedule :one-on-one="oneOnOne" />
+    <NextSchedule v-if="!oneOnOne.deleted_at" :one-on-one="oneOnOne" />
     <History :one-on-one="oneOnOne" />
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
