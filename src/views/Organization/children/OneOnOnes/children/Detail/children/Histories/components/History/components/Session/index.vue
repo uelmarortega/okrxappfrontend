@@ -107,7 +107,7 @@
 import { ref, computed, type PropType } from 'vue'
 import { parseISO, format } from 'date-fns'
 import { Dropdown, ListGroup, ListGroupItem } from 'flowbite-vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 // enums
 import Model from '@/enum/modules/Model';
@@ -145,6 +145,7 @@ const props = defineProps({
 
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 const emits = defineEmits(['removed'])
+const route = useRoute()
 const router = useRouter()
 
 // computed
@@ -165,7 +166,7 @@ const milliDuration = computed(() => props.session?.timers.find(i => i.timerable
 const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
 
 const sessionRedirect = computed(() => {
-  return { name: 'one_on_one', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } }
+  return { name: 'one_on_one', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date, ...(route.query.trashed && { trashed: route.query.trashed }) } }
 })
 
 
