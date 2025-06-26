@@ -4,7 +4,7 @@
     <div class="flex gap-5">
       <div
         class="cursor-pointer mood-item"
-        :class="memberMood == 1 ? 'selected' : ''"
+        :class="memberMood == 1 && !oneOnOne.deleted_at ? 'selected' : ''"
         @click="handleClick(1)"
         v-tippy="'Anxious'"
       >
@@ -51,11 +51,16 @@ import { type PropType, ref, watch, computed } from 'vue'
 
 // types
 import type { Session } from '@/types/Session/Session'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
   session: {
     type: Object as PropType<Session>,
     required: true
@@ -76,6 +81,10 @@ const memberMood = computed(() => props.session.meta?.member_mood)
 
 // methods
 function handleClick(mood: number) {
+  if (props.oneOnOne.deleted_at) {
+    return
+  }
+
   if (abortController) {
     abortController.abort()
   }

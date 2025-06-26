@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Input @change="handleChange" inputClass="text-sm" v-model="model" />
+    <Input :disabled="oneOnOne.deleted_at" @change="handleChange" inputClass="text-sm" v-model="model" />
     <div class="text-sm text-gray-500 mt-1">Release Word</div>
   </div>
 </template>
@@ -10,12 +10,17 @@ import { type PropType, ref, watch, computed } from 'vue'
 
 // types
 import type { Session } from '@/types/Session/Session'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // common components
 import Input from '@/components/atomic-design/atoms/Input.vue'
 import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
   session: {
     type: Object as PropType<Session>,
     required: true

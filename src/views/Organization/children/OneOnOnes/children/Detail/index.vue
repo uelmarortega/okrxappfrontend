@@ -22,6 +22,8 @@
         </div>
         <div class="text-lg p-3">
           {{ oneOnOne.name }}
+
+          <span v-if="oneOnOne.deleted_at" class="text-red-500"> (Archived)</span>
         </div>
 
         <div class="ml-auto pr-[40px] flex" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
@@ -47,7 +49,7 @@
           <DateNavigation :oneOnOne="oneOnOne" />
         </div>
         <!-- purposely hidden to keep the layout in export view -->
-        <div :class="{ hidden: route.name == 'one_on_one.export_preview' }">
+        <div :class="{ hidden: route.name == 'one_on_one.export_preview' || oneOnOne?.deleted_at }">
           <SessionControls :currentSession="currentSession" :oneOnOne="oneOnOne"
             v-if="route.name !== 'one_on_one.export_preview'" />
         </div>
@@ -217,6 +219,7 @@ async function fetch() {
   isLoaded.value = false
   await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
+      ...(route.query.trashed && { trashed: route.query.trashed }),
       eager_loads: [
         'oneOnOneUsers.user.profile',
         'oneOnOneUsers.user.employmentProfile.resultsCoach',

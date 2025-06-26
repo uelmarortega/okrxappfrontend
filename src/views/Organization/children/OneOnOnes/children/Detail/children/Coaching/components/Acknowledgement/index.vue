@@ -10,13 +10,13 @@
           <label class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Leader</label>
           <!-- @vue-ignore -->
           <ParticipantItem :oneOnOneUser="leader" role="Leader" :form="form" :coachingLog="coachingLog"
-            :session="session" class="mt-4" @updateSession="emits('updateSession')" />
+            :session="session" class="mt-4" @updateSession="emits('updateSession')" :oneOnOne="oneOnOne" />
         </div>
         <div class="mb-3 w-full md:w-1/2 pr-2">
           <label class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">Team Member</label>
           <!-- @vue-ignore -->
           <ParticipantItem :oneOnOneUser="member" role="Member" :form="form" :coachingLog="coachingLog"
-            :session="session" class="mt-4" @updateSession="emits('updateSession')" />
+            :session="session" class="mt-4" @updateSession="emits('updateSession')" :oneOnOne="oneOnOne" />
         </div>
       </div>
     </div>

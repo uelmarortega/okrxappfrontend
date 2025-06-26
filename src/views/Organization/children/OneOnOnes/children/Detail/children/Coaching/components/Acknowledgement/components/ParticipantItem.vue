@@ -2,9 +2,9 @@
   <div>
     <div class="flex">
       <div class="mr-2">
-        <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser || !session"
+        <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser || !session || oneOnOne.deleted_at"
           @click="handleAcknowledgement"
-          :class="isAcknowledged && acknowledgedAt ? '!text-white !bg-success !hover:bg-green-600 !focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 hover:bg-gray-300 dark:!text-white dark:!bg-black-600 dark:focus:ring-0 dark:hover:!bg-primary dark:hover:!text-white'">
+          :class="isAcknowledged && acknowledgedAt ? '!text-white !bg-success !hover:bg-green-600 !focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 dark:!text-white dark:!bg-black-600 dark:focus:ring-0 dark:hover:!bg-primary dark:hover:!text-white'">
           <Fa class="mr-1" :icon="['fal', 'check']" v-if="isAcknowledged" />
           <Spinner color="purple" v-else-if="isCurrentUser && props.form.busy" class="mr-1 !inline" /> Acknowledge
         </Button>
@@ -44,6 +44,7 @@ import { Button, Spinner } from 'flowbite-vue'
 
 // types
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // store
 import { userStore } from '@/stores/user'
@@ -57,6 +58,10 @@ import SignatureModal from '@/components/atomic-design/organisms/Signature/index
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
 
 const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
   oneOnOneUser: {
     type: Object as PropType<OneOnOneUser>,
     required: true

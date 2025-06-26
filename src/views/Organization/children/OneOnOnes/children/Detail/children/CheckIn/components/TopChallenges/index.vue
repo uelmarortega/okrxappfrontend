@@ -15,10 +15,10 @@
 
     <!-- items -->
     <div class="mt-3">
-      <Item :item="item" v-for="item in topChallenges" :key="item.id" @updated="handleUpdated"
+      <Item :one-on-one="oneOnOne" :item="item" v-for="item in topChallenges" :key="item.id" @updated="handleUpdated"
         @removed="handleRemoved" />
 
-      <AddItem :session="session" :topChallenges="topChallenges" />
+      <AddItem v-if="!oneOnOne.deleted_at" :session="session" :topChallenges="topChallenges" />
     </div>
     <TopChallengesAndOpportunitiesCoaching v-if="isAICoachingShown" :session="session" />
   </div>
@@ -32,6 +32,7 @@ import useRandomStringGenerator from '@/composables/utils/useRandomStringGenerat
 
 // types
 import type { Session } from '@/types/Session/Session'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // stores
 import { sessionStore } from '@/stores/session/session';
@@ -42,6 +43,10 @@ import AddItem from './components/AddItem.vue'
 import TopChallengesAndOpportunitiesCoaching from '../Coaching/TopChallengesAndOpportunitiesCoaching.vue';
 
 const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
   session: {
     type: Object as PropType<Session>,
     required: true
