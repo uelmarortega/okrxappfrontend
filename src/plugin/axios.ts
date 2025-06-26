@@ -27,6 +27,11 @@ export default function (app: any) {
     request.headers.OrganizationUUID =
       app.config.globalProperties.$route?.params?.uuid || auth_store.currentOrganization?.uuid
 
+    // override url when on local env
+    if (import.meta.env.VITE_APP_ENV == 'local' && request.url?.indexOf('/') == 0) {
+      request.url = import.meta.env.VITE_BACKEND_URL + request.url
+    }
+
     return request
   })
 

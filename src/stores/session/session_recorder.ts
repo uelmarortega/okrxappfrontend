@@ -27,6 +27,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
   const use_session_recorder = useSessionRecorder()
   const recording_interval_in_seconds = 10
   const isLoading = ref(false)
+  const startRecordingImmediately = ref(false)
   let recording_interval: any
 
   function startRecording() {
@@ -157,12 +158,13 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
       navigator.mediaDevices
         .getDisplayMedia({
           audio: true,
+          selfBrowserSurface: "include",
           video: {
             frameRate: {
               max: 30
             }
-          }
-        })
+          },
+        } as any)
         .then((_stream) => {
           // Get the settings of the video track
           const settings = {
@@ -351,6 +353,7 @@ export const sessionRecorderStore = defineStore('session_recorder', () => {
     ...use_session_recorder,
     recordingChunks,
     recorder,
-    isLoading
+    isLoading,
+    startRecordingImmediately
   }
 })
