@@ -10,6 +10,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed, type PropType } from 'vue';
+import { useRoute } from 'vue-router';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -18,6 +19,7 @@ import type { Session } from '@/types/Session/Session'
 // enums
 // import Model from '@/enum/modules/Model';
 
+const route = useRoute()
 const props = defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
@@ -30,7 +32,7 @@ const props = defineProps({
 })
 
 const sessionRedirect = computed(() => {
-  return { name: 'one_on_one', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date } }
+  return { name: 'one_on_one', params: { one_on_one_id: props.session.sessionable_id }, query: { session_date: props.session.session_date, ...(route.query.trashed && { trashed: route.query.trashed }) } }
 })
 
 </script>

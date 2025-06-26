@@ -5,6 +5,7 @@
       <template v-for="(way, index) in ways" :key="index">
         <div class="relative group">
           <Input 
+              :disabled="oneOnOne.deleted_at"
               @change="addNewWays($event.target.value, way.order)" 
               inputClass="text-sm"
               size="lg" 
@@ -23,7 +24,7 @@
       </template>
     </div>
 
-    <AddItem @addWay="addWay" />
+    <AddItem v-if="!oneOnOne.deleted_at" @addWay="addWay" :one-on-one="oneOnOne" />
 
     <NewWaysYouUsedAICoaching v-if="isAICoachingShown" :session="session" />
   </div>
@@ -45,10 +46,15 @@ import { sessionStore } from '@/stores/session/session';
 
 //type
 import type { Session } from '@/types/Session/Session';
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 
 const props = defineProps({
   session: {
     type: Object as PropType<Session>,
+    required: true
+  },
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
     required: true
   },
   isAICoachingShown: {

@@ -1,5 +1,10 @@
 <template>
-  <div class="flex items-center justify-center">
+  <div class="flex items-center justify-center gap-2">
+    <router-link :to="{ name: 'one_on_one.overview', params: { one_on_one_id: oneOnOne.one_on_one_id }, query: { trashed: 'true' } }"
+      class="whitespace-nowrap border px-[0.5rem] py-[0.15rem] rounded text-primary bg-white ml-2 font-medium !text-[12px] dark:bg-black-600 dark:border-gray-600 dark:text-white">
+      View
+      <Fa class="ml-2" :icon="['fal', 'arrow-right']" />
+    </router-link>
     <Button @click="restore" :variant="isDark ? 'primary' : 'light'" v-tippy="'Restore'">
       <Fa :icon="['fal', 'trash-can-arrow-up']"/>
     </Button>

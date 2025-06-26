@@ -13,7 +13,7 @@
     <Draggable class="relative" :list="agendaItems" @sorted="handleSorted" :group="'agenda_items'" handleButtonTop="5px"
       identifier-field="okrx_id">
       <template v-slot:body="{ item, index }">
-        <VAgendaItem :key="item.agenda_item_id" :agendaItem="item" @updated="handleUpdated(item, index)" />
+        <VAgendaItem :key="item.agenda_item_id" :agendaItem="item" @updated="handleUpdated(item, index)" :oneOnOne="oneOnOne" />
       </template>
     </Draggable>
   </div>

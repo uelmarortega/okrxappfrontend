@@ -103,6 +103,10 @@ const authOneOnOneUser = computed(() =>
 
 // methods
 function handleUpdated() {
+  if (props.oneOnOne.deleted_at) {
+    return
+  }
+
   if (abortController) {
     abortController.abort()
   }

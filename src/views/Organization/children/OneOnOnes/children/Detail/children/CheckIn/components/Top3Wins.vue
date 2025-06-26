@@ -2,9 +2,9 @@
   <div>
     <div class="mb-2 dark:text-black-400">Top WINs since your last 1:1</div>
     <div class="space-y-3">
-        <Input @change="addTopWin($event.target.value, 1)" inputClass="text-sm" v-model="wins.first"/>
-        <Input @change="addTopWin($event.target.value, 2)" inputClass="text-sm" v-model="wins.second"/>
-        <Input @change="addTopWin($event.target.value, 3)" inputClass="text-sm" v-model="wins.third"/>
+        <Input :disabled="oneOnOne.deleted_at" @change="addTopWin($event.target.value, 1)" inputClass="text-sm" v-model="wins.first"/>
+        <Input :disabled="oneOnOne.deleted_at" @change="addTopWin($event.target.value, 2)" inputClass="text-sm" v-model="wins.second"/>
+        <Input :disabled="oneOnOne.deleted_at" @change="addTopWin($event.target.value, 3)" inputClass="text-sm" v-model="wins.third"/>
     </div>
 
     <TopWinsCoaching v-if="isAICoachingShown" :session="session" />
@@ -19,6 +19,7 @@ import Input from '@/components/atomic-design/atoms/Input.vue'
 
 // types
 import type { Session } from '@/types/Session/Session'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 //store
 import { sessionStore } from '@/stores/session/session'
@@ -27,6 +28,10 @@ import { sessionStore } from '@/stores/session/session'
 import TopWinsCoaching from './Coaching/TopWinsCoaching.vue'
 
 const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
   session: {
     type: Object as PropType<Session>,
     required: true
