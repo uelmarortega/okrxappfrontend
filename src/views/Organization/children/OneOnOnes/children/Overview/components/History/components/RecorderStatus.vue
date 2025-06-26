@@ -3,12 +3,12 @@
     <div>
       <div v-if="isSessionComplete">
         <div v-tippy="'View Session Recording'"
-          class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white cursor-pointer dark:bg-black-600 dark:text-white dark:border-gray-600" @click="handleViewRecording">
+          class="px-3 py-1 ml-2 cursor-pointer rounded border bg-white dark:bg-black-600 dark:text-white dark:border-gray-600" @click="handleViewRecording">
           <Fa :icon="['fal', 'video']" />
         </div>
       </div>
       <div v-else>
-        <div v-tippy="'Playback Unavailable'" class="px-3 py-1 ml-2 rounded border bg-gray-100 text-gray-500 bg-gray-100 text-gray-500 dark:bg-black-900 dark:border-gray-600 dark:text-black-400">
+        <div v-tippy="'Playback Unavailable'" class="px-3 py-1 ml-2 rounded border bg-gray-100 text-gray-500 dark:bg-black-900 dark:border-gray-600 dark:text-black-400">
           <Fa :icon="['fal', 'video-slash']"></Fa>
         </div>
       </div>
