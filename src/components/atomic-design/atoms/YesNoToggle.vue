@@ -1,10 +1,10 @@
 <template>
-  <button type="button" class="relative inline-flex items-center" @click="$emit('update:modelValue', !checkbox.checked)">
+  <button type="button" class="relative inline-flex items-center" @click="$emit('update:modelValue', !modelValue)">
     <input
       ref="checkbox"
       type="checkbox"
       value=""
-      class="sr-only peer"
+      class="sr-only peer hidden"
       :checked="modelValue"
     />
     <div
@@ -37,6 +37,4 @@ defineProps({
     required: true
   }
 })
-
-const checkbox = ref<HTMLInputElement>(null);
 </script>
