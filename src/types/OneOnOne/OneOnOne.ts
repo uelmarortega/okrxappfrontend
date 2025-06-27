@@ -13,6 +13,7 @@ type OneOnOne = {
 
   created_at: string
   updated_at: string
+  deleted_at: string
 
   one_on_one_users: OneOnOneUser[]
   video_room: VideoRoom

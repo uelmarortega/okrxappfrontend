@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mb-2 dark:text-black-400">How are you feeling today?</div>
-    <Textarea rows="5" @change="handleChange" inputClass="text-sm" v-model="model" />
+    <Textarea :disabled="oneOnOne.deleted_at" rows="5" @change="handleChange" inputClass="text-sm" v-model="model" />
   </div>
 </template>
 <script setup lang="ts">
@@ -10,6 +10,7 @@ import { type PropType, ref, watch, computed } from 'vue'
 
 // types
 import type { Session } from '@/types/Session/Session'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // stores
 import { sessionStore } from '@/stores/session/session'
@@ -18,6 +19,10 @@ import { sessionStore } from '@/stores/session/session'
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
 
 const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
   session: {
     type: Object as PropType<Session>,
     required: true
