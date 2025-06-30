@@ -26,7 +26,7 @@
 
       <div>
         <SessionControls v-if="authHuddleUser" :role="authHuddleUser?.role" :sessionableId="huddle.huddle_id"
-          isFloatingVideoFeedMinimizedIfNoVideo sessionableType="huddle" session-name="Huddle" />
+          isFloatingVideoFeedMinimizedIfNoVideo sessionableType="huddle" session-name="Huddle" @started="handleSessionStarted" />
       </div>
     </div>
     <div class="grow relative"
@@ -79,6 +79,7 @@ import { authStore } from '@/stores/auth'
 import { sessionStore } from '@/stores/session/session'
 import { userStore } from '@/stores/user'
 import { videoRoomStore } from '@/stores/video_room/video_room';
+import { sessionRecorderStore } from '@/stores/session/session_recorder'
 
 // types
 import type { Huddle } from '@/types/Huddle/Huddle'
@@ -178,6 +179,12 @@ function expandOkrxDisplay() {
   } else {
     //allow expansion to work even if session is not in progress
     isOkrxDisplayExpanded.value = !isOkrxDisplayExpanded.value
+  }
+}
+
+const handleSessionStarted = () => {
+  if (props.huddle.is_recording_default_enabled) {
+    sessionRecorderStore().startRecordingImmediately = true
   }
 }
 

@@ -26,7 +26,7 @@
 
     <Teleport to="body" v-if="recordingStatus == 'requesting' || isBusy">
       <div class="fixed h-full w-full bg-black/50 top-0 left-0 z-[100] flex">
-        <div class="w-[600px] mx-auto my-auto bg-white shadow-sm rounded p-5 dark:bg-black-700">
+        <div class="w-[600px] mx-auto my-auto bg-white rounded p-5 dark:bg-black-700 shadow-lg border">
           <div class="text-center">
             <Fa :icon="['fas', 'camera-circle']" size="7x" class=" text-gray-400 dark:text-black-400" />
             <div class="text-lg my-3 dark:text-white"> Start Recording</div>
@@ -140,6 +140,11 @@ onMounted(() => {
   if (recordingStatus.value != SessionRecordingStatus.Pending && sessionRecorderStore().recorder == null) {
     // put recording back to pending if the recorder has not been initiated yet
     useSessionRecorder().setRecordingStatus(SessionRecordingStatus.Stopped)
+  }
+
+  if (sessionRecorderStore().startRecordingImmediately) {
+    sessionRecorderStore().startRecordingImmediately = false
+    toggleRecord()
   }
 })
 </script>

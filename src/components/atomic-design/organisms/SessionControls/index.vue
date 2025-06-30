@@ -3,7 +3,7 @@
     <StartBtn :readonly="!isAbleToStartSession"
       v-if="status == null || status === SessionStatus.Pending || status === SessionStatus.Missed"
       :sessionableId="sessionableId" :sessionableType="sessionableType" :sessionName="sessionName"
-      :isOneSessionPerDay="isOneSessionPerDay" :session="currentSession" />
+      :isOneSessionPerDay="isOneSessionPerDay" :session="currentSession" @started="handleStarted" />
     <div v-else-if="currentSession">
       <InProgressBtn :readonly="!isAbleToStartSession" v-if="status === SessionStatus.InProgress"
         :session="currentSession" :sessionName="sessionName" />
@@ -96,6 +96,8 @@ const props = defineProps({
   }
 })
 
+const emits = defineEmits(['started'])
+
 // state
 const videoRoom = ref<typeof SessionVue>()
 
@@ -124,6 +126,9 @@ const isArchived = computed(() => {
   
   return retrospectiveStore().entries.find((i: Retrospective) => i.retrospective_id === props.sessionableId)?.deleted_at != null
 })
+function handleStarted() {
+  emits('started')
+}
 
 onMounted(() => {
   sessionStore().setMeta(null)
