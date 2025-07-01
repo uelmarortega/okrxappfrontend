@@ -72,14 +72,12 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'
 
 // store
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
 import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // types
 import type { Session } from '@/types/Session/Session'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 import type { User } from '@/types/User/User'
 import type { SessionAttendance } from '@/types/Session/SessionAttendance'
 import type { AlertType } from 'flowbite-vue/components/Alert/types.js'
@@ -110,18 +108,12 @@ const props = defineProps({
 })
 
 const oneOnOne = computed(() => oneOnOneStore().entries.find((entry: OneOnOne) => entry.one_on_one_id === props.session.sessionable_id))
-const oneOnOneUsers = computed(() => oneOnOneUserStore().entries.filter((user: OneOnOneUser) => user.one_on_one_id === props.session.sessionable_id))
+const participants = computed(() => sessionAttendanceStore().entries.filter((attendance: SessionAttendance) => attendance.session_id === props.session.session_id))
 
 // leader data
-const leader = computed(() => oneOnOneUsers.value.find((user: OneOnOneUser) => user.role === 'leader'))
+const leader = computed(() => participants.value.find((attendance: SessionAttendance) => attendance.role === 'leader'))
 const leaderName = computed(() => userStore().entries.find((i: User) => i.user_id === leader.value?.user_id))
-
-const leaderTranscript = computed<TranscriptEntry[] | undefined>(() => {
-  const attendance = sessionAttendanceStore().entries
-    .find((attendance: SessionAttendance) => attendance.session_id === props.session.session_id && attendance.user_id === leader.value?.user_id)
-
-  return attendance?.transcription
-})
+const leaderTranscript = computed<TranscriptEntry[] | undefined>(() => leader.value?.transcription)
 
 const leaderSpokenSegments = computed(() => {
   return leaderTranscript.value?.flatMap(entry =>
@@ -150,15 +142,9 @@ const leaderSpeakingPercentage = computed(() => {
 })
 
 // member data
-const member = computed(() => oneOnOneUsers.value.find((user: OneOnOneUser) => user.role === 'member'))
+const member = computed(() => participants.value.find((attendance: SessionAttendance) => attendance.role === 'member'))
 const memberName = computed(() => userStore().entries.find((i: User) => i.user_id === member.value?.user_id))
-
-const memberTranscript = computed<TranscriptEntry[] | undefined>(() => {
-  const attendance = sessionAttendanceStore().entries
-    .find((attendance: SessionAttendance) => attendance.session_id === props.session.session_id && attendance.user_id === member.value?.user_id)
-
-  return attendance?.transcription
-})
+const memberTranscript = computed<TranscriptEntry[] | undefined>(() => member.value?.transcription)
 
 const memberSpokenSegments = computed(() => {
   return memberTranscript.value?.flatMap(entry =>
