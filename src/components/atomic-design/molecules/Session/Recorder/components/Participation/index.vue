@@ -16,38 +16,64 @@
           <div class="flex items-center gap-1">
             <div class="w-3 h-3 rounded-full bg-[#4D11F6] text-sm" />
             <span class="text-sm dark:text-white">{{ leaderName?.profile?.first_name }}</span>
-            <span class="font-semibold dark:text-white">{{ leaderSpeakingPercentage ? leaderSpeakingPercentage : 0 }}%</span>
+            <span class="font-semibold dark:text-white">{{ leaderSpeakingPercentage ? leaderSpeakingPercentage : 0
+              }}%</span>
           </div>
           <div class="flex items-center gap-1">
             <div class="w-3 h-3 rounded-full bg-[#f97316]" />
             <span class="text-sm dark:text-white">{{ memberName?.profile?.first_name }}</span>
-            <span class="font-semibold dark:text-white">{{ memberSpeakingPercentage ? memberSpeakingPercentage : 0 }}%</span>
+            <span class="font-semibold dark:text-white">{{ memberSpeakingPercentage ? memberSpeakingPercentage : 0
+              }}%</span>
           </div>
         </div>
       </div>
       <div class="flex flex-col gap-4 basis-3/5">
         <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between" v-if="oneOnOne">
-            <OneOnOneParticipants :oneOnOne="oneOnOne" :role="'leader'" class="basis-1/2" />
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <UserAvatar :id="leader?.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
+                :user="leaderName" v-if="leaderName" />
+              <div class="flex flex-col">
+                <div class="font-medium text-left dark:text-white">
+                  {{ leaderName?.profile?.full_name }}
+                </div>
+                <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left dark:text-black-400">
+                  Leader
+                </div>
+              </div>
+            </div>
             <div class="flex gap-1 items-center basis-1/2">
               <div class="relative flex-1 h-3 rounded-full bg-gray-300 overflow-hidden">
                 <div v-for="segment in leaderSegmentStyles" :key="'leader-' + segment.timestamp"
                   class="absolute top-0 h-full rounded-full bg-primary"
                   :style="{ left: segment.left, width: segment.width }"></div>
               </div>
-              <span class="text-[14px] font-semibold dark:text-white">{{ leaderSpeakingPercentage ? leaderSpeakingPercentage : 0
+              <span class="text-[14px] font-semibold dark:text-white">{{ leaderSpeakingPercentage ?
+                leaderSpeakingPercentage : 0
                 }}%</span>
             </div>
           </div>
-          <div class="flex items-center justify-between" v-if="oneOnOne">
-            <OneOnOneParticipants :oneOnOne="oneOnOne" :role="'member'" class="basis-1/2" />
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <UserAvatar :id="member?.user_id" class="rounded-full hover:ring-2 hover:ring-green-300" :size="32"
+                :user="memberName" v-if="memberName" />
+              <div class="flex flex-col">
+                <div class="font-medium text-left dark:text-white">
+                  {{ memberName?.profile?.full_name }}
+                </div>
+                <div class="text-slate-400 text-sm text-ellipsis overflow-hidden text-left dark:text-black-400">
+                  Member
+                </div>
+              </div>
+            </div>
             <div class="flex gap-1 items-center basis-1/2">
               <div class="relative flex-1 h-3 rounded-full bg-gray-300 overflow-hidden">
                 <div v-for="segment in memberSegmentStyles" :key="'member-' + segment.timestamp"
                   class="absolute top-0 h-full rounded-full bg-orange-500"
                   :style="{ left: segment.left, width: segment.width }"></div>
               </div>
-              <span class="text-[14px] font-semibold dark:text-white">{{ memberSpeakingPercentage ? memberSpeakingPercentage : 0
+              <span class="text-[14px] font-semibold dark:text-white">{{ memberSpeakingPercentage ?
+                memberSpeakingPercentage : 0
                 }}%</span>
             </div>
           </div>
@@ -65,19 +91,17 @@
 import { computed, type PropType } from 'vue'
 
 // components
-import OneOnOneParticipants from '@/views/Organization/children/OneOnOnes/children/List/components/OneOnOneParticipants/index.vue'
+import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { Alert } from 'flowbite-vue'
 import { Doughnut } from 'vue-chartjs'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'
 
 // store
-import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { userStore } from '@/stores/user'
 import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // types
-import type { Session } from '@/types/Session/Session'
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { Session } from '@/types/Session/Session'      
 import type { User } from '@/types/User/User'
 import type { SessionAttendance } from '@/types/Session/SessionAttendance'
 import type { AlertType } from 'flowbite-vue/components/Alert/types.js'
@@ -107,7 +131,6 @@ const props = defineProps({
   }
 })
 
-const oneOnOne = computed(() => oneOnOneStore().entries.find((entry: OneOnOne) => entry.one_on_one_id === props.session.sessionable_id))
 const participants = computed(() => sessionAttendanceStore().entries.filter((attendance: SessionAttendance) => attendance.session_id === props.session.session_id))
 
 // leader data
