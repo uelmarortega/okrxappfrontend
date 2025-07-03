@@ -151,6 +151,7 @@ const goToPrevStep = () => {
 async function fetch() {
   await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
+      ...(route.query.trashed && { trashed: route.query.trashed }),
       eager_loads: ['oneOnOneUsers.user.profile', 'oneOnOneUsers.user.loveLanguage', 'oneOnOneUsers.user.birdProfile', 'videoRoom', 'latestSession', 'schedule']
     })
     .then(() => {

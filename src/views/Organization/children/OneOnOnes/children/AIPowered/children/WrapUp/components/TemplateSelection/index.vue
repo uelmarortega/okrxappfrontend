@@ -79,6 +79,10 @@ const passableTemplate = ref()
 const reportTypeModal = ref<InstanceType<typeof ReportTypeModal>>()
 
 function templateConfirmation(templateType: any) {
+  if (props.oneOnOne.deleted_at) {
+    return
+  }
+
   Swal.fire({
     title: `You are about to select ${templateType.title}.`,
     text: 'This template will be selected and cannot be undone.',
@@ -122,11 +126,19 @@ function selectTemplate(templateType: any) {
 }
 
 function previewStandard() {
+  if (props.oneOnOne.deleted_at) {
+    return
+  }
+  
   passableTemplate.value = templates[0]
   reportTypeModal.value?.show()
 }
 
 function previewUrgent() {
+  if (props.oneOnOne.deleted_at) {
+    return
+  }
+  
   passableTemplate.value = templates[1]
   reportTypeModal.value?.show()
 }

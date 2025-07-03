@@ -103,6 +103,11 @@ const authOneOnOneUser = computed(() =>
 
 // methods
 function handleUpdated() {
+  if (props.oneOnOne.deleted_at) {
+    toast.error('You cannot edit a note for an archived 1on1')
+    return
+  }
+
   if (abortController) {
     abortController.abort()
   }
