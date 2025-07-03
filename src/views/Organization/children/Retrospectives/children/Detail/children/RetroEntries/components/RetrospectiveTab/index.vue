@@ -34,7 +34,7 @@
             identifier-field="retrospective_entry_id"
           >
             <template v-slot:body="{ item }">
-              <RetrospectiveEntry :retrospective-entry="item" />
+              <RetrospectiveEntry :retrospective-entry="item" :retrospective="retrospective" />
             </template>
           </Draggable>
         </CustomScrollbar>
@@ -46,6 +46,7 @@
       class="mt-4"
       :retrospectiveTab="retrospectiveTab"
       :retrospectiveEntries="retrospectiveEntries"
+      :retrospective="retrospective"
     />
   </div>
 </template>

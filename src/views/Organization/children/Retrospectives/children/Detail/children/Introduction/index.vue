@@ -12,7 +12,7 @@
 
       <div v-if="questionForm">
         <SelectedAnswer v-if="currentUserId" :userId="currentUserId" :form="questionForm" />
-        <Answer v-else :form="questionForm" />
+        <Answer v-else :form="questionForm" :retrospective="retrospective" />
       </div>
     </div>
   </PerfectScrollbar>

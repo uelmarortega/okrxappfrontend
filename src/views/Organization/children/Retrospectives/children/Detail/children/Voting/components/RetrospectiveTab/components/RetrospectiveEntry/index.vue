@@ -7,7 +7,7 @@
     </div>
     <div class="flex mt-2">
       <div class="ml-auto">
-        <Vote :retrospective-entry="retrospectiveEntry" :isVoteAllocationReached="isVoteAllocationReached" />
+        <Vote v-if="!retrospective.deleted_at" :retrospective-entry="retrospectiveEntry" :isVoteAllocationReached="isVoteAllocationReached" />
       </div>
     </div>
   </div>
@@ -18,11 +18,16 @@ import { type PropType } from 'vue'
 
 // types
 import type { RetrospectiveEntry } from '@/types/Retrospective/RetrospectiveFormat/RetrospectiveEntry'
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
 
 // common components
 import Vote from './components/Vote.vue'
 
 defineProps({
+  retrospective: {
+    type: Object as PropType<Retrospective>,
+    required: true
+  },
   retrospectiveEntry: {
     type: Object as PropType<RetrospectiveEntry>,
     required: true

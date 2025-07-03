@@ -100,7 +100,7 @@
 
             <FormTextarea :form="form" id="topics_discussed" field="topics_discussed"
               placeholder="What is our agenda/concern/issue/challenges" @change="submit" resize
-              :disabled="isAcknowledged" />
+              :disabled="isAcknowledged || oneOnOne.deleted_at" />
           </div>
         </div>
 
@@ -112,7 +112,7 @@
             </label>
 
             <FormTextarea :form="form" id="desired_results" field="desired_results"
-              placeholder="What do we expect from this session?" @change="submit" resize :disabled="isAcknowledged" />
+              placeholder="What do we expect from this session?" @change="submit" resize :disabled="isAcknowledged || oneOnOne.deleted_at" />
           </div>
         </div>
 
@@ -125,7 +125,7 @@
 
             <FormTextarea :form="form" id="team_member_response" field="team_member_response"
               placeholder="What are the expectations set by the team member? What is his/her perspective?"
-              @change="submit" resize :disabled="isAcknowledged" />
+              @change="submit" resize :disabled="isAcknowledged || oneOnOne.deleted_at" />
           </div>
         </div>
 
@@ -137,7 +137,7 @@
             </label>
 
             <FormTextarea :form="form" id="coach_feedback" field="coach_feedback"
-              placeholder="Comments or feedback from the coach" @change="submit" resize :disabled="isAcknowledged" />
+              placeholder="Comments or feedback from the coach" @change="submit" resize :disabled="isAcknowledged || oneOnOne.deleted_at" />
           </div>
         </div>
 
