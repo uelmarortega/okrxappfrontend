@@ -6,6 +6,7 @@
         @keydown.enter.prevent="submit"
         v-model="form.title"
         class="border-0 rounded-b-none relative"
+        :disabled="retrospective.deleted_at"
       />
     </div>
     <div class="border-t flex p-2 dark:border-t-gray-600">

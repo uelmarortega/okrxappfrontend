@@ -9,7 +9,7 @@
         :session="currentSession" :sessionName="sessionName" />
       <StoppedBtn :readonly="!isAbleToStartSession" v-if="status === SessionStatus.Stopped" :session="currentSession"
         :sessionName="sessionName" />
-      <CompletedBtn :doNotDisplayCompletedStatus="doNotDisplayCompletedStatus" :readonly="!isAbleToStartSession"
+      <CompletedBtn :doNotDisplayCompletedStatus="doNotDisplayCompletedStatus" :readonly="!isAbleToStartSession || isArchived"
         v-else-if="status === SessionStatus.Completed" :session="currentSession" :sessionableId="sessionableId"
         :sessionableType="sessionableType" :isOneSessionPerDay="isOneSessionPerDay" :sessionName="sessionName"
         :role="role" />
@@ -42,6 +42,7 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 // stores
 import { sessionStore } from '@/stores/session/session'
 import { videoRoomStore } from '@/stores/video_room/video_room'
+import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 
 // relative components
 import StartBtn from './components/StartBtn.vue'
@@ -50,6 +51,9 @@ import SessionVue from './components/Session.vue'
 import StoppedBtn from './components/StoppedBtn.vue'
 import CompletedBtn from './components/CompletedBtn.vue'
 import CancelledBtn from './components/CancelledBtn.vue'
+
+// types
+import type { Retrospective } from '@/types/Retrospective/Retrospective'
 
 const props = defineProps({
   sessionableId: {
@@ -111,6 +115,14 @@ const isAbleToStartSession = computed(() => {
     // add for each module
   }
   return true
+})
+
+const isArchived = computed(() => {
+  if (props.sessionableType !== Model.Retrospective) {
+    return false
+  }
+  
+  return retrospectiveStore().entries.find((i: Retrospective) => i.retrospective_id === props.sessionableId)?.deleted_at != null
 })
 
 onMounted(() => {

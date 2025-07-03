@@ -73,6 +73,7 @@
 <script setup lang="ts">
 // npm dependencies
 import { ref, computed, type PropType } from 'vue'
+import { useRoute } from 'vue-router'
 
 // types
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
@@ -99,6 +100,7 @@ const props = defineProps({
   }
 })
 
+const route = useRoute()
 const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
 const initialSelection = ref('all')
@@ -111,6 +113,7 @@ const selections = [
 
 const query = computed(() => {
   const baseQuery = {
+    ...(route.query.trashed && { trashed: route.query.trashed }),
     include_children_of: props.retrospective.retrospective_id,
     order_by: 'id',
     order_direction: 'DESC',
