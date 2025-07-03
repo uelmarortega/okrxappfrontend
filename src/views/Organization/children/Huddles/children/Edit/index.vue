@@ -103,6 +103,7 @@ const form: any = ref(
     client_data_sharing: 'only-client-facing-team-member',
     task_priority_format: '1-3-5-model',
     default_report_minutes_per_member: 2,
+    is_recording_default_enabled: null,
     rotation_enabled: false,
     rotation_type: 'loop',
     rotation_frequency: 'adhoc',
@@ -159,6 +160,7 @@ function fetchHuddle() {
       form.value.team_name = huddle.team_name
       form.value.team_purpose = huddle.team_purpose
       form.value.default_report_minutes_per_member = huddle.default_report_minutes_per_member
+      form.value.is_recording_default_enabled = huddle.is_recording_default_enabled
       form.value.task_priority_format = huddle.task_priority_format
       form.value.rotation_enabled = huddle.rotation_enabled
       form.value.rotation_type = huddle.rotation_type
