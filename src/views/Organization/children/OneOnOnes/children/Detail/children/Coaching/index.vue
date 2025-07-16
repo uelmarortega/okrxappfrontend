@@ -11,14 +11,16 @@
         <div class="flex" v-if="view == 'log-history'">
           <Select @update:model-value="handleSort" :options="sortFilter" size="sm" hasAppended />
           <div class="input-group-append">
-            <Button color="light" class="mr-3 rounded-none rounded-r-md py-[0.5rem] dark:!bg-black-600 dark:focus:ring-0"
-            @click="switchOrder" size="xs">{{
-              query.order_direction
-            }}</Button>
+            <Button color="light"
+              class="mr-3 rounded-none rounded-r-md py-[0.5rem] dark:!bg-black-600 dark:focus:ring-0"
+              @click="switchOrder" size="xs">{{
+                query.order_direction
+              }}</Button>
           </div>
         </div>
-        <Button color="light" size="sm" class="rounded-md py-[0.5rem] dark:!text-white dark:!bg-black-600 dark:focus:ring-0" @click="handleViewHistory"
-          v-if="view == 'log-creation'">
+        <Button color="light" size="sm"
+          class="rounded-md py-[0.5rem] dark:!text-white dark:!bg-black-600 dark:focus:ring-0"
+          @click="handleViewHistory" v-if="view == 'log-creation'">
           <div class="flex items-center">
             <Fa :icon="['fal', 'clock-rotate-left']" class="mr-1" /> View History
           </div>
@@ -94,7 +96,8 @@
 
         <div class="mb-3">
           <div class="space-y-2">
-            <label for="topics_discussed" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
+            <label for="topics_discussed"
+              class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Topics Discussed
             </label>
 
@@ -107,19 +110,22 @@
         <div class="mb-3">
           <div class="space-y-2">
 
-            <label for="desired_results" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
+            <label for="desired_results"
+              class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Desired Results
             </label>
 
             <FormTextarea :form="form" id="desired_results" field="desired_results"
-              placeholder="What do we expect from this session?" @change="submit" resize :disabled="isAcknowledged || oneOnOne.deleted_at" />
+              placeholder="What do we expect from this session?" @change="submit" resize
+              :disabled="isAcknowledged || oneOnOne.deleted_at" />
           </div>
         </div>
 
         <div class="mb-3">
           <div class="space-y-2">
 
-            <label for="team_member_response" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
+            <label for="team_member_response"
+              class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Team Member's Response
             </label>
 
@@ -132,12 +138,14 @@
         <div class="mb-7">
           <div class="space-y-2">
 
-            <label for="coach_feedback" class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
+            <label for="coach_feedback"
+              class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
               Coach's Feedback
             </label>
 
             <FormTextarea :form="form" id="coach_feedback" field="coach_feedback"
-              placeholder="Comments or feedback from the coach" @change="submit" resize :disabled="isAcknowledged || oneOnOne.deleted_at" />
+              placeholder="Comments or feedback from the coach" @change="submit" resize
+              :disabled="isAcknowledged || oneOnOne.deleted_at" />
           </div>
         </div>
 
@@ -158,7 +166,8 @@
         <div class="text-center border-t pt-3 dark:border-t-gray-600" v-if="coachingLog">
           <ViewSummary ref="viewSummary" :coachingLog="coachingLog" :oneOnOne="oneOnOne" @download="handleDownload"
             :busy="busy" :oneOnOneUsers="oneOnOneUsers" />
-          <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0" @click="handleViewSummary">
+          <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0"
+            @click="handleViewSummary">
             <Fa :icon="['fal', 'file-alt']" class="mr-1" /> View Summary
           </Button>
 
@@ -166,12 +175,13 @@
 
           <div class="inline-block mr-2" v-tooltip.hover
             :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
-            <SendToEmail :coachingLog="coachingLog" @send-form="handleSendForm" />
+            <SendToEmail :coachingLog="coachingLog" />
           </div>
 
           <div class="inline-block mr-2" v-tooltip.hover
             :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
-            <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0" :disabled="!isAcknowledged" @click="handleDownload">
+            <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0"
+              :disabled="!isAcknowledged" @click="handleDownload">
               <Spinner color="purple" v-if="busy" class="mr-1 inline-block" />
               <Fa :icon="['fal', 'file-pdf']" class="mr-1" v-else />
               Download to PDF
@@ -199,7 +209,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, onMounted, nextTick, watch } from 'vue'
+import { ref, computed, type PropType, onMounted, watch } from 'vue'
 import { Button, Spinner } from 'flowbite-vue'
 // @ts-ignore
 import html2pdf from "html2pdf.js";
@@ -286,7 +296,7 @@ const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
   )
 )
-const isPerformanceImprovementPlan = computed(() => coachingLog?.value.purpose == 'performance_improvement_plan')
+
 const leaderProfile = computed(() =>
   userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
   )?.profile)
@@ -352,61 +362,41 @@ function validateMovementNumber() {
   }
 }
 function handleViewSummary() {
-  if (isPerformanceImprovementPlan.value && coachingLog?.value.employee_movement_form_number == null) {
-    toast.error('Employee Movement Form field is empty', {
-      position: 'top-right',
-    })
-  } else {
-    viewSummary.value.show()
-  }
+  viewSummary.value.show()
 }
-function handleSendForm() {
-  nextTick(() => {
-    toast.error('Employee Movement Form field is empty', {
-      position: 'top-right',
-    })
-  })
-}
+
 function handleDownload() {
   busy.value = true
-  if (isPerformanceImprovementPlan.value && coachingLog?.value.employee_movement_form_number == null) {
-    nextTick(() => {
-      toast.error('Employee Movement Form field is empty', {
-        position: 'top-right',
-      })
-    })
-  } else {
-    const element = summaries.value.$el;
-    const filename = `coaching_log_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date}.pdf`
+  const element = summaries.value.$el;
+  const filename = `coaching_log_${leaderProfile?.value?.last_name}_&_${memberProfile?.value?.last_name}_${props.session?.session_date}.pdf`
 
-    // Store original classes
-    const originalClasses = new Map<HTMLElement, string>();
-    // @ts-ignore
-    const darkModeElements = element.querySelectorAll<HTMLElement>('[class*="dark:"]');
+  // Store original classes
+  const originalClasses = new Map<HTMLElement, string>();
+  // @ts-ignore
+  const darkModeElements = element.querySelectorAll<HTMLElement>('[class*="dark:"]');
+  darkModeElements.forEach((el: HTMLElement) => {
+    originalClasses.set(el, el.className);
+    // Remove dark mode classes
+    el.className = el.className.replace(/dark:[^\s]+/g, '');
+  });
+
+  const options = {
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2 },
+    jsPDF: { unit: 'pt', format: 'letter', orientation: 'portrait' },
+    margin: 10,
+  };
+
+  html2pdf().from(element).set(options).save().then(() => {
+    // Restore original classes
     darkModeElements.forEach((el: HTMLElement) => {
-      originalClasses.set(el, el.className);
-      // Remove dark mode classes
-      el.className = el.className.replace(/dark:[^\s]+/g, '');
+      el.className = originalClasses.get(el) || '';
     });
-
-    const options = {
-      filename: filename,
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2 },
-      jsPDF: { unit: 'pt', format: 'letter', orientation: 'portrait' },
-      margin: 10,
-    };
-
-    html2pdf().from(element).set(options).save().then(() => {
-      // Restore original classes
-      darkModeElements.forEach((el: HTMLElement) => {
-        el.className = originalClasses.get(el) || '';
-      });
-      setTimeout(() => {
-        busy.value = false
-      }, 500)
-    });
-  }
+    setTimeout(() => {
+      busy.value = false
+    }, 500)
+  });
 }
 
 async function handleStoreSession() {
