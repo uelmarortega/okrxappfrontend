@@ -75,8 +75,11 @@
                 <div class="space-y-2">
 
                   <label for="employee_movement_form_number"
-                    class="text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
-                    Employee Movement Form Number
+                    class="flex text-[.875rem] leading-normal text-gray-600 font-normal dark:text-black-400">
+                    Performance Improvement Plan Reference Number
+                    <span class="self-start text-xs text-red-500 ml-1">
+                      (optional)
+                    </span>
                   </label>
 
 
