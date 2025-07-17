@@ -118,7 +118,6 @@ const isAbleToStartSession = computed(() => {
   }
   return true
 })
-
 const isArchived = computed(() => {
   if (props.sessionableType !== Model.Retrospective) {
     return false
@@ -130,6 +129,7 @@ const isArchived = computed(() => {
 function handleStarted() {
   emits('started')
 }
+
 
 onMounted(() => {
   sessionStore().setMeta(null)
