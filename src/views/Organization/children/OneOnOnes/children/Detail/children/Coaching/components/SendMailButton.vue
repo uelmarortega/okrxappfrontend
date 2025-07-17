@@ -23,18 +23,13 @@ const props = defineProps({
   }
 })
 
-const emits = defineEmits(['sendForm'])
 const busy = ref(false)
 const sent = ref(false)
 const isAcknowledged = computed(() => props.coachingLog?.leader_acknowledged && props.coachingLog?.member_acknowledged)
 
 function sendMail() {
   sent.value = false
-  if (props.coachingLog?.purpose == 'performance_improvement_plan' && props.coachingLog?.employee_movement_form_number == null) {
-    emits('sendForm')
-  } else {
-    handleSendMail()
-  }
+  handleSendMail()
 }
 
 function handleSendMail() {
