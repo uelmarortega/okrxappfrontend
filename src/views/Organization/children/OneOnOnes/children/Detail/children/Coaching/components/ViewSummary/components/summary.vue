@@ -20,8 +20,8 @@
           <div class="text-base font-medium">{{ purpose }}</div>
 
           <div v-if="purpose == 'Performance Improvement Plan'" class="mt-2">
-            <div class="text-gray-500 text-sm dark:text-white">Employee Movement Form Number</div>
-            <div class="text-base font-medium">{{ coachingLog.employee_movement_form_number }}</div>
+            <div class="text-gray-500 text-sm dark:text-white">Performance Improvement Plan Reference Number</div>
+            <div class="text-base font-medium">{{ coachingLog.employee_movement_form_number ?? 'N/A' }}</div>
           </div>
         </div>
 
