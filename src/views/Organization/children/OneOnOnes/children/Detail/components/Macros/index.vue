@@ -223,6 +223,7 @@ function getRouteName(macro: string) {
     case MacroName.teramind:
       return { name: 'one_on_one.teramind', query: route.query }
   }
+  return ''
 }
 
 watch(
