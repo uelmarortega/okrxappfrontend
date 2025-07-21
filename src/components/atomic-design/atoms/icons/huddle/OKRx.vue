@@ -3,8 +3,6 @@
     v-if="isActive && !isDark"
     id="infographic"
     xmlns="http://www.w3.org/2000/svg"
-    width="31.072"
-    height="29.778"
     viewBox="0 0 31.072 29.778"
   >
     <path
@@ -54,8 +52,6 @@
     v-else-if="isActive && isDark"
     id="infographic"
     xmlns="http://www.w3.org/2000/svg"
-    width="31.072"
-    height="29.778"
     viewBox="0 0 31.072 29.778"
   >
     <path
@@ -105,8 +101,6 @@
     v-else
     id="infographic"
     xmlns="http://www.w3.org/2000/svg"
-    width="19.142"
-    height="18.344"
     viewBox="0 0 19.142 18.344"
     class="icon"
   >

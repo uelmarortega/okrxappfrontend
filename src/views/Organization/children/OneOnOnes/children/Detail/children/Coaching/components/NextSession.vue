@@ -33,9 +33,6 @@ import { startOfDay, endOfDay, format, addMinutes } from 'date-fns'
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
-// store
-import { timerStore } from '@/stores/timer';
-
 // common components
 import Switch from '@/components/atomic-design/atoms/Switch.vue';
 import Select from '@/components/atomic-design/atoms/Select.vue'
