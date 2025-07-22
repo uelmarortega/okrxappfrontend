@@ -123,7 +123,7 @@ const acknowledgedAt = computed(() => {
 function acknowledge() {
   Swal.fire({
     title: `Acknowledge`,
-    text: 'Are you sure to acknowledge this coaching?',
+    html: 'Are you sure to acknowledge this coaching? <br> <br> <span class="text-yellow-500">Please note that once acknowledged, this action cannot be undone.</span>',
     icon: 'info',
     showCancelButton: true,
     confirmButtonColor: '#4D11F6',
