@@ -2,8 +2,8 @@
   <div>
     <div class="flex">
       <div class="mr-2">
-        <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser || !session || oneOnOne.deleted_at"
-          @click="handleAcknowledgement"
+        <Button class="py-[0.5rem]" :disabled="props.form.busy || !isCurrentUser || !session || oneOnOne.deleted_at || isAcknowledged"
+          @click="acknowledge"
           :class="isAcknowledged && acknowledgedAt ? '!text-white !bg-success !hover:bg-green-600 !focus-ring-4' : 'border !text-gray-700 border-gray-500 bg-light hover:bg-gray-300 dark:!text-white dark:!bg-black-600 dark:focus:ring-0 dark:hover:!bg-primary dark:hover:!text-white'">
           <Fa class="mr-1" :icon="['fal', 'check']" v-if="isAcknowledged" />
           <Spinner color="purple" v-else-if="isCurrentUser && props.form.busy" class="mr-1 !inline" /> Acknowledge
@@ -120,14 +120,6 @@ const acknowledgedAt = computed(() => {
   return "Acknowledged, but date and time were not recorded."
 })
 
-function handleAcknowledgement() {
-  if (isAcknowledged.value) {
-    unacknowledge()
-  } else {
-    acknowledge()
-  }
-}
-
 function acknowledge() {
   Swal.fire({
     title: `Acknowledge`,
@@ -144,26 +136,6 @@ function acknowledge() {
 
       //show signature modal
       signature.value.show()
-      Swal.close()
-    }
-  })
-}
-
-function unacknowledge() {
-  Swal.fire({
-    title: `Unacknowledge`,
-    text: 'Are you sure to unacknowledge this coaching?',
-    icon: 'info',
-    showCancelButton: true,
-    confirmButtonColor: '#4D11F6',
-    cancelButtonColor: '#9ca3af',
-    confirmButtonText: 'Confirm',
-    showLoaderOnConfirm: true,
-    allowOutsideClick: () => !Swal.isLoading()
-  }).then((result) => {
-    if (result.isConfirmed) {
-
-      approve()
       Swal.close()
     }
   })
