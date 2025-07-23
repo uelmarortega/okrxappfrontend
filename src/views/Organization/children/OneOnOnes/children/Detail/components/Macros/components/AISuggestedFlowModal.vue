@@ -44,9 +44,7 @@
           </div>
         </div>
         <div class="flex border-t border-black-200 dark:border-black-600 p-4">
-          <div class="flex-1">
-            Sort the items by dragging and dropping as you desire.
-          </div>
+          <div class="flex-1">Sort the items by dragging and dropping as you desire.</div>
           <button
             type="button"
             class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg focus:ring-4 focus:outline-none bg-black-200 dark:bg-black-600 dark:text-white mr-2"
@@ -122,9 +120,9 @@ const oneOnOneMacros = {
 const aiInsight = computed(() => {
   return aiInsightStore().entries.find(
     (i) =>
-      i.ai_insightable_id === props.session.session_id &&
-      i.ai_insightable_type === 'session' &&
-      i.type === AiInsightType.MeetingFlowSuggestion
+      i.ai_insightable_id == props.session.session_id &&
+      i.ai_insightable_type == 'session' &&
+      i.type == AiInsightType.MeetingFlowSuggestion
   )
 })
 
@@ -186,23 +184,21 @@ function fillMacros() {
     }
   })
 }
-
-onMounted(() => {
-  if (aiInsight.value) {
+function displayDialog() {
+  if (aiInsight.value && props.session.meta?.meeting_flow_suggestion_status == 'pending') {
+    show()
     fillMacros()
   }
+}
+
+onMounted(() => {
+  displayDialog()
 })
 
 watch(
   () => [aiInsight.value, props.session],
   () => {
-    if (aiInsight.value && props.session.meta?.meeting_flow_suggestion_status == 'pending') {
-      show()
-      fillMacros()
-    }
-  },
-  {
-    immediate: true
+    displayDialog()
   }
 )
 </script>
