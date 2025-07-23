@@ -12,7 +12,7 @@ export default function useTask() {
           status: task.status,
         })
 
-        form.post(`${import.meta.env.VITE_DTT_API_URL}/tasks`)
+        form.post(`${import.meta.env.VITE_DTT_API_URL}/api/tasks`)
         .then(({ data }: any) => {
           resolve(data)
         })

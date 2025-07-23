@@ -191,6 +191,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     current_date,
     previous_date,
     listen,
+    post,
     delete: destroy,
     sort,
     moveToSpecificDate,
