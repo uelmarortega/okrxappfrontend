@@ -98,7 +98,7 @@
       </router-link>
     </PerfectScrollbar>
 
-    <AISuggestedFlowModal :session="session" v-if="session != null" />
+    <AISuggestedFlowModal :session="session" v-if="session != null && authRole == OneOnOneUserRole.Leader" />
   </div>
 </template>
 
@@ -131,6 +131,7 @@ import MacroIcon from '@/components/atomic-design/atoms/icons/oneOnOne/index.vue
 // relative components
 import AISuggestedFlowModal from './components/AISuggestedFlowModal.vue'
 import AiInsightType from '@/enum/modules/ai/AiInsightType'
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // state
 const macroControl = useMacroControl()
@@ -141,6 +142,9 @@ const isDark = computed(() => useThemeStore().theme === 'dark')
 const props = defineProps({
   session: {
     type: Object as PropType<Session>
+  },
+  authRole: {
+    type: String,
   }
 })
 
