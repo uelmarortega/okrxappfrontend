@@ -105,7 +105,7 @@
           @filter-form-export="filterExport" />
       </div>
       <div class="bg-white border-l relative w-[60px] dark:bg-black-900 dark:border-l-gray-600" v-if="route.name != 'one_on_one.export_preview'">
-        <Macros :session="currentSession" />
+        <Macros :session="currentSession" :authRole="authOneOnOneUser?.role" />
       </div>
     </div>
 
