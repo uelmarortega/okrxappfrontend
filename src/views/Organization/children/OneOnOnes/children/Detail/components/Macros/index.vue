@@ -97,8 +97,7 @@
         </a>
       </router-link>
     </PerfectScrollbar>
-
-    <AISuggestedFlowModal :session="session" v-if="session != null && authRole == OneOnOneUserRole.Leader" />
+    <AISuggestedFlowModal :session="session" v-if="session != null && authRole == OneOnOneUserRole.Leader && webRtcStatus == 'connected'" />
   </div>
 </template>
 
@@ -117,6 +116,7 @@ import { copilotSessionStore } from '@/stores/ai/copilot_session'
 import { macrosStore } from '@/stores/macro/macros'
 import { useThemeStore } from '@/stores/theme/theme'
 import { aiInsightStore } from '@/stores/ai/ai_insight'
+import { videoRoomStore } from '@/stores/video_room/video_room'
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -148,6 +148,8 @@ const props = defineProps({
   }
 })
 
+// computed
+const webRtcStatus = computed(() => videoRoomStore().webrtc?.status)
 const macros = computed(() => {
   const _ordered_macros = [
     MacroName.checkin,

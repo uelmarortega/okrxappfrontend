@@ -175,7 +175,7 @@ async function startSession() {
       generated_template: selectedGeneratedTemplate.value
     }
 
-    await sessionStore().patch(props.session.session_id, formMeta.value, abortController, true)
+    sessionStore().patch(props.session.session_id, formMeta.value, abortController, true)
 
     nextTick(() => {
       emits('startSession')
