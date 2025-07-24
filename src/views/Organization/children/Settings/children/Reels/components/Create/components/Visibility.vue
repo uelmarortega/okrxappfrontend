@@ -46,14 +46,12 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref, onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
 import { Toggle, Radio } from 'flowbite-vue'
 
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue';
 import ReelSchedule from '@/enum/modules/Reel/ReelSchedule';
-import { format } from 'date-fns';
-import { timerStore } from '@/stores/timer';
 import ReelStatus from '@/enum/modules/Reel/ReelStatus';
 import DatePicker from '@/components/atomic-design/molecules/DatePicker.vue'
 
@@ -66,9 +64,6 @@ const props = defineProps({
 
 // state
 const isPublished = ref(false)
-
-// computed
-const minDate = computed(() => format(timerStore().date, 'yyyy-MM-dd'))
 
 // methods
 function handleChange() {
