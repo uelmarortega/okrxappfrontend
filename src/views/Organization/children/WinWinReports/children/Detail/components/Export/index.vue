@@ -31,12 +31,12 @@
         <span class="ml-[24px]"> 360 Degree Feedback</span>
       </Switch>
       <!-- @vue-ignore -->
-      <Switch v-if="isDesignedFutureEnabled" v-model="filterExport.designedFuture" class="my-1">
-        <Fa :icon="['fal', 'hand-point-up']" class="mr-2" />
+      <Switch v-model="filterExport.designedFuture" class="my-1">
+        <Fa :icon="['fal', 'lightbulb-on']" class="mr-2" />
         Designed Future
       </Switch>
       <!-- @vue-ignore -->
-      <Switch v-model="filterExport.callToAction" class="my-1" v-else>
+      <Switch v-model="filterExport.callToAction" class="my-1">
         <Fa :icon="['fal', 'hand-point-up']" class="mr-2" />
         Call to Action
       </Switch>
@@ -81,7 +81,6 @@
 // npm dependencies
 import { ref, watch, computed, type PropType, toRef } from 'vue'
 import { useRoute } from 'vue-router'
-import { parseISO } from 'date-fns'
 
 // stores
 import { winWinReportStore } from '@/stores/win_win/win_win_report';
@@ -110,7 +109,6 @@ const props = defineProps({
 
 const route = useRoute()
 const emits = defineEmits(['filterFormExport'])
-const isDesignedFutureEnabled = computed(() => props.winWinReport.schedule ? parseISO(props.winWinReport.schedule.start_date).getTime() > parseISO('2024-04-25').getTime() : false)
 const tsdFeedbackForm = computed(() => tsdFeedbackFormStore().entries.find(i => i.tsd_feedback_id === props.winWinReport.tsd_feedback_id && i.is_auto_assign_client))
 
 interface FilterExport {
@@ -131,7 +129,8 @@ const filterExport = ref<FilterExport>({
   huddleStat: true,
   scoreboard: true,
   feedback: true,
-  ...(isDesignedFutureEnabled.value ? { designedFuture: true } : { callToAction: true }),
+  designedFuture: true,
+  callToAction: true,
   retroStat: false,
   oneOnOneStat: false,
   winWin: true,
