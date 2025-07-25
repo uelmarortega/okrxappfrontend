@@ -11,7 +11,7 @@
         macroControl.updateCurrentPage(route.name)
       }
       " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
-        <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'primary white' : 'gray'" width="50" />
+        <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'primary white' : 'gray'" width="20" />
         </a>
       </router-link>
       <router-link :to="{ name: 'huddle.main.power_moves' }" custom v-slot="{ isActive, href, navigate, route }">
