@@ -1,86 +1,122 @@
 <template>
   <div class="mx-auto">
-    <div class="flex mb-2">
-      <div class="text-lg font-semibold dark:text-black-400">Coaching</div>
-    </div>
-    <div class="content">
-      <div class="flex flex-wrap dark:text-black-400">
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm dark:text-white">Coaching Log No.</div>
-          <div class="text-base font-medium">Coaching - {{ coachingLogNo }}</div>
-        </div>
-
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm dark:text-white">Period of Coaching</div>
-          <div class="text-base font-medium">{{ formattedCoachingPeriod }}</div>
-        </div>
-
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm dark:text-white">Purpose</div>
-          <div class="text-base font-medium">{{ purpose }}</div>
-
-          <div v-if="purpose == 'Performance Improvement Plan'" class="mt-2">
-            <div class="text-gray-500 text-sm dark:text-white">Performance Improvement Plan Reference Number</div>
-            <div class="text-base font-medium">{{ coachingLog.employee_movement_form_number ?? 'N/A' }}</div>
-          </div>
-        </div>
-
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm dark:text-white">Action Item</div>
-          <div class="text-base font-medium">{{ actionItem }}</div>
-        </div>
+    <div class="flex flex-col mb-5 justify-center items-center gap-3">
+      <!-- <img src="@/assets/logo/multiplai-okrx-logo.svg" class="h-[28px]" /> -->
+      <div class="flex flex-col justify-center items-center">
+        <h1 class="text-2xl font-bold dark:text-white">Coaching</h1>
+        <p class="text-sm bg-blue-100 text-blue-900 px-2 py-0.5 rounded-md">Coaching Log #: Coaching - {{ coachingLogNo
+        }}</p>
       </div>
     </div>
 
     <div class="border-t my-4 dark:border-t-gray-600"></div>
-    <div class="mb-2">
-      <div class="text-gray-500 text-sm pb-2">
-        Topics Discussed
+    <div class="content mb-5">
+      <div class="ml-3 flex items-center gap-1 mb-4">
+        <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'clipboard-list']" />
+        <h1 class="text-base font-medium dark:text-white">Session Details</h1>
       </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="topicsDiscussed || '-'">
+      <div class="flex flex-wrap dark:text-black-800 px-5 py-3 bg-blue-50 dark:bg-black-600 rounded-md">
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Leaders Name</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{
+            userLeader?.profile?.full_name }}</div>
+        </div>
+
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Team Member's Name</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{
+            userMember?.profile?.full_name }}</div>
+        </div>
+
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Date of Meeting</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ formattedCoachingPeriod }}
+          </div>
+
+          <div v-if="purpose == 'Performance Improvement Plan'" class="mt-2">
+            <div class="mb-2 text-gray-800 text-sm font-medium dark:text-white">Purpose of Meeting</div>
+            <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ purpose }}</div>
+          </div>
+        </div>
+
+        <div class="mb-2 w-full md:w-1/2 pr-2">
+          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Action Item</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ actionItem }}</div>
+        </div>
       </div>
     </div>
 
-    <div class="mb-2">
-      <div class="text-gray-500 text-sm pb-2">
-        Desired Results
+    <div class="mb-5">
+      <div class="ml-3 flex items-center gap-1 mb-4">
+        <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'list-check']" />
+        <h1 class="text-base font-medium dark:text-white">Topics Discussed</h1>
       </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="desiredResults || '-'">
-      </div>
-    </div>
-
-    <div class="mb-2">
-      <div class="text-gray-500 text-sm pb-2">
-        Team Member's Response
-      </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="memberResponse || '-'">
+      <div
+        class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
+        v-html="topicsDiscussed || '-'">
       </div>
     </div>
 
-    <div class="mb-2">
-      <div class="text-gray-500 text-sm pb-2">
-        Coach Feedback
+    <div class="mb-5">
+      <div class="ml-3 flex items-center gap-1 mb-4">
+        <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'clock']" />
+        <h1 class="text-base font-medium dark:text-white">Desired Results</h1>
       </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="coachFeedback || '-'">
+      <div
+        class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
+        v-html="desiredResults || '-'">
+      </div>
+    </div>
+
+    <div class="mb-5">
+      <div class="ml-3 flex items-center gap-1 mb-4">
+        <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'user']" />
+        <h1 class="text-base font-medium dark:text-white">Team Member's Response & Commitments</h1>
+      </div>
+      <div
+        class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
+        v-html="memberResponse || '-'">
+      </div>
+    </div>
+
+    <div class="mb-5">
+      <div class="ml-3 flex items-center gap-1 mb-4">
+        <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'file']" />
+        <h1 class="text-base font-medium dark:text-white">Coach Feedback</h1>
+      </div>
+      <div
+        class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
+        v-html="coachFeedback || '-'">
       </div>
     </div>
 
 
     <div v-if="coachingLog.set_next_schedule" class="my-5">
-      <div class="text-md dark:text-black-400">
-        Next Coaching Session
+      <div class="ml-3 flex items-center gap-1 mb-4">
+        <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'hourglass']" />
+        <h1 class="text-base font-medium dark:text-white">Next Coaching Session</h1>
       </div>
-      <div class="mb-3">
-        <div class="text-gray-500 text-sm dark:text-black-400">
-          Date
+      <div class="flex gap-2 bg-blue-50 px-3 py-2 rounded-md mb-3 dark:bg-black-600">
+        <div class="flex flex-col gap-2 grow">
+          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Date</div>
+          <p class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium dark:text-black-800">{{
+            props.coachingLog.next_schedule_date ? format(parseISO(props.coachingLog.next_schedule_date), 'd MMM y') :
+              '-'
+          }}</p>
         </div>
-        <div class="dark:text-black-400">{{ nextCoachingSessionDateTime }}</div>
+        <div class="flex flex-col gap-2 grow">
+          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Time</div>
+          <p class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium dark:text-black-800">{{
+            props.coachingLog.next_schedule_time ? props.coachingLog.next_schedule_time :
+              '-'
+          }}</p>
+        </div>
       </div>
       <div class="mb-3" v-if="nextAgenda.length > 0">
-        <div class="text-gray-500 text-sm dark:text-black-400">
+        <div class="text-gray-800 text-base dark:text-white">
           Next Session Agenda
         </div>
-        <ul class="list-disc ml-7 text-base dark:text-black-400">
+        <ul class="list-disc ml-7 text-base dark:text-white">
           <li v-for="agenda in nextAgenda" :key="agenda.arbitrary_id">
             {{ agenda.text }}
           </li>
@@ -89,7 +125,7 @@
     </div>
 
     <div class="flex mb-2 mt-5">
-      <div class="text-lg font-semibold dark:text-black-400">Participants</div>
+      <div class="text-lg font-semibold dark:text-black-400">Acknowledgement</div>
     </div>
 
 
@@ -241,16 +277,6 @@ const memberResponse = computed(() => {
 const coachFeedback = computed(() => {
   const raw = props.coachingLog?.coach_feedback || ''
   return raw.replace(/[\n\r]/g, '<br/>');
-})
-
-const nextCoachingSessionDateTime = computed(() => {
-  try {
-    var date_time = parseISO(props.coachingLog.next_schedule_date + ' ' + props.coachingLog.next_schedule_time)
-
-    return format(date_time, 'd MMM y, hh:mm a')
-  } catch (err) {
-    return '-'
-  }
 })
 
 const nextAgenda = computed(() => {
