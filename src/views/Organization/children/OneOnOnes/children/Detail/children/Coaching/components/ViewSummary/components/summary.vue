@@ -1,35 +1,38 @@
 <template>
   <div class="mx-auto">
-    <div class="flex flex-col mb-5 justify-center items-center gap-3">
-      <!-- <img src="@/assets/logo/multiplai-okrx-logo.svg" class="h-[28px]" /> -->
-      <div class="flex flex-col justify-center items-center">
-        <h1 class="text-2xl font-bold dark:text-white">Coaching</h1>
-        <p class="text-sm bg-blue-100 text-blue-900 px-2 py-0.5 rounded-md">Coaching Log #: Coaching - {{ coachingLogNo
-        }}</p>
-      </div>
+    <div class="flex flex-col mb-5 justify-center items-center space-y-2">
+      <img src="@/assets/logo/multiplai-okrx-logo.svg" class="h-[28px]" />
+      <h1 class="text-2xl font-bold dark:text-white">Coaching</h1>
+      <p class="bg-blue-100 px-2 py-0.5 rounded-md text-sm text-blue-900">Coaching Log #: Coaching - {{ coachingLogNo }}
+      </p>
     </div>
 
     <div class="border-t my-4 dark:border-t-gray-600"></div>
     <div class="content mb-5">
-      <div class="ml-3 flex items-center gap-1 mb-4">
-        <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'clipboard-list']" />
-        <h1 class="text-base font-medium dark:text-white">Session Details</h1>
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'clipboard-list']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Session Details</h1>
+        </div>
       </div>
       <div class="flex flex-wrap dark:text-black-800 px-5 py-3 bg-blue-50 dark:bg-black-600 rounded-md">
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Leaders Name</div>
-          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{
-            userLeader?.profile?.full_name }}</div>
+        <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Leaders Name</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium tracking-tight">
+            {{ userLeader?.profile?.full_name }}
+          </div>
         </div>
 
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Team Member's Name</div>
+        <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Team Member's Name</div>
           <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{
             userMember?.profile?.full_name }}</div>
         </div>
 
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Date of Meeting</div>
+        <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Date of Meeting</div>
           <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ formattedCoachingPeriod }}
           </div>
 
@@ -39,17 +42,21 @@
           </div>
         </div>
 
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Action Item</div>
+        <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Action Item</div>
           <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ actionItem }}</div>
         </div>
       </div>
     </div>
 
-    <div class="mb-5">
-      <div class="ml-3 flex items-center gap-1 mb-4">
-        <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'list-check']" />
-        <h1 class="text-base font-medium dark:text-white">Topics Discussed</h1>
+    <div class="mb-5 page-break-avoid">
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'list-check']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Topics Discussed</h1>
+        </div>
       </div>
       <div
         class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
@@ -57,10 +64,14 @@
       </div>
     </div>
 
-    <div class="mb-5">
-      <div class="ml-3 flex items-center gap-1 mb-4">
-        <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'clock']" />
-        <h1 class="text-base font-medium dark:text-white">Desired Results</h1>
+    <div class="mb-5 page-break-avoid">
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'clock']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Desired Results</h1>
+        </div>
       </div>
       <div
         class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
@@ -68,10 +79,14 @@
       </div>
     </div>
 
-    <div class="mb-5">
-      <div class="ml-3 flex items-center gap-1 mb-4">
-        <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'user']" />
-        <h1 class="text-base font-medium dark:text-white">Team Member's Response & Commitments</h1>
+    <div class="mb-5 page-break-avoid">
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'user']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Team Member's Response & Commitments</h1>
+        </div>
       </div>
       <div
         class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
@@ -79,10 +94,14 @@
       </div>
     </div>
 
-    <div class="mb-5">
-      <div class="ml-3 flex items-center gap-1 mb-4">
-        <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'file']" />
-        <h1 class="text-base font-medium dark:text-white">Coach Feedback</h1>
+    <div class="mb-5 page-break-avoid">
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'file']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Coach Feedback</h1>
+        </div>
       </div>
       <div
         class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
@@ -92,9 +111,13 @@
 
 
     <div v-if="coachingLog.set_next_schedule" class="my-5">
-      <div class="ml-3 flex items-center gap-1 mb-4">
-        <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'hourglass']" />
-        <h1 class="text-base font-medium dark:text-white">Next Coaching Session</h1>
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'hourglass']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Next Coaching Session</h1>
+        </div>
       </div>
       <div class="flex gap-2 bg-blue-50 px-3 py-2 rounded-md mb-3 dark:bg-black-600">
         <div class="flex flex-col gap-2 grow">
@@ -124,12 +147,10 @@
       </div>
     </div>
 
-    <div class="flex mb-2 mt-5">
-      <div class="text-lg font-semibold dark:text-black-400">Acknowledgement</div>
-    </div>
-
-
-    <div class="content">
+    <div class="content page-break-avoid">
+      <div class="flex mb-2 mt-5">
+        <div class="text-lg font-semibold dark:text-black-400">Acknowledgement</div>
+      </div>
       <div class="flex flex-wrap">
         <div class="mb-2 w-full md:w-1/2 pr-2">
           <div class="text-gray-500 text-sm dark:text-black-400">
@@ -370,5 +391,9 @@ const leaderSignature = computed(() => {
 .text-break {
   word-break: break-word !important;
   word-wrap: break-word !important;
+}
+
+.page-break-avoid {
+  page-break-inside: avoid;
 }
 </style>
