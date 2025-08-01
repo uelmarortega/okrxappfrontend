@@ -31,3 +31,7 @@
 #prodcamp-widget .prodcamp-widget_layout {
   background: #000 !important;
 }
+
+div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-confirm) {
+  background-color: #7066e0 !important;
+}
