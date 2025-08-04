@@ -165,6 +165,9 @@ import {
   faChartSimpleHorizontal,
   faMinus,
   faArrowsRotate,
+  faClipboardList,
+  faListCheck,
+  faFile
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -581,7 +584,10 @@ library.add(
   faAward,
   faChartSimpleHorizontal,
   faMinus,
-  faArrowsRotate
+  faArrowsRotate,
+  faClipboardList,
+  faListCheck,
+  faFile
 )
 
 export default {

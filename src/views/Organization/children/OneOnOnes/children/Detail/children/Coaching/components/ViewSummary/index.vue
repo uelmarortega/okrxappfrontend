@@ -19,11 +19,11 @@
         <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0" @click="hide">
           <Fa :icon="['fal', 'close']" class="mr-1" /> Close Summary
         </Button>
-        <div class="inline-block mr-2" v-tooltip.hover
+        <div class="inline-block mr-2"
           :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
           <SendToEmail :coachingLog="coachingLog" />
         </div>
-        <div class="inline-block mr-2" v-tooltip.hover
+        <div class="inline-block mr-2"
           :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
           <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0" :disabled="!isAcknowledged" @click="emits('download')">
             <Spinner color="purple" v-if="busy" class="mr-1 inline-block" />
