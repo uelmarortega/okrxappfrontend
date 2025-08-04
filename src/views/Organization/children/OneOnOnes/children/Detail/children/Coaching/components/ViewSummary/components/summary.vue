@@ -33,8 +33,8 @@
 
         <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
           <div class="text-gray-800 text-sm font-medium dark:text-white">Date of Meeting</div>
-          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ session?.session_date ?
-            format(parseISO(session?.session_date), 'MMMM d, yyyy') : 'Not Conducted' }}
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+            {{ session?.session_date ? format(parseISO(session.session_date), 'MMMM d, yyyy') : 'Not Conducted' }}
           </div>
         </div>
 
@@ -192,7 +192,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { computed } from 'vue'
 import { format, parseISO } from "date-fns"
 
 // stores
@@ -203,13 +203,9 @@ import { sessionStore } from '@/stores/session/session'
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 
-// types
-import type { CoachingLog } from '@/types/Macro/CoachingLog'
-
-
 const props = defineProps({
   coachingLog: {
-    type: Object as PropType<CoachingLog>,
+    type: Object,
     required: true
   },
   oneOnOneUsers: {
