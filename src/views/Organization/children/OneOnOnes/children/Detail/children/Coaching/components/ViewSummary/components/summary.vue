@@ -32,19 +32,16 @@
         </div>
 
         <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-800 text-sm font-medium dark:text-white">Period of Coaching</div>
-          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ formattedCoachingPeriod }}
-          </div>
-
-          <div v-if="purpose == 'Performance Improvement Plan'" class="mt-2">
-            <div class="mb-2 text-gray-800 text-sm font-medium dark:text-white">Purpose of Meeting</div>
-            <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ purpose }}</div>
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Date of Meeting</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+            {{ session?.session_date ? format(parseISO(session.session_date), 'MMMM d, yyyy') : 'Not Conducted' }}
           </div>
         </div>
 
         <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-800 text-sm font-medium dark:text-white">Action Item</div>
-          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ actionItem }}</div>
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Purpose of Meeting</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ purpose }}
+          </div>
         </div>
       </div>
     </div>
@@ -106,44 +103,6 @@
       <div
         class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
         v-html="coachFeedback || '-'">
-      </div>
-    </div>
-
-
-    <div v-if="coachingLog.set_next_schedule" class="my-5">
-      <div class="ml-3 flex items-center space-x-1 mb-4">
-        <div>
-          <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'hourglass']" />
-        </div>
-        <div>
-          <h1 class="text-base font-medium dark:text-white">Next Coaching Session</h1>
-        </div>
-      </div>
-      <div class="flex gap-2 bg-blue-50 px-3 py-2 rounded-md mb-3 dark:bg-black-600">
-        <div class="flex flex-col gap-2 grow">
-          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Date</div>
-          <p class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium dark:text-black-800">{{
-            props.coachingLog.next_schedule_date ? format(parseISO(props.coachingLog.next_schedule_date), 'd MMM y') :
-              '-'
-          }}</p>
-        </div>
-        <div class="flex flex-col gap-2 grow">
-          <div class="mb-1 text-gray-800 text-sm font-medium dark:text-white">Time</div>
-          <p class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium dark:text-black-800">{{
-            props.coachingLog.next_schedule_time ? props.coachingLog.next_schedule_time :
-              '-'
-          }}</p>
-        </div>
-      </div>
-      <div class="mb-3" v-if="nextAgenda.length > 0">
-        <div class="text-gray-800 text-base dark:text-white">
-          Next Session Agenda
-        </div>
-        <ul class="list-disc ml-7 text-base dark:text-white">
-          <li v-for="agenda in nextAgenda" :key="agenda.arbitrary_id">
-            {{ agenda.text }}
-          </li>
-        </ul>
       </div>
     </div>
 
@@ -239,10 +198,10 @@ import { format, parseISO } from "date-fns"
 // stores
 import { userStore } from '@/stores/user'
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
+import { sessionStore } from '@/stores/session/session'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-
 
 const props = defineProps({
   coachingLog: {
@@ -256,13 +215,6 @@ const props = defineProps({
 })
 
 const coachingLogNo = computed(() => props.coachingLog?.coaching_log_id)
-const formattedCoachingPeriod = computed(() => {
-  try {
-    return format(parseISO(props.coachingLog?.coaching_period_start_date), 'd MMM y') + ' - ' + format(parseISO(props.coachingLog?.coaching_period_end_date), 'd MMM y')
-  } catch (error) {
-    return '-'
-  }
-})
 const purpose = computed(() => {
   var purposes = [
     { value: 'performance', text: 'Performance' },
@@ -273,16 +225,11 @@ const purpose = computed(() => {
 
   return purposes.find(i => i.value == props.coachingLog?.purpose)?.text || '-'
 })
-const actionItem = computed(() => {
-  var action_items = [
-    { value: 'goal_setting', text: 'Goal Setting' },
-    { value: 'follow_up_on_previous_discussion', text: 'Follow-up on the Previous Discussion' },
-    { value: 'change_previous_agreements', text: 'Change Previous Agreements' },
-    { value: 'coaching_concluded', text: 'Coaching Concluded' }
-  ]
 
-  return action_items.find(i => i.value == props.coachingLog?.action_item)?.text || '-'
+const session = computed(() => {
+  return sessionStore().entries.find((i: any) => i.session_id == props.coachingLog?.session_id)
 })
+
 const topicsDiscussed = computed(() => {
   const raw = props.coachingLog?.topics_discussed || ''
   return raw.replace(/[\n\r]/g, '<br/>');
@@ -298,13 +245,6 @@ const memberResponse = computed(() => {
 const coachFeedback = computed(() => {
   const raw = props.coachingLog?.coach_feedback || ''
   return raw.replace(/[\n\r]/g, '<br/>');
-})
-
-const nextAgenda = computed(() => {
-  if (props.coachingLog) {
-    return props.coachingLog.next_agenda_json || []
-  }
-  return []
 })
 
 const isAcknowledgedLeader = computed(() => {
