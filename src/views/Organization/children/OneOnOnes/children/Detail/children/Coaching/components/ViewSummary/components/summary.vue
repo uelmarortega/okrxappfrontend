@@ -32,7 +32,7 @@
         </div>
 
         <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-800 text-sm font-medium dark:text-white">Date of Meeting</div>
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Period of Coaching</div>
           <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ formattedCoachingPeriod }}
           </div>
 
