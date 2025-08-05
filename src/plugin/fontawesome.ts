@@ -159,6 +159,9 @@ import {
   faSunBright,
   faMoon,
   faArrowsRotate,
+  faClipboardList,
+  faListCheck,
+  faFile
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -566,7 +569,10 @@ library.add(
   faTrophy,
   faSunBright,
   faMoon,
-  faArrowsRotate
+  faArrowsRotate,
+  faClipboardList,
+  faListCheck,
+  faFile
 )
 
 export default {
