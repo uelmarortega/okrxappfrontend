@@ -1,56 +1,59 @@
 <template>
-  <div v-if="user && !isMinimized" @click="() => {
-    if (!selectable) return
-    userSelector.selectUser(true)
-  }
-    " :class="computedClass" class="border bg-white items-center ease-in-out duration-100 relative hover:shadow-md dark:bg-black-700 dark:border-gray-600">
-    <div v-if="userSelector.inControlView.value" class="absolute top-[1px] left-[1px]"
-      v-tippy="{ content: 'In Control View' }">
-      <ControlIcon class="warning h-[15px]" />
-    </div>
+  <div>
+    <div v-if="user && !isMinimized" @click="() => {
+      if (!selectable) return
+      userSelector.selectUser(true)
+    }
+      " :class="computedClass" class="border bg-white items-center ease-in-out duration-100 relative hover:shadow-md dark:bg-black-700 dark:border-gray-600">
+      <div v-if="userSelector.inControlView.value" class="absolute top-[1px] left-[1px]"
+        v-tippy="{ content: 'In Control View' }">
+        <ControlIcon class="warning h-[15px]" />
+      </div>
 
-    <div>
-      <div class="relative">
-        <Webrtc :huddle-user="huddleUser" />
-        <UserAvatar :user="user" :size="avatarSize" />
-        <div v-tippy="huddleUser.role === HuddleUserRole.Leader ? 'Leader' : 'Secondary Leader'"
-          v-if="huddleUser.role === HuddleUserRole.Leader || huddleUser.role === HuddleUserRole.SecondaryLeader"
-          class="absolute w-[12px] h-[12px] bg-white rounded-full top-0 right-[-4px]">
-          <Fa :icon="['fal', 'flag']" :class="huddleUser.role === HuddleUserRole.Leader ? 'text-success' : ''"
-            class="text-[10px] absolute-center"></Fa>
-        </div>
-      </div>
-    </div>
-    <div class="ml-3 grow relative h-[42px]">
-      <div class="relative h-[21px] mb-1">
-        <div class="absolute w-full flex items-center">
-          <div v-tippy="user.profile?.full_name" class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden dark:text-white">
-            {{ user.profile?.full_name }}
-          </div>
-          <BirdProfileIcon class="hover:opacity-100" :class="{'opacity-40' : !isDark}" height="h-4" :user="user" />
-          <LoveLanguageIcon height="h-4" :user="user" />
-          <div v-if="hasPermission(huddleUser)" class="ml-1">
-            <Options :huddleUser="huddleUser" :hasPermission="!readonly" />
+      <div>
+        <div class="relative">
+          <Webrtc :huddle-user="huddleUser" />
+          <UserAvatar :user="user" :size="avatarSize" />
+          <div v-tippy="huddleUser.role === HuddleUserRole.Leader ? 'Leader' : 'Secondary Leader'"
+            v-if="huddleUser.role === HuddleUserRole.Leader || huddleUser.role === HuddleUserRole.SecondaryLeader"
+            class="absolute w-[12px] h-[12px] bg-white rounded-full top-0 right-[-4px]">
+            <Fa :icon="['fal', 'flag']" :class="huddleUser.role === HuddleUserRole.Leader ? 'text-success' : ''"
+              class="text-[10px] absolute-center"></Fa>
           </div>
         </div>
       </div>
-      <div class="flex h-[18px] relative">
-        <div class="grow text-slate-400 text-[.7rem] relative">
-          <div class="flex items-center">
-            <div class="absolute text-ellipsis whitespace-nowrap overflow-hidden left-0 right-[65px]"
-              v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
-              {{ user.profile?.role || 'Unassigned' }}
+      <div class="ml-3 grow relative h-[42px]">
+        <div class="relative h-[21px] mb-1">
+          <div class="absolute w-full flex items-center">
+            <div v-tippy="user.profile?.full_name" class="font-medium grow text-ellipsis whitespace-nowrap overflow-hidden dark:text-white">
+              {{ user.profile?.full_name }}
             </div>
-            <div class="flex ml-auto space-x-1">
-              <LeaveStatusIcon v-if="latest_user_leave" :leave_type="latest_user_leave.type" />
-              <Timer :huddleUser="props.huddleUser" :huddle="huddle" />
+            <BirdProfileIcon class="hover:opacity-100" :class="{'opacity-40' : !isDark}" height="h-4" :user="user" />
+            <LoveLanguageIcon height="h-4" :user="user" />
+            <div v-if="hasPermission(huddleUser)" class="ml-1">
+              <Options :huddleUser="huddleUser" :hasPermission="!readonly" />
             </div>
           </div>
         </div>
+        <div class="flex h-[18px] relative">
+          <div class="grow text-slate-400 text-[.7rem] relative">
+            <div class="flex items-center">
+              <div class="absolute text-ellipsis whitespace-nowrap overflow-hidden left-0 right-[65px]"
+                v-tippy="{ content: `${user.profile?.role || 'Unassigned'}`, placement: 'top' }">
+                {{ user.profile?.role || 'Unassigned' }}
+              </div>
+              <div class="flex ml-auto space-x-1">
+                <LeaveStatusIcon v-if="latest_user_leave" :leave_type="latest_user_leave.type" />
+                <Timer :huddleUser="props.huddleUser" :huddle="huddle" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+    <MinimizedViewVue :huddleUser="huddleUser" :user="user" :selectable="selectable" :huddle="huddle" :readonly="readonly" v-else-if="user" />
+    <MuteUnMute :huddleUser="huddleUser" />
   </div>
-  <MinimizedViewVue :huddleUser="huddleUser" :user="user" :selectable="selectable" :huddle="huddle" :readonly="readonly" v-else-if="user" />
 </template>
 <script setup lang="ts">
 // npm dependencies
@@ -83,6 +86,7 @@ import Options from './components/Options/index.vue'
 import HuddleUserRole from '@/enum/modules/huddle/HuddleUserRole'
 import Webrtc from './components/Webrtc.vue'
 import MinimizedViewVue from './components/MinimizedView.vue'
+import MuteUnMute from './components/MuteUnMute.vue'
 
 const props = defineProps({
   huddleUser: {
