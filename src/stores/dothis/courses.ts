@@ -4,44 +4,46 @@ import { ref } from 'vue'
 
 export const coursesStore = defineStore('courses', () => {
   const courses = ref<Course[]>([])
-  const stats = ref<Stats>({enrolled: 0, completed: 0, in_progress: 0})
+  const stats = ref<Stats>({ enrolled: 0, completed: 0, in_progress: 0 })
   const isLoading = ref(false)
   const hasMore = ref(true)
   const currentPage = ref(1)
 
-  async function fetchCourses(params: {
-    per_page?: number;
-    page?: number;
-    additionalParams?: Record<string, string | number | boolean>;
-  } = {}) {
+  async function fetchCourses(
+    params: {
+      per_page?: number
+      page?: number
+      additionalParams?: Record<string, string | number | boolean>
+    } = {}
+  ) {
     if (!hasMore.value && params.page !== 1) return
-    
+
     isLoading.value = true
     try {
-      const { per_page = 15, page = 1, additionalParams = {} } = params;
-      
+      const { per_page = 15, page = 1, additionalParams = {} } = params
+
       // Build query parameters
-      const queryParams = new URLSearchParams();
-      queryParams.append('status', 'assigned_to_me');
-      queryParams.append('per_page', per_page.toString());
-      queryParams.append('page', page.toString());
-      queryParams.append('sort_order', 'desc');
-      
-      // Add load[] parameters
-      ['author.profile', 'ratings', 'contributors.profile'].forEach(load => {
-        queryParams.append('load[]', load);
-      });
+      const queryParams = new URLSearchParams()
+      queryParams.append('per_page', per_page.toString())
+      queryParams.append('page', page.toString())
+      queryParams.append('sort_order', 'desc')
+      queryParams.append('linkedin_only', 'true')
+      queryParams.append('enrollment_status', 'enrolled')
 
       // Add additional parameters
       Object.entries(additionalParams).forEach(([key, value]) => {
-        queryParams.append(key, value.toString());
-      });
+        queryParams.append(key, value.toString())
+      })
+
+      // Add load[] parameters
+      ;['author.profile', 'ratings', 'contributors.profile'].forEach((load) => {
+        queryParams.append('load[]', load)
+      })
 
       const response = await fetch({
         url: '/api/courses',
         queryParams
       })
-      
       // If it's the first page, replace the courses array
       // Otherwise, append the new courses
       if (page === 1) {
@@ -59,11 +61,18 @@ export const coursesStore = defineStore('courses', () => {
     }
   }
 
-  async function fetchStatNumbers() {
-    const queryParams = new URLSearchParams();
-    queryParams.append('status', 'assigned_to_me');
-    queryParams.append('nopagination', '1');
-    queryParams.append('unhidden_only', '1');
+  async function fetchStatNumbers(additionalParams?: Record<string, string | number | boolean>) {
+    const queryParams = new URLSearchParams()
+    queryParams.append('nopagination', '1')
+    queryParams.append('unhidden_only', '1')
+    queryParams.append('linkedin_only', 'true')
+    queryParams.append('enrollment_status', 'enrolled')
+
+    if (additionalParams) {
+      Object.entries(additionalParams).forEach(([key, value]) => {
+        queryParams.append(key, value.toString())
+      })
+    }
 
     const response = await fetch({
       url: '/api/courses',
@@ -74,16 +83,13 @@ export const coursesStore = defineStore('courses', () => {
 
     stats.value = {
       enrolled: data.length,
-      completed: data.filter((course: Course) => course.is_enrolled.status === 'completed').length,
-      in_progress: data.filter((course: Course) => course.is_enrolled.status === 'in-progress').length
+      completed: data.filter((course: Course) => course.is_enrolled?.status === 'completed').length,
+      in_progress: data.filter((course: Course) => course.is_enrolled?.status === 'in-progress')
+        .length
     }
   }
 
-  async function fetch(params: {
-    url: string;
-    queryParams: URLSearchParams;
-  }) {
-
+  async function fetch(params: { url: string; queryParams: URLSearchParams }) {
     const token = window.localStorage.getItem('goteam_token')
 
     if (!token) {
@@ -96,8 +102,7 @@ export const coursesStore = defineStore('courses', () => {
         headers: {
           Accept: 'application/json',
           'X-DTT-ORG': 'goteam',
-          Authorization:
-            `Bearer ${token}`
+          Authorization: `Bearer ${token}`
         }
       }
     )
@@ -124,7 +129,7 @@ interface Course {
   date_created: string
   total_lessons: number
   total_topics: number
-  is_enrolled: {
+  is_enrolled?: {
     status: string
     completion: number
     progress: {

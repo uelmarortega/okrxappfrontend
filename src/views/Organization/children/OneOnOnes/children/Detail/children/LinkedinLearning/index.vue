@@ -90,8 +90,9 @@
             <div class="flex flex-col grow">
               <div class="px-5 mt-4">
                 <h3 class="text-gray-800 font-semibold dark:text-white">{{ course.title }}</h3>
-                <p v-if="course.author" class="text-gray-600 text-sm dark:text-black-400">by {{ course.author.name }} on {{ format(new
-                  Date(course.date_created), 'MMM d, yyyy') }}</p>
+                <p v-if="course.author" class="text-gray-600 text-sm dark:text-black-400">by {{ course.author.name }} on
+                  {{ format(new
+                    Date(course.date_created), 'MMM d, yyyy') }}</p>
               </div>
               <div class="flex items-center mt-6 mb-3 px-5">
                 <p class="text-gray-600 text-sm dark:text-black-400">
@@ -102,7 +103,8 @@
                   {{ course.total_topics }} {{ course.total_topics === 1 ? 'Topic' : 'Topics' }}
                 </p>
               </div>
-              <div class="w-full h-full flex border-t border-t-gray-200 dark:border-t-gray-600">
+              <div v-if="course.is_enrolled"
+                class="w-full h-full flex border-t border-t-gray-200 dark:border-t-gray-600">
                 <div class="w-full flex flex-col justify-between">
                   <div class="flex justify-between px-5 mt-2">
                     <div>
@@ -144,16 +146,37 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref, type PropType } from 'vue';
 import { format } from 'date-fns'
 import { useInfiniteScroll } from '@vueuse/core'
 
+// types
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
+
 // stores
 import { coursesStore } from '@/stores/dothis/courses'
+import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
+import { userStore } from '@/stores/user';
+
+// enums
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
+
+const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  }
+})
 
 const coursesApi = coursesStore()
 const isLoadingMore = ref(false)
 const target = ref<HTMLElement | null>(null)
+
+const memberOneOnOneUser = computed(() => {
+  const member = oneOnOneUserStore().entries.find((i) => i.one_on_one_id === props.oneOnOne.one_on_one_id && i.role === OneOnOneUserRole.Member)
+
+  return userStore().entries.find((i) => i.user_id === member?.user_id)
+})
 
 function getProgressColor(progress: number) {
   if (progress === 100) return 'green'
@@ -178,7 +201,7 @@ useInfiniteScroll(
 )
 
 onMounted(() => {
-  coursesApi.fetchCourses({ page: 1 })
-  coursesApi.fetchStatNumbers()
+  coursesApi.fetchCourses({ page: 1, additionalParams: { enrolled_email: memberOneOnOneUser.value?.email ?? '' } })
+  coursesApi.fetchStatNumbers({ enrolled_email: memberOneOnOneUser.value?.email ?? '' })
 })  
 </script>
