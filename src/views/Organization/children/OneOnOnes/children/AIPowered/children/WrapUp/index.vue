@@ -10,7 +10,7 @@
           {{ buttonText }} to Session Room
           <Fa class="ml-2" :icon="['fal', 'arrow-right']" v-if="buttonText == 'Go'" />
         </router-link>
-        <router-link :to="{ name: 'one_on_one.overview' }" v-tippy="'View 1:1 Overview'"
+        <router-link :to="{ name: 'one_on_one.overview', ...(route.query.trashed ? { query: { trashed: route.query.trashed } } : {}) }" v-tippy="'View 1:1 Overview'"
           class="whitespace-nowrap px-3 py-2 rounded-md text-white bg-blue-600 ml-2 font-medium hover:bg-blue-700">
           <Fa :icon="['fal', 'table-list']" />
         </router-link>
@@ -202,6 +202,7 @@ import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 import type { Session } from '@/types/Session/Session'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { SessionAttendance } from '@/types/Session/SessionAttendance'
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
@@ -219,6 +220,7 @@ import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
 import { aiInsightStore } from '@/stores/ai/ai_insight'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -260,12 +262,15 @@ const oneOnOneUsers = computed(() =>
     (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
   )
 )
+
+const sessionAttendance = computed(() => sessionAttendanceStore().entries.filter((entry: SessionAttendance) => entry.session_id === props.session.session_id))
+
 const isAiCoachingEnabled = computed(() => {
   const earlyAccessUsers = (import.meta.env.VITE_EARLY_ACCESS_USERS || 'uelmar.ortega@go.team').split(',')
   return (authOneOnOneUser.value?.role == OneOnOneUserRole.Leader || authOneOnOneUser.value?.role == OneOnOneUserRole.Member) && earlyAccessUsers.includes(authStore().user?.email)
 })
-const member = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'member'))
-const leader = computed(() => oneOnOneUsers.value?.find((entry) => entry.role === 'leader'))
+const member = computed(() => sessionAttendance.value?.find((entry: SessionAttendance) => entry.role === 'member'))
+const leader = computed(() => sessionAttendance.value?.find((entry: SessionAttendance) => entry.role === 'leader'))
 const authOneOnOneUser = computed(
   () =>
     oneOnOneUsers.value?.find(
@@ -343,7 +348,7 @@ const sessionRedirect = computed(() => {
   return {
     name: 'one_on_one',
     params: { one_on_one_id: props.session.sessionable_id },
-    query: { session_date: props.session.session_date }
+    query: { session_date: props.session.session_date, ...(route.query.trashed && { trashed: route.query.trashed }) }
   }
 })
 

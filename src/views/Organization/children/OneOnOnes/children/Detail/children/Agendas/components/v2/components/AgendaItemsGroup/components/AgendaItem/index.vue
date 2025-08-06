@@ -1,9 +1,10 @@
 <template>
   <div class="relative agenda-item flex gap-3">
-    <Textarea class="flex-1" debounce="500" @change="submit" :form="form" v-model="item" emitChangeOnModelUpdate autoResize />
-    <Textarea class="flex-1" debounce="500" @change="submit" :form="form" v-model="actionStep" emitChangeOnModelUpdate autoResize />
+    <Textarea :disabled="oneOnOne.deleted_at" class="flex-1" debounce="500" @change="submit" :form="form" v-model="item" emitChangeOnModelUpdate autoResize />
+    <Textarea :disabled="oneOnOne.deleted_at" class="flex-1" debounce="500" @change="submit" :form="form" v-model="actionStep" emitChangeOnModelUpdate autoResize />
 
     <div
+      v-if="!oneOnOne.deleted_at"
       @click="remove"
       v-tippy="'Remove Agenda Item'"
       class="remove-btn absolute top-0 right-0 translate-x-[50%] translate-y-[-50%] text-white bg-danger h-4 w-4 rounded-full cursor-pointer">
@@ -23,8 +24,13 @@ import type { AgendaItem } from '@/types/Macro/AgendaItem'
 
 // common components
 import Textarea from '@/components/atomic-design/atoms/Textarea.vue'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
   agendaItem: {
     type: Object as PropType<AgendaItem>,
     required: true

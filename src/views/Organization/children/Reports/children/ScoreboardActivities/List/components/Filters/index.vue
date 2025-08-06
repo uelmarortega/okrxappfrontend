@@ -17,13 +17,22 @@
       <FilterHolder :filterHeader="'Scoreboard Levels'" :filterDefault="'All Levels'" :filterCode="'scoreboard_levels'"
         @checked="filterSelection" @scoreboardLevels="filterScoreboardLevels" staticData />
     </div>
+    <div class="filter mr-3">
+      <DateRangeNavigation :query="query" :range="range" @dateRange="updateRange" />
+    </div>
   </div>
 
 </template>
 
 <script setup lang="ts">
+// npm dependencies
+import { ref } from 'vue'
+
 // common components
 import FilterHolder from '@/components/atomic-design/molecules/Reporting/FilterHolder.vue'
+
+// relative components
+import DateRangeNavigation from './components/DateRangeNavigation.vue'
 
 const props = defineProps({
   query: {
@@ -31,6 +40,8 @@ const props = defineProps({
     required: true
   }
 })
+
+const range = ref({ start: null, end: null })
 
 const emits = defineEmits(['viewForChart', 'viewForScoreboardTypes', 'viewForScoreboardLevels'])
 
@@ -68,4 +79,11 @@ function filterScoreboardLevels(value: any) {
   emits("viewForScoreboardLevels", value)
 }
 
+function updateRange(value: { from: string | null, to: string | null }) {
+  if (value.from && value.to) {
+    props.query.activity_date = JSON.stringify(value)
+  } else {
+    props.query.activity_date = null
+  }
+}
 </script>

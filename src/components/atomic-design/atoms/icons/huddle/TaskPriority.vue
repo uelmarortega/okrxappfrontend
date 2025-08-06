@@ -1,8 +1,6 @@
 <template>
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    width="17.293"
-    height="14.592"
     viewBox="0 0 17.293 14.592"
   >
     <path

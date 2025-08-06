@@ -89,11 +89,8 @@ function submit() {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
-      return Promise.all([createVideoRoom(), sessionStore().post(form.value)])
-    }
-  }).then((result) => {
-    if (result.isConfirmed) {
       emits('started')
+      return Promise.all([createVideoRoom(), sessionStore().post(form.value)])
     }
   })
 }

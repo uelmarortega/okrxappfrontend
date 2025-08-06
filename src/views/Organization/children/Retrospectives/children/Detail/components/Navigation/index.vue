@@ -92,7 +92,10 @@ onMounted(() => {
 watch(
   () => [currentPage.value, props.session.status, props.session.session_id],
   () => {
-    router.replace({ name: currentPage.value })
+    router.replace({
+      name: currentPage.value,
+      ...(route.query.trashed ? { query: { trashed: route.query.trashed } } : {})
+    })
   }
 )
 </script>

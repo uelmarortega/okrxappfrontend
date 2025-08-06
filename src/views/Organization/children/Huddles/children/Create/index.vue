@@ -110,6 +110,7 @@ const form: any = ref(
     start_date: format(new Date(), 'yyyy-MM-dd'),
     start_time: start_time,
     end_time: end_time,
+    is_recording_default_enabled: true,
 
     //notifications
     enable_reminder: true,

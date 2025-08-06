@@ -3,13 +3,14 @@
     <div class="border-b bg-white flex items-center my-[0.03rem] dark:bg-black-900 dark:border-b-gray-800">
       <div class="mr-auto text-lg p-3 font-semibold dark:text-white">
         {{ oneOnOne.name }}
+        <span v-if="oneOnOne.deleted_at" class="text-red-500"> (Archived)</span>
       </div>
       <div class="p-3 pr-5 text-primary font-semibold dark:text-white">
         {{ useDateFormatter().formatDate(timerStore().date, 'cccc, LLL do, yyyy') }}
       </div>
     </div>
     <Info :one-on-one="oneOnOne" />
-    <NextSchedule :one-on-one="oneOnOne" />
+    <NextSchedule v-if="!oneOnOne.deleted_at" :one-on-one="oneOnOne" />
     <History :one-on-one="oneOnOne" />
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
@@ -57,6 +58,7 @@ const isViewable = computed(() => {
 async function fetch() {
   await oneOnOneStore()
     .find(route.params.one_on_one_id.toString(), {
+      ...(route.query.trashed && { trashed: route.query.trashed }),
       eager_loads: [
         'oneOnOneUsers',
         'oneOnOneUsers.user',

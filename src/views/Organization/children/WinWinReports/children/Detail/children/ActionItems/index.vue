@@ -8,7 +8,7 @@
         Checklist of action items to be included in achieving the next goal/objective.
       </div>
       <div class="grow relative">
-        <PerfectScrollbar class="!absolute w-full h-[50vh]">
+        <PerfectScrollbar class="w-full">
           <ActionItems :actionable-id="winWinReport.win_win_report_id" :actionable-type="Model.WinWinReport"
           :type="ActionItemType.textarea" />
         </PerfectScrollbar>

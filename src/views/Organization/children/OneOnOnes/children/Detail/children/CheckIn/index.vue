@@ -23,25 +23,25 @@
         <div class="mb-2 dark:text-black-400">Two-word Barometer</div>
         <div class="flex gap-5">
           <div class="flex-1">
-            <ReleaseWord :session="session" />
+            <ReleaseWord :session="session" :one-on-one="oneOnOne" />
           </div>
           <div class="flex-1">
-            <PowerWord :session="session" />
+            <PowerWord :session="session" :one-on-one="oneOnOne" />
           </div>
         </div>
         <WordBarometerCoaching v-if="isAICoachingShown" :session="session" />
       </div>
-      <Top3Wins class="mb-5" :session="session" :isAICoachingShown="isAICoachingShown" />
-      <NewWaysYouUsedAI class="mb-5" :session="session" :isAICoachingShown="isAICoachingShown" />
+      <Top3Wins class="mb-5" :session="session" :isAICoachingShown="isAICoachingShown" :one-on-one="oneOnOne" />
+      <NewWaysYouUsedAI class="mb-5" :session="session" :isAICoachingShown="isAICoachingShown" :one-on-one="oneOnOne" />
       <div v-if="showOldCheckIn">
-        <MemberFeeling class="mb-5" :session="session" />
-        <MemberMood class="mb-5" :session="session" />
-        <MemberCanDo class="mb-5" :session="session" />
-        <LeaderHelp class="mb-5" :session="session" />
+        <MemberFeeling class="mb-5" :session="session" :one-on-one="oneOnOne" />
+        <MemberMood class="mb-5" :session="session" :one-on-one="oneOnOne" />
+        <MemberCanDo class="mb-5" :session="session" :one-on-one="oneOnOne" />
+        <LeaderHelp class="mb-5" :session="session" :one-on-one="oneOnOne" />
       </div>
       <div v-else>
-        <FeelingAndDoWithAwareness class="mb-5" :isAICoachingShown="isAICoachingShown" :session="session" />
-        <TopChallenges class="mb-5" :isAICoachingShown="isAICoachingShown" :session="session" />
+        <FeelingAndDoWithAwareness class="mb-5" :isAICoachingShown="isAICoachingShown" :session="session" :one-on-one="oneOnOne" />
+        <TopChallenges class="mb-5" :isAICoachingShown="isAICoachingShown" :session="session" :one-on-one="oneOnOne" />
       </div>
     </div>
     <div v-else class="text-center" :class="{ 'absolute-center': !isExport }">

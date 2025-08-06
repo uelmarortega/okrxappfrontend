@@ -19,6 +19,7 @@ type Retrospective = {
 
   created_at: string
   updated_at: string
+  deleted_at: string
 
   video_room: VideoRoom
   todays_session: Session

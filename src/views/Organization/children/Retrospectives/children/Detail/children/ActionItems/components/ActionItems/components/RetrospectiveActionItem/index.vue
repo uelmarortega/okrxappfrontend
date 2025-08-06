@@ -13,14 +13,14 @@
         {{ retrospectiveActionItem.title }}
       </div>
       <div class="ml-auto pl-3">
-        <Options @edit="handleEdit" :retrospective-action-item="retrospectiveActionItem" />
+        <Options v-if="!retrospective?.deleted_at" @edit="handleEdit" :retrospective-action-item="retrospectiveActionItem" />
       </div>
     </div>
     <div class="flex">
       <div v-if="user" class="flex mt-3 items-center">
         <Assignee :retrospectiveActionItem="retrospectiveActionItem" :original-assignee="user" />
       </div>
-      <div v-if="!isEditing && retrospectiveActionItem.action_itemable_type == null" class="ml-auto mt-2 flex items-center">
+      <div v-if="!isEditing && retrospectiveActionItem.action_itemable_type == null && !retrospective?.deleted_at" class="ml-auto mt-2 flex items-center">
         <div>
           <button @click="convertToTaskPriority" v-tippy="'Convert to Task Priority'" class="p-1">
             <TaskPriorityIcon />
@@ -63,6 +63,7 @@ import type { RetrospectiveActionItem } from '@/types/Retrospective/Retrospectiv
 // stores
 import { userStore } from '@/stores/user'
 import { retrospectiveActionItemStore } from '@/stores/retrospective/retrospective_action_item'
+import { retrospectiveStore } from '@/stores/retrospective/retrospective'
 
 // common components
 import TaskPriorityIcon from '@/components/atomic-design/atoms/icons/huddle/TaskPriority.vue'
@@ -99,6 +100,10 @@ const vTextarea = ref<InstanceType<typeof Textarea>>()
 // computed
 const user = computed(() =>
   userStore().entries.find((i) => i.user_id === props.retrospectiveActionItem.user_id)
+)
+
+const retrospective = computed(() =>
+  retrospectiveStore().entries.find((i) => i.retrospective_id === props.retrospectiveActionItem.retrospective_id)
 )
 
 // methods

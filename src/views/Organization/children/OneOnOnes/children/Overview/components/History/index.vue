@@ -101,7 +101,7 @@
 // npm dependencies
 import { ref, computed, type PropType, onMounted } from 'vue';
 import { format, parseISO } from 'date-fns'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
@@ -131,6 +131,7 @@ const props = defineProps({
   }
 })
 
+const route = useRoute()
 const router = useRouter()
 const table = ref<InstanceType<typeof Table>>()
 const noData = ref(false)
@@ -172,7 +173,7 @@ function mergeLoaded(data: any) {
 function exportSession(session: any) {
   setTimeout(() => {
     const newParams = { one_on_one_id: session.sessionable_id };
-    const newQuery = { session_date: session.session_date };
+    const newQuery = { session_date: session.session_date, ...(route.query.trashed && { trashed: route.query.trashed }) };
     const newRouteUrl = router.resolve({ name: 'one_on_one.export_preview', params: newParams, query: newQuery }).href;
 
     // Open the new route in a new tab

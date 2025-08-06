@@ -175,7 +175,8 @@ function fetchSessionAttendance() {
   sessionAttendanceStore()
     .get({
       params: {
-        session_id: props.session.session_id
+        session_id: props.session.session_id,
+        eager_loads: ['user.profile']
       },
       use_fetch_history: true
     })
