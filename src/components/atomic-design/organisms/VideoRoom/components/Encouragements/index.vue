@@ -52,13 +52,6 @@ function getRandomLeft(index: number) {
 function getRandomArbitrary(min: number, max: number) {
   return Math.random() * (max - min) + min
 }
-
-watch(
-  () => encouragements.value,
-  () => {
-    console.log(encouragements.value)
-  }
-)
 </script>
 <style lang="scss" scoped>
 /*
