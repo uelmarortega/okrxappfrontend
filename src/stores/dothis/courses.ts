@@ -96,16 +96,24 @@ export const coursesStore = defineStore('courses', () => {
       throw new Error('No GoTeam token found')
     }
 
-    return await axios.get(
-      `https://dothis.to${params.url}?${params.queryParams.toString()}`,
-      {
-        headers: {
-          Accept: 'application/json',
-          'X-DTT-ORG': 'goteam',
-          Authorization: `Bearer ${token}`
+    try {
+      return await axios.get(
+        `${import.meta.env.VITE_DOTHIS_URL}${params.url}?${params.queryParams.toString()}`,
+        {
+          headers: {
+            Accept: 'application/json',
+            'X-DTT-ORG': 'goteam', 
+            Authorization: `Bearer ${token}`
+          }
+        }
+      )
+    } catch (error: any) {
+      return {
+        data: {
+          data: []
         }
       }
-    )
+    }
   }
 
   return {
