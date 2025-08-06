@@ -52,6 +52,7 @@ import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHi
 import PowerHourIcon from '@/components/atomic-design/atoms/icons/macro/PowerHour.vue'
 import TeramindIcon from '@/components/atomic-design/atoms/icons/macro/Teramind.vue'
 import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/macro/Retrospective.vue'
+import LinkedInLearningIcon from '@/components/atomic-design/atoms/icons/macro/LinkedInLearning.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // router
@@ -164,6 +165,16 @@ const macros = computed(() => [
     description: "Tracks user activity: hours worked, idle time and productivity status",
     checked: organization_macros.value.find((i) => i.name === MacroName.teramind)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.teramind),
+    disabled: false,
+    is_visible: true,
+  },
+  {
+    icon: markRaw(LinkedInLearningIcon),
+    title: 'LinkedIn Learning',
+    alias: 'linkedin_learning',
+    description: 'View enrolled LinkedIn Learning courses',
+    checked: organization_macros.value.find((i) => i.name === MacroName.linkedin_learning)?.is_enabled === true,
+    details: organization_macros.value.find((i) => i.name === MacroName.linkedin_learning),
     disabled: false,
     is_visible: true,
   },

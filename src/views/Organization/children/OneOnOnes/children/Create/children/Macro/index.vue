@@ -60,6 +60,7 @@ import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHi
 import PowerHourIcon from '@/components/atomic-design/atoms/icons/macro/PowerHour.vue'
 import TeramindIcon from '@/components/atomic-design/atoms/icons/macro/Teramind.vue'
 import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/macro/Retrospective.vue'
+import LinkedInLearningIcon from '@/components/atomic-design/atoms/icons/macro/LinkedInLearning.vue'
 
 //vue
 import { markRaw, watchEffect, ref, type Component } from 'vue'
@@ -164,6 +165,14 @@ const macro_list: Macro[] = [
     title: 'Teramind',
     alias: 'teramind',
     description: "Tracks user activity: hours worked, idle time and productivity status",
+    disabled: false,
+    is_visible: true,
+  },
+  {
+    icon: markRaw(LinkedInLearningIcon),
+    title: 'LinkedIn Learning',
+    alias: 'linkedin_learning',
+    description: 'View enrolled LinkedIn Learning courses',
     disabled: false,
     is_visible: true,
   },

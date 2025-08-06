@@ -9,6 +9,7 @@
   <Powerhour v-else-if="macro === 'power_hour'" />
   <History v-else-if="macro === 'room_history'" />
   <Teramind v-else-if="macro === 'teramind'" />
+  <LinkedInLearning v-else-if="macro === 'linkedin_learning'" />
 </template>
 <script setup lang="ts">
 // common components
@@ -20,6 +21,7 @@ import Coaching from '@/components/atomic-design/atoms/icons/oneOnOne/Coaching.v
 import RetrospectiveStatistic from '@/components/atomic-design/atoms/icons/retrospective/RetrospectiveStatistic.vue'
 import Teramind from '@/components/atomic-design/atoms/icons/oneOnOne/teramind.vue'
 import Powerhour from '@/components/atomic-design/atoms/icons/oneOnOne/PowerHour.vue'
+import LinkedInLearning from '@/components/atomic-design/atoms/icons/oneOnOne/LinkedInLearning.vue'
 
 defineProps({
   macro: {
