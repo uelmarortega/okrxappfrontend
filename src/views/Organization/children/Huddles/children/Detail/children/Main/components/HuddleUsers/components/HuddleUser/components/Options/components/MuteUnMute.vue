@@ -1,7 +1,7 @@
 <template>
   <list-group-item
     v-if="
-      authHuddleUser?.role === HuddleUserRole.Leader && huddleUser.user_id != authStore().user_id
+      (authHuddleUser?.role === HuddleUserRole.Leader || authHuddleUser?.role === HuddleUserRole.SecondaryLeader) && huddleUser.user_id != authStore().user_id
     "
     @click="handleClick"
   >
@@ -61,8 +61,6 @@ function handleClick() {
       },
       videoRoomStore().currentVideoRoomId
     )
-
-    useToast().success('Mute request sent.', { position: 'top-right' })
   } else {
     videoRoomStore().broadcastData(
       {
@@ -74,7 +72,7 @@ function handleClick() {
       videoRoomStore().currentVideoRoomId
     )
 
-    useToast().success('UnMute request sent.', { position: 'top-right' })
+    useToast().success('Unmute request sent.', { position: 'top-right' })
   }
 }
 </script>
