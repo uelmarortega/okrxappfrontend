@@ -97,7 +97,7 @@ export const coursesStore = defineStore('courses', () => {
     }
 
     return await axios.get(
-      `${import.meta.env.VITE_DOTHIS_URL}${params.url}?${params.queryParams.toString()}`,
+      `https://dothis.to${params.url}?${params.queryParams.toString()}`,
       {
         headers: {
           Accept: 'application/json',
