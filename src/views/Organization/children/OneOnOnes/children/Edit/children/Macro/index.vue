@@ -73,6 +73,7 @@ import CoachingLogIcon from '@/components/atomic-design/atoms/icons/macro/Coachi
 import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHistory.vue'
 import PowerHourIcon from '@/components/atomic-design/atoms/icons/macro/PowerHour.vue'
 import TeramindIcon from '@/components/atomic-design/atoms/icons/macro/Teramind.vue'
+import LinkedInLearningIcon from '@/components/atomic-design/atoms/icons/macro/LinkedInLearning.vue'
 import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/macro/Retrospective.vue'
 import { Alert } from 'flowbite-vue'
 
@@ -176,6 +177,14 @@ const macro_list = [
     title: 'Teramind',
     alias: 'teramind',
     description: "Tracks user activity: hours worked, idle time and productivity status",
+    disabled: false,
+    is_visible: !is_on_another_organization.value,
+  },
+  {
+    icon: markRaw(LinkedInLearningIcon),
+    title: 'LinkedIn Learning',
+    alias: 'linkedin_learning',
+    description: 'View enrolled LinkedIn Learning courses',
     disabled: false,
     is_visible: !is_on_another_organization.value,
   },
