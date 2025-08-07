@@ -176,12 +176,12 @@
 
 
 
-          <div class="inline-block mr-2" v-tooltip.hover
+          <div class="inline-block mr-2"
             :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can send an email.' : ''">
             <SendToEmail :coachingLog="coachingLog" />
           </div>
 
-          <div class="inline-block mr-2" v-tooltip.hover
+          <div class="inline-block mr-2"
             :title="!isAcknowledged ? 'Coaching log needs to be acknowledged by the leader and member before you can download the pdf file.' : ''">
             <Button color="light" size="sm" class="mr-2 dark:!text-white dark:!bg-black-600 dark:focus:ring-0"
               :disabled="!isAcknowledged" @click="handleDownload">
@@ -375,18 +375,24 @@ function handleDownload() {
 
   // Store original classes
   const originalClasses = new Map<HTMLElement, string>();
-  // @ts-ignore
-  const darkModeElements = element.querySelectorAll<HTMLElement>('[class*="dark:"]');
+
+  const darkModeElements = element.querySelectorAll('[class*="dark:"]:not(svg)');
+
   darkModeElements.forEach((el: HTMLElement) => {
     originalClasses.set(el, el.className);
     // Remove dark mode classes
     el.className = el.className.replace(/dark:[^\s]+/g, '');
   });
 
+  // fix for text-overlap
+  const style = document.createElement('style');
+  document.head.appendChild(style);
+  style.sheet?.insertRule('body > div:last-child img { display: inline-block; }');
+
   const options = {
     filename: filename,
     image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: { scale: 2 },
+    html2canvas: { scale: 2, letterRendering: true },
     jsPDF: { unit: 'pt', format: 'letter', orientation: 'portrait' },
     margin: 10,
   };
