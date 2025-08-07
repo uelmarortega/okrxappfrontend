@@ -102,7 +102,7 @@ export const coursesStore = defineStore('courses', () => {
         {
           headers: {
             Accept: 'application/json',
-            'X-DTT-ORG': 'goteam', 
+            'X-DTT-ORG': import.meta.env.VITE_X_DTT_ORG ? `${import.meta.env.VITE_X_DTT_ORG}` : 'goteam', 
             Authorization: `Bearer ${token}`
           }
         }
