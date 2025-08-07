@@ -133,7 +133,6 @@
           <div ref="target" class="h-10 flex items-center justify-center">
             <div v-if="isLoadingMore" class="text-gray-600 dark:text-gray-400 animate-pulse">Loading more courses...
             </div>
-            <div v-else-if="!coursesApi.hasMore" class="text-gray-600 dark:text-gray-400">No more courses to load</div>
           </div>
         </template>
         <template v-else>

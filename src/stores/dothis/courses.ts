@@ -108,11 +108,15 @@ export const coursesStore = defineStore('courses', () => {
         }
       )
     } catch (error: any) {
-      return {
-        data: {
-          data: []
+      if (error.response?.status === 401) {
+        return {
+          data: {
+            data: []
+          }
         }
       }
+        
+      throw error
     }
   }
 
