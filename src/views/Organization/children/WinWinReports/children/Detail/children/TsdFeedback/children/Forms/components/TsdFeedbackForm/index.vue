@@ -7,7 +7,10 @@
       <div class="dark:text-white">
         {{ form.title }}
       </div>
-      <div class="ml-5">
+      <div class="ml-3 flex items-center gap-2">
+        <router-link :to="link" class="text-blue-500 hover:underline">
+          View
+        </router-link>
         <Button @click="copyLink" color="light" class="!rounded-full dark:!bg-black-600 dark:!border-gray-600 dark:text-black-400" size="sm" v-tippy="'<div class=\'text-center\'><div>Copy Link</div><div class=\'text-sm\'>(Only those assigned can access this link.)</div></div>'">
           <Fa :icon="['fal', 'link']" />
         </Button>
@@ -78,10 +81,13 @@ const tsdFeedbackFormUsers = computed(() =>
     (i) => i.tsd_feedback_form_id === props.tsdFeedbackForm.tsd_feedback_form_id
   )
 )
+const link = computed(() => {
+  return { name: 'tsd_feedback_form', params: { win_win_report_id: props.winWinReport.win_win_report_id, tsd_feedback_form_id: props.tsdFeedbackForm.tsd_feedback_form_id } }
+})
 
 // methods
 function copyLink() {
-  useClipboard().toClipboard(import.meta.env.VITE_APP_URL+router.resolve({ name: 'tsd_feedback_form', params: { win_win_report_id: props.winWinReport.win_win_report_id, tsd_feedback_form_id: props.tsdFeedbackForm.tsd_feedback_form_id } }).href)
+  useClipboard().toClipboard(import.meta.env.VITE_APP_URL+router.resolve(link.value).href)
 
   toast.success('Link copied', {
     position: 'top-right',

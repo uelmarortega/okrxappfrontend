@@ -44,6 +44,7 @@
         </template>
         Manage Leave
       </list-group-item>
+      <MuteUnMute :huddleUser="huddleUser" @click="popper?.close()" />
       <list-group-item @click="remove" class="!text-danger" v-if="hasPermission">
         <template #prefix>
           <Fa :icon="['fal', 'trash-alt']"></Fa>
@@ -80,6 +81,7 @@ import Popper from '@/components/atomic-design/atoms/Popper.vue'
 import SetLeaveModal from './components/SetLeaveModal.vue'
 import ManageLeaveModal from './components/ManageLeaveModal.vue'
 import SyncTaskToHuddlesModal from './components/SyncTaskToHuddlesModal.vue'
+import MuteUnMute from './components/MuteUnMute.vue'
 
 const props = defineProps({
   huddleUser: {
