@@ -5,7 +5,7 @@
     </div>
     <div class="flex items-center" v-else>
       <div class="mr-3">
-        <TaskPriorityIcon v-tippy="'Task Priority'" v-if="retrospectiveActionItem.action_itemable_type == 'task_priority'" class="gray" />
+        <TaskPriorityIcon v-tippy="'Task Priority'" v-if="retrospectiveActionItem.action_itemable_type == 'task_priority'" class="gray" width="14" height="14" />
         <ObjectiveIcon v-tippy="'Objective'" v-else-if="retrospectiveActionItem.action_itemable_type == 'okr'" />
         <XFactorIcon v-tippy="'XFactory'" v-else-if="retrospectiveActionItem.action_itemable_type == 'xfactor'" />
       </div>
@@ -23,7 +23,7 @@
       <div v-if="!isEditing && retrospectiveActionItem.action_itemable_type == null && !retrospective?.deleted_at" class="ml-auto mt-2 flex items-center">
         <div>
           <button @click="convertToTaskPriority" v-tippy="'Convert to Task Priority'" class="p-1">
-            <TaskPriorityIcon />
+            <TaskPriorityIcon width="14" height="14" />
           </button>
         </div>
         <div>
