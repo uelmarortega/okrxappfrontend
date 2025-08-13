@@ -113,7 +113,8 @@ const oneOnOneMacros = {
   frameworks: MacroName.frameworks,
   power_hour: MacroName.power_hour,
   room_history: MacroName.room_history,
-  teramind: MacroName.teramind
+  teramind: MacroName.teramind,
+  linkedin_learning: MacroName.linkedin_learning
 }
 
 // computed

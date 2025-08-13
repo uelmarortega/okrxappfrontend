@@ -162,6 +162,7 @@ const macros = computed(() => {
     MacroName.power_hour,
     MacroName.room_history,
     MacroName.teramind,
+    MacroName.linkedin_learning,
   ]
 
   return macrosStore().entries.filter(
@@ -228,6 +229,8 @@ function getRouteName(macro: string) {
       return { name: 'one_on_one.histories', query: route.query }
     case MacroName.teramind:
       return { name: 'one_on_one.teramind', query: route.query }
+    case MacroName.linkedin_learning:
+      return { name: 'one_on_one.linkedin_learning', query: route.query } 
   }
   return ''
 }

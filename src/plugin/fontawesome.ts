@@ -161,7 +161,8 @@ import {
   faArrowsRotate,
   faClipboardList,
   faListCheck,
-  faFile
+  faFile,
+  faGraduationCap,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -572,7 +573,8 @@ library.add(
   faArrowsRotate,
   faClipboardList,
   faListCheck,
-  faFile
+  faFile,
+  faGraduationCap,
 )
 
 export default {
