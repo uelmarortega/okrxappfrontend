@@ -8,6 +8,7 @@
       <Dropdown align="left">
         <template #trigger>
           <button
+            type="button"
             class="flex items-center justify-between text-base px-3 py-1.5 rounded w-[94px] text-gray-700 transition-colors hover:bg-gray-100 dark:text-black-400 dark:hover:text-white dark:bg-black-600">
             <p class="my-0 font-medium dark:text-white">{{ selectedHeading }}</p>
             <Fa :icon="['fal', 'chevron-down']" class="ml-2" />
@@ -187,6 +188,10 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  isEditable: {
+    type: Boolean,
+    default: true,
+  },
   emptyLabel: Boolean,
   disableToolbarCode: Boolean,
   disableToolbarStrike: Boolean,
@@ -283,6 +288,7 @@ onMounted(() => {
         openOnClick: false
       })
     ],
+    editable: props.isEditable,
     onUpdate: handleUpdate,
     onFocus: () => {
       isFocused.value = true
