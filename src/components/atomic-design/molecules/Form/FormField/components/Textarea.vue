@@ -16,9 +16,11 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
+import { ref, type PropType, watch, computed } from 'vue'
+
 // common components
 import Default from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
-import { ref, type PropType, watch, computed } from 'vue'
 
 const props = defineProps({
   field: {
