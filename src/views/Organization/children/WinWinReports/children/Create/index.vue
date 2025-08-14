@@ -56,7 +56,7 @@ menuItems.value = [
   {
     name: 'Feedback Forms',
     link: 'win_win_reports.create.feedback_forms',
-    fields: []
+    fields: ['tsd_feedback_forms']
   },
   {
     name: 'Components',
