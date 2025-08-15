@@ -41,7 +41,7 @@ const model = ref()
 const hiddenInput = ref()
 
 const hiddenTextValue = computed(() => {
-  return model.value.replace(/<p>|<\/p>|<br\s*\/?>|&nbsp;|\s/g, '')
+  return model.value ? model.value.replace(/<p>|<\/p>|<br\s*\/?>|&nbsp;|\s/g, '') : ''
 })
 
 // methods
