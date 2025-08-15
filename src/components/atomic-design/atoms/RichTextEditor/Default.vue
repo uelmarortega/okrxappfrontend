@@ -59,37 +59,37 @@
       </Dropdown>
 
       <div class="flex gap-x-5 border-l border-gray-400 pl-5 ml-2 dark:border-gray-600">
-        <button :class="{ '!text-primary dark:!text-white': editor.isActive('bold') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
+        <button type="button" :class="{ '!text-primary dark:!text-white': editor.isActive('bold') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleBold().run()">
           <Fa :icon="['fas', 'b']" />
         </button>
-        <button :class="{ '!text-primary dark:!text-white': editor.isActive('italic') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
+        <button type="button" :class="{ '!text-primary dark:!text-white': editor.isActive('italic') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleItalic().run()">
           <Fa :icon="['fas', 'italic']" />
         </button>
-        <button :class="{ '!text-primary dark:!text-white': editor.isActive('underline') }" v-if="!disableToolbarUnderline"
+        <button type="button" :class="{ '!text-primary dark:!text-white': editor.isActive('underline') }" v-if="!disableToolbarUnderline"
           class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white" @click.prevent="editor.chain().focus().toggleUnderline().run()">
           <Fa :icon="['fas', 'underline']" />
         </button>
-        <button :class="{ '!text-primary dark:!text-white': editor.isActive('bulletList') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
+        <button type="button" :class="{ '!text-primary dark:!text-white': editor.isActive('bulletList') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleBulletList().run()">
           <Fa :icon="['fas', 'list-ul']" />
         </button>
-        <button :class="{ '!text-primary dark:!text-white': editor.isActive('orderedList') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
+        <button type="button" :class="{ '!text-primary dark:!text-white': editor.isActive('orderedList') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleOrderedList().run()">
           <Fa :icon="['fas', 'list-ol']" />
         </button>
-        <button :class="{ '!text-primary dark:!text-white': editor.isActive('strike') }" v-if="!disableToolbarStrike"
+        <button type="button" :class="{ '!text-primary dark:!text-white': editor.isActive('strike') }" v-if="!disableToolbarStrike"
           class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white" @click.prevent="editor.chain().focus().toggleStrike().run()">
           <Fa :icon="['fas', 'strikethrough']" />
         </button>
-        <button :class="{ '!text-primary dark:!text-white': editor.isActive('code') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
+        <button type="button" :class="{ '!text-primary dark:!text-white': editor.isActive('code') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
           @click.prevent="editor.chain().focus().toggleCode().run()" v-if="!disableToolbarCode">
           <Fa :icon="['fas', 'code']" />
         </button>
         <Dropdown align="right">
           <template #trigger>
-            <button :class="{ '!text-primary dark:!text-white': editor.isActive('code') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white">
+            <button type="button" :class="{ '!text-primary dark:!text-white': editor.isActive('code') }" class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white">
               <Fa :icon="['fas', 'a']" />
 
               <div class="h-1.5 w-4 border mt-[-3px] rounded"
@@ -109,7 +109,7 @@
             </div>
           </template>
         </Dropdown>
-        <button :class="{ '!text-primary dark:!text-white': editor.isActive('link') }" v-if="!disableToolbarLink"
+        <button type="button" :class="{ '!text-primary dark:!text-white': editor.isActive('link') }" v-if="!disableToolbarLink"
           class="text-gray-600 hover:text-gray-800 dark:text-black-400 dark:hover:text-white" @click.prevent="toggleLink">
           <Fa :icon="['fal', 'link']" />
         </button>
