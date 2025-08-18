@@ -4,6 +4,9 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import pkg from './package.json';
 
+// check if current machine is running on macos
+const isMac = process.platform === 'darwin'
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
@@ -15,7 +18,8 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
-  server: {
+  server: isMac ? {
+  } : {
     host: '127.0.0.7',
     port: 80
   },

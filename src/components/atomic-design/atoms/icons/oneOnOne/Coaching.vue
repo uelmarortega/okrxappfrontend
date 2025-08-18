@@ -12,7 +12,6 @@
 defineProps({
   width: {
     type: [Number],
-    default: 30
   }
 })
 </script>

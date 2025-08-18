@@ -1,99 +1,115 @@
 <template>
   <div class="mx-auto">
-    <div class="flex mb-2">
-      <div class="text-lg font-semibold dark:text-black-400">Coaching</div>
-    </div>
-    <div class="content">
-      <div class="flex flex-wrap dark:text-black-400">
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm dark:text-white">Coaching Log No.</div>
-          <div class="text-base font-medium">Coaching - {{ coachingLogNo }}</div>
-        </div>
-
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm dark:text-white">Period of Coaching</div>
-          <div class="text-base font-medium">{{ formattedCoachingPeriod }}</div>
-        </div>
-
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm dark:text-white">Purpose</div>
-          <div class="text-base font-medium">{{ purpose }}</div>
-
-          <div v-if="purpose == 'Performance Improvement Plan'" class="mt-2">
-            <div class="text-gray-500 text-sm dark:text-white">Employee Movement Form Number</div>
-            <div class="text-base font-medium">{{ coachingLog.employee_movement_form_number }}</div>
-          </div>
-        </div>
-
-        <div class="mb-2 w-full md:w-1/2 pr-2">
-          <div class="text-gray-500 text-sm dark:text-white">Action Item</div>
-          <div class="text-base font-medium">{{ actionItem }}</div>
-        </div>
-      </div>
+    <div class="flex flex-col mb-5 justify-center items-center space-y-2">
+      <img src="@/assets/logo/multiplai-okrx-logo.svg" class="h-[28px]" />
+      <h1 class="text-2xl font-bold dark:text-white">Coaching</h1>
+      <p class="bg-blue-100 px-2 py-0.5 rounded-md text-sm text-blue-900">Coaching Log #: Coaching - {{ coachingLogNo }}
+      </p>
     </div>
 
     <div class="border-t my-4 dark:border-t-gray-600"></div>
-    <div class="mb-2">
-      <div class="text-gray-500 text-sm pb-2">
-        Topics Discussed
-      </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="topicsDiscussed || '-'">
-      </div>
-    </div>
-
-    <div class="mb-2">
-      <div class="text-gray-500 text-sm pb-2">
-        Desired Results
-      </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="desiredResults || '-'">
-      </div>
-    </div>
-
-    <div class="mb-2">
-      <div class="text-gray-500 text-sm pb-2">
-        Team Member's Response
-      </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="memberResponse || '-'">
-      </div>
-    </div>
-
-    <div class="mb-2">
-      <div class="text-gray-500 text-sm pb-2">
-        Coach Feedback
-      </div>
-      <div class="text-base font-medium custom-border-left bg-light p-2 text-break dark:bg-black-600 dark:text-white" v-html="coachFeedback || '-'">
-      </div>
-    </div>
-
-
-    <div v-if="coachingLog.set_next_schedule" class="my-5">
-      <div class="text-md dark:text-black-400">
-        Next Coaching Session
-      </div>
-      <div class="mb-3">
-        <div class="text-gray-500 text-sm dark:text-black-400">
-          Date
+    <div class="content mb-5">
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'clipboard-list']" />
         </div>
-        <div class="dark:text-black-400">{{ nextCoachingSessionDateTime }}</div>
-      </div>
-      <div class="mb-3" v-if="nextAgenda.length > 0">
-        <div class="text-gray-500 text-sm dark:text-black-400">
-          Next Session Agenda
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Session Details</h1>
         </div>
-        <ul class="list-disc ml-7 text-base dark:text-black-400">
-          <li v-for="agenda in nextAgenda" :key="agenda.arbitrary_id">
-            {{ agenda.text }}
-          </li>
-        </ul>
+      </div>
+      <div class="flex flex-wrap dark:text-black-800 px-5 py-3 bg-blue-50 dark:bg-black-600 rounded-md">
+        <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Leaders Name</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium tracking-tight">
+            {{ userLeader?.profile?.full_name }}
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Team Member's Name</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{
+            userMember?.profile?.full_name }}</div>
+        </div>
+
+        <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Date of Meeting</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+            {{ session?.session_date ? format(parseISO(session.session_date), 'MMMM d, yyyy') : 'Not Conducted' }}
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+          <div class="text-gray-800 text-sm font-medium dark:text-white">Purpose of Meeting</div>
+          <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">{{ purpose }}
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="flex mb-2 mt-5">
-      <div class="text-lg font-semibold dark:text-black-400">Participants</div>
+    <div class="mb-5 page-break-avoid">
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'list-check']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Topics Discussed</h1>
+        </div>
+      </div>
+      <div
+        class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
+        v-html="topicsDiscussed || '-'">
+      </div>
     </div>
 
+    <div class="mb-5 page-break-avoid">
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-5 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'clock']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Desired Results</h1>
+        </div>
+      </div>
+      <div
+        class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
+        v-html="desiredResults || '-'">
+      </div>
+    </div>
 
-    <div class="content">
+    <div class="mb-5 page-break-avoid">
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'user']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Team Member's Response & Commitments</h1>
+        </div>
+      </div>
+      <div
+        class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
+        v-html="memberResponse || '-'">
+      </div>
+    </div>
+
+    <div class="mb-5 page-break-avoid">
+      <div class="ml-3 flex items-center space-x-1 mb-4">
+        <div>
+          <Fa class="text-base w-4 h-4 text-gray-800 dark:text-black-400 mr-1" :icon="['fal', 'file']" />
+        </div>
+        <div>
+          <h1 class="text-base font-medium dark:text-white">Coach Feedback</h1>
+        </div>
+      </div>
+      <div
+        class="text-base font-medium p-2 text-break dark:bg-black-600 dark:text-white rounded-md border border-gray-400"
+        v-html="coachFeedback || '-'">
+      </div>
+    </div>
+
+    <div class="content page-break-avoid">
+      <div class="flex mb-2 mt-5">
+        <div class="text-lg font-semibold dark:text-black-400">Acknowledgement</div>
+      </div>
       <div class="flex flex-wrap">
         <div class="mb-2 w-full md:w-1/2 pr-2">
           <div class="text-gray-500 text-sm dark:text-black-400">
@@ -182,10 +198,10 @@ import { format, parseISO } from "date-fns"
 // stores
 import { userStore } from '@/stores/user'
 import { userSignatureStore } from '@/stores/user_signature/user_signature'
+import { sessionStore } from '@/stores/session/session'
 
 // common components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-
 
 const props = defineProps({
   coachingLog: {
@@ -199,13 +215,6 @@ const props = defineProps({
 })
 
 const coachingLogNo = computed(() => props.coachingLog?.coaching_log_id)
-const formattedCoachingPeriod = computed(() => {
-  try {
-    return format(parseISO(props.coachingLog?.coaching_period_start_date), 'd MMM y') + ' - ' + format(parseISO(props.coachingLog?.coaching_period_end_date), 'd MMM y')
-  } catch (error) {
-    return '-'
-  }
-})
 const purpose = computed(() => {
   var purposes = [
     { value: 'performance', text: 'Performance' },
@@ -216,16 +225,11 @@ const purpose = computed(() => {
 
   return purposes.find(i => i.value == props.coachingLog?.purpose)?.text || '-'
 })
-const actionItem = computed(() => {
-  var action_items = [
-    { value: 'goal_setting', text: 'Goal Setting' },
-    { value: 'follow_up_on_previous_discussion', text: 'Follow-up on the Previous Discussion' },
-    { value: 'change_previous_agreements', text: 'Change Previous Agreements' },
-    { value: 'coaching_concluded', text: 'Coaching Concluded' }
-  ]
 
-  return action_items.find(i => i.value == props.coachingLog?.action_item)?.text || '-'
+const session = computed(() => {
+  return sessionStore().entries.find((i: any) => i.session_id == props.coachingLog?.session_id)
 })
+
 const topicsDiscussed = computed(() => {
   const raw = props.coachingLog?.topics_discussed || ''
   return raw.replace(/[\n\r]/g, '<br/>');
@@ -241,23 +245,6 @@ const memberResponse = computed(() => {
 const coachFeedback = computed(() => {
   const raw = props.coachingLog?.coach_feedback || ''
   return raw.replace(/[\n\r]/g, '<br/>');
-})
-
-const nextCoachingSessionDateTime = computed(() => {
-  try {
-    var date_time = parseISO(props.coachingLog.next_schedule_date + ' ' + props.coachingLog.next_schedule_time)
-
-    return format(date_time, 'd MMM y, hh:mm a')
-  } catch (err) {
-    return '-'
-  }
-})
-
-const nextAgenda = computed(() => {
-  if (props.coachingLog) {
-    return props.coachingLog.next_agenda_json || []
-  }
-  return []
 })
 
 const isAcknowledgedLeader = computed(() => {
@@ -344,5 +331,9 @@ const leaderSignature = computed(() => {
 .text-break {
   word-break: break-word !important;
   word-wrap: break-word !important;
+}
+
+.page-break-avoid {
+  page-break-inside: avoid;
 }
 </style>

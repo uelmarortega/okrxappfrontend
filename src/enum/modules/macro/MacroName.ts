@@ -13,6 +13,7 @@ enum MacroName {
     teramind = 'Teramind',
     power_hour = 'Power Hour',
     coaching_log = 'Coaching Log',
+    linkedin_learning = 'LinkedIn Learning',
   }
   
   export default MacroName

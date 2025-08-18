@@ -10,8 +10,13 @@ export default {
 
     const originalFire = Swal.fire.bind(Swal)
 
-    Swal.fire = (options: any = {}) => {
+    Swal.fire = (options: any = {}, ...args: any[]) => {
       const theme = isDark.value ? 'dark' : 'light'
+
+      // check if options is string
+      if (typeof options === 'string') {
+        return originalFire(options, ...args)
+      }
 
       // Inject theme if not provided
       if (!options.theme) {
@@ -38,7 +43,7 @@ export default {
         options.confirmButtonColor = '#9ca3af'
       }
 
-      return originalFire(options)
+      return originalFire(options, ...args)
     }
 
     app.config.globalProperties.$swal = Swal

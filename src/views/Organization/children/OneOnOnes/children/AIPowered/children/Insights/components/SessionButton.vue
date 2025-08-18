@@ -148,7 +148,8 @@ function startSession(redo = false) {
     showLoaderOnConfirm: true,
     allowOutsideClick: () => !Swal.isLoading(),
     preConfirm: () => {
-      return Promise.all([createVideoRoom(), sessionStore().patch(props.session.session_id, form)])
+      sessionStore().patch(props.session.session_id, form, null, true)
+      return Promise.all([createVideoRoom()])
     }
   }).then((result) => {
     if (result.isConfirmed) {

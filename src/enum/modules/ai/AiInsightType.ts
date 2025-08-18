@@ -20,6 +20,7 @@ enum AiInsightType {
   NewWaysYouUsedAI = 'new-ways-you-used-ai',
   
   CoachingLogOverview = 'coaching-log-overview',
+  MeetingFlowSuggestion = 'meeting-flow-suggestion',
 
   TopicsDiscussed = 'topics-discussed',
   KeyInsights = 'key-insights',
