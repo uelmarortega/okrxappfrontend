@@ -5,6 +5,7 @@ import { powerMoveStore } from '../power_moves/power_move'
 import type { Ref } from 'vue'
 import { userStore } from '../user'
 import { taskLinkStore } from './task_link'
+import useTask from '@/composables/utils/dothis/useTask'
 
 export const taskStore = defineStore('task', () => {
   const crud = useCrud({
@@ -25,6 +26,18 @@ export const taskStore = defineStore('task', () => {
       }
     }
   })
+
+  const post = (form: Form, abort_controller: AbortController | undefined = undefined) => {
+    return new Promise((resolve, reject) => {
+      crud.post(form, abort_controller)
+      .then((data) => {
+        resolve(data)
+        // submit task to dothis.to
+        useTask().submit(data as Task)
+      })
+      .catch(reject)
+    })
+  }
 
   /**
    * Listen to Broadcast Channel
@@ -64,6 +77,7 @@ export const taskStore = defineStore('task', () => {
 
   return {
     ...crud,
+    post,
     entries: crud.entries as Ref<Task[]>,
     listen,
     assignOkrxScoreboards
