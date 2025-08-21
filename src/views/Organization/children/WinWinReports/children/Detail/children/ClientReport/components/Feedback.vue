@@ -29,7 +29,7 @@
             <p>Client: "Here are what I like about your work"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
-            <div v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
+            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
           </div>
         </div>
         <div class="border p-3 basis-full dark:border-gray-600">
@@ -38,7 +38,7 @@
             <p>Client: "Here are the opportunities for improvement"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
-            <div v-html="improve?.value.replace(/[\n\r]/g, '<br/>')"></div>
+            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="improve?.value.replace(/[\n\r]/g, '<br/>')"></div>
           </div>
         </div>
       </div>
@@ -56,9 +56,8 @@
 
       <div class="border p-2 mt-5 dark:border-gray-600">
         <h3 class="font-semibold text-lg italic capitalize text-blue-500 dark:text-white">Remarks</h3>
-        <p class="text-center text-lg font-semibold mt-3 dark:text-white">
-          {{ remarks?.value.replace(/[\n\r]/g, '<br />') }}
-        </p>
+        <div class="text-center text-lg font-semibold mt-3 dark:text-white prose prose-sm prose-p:m-0"
+          v-html="remarks?.value.replace(/[\n\r]/g, '<br />')"></div>
       </div>
     </div>
   </div>
