@@ -123,26 +123,33 @@ const form_fields = computed(() =>
 )
 
 const like = computed(() => {
+  let like_section = formFieldStore()
+    .entries
+    .find((field) => field.label.includes('LIKE'));
+
+  let like_textarea = formFieldStore()
+    .entries
+    .find((field) => field.parent_id === like_section?.form_field_id)
+
   return formResponseStore()
     .entries
-    .find((i) => {
-      return i.form_field_id === formFieldStore()
-        .entries
-        .find((i) => i.form_id === form.value?.form_id &&
-          i.type === 'textarea' &&
-          i.label.includes('like'))?.form_field_id
+    .find((response) => {
+      return response.form_field_id === like_textarea?.form_field_id
     })
 })
 
 const improve = computed(() => {
+  let improve_section = formFieldStore()
+    .entries
+    .find((field) => field.label.includes('IMPROVE'));
+
+  let improve_textarea = formFieldStore()
+    .entries
+    .find((field) => field.parent_id === improve_section?.form_field_id)
+
   return formResponseStore()
     .entries
-    .find((i) => i.form_field_id === formFieldStore()
-      .entries
-      .find((i) => i.form_id === form.value?.form_id &&
-        i.type === 'textarea' &&
-        i.label.includes('improvement'))?.form_field_id
-    )
+    .find((response) => response.form_field_id === improve_textarea?.form_field_id)
 })
 
 const recommendation = computed(() => {
