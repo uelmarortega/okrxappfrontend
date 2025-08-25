@@ -3,6 +3,7 @@ import Swal from 'sweetalert2'
 
 // store
 import { authStore } from '@/stores/auth'
+import dothisAxiosInterceptor from '@/composables/utils/dothis/useAxiosInterceptor'
 
 export default function (app: any) {
   // Request interceptor
@@ -20,6 +21,8 @@ export default function (app: any) {
       request.headers['X-Socket-Id'] = window.Echo.socketId()
       request.headers['Access-Control-Max-Age'] = 7200
       request.headers['Accept'] = 'application/json'
+    } else {
+      dothisAxiosInterceptor().modifyRequest(request)
     }
 
 
@@ -45,7 +48,15 @@ export default function (app: any) {
 
       if (error.response) {
         const { status } = error.response
-        if (status === 401 && auth_store.token) {
+        if (
+          status === 401 &&
+          auth_store.token &&
+          (
+            error.config?.url?.charAt(0) == '/' ||
+            error.config?.url?.match(import.meta.env.VITE_APP_URL) ||
+            error.config?.url?.match(import.meta.env.VITE_BACKEND_URL)
+          )
+        ) {
           if (!auth_store.revokeToken(auth_store.user_id || 0)) {
             Swal.fire({
               icon: 'warning',
