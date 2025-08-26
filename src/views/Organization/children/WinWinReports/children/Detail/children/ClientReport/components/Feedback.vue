@@ -11,7 +11,7 @@
         <h3 class="mb-2 text-[16px] font-semibold dark:text-white">{{ form_field.form_field.label }}</h3>
         <div v-for="form_response in form_field.form_response" :key="form_response.form_field_id"
           class="flex items-center justify-between">
-          <p class="dark:text-black-400">{{ form_response.label }}</p>
+          <p class="dark:text-black-400 basis-2/3">{{ form_response.label }}</p>
           <p :class="{
             'text-green-500': form_response.response === 'EXCELLENT',
             'text-green-400': form_response.response === 'GOOD',
@@ -26,7 +26,7 @@
         <div class="border p-3 basis-full dark:border-gray-600">
           <div class="bg-green-500 p-3 text-white text-center">
             <h3>LIKE</h3>
-            <p>Client: "Here are what I like about your work"</p>
+            <p class="page-break-after-always">Client: "Here are what I like about your work"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
             <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
@@ -35,7 +35,7 @@
         <div class="border p-3 basis-full dark:border-gray-600">
           <div class="bg-green-500 text-white p-3 text-center">
             <h3>IMPROVE</h3>
-            <p>Client: "Here are the opportunities for improvement"</p>
+            <p class="page-break-after-always">Client: "Here are the opportunities for improvement"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
             <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="improve?.value.replace(/[\n\r]/g, '<br/>')"></div>
@@ -180,3 +180,9 @@ const nextWinWin = computed(() => {
   return schedule ? format(new Date(schedule.start_date), 'MMMM d, yyyy') : 'N/A'
 })
 </script>
+
+<style lang="scss" scoped>
+.page-break-after-always {
+  page-break-after: always;
+}
+</style>
