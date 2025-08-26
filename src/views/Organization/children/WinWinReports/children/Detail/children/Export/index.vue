@@ -7,69 +7,62 @@
       </div>
     </div>
     <div class="export" v-if="anyFilterTrue" ref="previewContainer">
-      <div class="flex flex-col mb-5 justify-center items-center space-y-2">
-        <img src="@/assets/logo/multiplai-okrx-logo.svg" class="h-[28px]" />
-        <h1 class="text-2xl font-bold dark:text-white">WIN:WIN</h1>
-        <p class="bg-blue-100 px-2 py-0.5 rounded-md text-sm text-blue-900">
-          {{ winWinReport?.name || winWinReport?.review_type || `WIN:WIN Review` }}
-        </p>
-      </div>
-
-      <div class="border-t my-4 dark:border-t-gray-600"></div>
-
-      <div class="content mb-5">
-        <div class="flex flex-wrap dark:text-black-800 px-5 py-3 bg-blue-50 dark:bg-black-600 rounded-md">
-          <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-            <div class="text-gray-800 text-sm font-medium dark:text-white">Member</div>
-            <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
-              {{ member?.profile?.full_name }}
+      <div :class="{'block': winWinReportStore().isExportPdfDownloaded, 'hidden': !winWinReportStore().isExportPdfDownloaded || filterExportForm.clientReport}">
+        <div class="flex flex-col mb-5 justify-center items-center space-y-2">
+          <h1 class="text-2xl font-bold dark:text-white">WIN:WIN</h1>
+          <p class="bg-blue-100 px-2 py-0.5 rounded-md text-sm text-blue-900">
+            {{ winWinReport?.name || winWinReport?.review_type || `WIN:WIN Review` }}
+          </p>
+        </div>
+        <div class="border-t my-4 dark:border-t-gray-600"></div>
+        <div class="content mb-5">
+          <div class="flex flex-wrap dark:text-black-800 px-5 py-3 bg-blue-50 dark:bg-black-600 rounded-md">
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Member</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+                {{ member?.profile?.full_name }}
+              </div>
             </div>
-          </div>
-
-          <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-            <div class="text-gray-800 text-sm font-medium dark:text-white">Position</div>
-            <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
-              {{ member?.profile?.role }}
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Position</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+                {{ member?.profile?.role }}
+              </div>
             </div>
-          </div>
-
-          <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-            <div class="text-gray-800 text-sm font-medium dark:text-white">
-              Reviewer / Facilitator:
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">
+                Reviewer / Facilitator:
+              </div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium tracking-tight">
+                {{ facilitator }}
+              </div>
             </div>
-            <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium tracking-tight">
-              {{ facilitator }}
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Period Covered (for this report)</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+                {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} -
+                {{ useDateFormatter().formatDate(winWinReport.period_end_date) }}
+              </div>
             </div>
-          </div>
-
-          <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-            <div class="text-gray-800 text-sm font-medium dark:text-white">Period Covered (for this report)</div>
-            <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
-              {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} -
-              {{ useDateFormatter().formatDate(winWinReport.period_end_date) }}
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">
+                Client
+              </div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium tracking-tight">
+                {{ client?.name || 'GoTeam Inc.' }}
+              </div>
             </div>
-          </div>
-
-          <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-            <div class="text-gray-800 text-sm font-medium dark:text-white">
-              Client
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Employment Start Date</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+                {{ useDateFormatter().formatDate(winWinReport?.employment_date) }}
+              </div>
             </div>
-            <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium tracking-tight">
-              {{ client?.name || 'GoTeam Inc.' }}
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-            <div class="text-gray-800 text-sm font-medium dark:text-white">Employment Start Date</div>
-            <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
-              {{ useDateFormatter().formatDate(winWinReport?.employment_date) }}
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
-            <div class="text-gray-800 text-sm font-medium dark:text-white">Employment Category</div>
-            <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
-              {{ member?.employment_profile?.employment_category || '--' }}
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Employment Category</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+                {{ member?.employment_profile?.employment_category || '--' }}
+              </div>
             </div>
           </div>
         </div>
