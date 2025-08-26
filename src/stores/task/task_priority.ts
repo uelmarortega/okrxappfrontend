@@ -16,6 +16,8 @@ import useWeeklyPlanner from '@/composables/pinia/TaskPriority/useWeeklyPlanner'
 import useDraggable from '@/composables/pinia/TaskPriority/useDraggable'
 import { okrxStore } from '../okrx/okrx'
 import { userStore } from '../user'
+import useTask from '@/composables/utils/dothis/useTask'
+import type { Task } from '@/types/Task/Task'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
@@ -36,6 +38,20 @@ export const taskPriorityStore = defineStore('task_priority', () => {
       }
     }
   })
+
+  const post = (form: Form, abort_controller: AbortController | undefined = undefined) => {
+    return new Promise((resolve, reject) => {
+      crud.post(form, abort_controller)
+      .then((data: any) => {
+        resolve(data)
+        if (data.task) {
+          // submit task to dothis.to
+          useTask().submit(data.task as Task)
+        }
+      })
+      .catch(reject)
+    })
+  }
 
   const destroy = (id: number, params?: any, abort_controller: AbortController | null = null, immediate: boolean = false) => {
     const task_id = crud.entries.value.find(
@@ -175,6 +191,7 @@ export const taskPriorityStore = defineStore('task_priority', () => {
     current_date,
     previous_date,
     listen,
+    post,
     delete: destroy,
     sort,
     moveToSpecificDate,

@@ -105,7 +105,7 @@ const secondaryLoveLanguageImage = computed(() => {
 function fillScore() {
   scores.value.find((i) => {
     // @ts-ignore
-    i.value = loveLanguage?.value[i.condition]
+    i.value = loveLanguage.value ? loveLanguage.value[i.condition] : null
   })
 }
 
