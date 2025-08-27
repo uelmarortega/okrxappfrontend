@@ -42,7 +42,7 @@
                 No Application Used
               </h3>
 
-              <table v-else class="w-full">
+              <table v-else class="w-full macro">
                 <thead>
                   <tr class="bg-gray-50 text-left border dark:bg-black-700 dark:text-black-400 dark:border-gray-700">
                     <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">
@@ -93,7 +93,7 @@
                 No Website Used
               </h3>
 
-              <table v-else class="w-full">
+              <table v-else class="w-full macro">
                 <thead>
                   <tr class="bg-gray-50 text-left border dark:bg-black-700 dark:text-black-400 dark:border-gray-700">
                     <th class="px-4 py-2 text-gray-700 text-left border-r border-l font-bold text-base dark:text-black-400 dark:border-r-gray-700 dark:border-l-gray-700">
