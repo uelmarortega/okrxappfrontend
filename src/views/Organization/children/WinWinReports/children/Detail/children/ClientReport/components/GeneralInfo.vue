@@ -1,9 +1,10 @@
 <template>
   <div class="w-full h-full bg-white rounded flex flex-col dark:bg-black-700" :class="{ 'absolute': !isExport }">
     <div class="flex flex-col items-center p-3 space-y-3">
-      <div v-if="user" class="flex items-center">
-        <UserAvatar :user="user" :size="120" />
+      <div v-if="member" class="flex items-center">
+        <Avatar :value="member.profile?.avatar" :size="120" :placeholder="'/images/avatar/avatar.png'" />
       </div>
+      
       <div class="flex flex-col justify-center w-3/4">
         <div>
           <h1 class="text-xl font-bold text-center dark:text-white">{{ props.winWinReport.review_type }}</h1>
@@ -86,8 +87,7 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 import Model from '@/enum/modules/Model'
 
 // components
-import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
-import type { User } from '@/types/User/User'
+import Avatar from '@/components/atomic-design/atoms/Avatar.vue'
 
 const props = defineProps({
   winWinReport: {
@@ -102,9 +102,5 @@ const props = defineProps({
 const clientable = computed(() => clientableStore().entries.find(i => i.resource_type === Model.WinWinReport && i.resource_id === props.winWinReport?.win_win_report_id))
 const client = computed(() => organizationStore().entries.find(i => i.organization_id === (clientable.value?.organization_id || props.winWinReport?.organization_id)))
 const facilitator = computed(() => props.winWinReport.facilitator?.profile?.full_name)
-const member = computed(() => {
-  return userStore().entries.find((i) => i.user_id === (props.winWinReport ? props.winWinReport.user_id : null));
-});
-
-const user = computed(() => userStore().entries.find((i: User) => i.user_id == props.winWinReport.user_id))
+const member = computed(() => userStore().entries.find((i) => i.user_id === (props.winWinReport ? props.winWinReport.user_id : null)));
 </script>
