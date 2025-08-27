@@ -2,7 +2,7 @@
   <div class="w-full h-full bg-white rounded flex flex-col dark:bg-black-700" :class="{ 'absolute': !isExport }">
     <div class="flex flex-col items-center p-3 space-y-3">
       <div v-if="member" class="flex items-center">
-        <Avatar :value="member.profile?.avatar" :size="120" :placeholder="'/images/avatar/avatar.png'" />
+        <Avatar :value="member.profile?.avatar" :size="120" :placeholder="'/images/avatar/avatar.png'" crossorigin="anonymous" />
       </div>
       
       <div class="flex flex-col justify-center w-3/4">
