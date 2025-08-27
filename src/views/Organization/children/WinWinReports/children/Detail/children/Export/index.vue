@@ -9,6 +9,7 @@
     <div class="export" v-if="anyFilterTrue" ref="previewContainer">
       <div :class="{'block': winWinReportStore().isExportPdfDownloaded, 'hidden': !winWinReportStore().isExportPdfDownloaded || filterExportForm.clientReport}">
         <div class="flex flex-col mb-5 justify-center items-center space-y-2">
+          <img src="@/assets/logo/multiplai-okrx-logo.svg" class="h-[28px]" />
           <h1 class="text-2xl font-bold dark:text-white">WIN:WIN</h1>
           <p class="bg-blue-100 px-2 py-0.5 rounded-md text-sm text-blue-900">
             {{ winWinReport?.name || winWinReport?.review_type || `WIN:WIN Review` }}
