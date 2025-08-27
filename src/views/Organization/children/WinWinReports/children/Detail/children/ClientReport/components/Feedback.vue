@@ -26,7 +26,7 @@
         <div class="border p-3 basis-full dark:border-gray-600">
           <div class="bg-green-500 p-3 text-white text-center">
             <h3>LIKE</h3>
-            <p class="page-break-after-always">Client: "Here are what I like about your work"</p>
+            <p class="page-break-inside-avoid">Client: "Here are what I like about your work"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
             <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
@@ -35,7 +35,7 @@
         <div class="border p-3 basis-full dark:border-gray-600">
           <div class="bg-green-500 text-white p-3 text-center">
             <h3>IMPROVE</h3>
-            <p class="page-break-after-always">Client: "Here are the opportunities for improvement"</p>
+            <p class="page-break-inside-avoid">Client: "Here are the opportunities for improvement"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
             <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="improve?.value.replace(/[\n\r]/g, '<br/>')"></div>
@@ -182,7 +182,7 @@ const nextWinWin = computed(() => {
 </script>
 
 <style lang="scss" scoped>
-.page-break-after-always {
-  page-break-after: always;
+.page-break-inside-avoid {
+  page-break-inside: avoid;
 }
 </style>
