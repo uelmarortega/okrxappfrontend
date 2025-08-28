@@ -1,10 +1,8 @@
 <template>
   <div class="w-full h-full bg-white rounded flex flex-col dark:bg-black-700" :class="{ 'absolute': !isExport }">
     <div class="flex flex-col items-center p-3 space-y-3">
-      <div v-if="member" class="flex items-center">
-        <Avatar :value="member.profile?.avatar" :size="120" :placeholder="'/images/avatar/avatar.png'" crossorigin="anonymous" />
-      </div>
-      
+      <img src="/images/avatar/avatar.png" alt="avatar" class="w-32 h-32 rounded-full">
+
       <div class="flex flex-col justify-center w-3/4">
         <div>
           <h1 class="text-xl font-bold text-center dark:text-white">{{ props.winWinReport.review_type }}</h1>
@@ -85,9 +83,6 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 
 // enums
 import Model from '@/enum/modules/Model'
-
-// components
-import Avatar from '@/components/atomic-design/atoms/Avatar.vue'
 
 const props = defineProps({
   winWinReport: {
