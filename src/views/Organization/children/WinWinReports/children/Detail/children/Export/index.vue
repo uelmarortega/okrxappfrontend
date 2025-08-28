@@ -127,7 +127,7 @@
           </div>
         </div>
       </div>
-      <div class="flex flex-col my-4 macro">
+      <div class="flex flex-col my-4" style="page-break-inside: avoid;">
         <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50">
           <div class="p-4 overflow-auto">
             <Signature :winWinReport="winWinReport" class="signature-info" />
