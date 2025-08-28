@@ -22,23 +22,23 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3" style="page-break-inside: avoid;">
         <div class="border p-3 basis-full dark:border-gray-600">
           <div class="bg-green-500 p-3 text-white text-center">
             <h3>LIKE</h3>
-            <p class="page-break-inside-avoid">Client: "Here are what I like about your work"</p>
+            <p>Client: "Here are what I like about your work"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
-            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
+            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" style="page-break-inside: avoid;" v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
           </div>
         </div>
         <div class="border p-3 basis-full dark:border-gray-600">
           <div class="bg-green-500 text-white p-3 text-center">
             <h3>IMPROVE</h3>
-            <p class="page-break-inside-avoid">Client: "Here are the opportunities for improvement"</p>
+            <p>Client: "Here are the opportunities for improvement"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
-            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="improve?.value.replace(/[\n\r]/g, '<br/>')"></div>
+            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" style="page-break-inside: avoid;" v-html="improve?.value.replace(/[\n\r]/g, '<br/>')"></div>
           </div>
         </div>
       </div>
@@ -180,9 +180,3 @@ const nextWinWin = computed(() => {
   return schedule ? format(new Date(schedule.start_date), 'MMMM d, yyyy') : 'N/A'
 })
 </script>
-
-<style lang="scss" scoped>
-.page-break-inside-avoid {
-  page-break-inside: avoid;
-}
-</style>
