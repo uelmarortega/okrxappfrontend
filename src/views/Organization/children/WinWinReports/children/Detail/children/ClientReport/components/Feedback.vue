@@ -11,7 +11,7 @@
         <h3 class="mb-2 text-[16px] font-semibold dark:text-white">{{ form_field.form_field.label }}</h3>
         <div v-for="form_response in form_field.form_response" :key="form_response.form_field_id"
           class="flex items-center justify-between">
-          <p class="dark:text-black-400">{{ form_response.label }}</p>
+          <p class="dark:text-black-400 basis-2/3">{{ form_response.label }}</p>
           <p :class="{
             'text-green-500': form_response.response === 'EXCELLENT',
             'text-green-400': form_response.response === 'GOOD',
@@ -22,14 +22,14 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3" style="page-break-inside: avoid;">
         <div class="border p-3 basis-full dark:border-gray-600">
           <div class="bg-green-500 p-3 text-white text-center">
             <h3>LIKE</h3>
             <p>Client: "Here are what I like about your work"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
-            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
+            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" style="page-break-inside: avoid;" v-html="like?.value.replace(/[\n\r]/g, '<br/>')"></div>
           </div>
         </div>
         <div class="border p-3 basis-full dark:border-gray-600">
@@ -38,7 +38,7 @@
             <p>Client: "Here are the opportunities for improvement"</p>
           </div>
           <div class="bg-green-200 text-center p-3">
-            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" v-html="improve?.value.replace(/[\n\r]/g, '<br/>')"></div>
+            <div class="prose prose-sm prose-p:m-0 prose-li:m-0" style="page-break-inside: avoid;" v-html="improve?.value.replace(/[\n\r]/g, '<br/>')"></div>
           </div>
         </div>
       </div>
@@ -123,26 +123,33 @@ const form_fields = computed(() =>
 )
 
 const like = computed(() => {
+  let like_section = formFieldStore()
+    .entries
+    .find((field) => field.label.includes('LIKE'));
+
+  let like_textarea = formFieldStore()
+    .entries
+    .find((field) => field.parent_id === like_section?.form_field_id)
+
   return formResponseStore()
     .entries
-    .find((i) => {
-      return i.form_field_id === formFieldStore()
-        .entries
-        .find((i) => i.form_id === form.value?.form_id &&
-          i.type === 'textarea' &&
-          i.label.includes('like'))?.form_field_id
+    .find((response) => {
+      return response.form_field_id === like_textarea?.form_field_id
     })
 })
 
 const improve = computed(() => {
+  let improve_section = formFieldStore()
+    .entries
+    .find((field) => field.label.includes('IMPROVE'));
+
+  let improve_textarea = formFieldStore()
+    .entries
+    .find((field) => field.parent_id === improve_section?.form_field_id)
+
   return formResponseStore()
     .entries
-    .find((i) => i.form_field_id === formFieldStore()
-      .entries
-      .find((i) => i.form_id === form.value?.form_id &&
-        i.type === 'textarea' &&
-        i.label.includes('improvement'))?.form_field_id
-    )
+    .find((response) => response.form_field_id === improve_textarea?.form_field_id)
 })
 
 const recommendation = computed(() => {
