@@ -7,51 +7,63 @@
       </div>
     </div>
     <div class="export" v-if="anyFilterTrue" ref="previewContainer">
-      <div class="detailed-info text-center mb-6" style="display: none;">
-        <h2 class="text-md capitalize font-medium mb-3">{{ winWinReport?.name || winWinReport?.review_type || `WIN:WIN
-          Review` }}</h2>
-        <div class="border">
-          <div class="grow pb-4 border-b text-center">
-            <div class="text-lg font-semibold text-center">
-              {{ member?.profile?.full_name }}
+      <div :class="{'block': winWinReportStore().isExportPdfDownloaded, 'hidden': !winWinReportStore().isExportPdfDownloaded || filterExportForm.clientReport}">
+        <div class="flex flex-col mb-5 justify-center items-center space-y-2">
+          <img src="@/assets/logo/multiplai-okrx-logo.svg" class="h-[28px]" />
+          <h1 class="text-2xl font-bold dark:text-white">WIN:WIN</h1>
+          <p class="bg-blue-100 px-2 py-0.5 rounded-md text-sm text-blue-900">
+            {{ winWinReport?.name || winWinReport?.review_type || `WIN:WIN Review` }}
+          </p>
+        </div>
+        <div class="border-t my-4 dark:border-t-gray-600"></div>
+        <div class="content mb-5">
+          <div class="flex flex-wrap dark:text-black-800 px-5 py-3 bg-blue-50 dark:bg-black-600 rounded-md">
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Member</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+                {{ member?.profile?.full_name }}
+              </div>
             </div>
-            <span class="text-gray-500"> Member </span>
-          </div>
-          <div class="flex border-b">
-            <div class="flex-1 p-3 border-r">
-              <span class="text-gray-500"> Position: </span>
-              <span class="font-semibold">
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Position</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
                 {{ member?.profile?.role }}
-              </span>
+              </div>
             </div>
-            <div class="flex-1 p-3 border-r">
-              <span class="text-gray-500"> Client: </span>
-              <span class="font-semibold"> GoTeam Inc. </span>
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">
+                Reviewer / Facilitator:
+              </div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium tracking-tight">
+                {{ facilitator }}
+              </div>
             </div>
-            <div class="flex-1 p-3">
-              <span class="text-gray-500"> Employment Start Date: </span>
-              <span class="font-semibold">
-                {{ useDateFormatter().formatDate(winWinReport?.employment_date) }}
-              </span>
-            </div>
-          </div>
-          <div class="flex">
-            <div class="flex-1 p-3 border-r">
-              <span class="text-gray-500"> Employment Category: </span>
-              <span class="font-semibold">
-                {{ member?.employment_profile?.employment_category || '--' }}
-              </span>
-            </div>
-            <div class="flex-1 flex p-3 border-r">
-              <div class="text-gray-500">Reviewer / Facilitator:</div>
-              {{ facilitator }}
-            </div>
-            <div class="flex-1 p-3">
-              <span class="text-gray-500"> Period Covered (for this report): </span>
-              <span class="font-semibold">
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Period Covered (for this report)</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
                 {{ useDateFormatter().formatDate(winWinReport.period_start_date) }} -
                 {{ useDateFormatter().formatDate(winWinReport.period_end_date) }}
-              </span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">
+                Client
+              </div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium tracking-tight">
+                {{ client?.name || 'GoTeam Inc.' }}
+              </div>
+            </div>
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Employment Start Date</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+                {{ useDateFormatter().formatDate(winWinReport?.employment_date) }}
+              </div>
+            </div>
+            <div class="flex flex-col gap-1 mb-2 w-full md:w-1/2 pr-2">
+              <div class="text-gray-800 text-sm font-medium dark:text-white">Employment Category</div>
+              <div class="bg-white p-2 rounded-md border border-gray-500 text-sm font-medium">
+                {{ member?.employment_profile?.employment_category || '--' }}
+              </div>
             </div>
           </div>
         </div>
@@ -69,7 +81,8 @@
                 :session="currentSession" isExport />
             </div>
           </div>
-          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.huddleStat">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50"
+            v-if="filterExportForm.huddleStat">
             <div class="p-4 overflow-auto">
               <HuddleStatistic :winWinReport="winWinReport" isExport />
             </div>
@@ -82,31 +95,36 @@
               <TsdFeedback :winWinReport="winWinReport" isExport />
             </div>
           </div>
-          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.retroStat">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50"
+            v-if="filterExportForm.retroStat">
             <div class="p-4 overflow-auto">
               <RetroStat :winWinReport="winWinReport" isExport />
             </div>
           </div>
         </div>
         <div class="flex flex-col space-y-4" :class="{ 'pt-4': winWinReportStore().isExportPdfDownloaded }">
-          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.scoreboard">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50"
+            v-if="filterExportForm.scoreboard">
             <div class="p-4 overflow-auto">
               <Scoreboard :winWinReport="winWinReport" isExport />
             </div>
           </div>
           <!-- @vue-ignore -->
-          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.designedFuture">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50"
+            v-if="filterExportForm.designedFuture">
             <div class="p-4 overflow-auto">
               <DesignedFuture :winWinReport="winWinReport" isExport />
             </div>
           </div>
           <!-- @vue-ignore -->
-          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.callToAction">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50"
+            v-if="filterExportForm.callToAction">
             <div class="p-4 overflow-auto">
               <CallToAction :winWinReport="winWinReport" isExport />
             </div>
           </div>
-          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50" v-if="filterExportForm.oneOnOneStat">
+          <div class="border bg-white macro dark:border-gray-600 dark:bg-black-600/50"
+            v-if="filterExportForm.oneOnOneStat">
             <div class="p-4 overflow-auto">
               <OneOnOneStat :winWinReport="winWinReport" isExport />
             </div>
@@ -175,6 +193,8 @@ import { winWinReportStore } from '@/stores/win_win/win_win_report';
 import { sessionStore } from '@/stores/session/session'
 import { authStore } from '@/stores/auth'
 import { userStore } from '@/stores/user'
+import { clientableStore } from '@/stores/clientable/clientable'
+import { organizationStore } from '@/stores/organization/organization'
 
 // common components
 import UnableToAccessPage from '@/components/atomic-design/atoms/UnableToAccessPage.vue'
@@ -228,6 +248,9 @@ const member = computed(() => {
 // @ts-ignore
 const facilitator = computed(() => props.winWinReport.facilitator?.profile?.full_name)
 
+const clientable = computed(() => clientableStore().entries.find(i => i.resource_type === Model.WinWinReport && i.resource_id === props.winWinReport.win_win_report_id))
+const client = computed(() => organizationStore().entries.find(i => i.organization_id === (clientable.value?.organization_id || props.winWinReport.organization_id)))
+
 function handleDownload() {
   busy.value = true;
   // const element = previewContainer.value.$el;
@@ -273,6 +296,11 @@ function handleDownload() {
     select.style.paddingLeft = '25px';
     select.style.paddingRight = '2px'
   })
+
+  // fix for text-overlap
+  const style = document.createElement('style');
+  document.head.appendChild(style);
+  style.sheet?.insertRule('body > div:last-child img { display: inline-block; }');
 
   html2pdf().from(element).set(options).save().then(() => {
     setTimeout(() => {
