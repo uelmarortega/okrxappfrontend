@@ -36,7 +36,7 @@
                       <!-- in export view session controller should be excluded -->
                       <SessionControls v-if="role && route.name !== 'win_win_report.export_preview'" :role="role"
                         :sessionableId="winWinReport.win_win_report_id" sessionableType="win_win_report"
-                        isNotRecurring />
+                        isNotRecurring :isChatDisabled="true" />
                     </div>
                   </div>
                   <div class="flex border-b dark:border-b-gray-600">
