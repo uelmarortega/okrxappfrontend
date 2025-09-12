@@ -106,12 +106,30 @@
       </div>
       <div class="bg-white border-l relative w-[60px] dark:bg-black-900 dark:border-l-gray-600" v-if="route.name != 'one_on_one.export_preview'">
         <Macros :session="currentSession" :authRole="authOneOnOneUser?.role" />
+        <CopilotChatButton @click="showCopilotChat = !showCopilotChat" class="absolute bottom-3 right-1" />
       </div>
     </div>
 
     <!-- session recorder modal -->
     <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne"
       :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
+
+    <!-- CopilotChat Component - Draggable anywhere in the One-on-One view -->
+    <transition
+      enter-active-class="transition-opacity ease-in-out duration-300"
+      leave-active-class="transition-opacity ease-in-out duration-300"
+      enter-from-class="opacity-0"
+      enter-to-class="opacity-100"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
+    >
+      <CopilotChat 
+        v-show="showCopilotChat && oneOnOne && currentSession"
+        @close="showCopilotChat = false"
+        :oneOnOne="oneOnOne"
+        :session="currentSession!"
+      />
+    </transition>
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
@@ -163,6 +181,8 @@ import NoteAndInsights from './components/NotesAndInsights/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
 import MacroTimer from './components/MacroTimer.vue'
+import CopilotChat from './children/CopilotChat/index.vue'
+import CopilotChatButton from './children/CopilotChat/components/Button.vue'
 
 // states
 const isLoaded = ref(false)
@@ -173,6 +193,7 @@ const isFetchingSession = ref(true)
 const filterExportForm = ref({})
 let abortController: AbortController
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
+const showCopilotChat = ref(false)
 
 // computed
 const postMeetingStatus = computed(() => {

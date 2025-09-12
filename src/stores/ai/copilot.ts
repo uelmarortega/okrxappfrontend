@@ -17,14 +17,26 @@ enum Voice {
 
 export const copilotStore = defineStore('copilot', () => {
   const voice = ref<Voice>(Cookies.get('copilot_voice') as Voice || Voice.Verse)
+  const chatPosition = ref({ x: window.innerWidth - 445, y: window.innerHeight - 655 })
 
   function setAIVoice(_voice: Voice) {
     Cookies.set('copilot_voice', _voice)
     voice.value = _voice
   }
 
+  function setChatPosition(position: { x: number; y: number }) {
+    chatPosition.value = position
+  }
+
+  function getDefaultPosition() {
+    return { x: window.innerWidth - 445, y: window.innerHeight - 655 }
+  }
+
   return {
     voice,
-    setAIVoice
+    chatPosition,
+    setAIVoice,
+    setChatPosition,
+    getDefaultPosition
   }
 })
