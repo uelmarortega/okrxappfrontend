@@ -24,13 +24,13 @@
   </div>
 
   <!-- Content Display or Edit Mode -->
-  <div v-if="isEditing" class="px-2 py-3 rounded-lg text-gray-700 leading-relaxed bg-gray-100">
+  <div v-if="isEditing" class="px-2 py-3 rounded-lg text-gray-700 leading-relaxed bg-white dark:bg-black-700 dark:text-white">
     <Textarea rows="6" debounce="500" v-model="form.content" autoResize class="w-full" />
   </div>
-  <div v-else-if="hasContent" class="px-2 py-3 rounded-lg text-gray-700 leading-relaxed bg-gray-100"
+  <div v-else-if="hasContent" class="px-2 py-3 rounded-lg text-gray-700 leading-relaxed bg-white dark:bg-black-700 dark:text-white"
     v-html="templateHTMLData">
   </div>
-  <div v-else class="px-2 py-3 rounded-lg text-gray-700 leading-relaxed bg-gray-100">
+  <div v-else class="px-2 py-3 rounded-lg text-gray-700 leading-relaxed bg-white dark:bg-black-700 dark:text-white">
     No pre-defined selection or AI-generated introduction available
   </div>
 </template>

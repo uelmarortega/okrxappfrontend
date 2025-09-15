@@ -115,21 +115,23 @@
       :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
 
     <!-- CopilotChat Component - Draggable anywhere in the One-on-One view -->
-    <transition
-      enter-active-class="transition-opacity ease-in-out duration-300"
-      leave-active-class="transition-opacity ease-in-out duration-300"
-      enter-from-class="opacity-0"
-      enter-to-class="opacity-100"
-      leave-from-class="opacity-100"
-      leave-to-class="opacity-0"
-    >
-      <CopilotChat 
-        v-show="showCopilotChat && oneOnOne && currentSession"
-        @close="showCopilotChat = false"
-        :oneOnOne="oneOnOne"
-        :session="currentSession!"
-      />
-    </transition>
+    <template v-if="currentSession">
+      <transition
+        enter-active-class="transition-opacity ease-in-out duration-300"
+        leave-active-class="transition-opacity ease-in-out duration-300"
+        enter-from-class="opacity-0"
+        enter-to-class="opacity-100"
+        leave-from-class="opacity-100"
+        leave-to-class="opacity-0"
+      >
+        <CopilotChat
+          v-show="showCopilotChat && oneOnOne"
+          @close="showCopilotChat = false"
+          :oneOnOne="oneOnOne"
+          :session="currentSession"
+        />
+      </transition>
+    </template>
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>

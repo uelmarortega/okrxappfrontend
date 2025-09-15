@@ -1,15 +1,15 @@
 <template>
-  <div ref="draggableElement" class="fixed z-50 bg-white rounded-lg shadow-2xl border border-gray-200" :style="{
-    left: position.x + 'px',
-    top: position.y + 'px',
-    width: '400px',
-    height: '600px'
-  }">
+  <div
+    class="fixed z-50 bg-gray-100 dark:bg-black-800  rounded-lg shadow-2xl border border-gray-200 dark:border-gray-600 w-[350px] min-h-[600px]"
+    :style="{
+      left: position.x + 'px',
+      top: position.y + 'px',
+    }">
 
-    <div class="bg-gradient-to-b from-blue-500 to-blue-300 text-white rounded-t-lg cursor-move active:cursor-grabbing">
-      <!-- Header Bar -->
-      <div ref="headerElement">
-        <div class="flex items-center justify-center space-x-1">
+    <div class="bg-gradient-to-b from-blue-500 to-blue-300 text-white rounded-t-lg">
+      <div>
+        <div ref="draggableElement"
+          class="flex items-center justify-center space-x-1 cursor-move active:cursor-grabbing">
           <Fa :icon="['fal', 'grip-dots']" class="w-10 h-5" />
         </div>
         <div class="flex items-center justify-between px-4 py-2">
@@ -25,7 +25,6 @@
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
       <div class="py-2 px-4">
         <div class="flex w-full bg-blue-600/50 rounded-lg">
           <button type="button" class="flex flex-col grow items-center px-3 py-2 text-sm transition-colors w-1/3"
@@ -52,20 +51,16 @@
       </div>
     </div>
 
-    <!-- Main Content Area -->
-    <div
-      class="bg-white flex-1 px-4 mt-2 rounded-lg max-h-[480px]">
-
-      <!-- Main Tab Content -->
+    <div class="flex-1 mt-4 rounded-lg">
       <div>
-        <div v-if="activeTab === 'main'">
-          <Copilot :sessionableId="session.sessionable_id" />
+        <div v-show="activeTab === 'main'" class="pl-4 pr-2">
+          <Copilot :sessionableId="session.session_id" />
         </div>
-        <div v-if="activeTab === 'intro'" class="space-y-4 overflow-y-auto scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-300 scrollbar-thumb-rounded hover:scrollbar-thumb-gray-400">
+        <div v-show="activeTab === 'intro'" class="space-y-4 overflow-y-auto px-4">
           <Introduction v-if="oneOnOne && session" :oneOnOne="oneOnOne" :aiInsights="[]" :oneOnOneUser="oneOnOneUser"
             :session="session" />
         </div>
-        <div v-if="activeTab === 'meeting'">
+        <div v-show="activeTab === 'meeting'" class="px-4">
           <MeetingFlow />
         </div>
       </div>
@@ -87,8 +82,8 @@ import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 
 // relative components
 import Introduction from './components/Tabs/Introduction.vue'
-import Copilot from './components/Tabs/Copilot.vue'
-import MeetingFlow from './components/Tabs/MeetingFlow.vue'
+import Copilot from './components/Tabs/Copilot/index.vue'
+import MeetingFlow from './components/Tabs/MeetingFlow/index.vue'
 
 // Props
 const props = defineProps({
@@ -113,8 +108,7 @@ const oneOnOneUser = computed(() => {
 // Reactive data
 const activeTab = ref('intro')
 const draggableElement = ref<HTMLElement>()
-const headerElement = ref<HTMLElement>()
-const position = reactive({ x: window.innerWidth - 445, y: window.innerHeight - 655 })
+const position = reactive({ x: window.innerWidth - 380, y: window.innerHeight - 660 })
 const isDragging = ref(false)
 const dragStart = reactive({ x: 0, y: 0 })
 
@@ -153,14 +147,14 @@ const handleMouseUp = () => {
 }
 
 onMounted(() => {
-  if (headerElement.value) {
-    headerElement.value.addEventListener('mousedown', handleMouseDown)
+  if (draggableElement.value) {
+    draggableElement.value.addEventListener('mousedown', handleMouseDown)
   }
 })
 
 onUnmounted(() => {
-  if (headerElement.value) {
-    headerElement.value.removeEventListener('mousedown', handleMouseDown)
+  if (draggableElement.value) {
+    draggableElement.value.removeEventListener('mousedown', handleMouseDown)
   }
   document.removeEventListener('mousemove', handleMouseMove)
   document.removeEventListener('mouseup', handleMouseUp)
