@@ -86,7 +86,7 @@ const emit = defineEmits<{
 
 const draggableElement = ref<HTMLElement>()
 const currentElapsedTime = ref(0)
-const timerInterval = ref<number | null>(null)
+const timerInterval = ref<ReturnType<typeof setInterval> | null>(null)
 const startTime = ref<number | null>(null)
 
 const { x, y, isDragging } = useDraggable(draggableElement, {

@@ -113,7 +113,7 @@ const agendaItems = ref<AgendaItem[]>([
 
 const totalMeetingTime = ref(30)
 const overallTimer = ref(0)
-const timerInterval = ref<number | null>(null)
+const timerInterval = ref<ReturnType<typeof setInterval> | null>(null)
 
 const overallTimerDisplay = computed(() => {
   const minutes = Math.floor(overallTimer.value / 60000)
