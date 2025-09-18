@@ -115,7 +115,7 @@
       :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
 
     <!-- CopilotChat Component - Draggable anywhere in the One-on-One view -->
-    <template v-if="currentSession">
+    <template v-if="currentSession && authOneOnOneUser">
       <transition
         enter-active-class="transition-opacity ease-in-out duration-300"
         leave-active-class="transition-opacity ease-in-out duration-300"
@@ -127,11 +127,23 @@
         <CopilotChat
           v-show="showCopilotChat && oneOnOne"
           @close="showCopilotChat = false"
+          @start-timer="startTimer"
           :oneOnOne="oneOnOne"
           :session="currentSession"
+          :authOneOnOneUser="authOneOnOneUser"
         />
       </transition>
     </template>
+
+    <!-- Timer Component - Draggable timer overlay -->
+    <Timer 
+      v-show="showTimer" 
+      :timerData="currentTimerData" 
+      @maximize="handleMaximizeTimer" 
+      @close="handleCloseTimer" 
+      @stop="handleStopTimer"
+      @start="handleStartTimer" 
+    />
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
@@ -185,6 +197,7 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 import MacroTimer from './components/MacroTimer.vue'
 import CopilotChat from './children/CopilotChat/index.vue'
 import CopilotChatButton from './children/CopilotChat/components/Button.vue'
+import Timer from './children/CopilotChat/components/Tabs/MeetingFlow/components/Timer.vue'
 
 // states
 const isLoaded = ref(false)
@@ -196,6 +209,15 @@ const filterExportForm = ref({})
 let abortController: AbortController
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
 const showCopilotChat = ref(false)
+
+// Timer state
+const showTimer = ref(false)
+const currentTimerData = ref({
+  title: 'One-on-One Session',
+  targetMinutes: 30,
+  elapsedTime: 0,
+  isRunning: false
+})
 
 // computed
 const postMeetingStatus = computed(() => {
@@ -303,11 +325,38 @@ function viewInsights() {
   }, 100)
 }
 
+// Timer methods
+function startTimer(item: any) {
+  currentTimerData.value = {
+    title: item.title,
+    targetMinutes: item.targetMinutes,
+    elapsedTime: item.elapsedTime,
+    isRunning: true
+  }
+  showTimer.value = true
+  showCopilotChat.value = false
+}
+
+function handleMaximizeTimer() {
+  showTimer.value = false
+  showCopilotChat.value = true
+}
+
+function handleCloseTimer() {
+  showTimer.value = false
+}
+
+function handleStopTimer() {
+  currentTimerData.value.isRunning = false
+}
+
+function handleStartTimer() {
+  currentTimerData.value.isRunning = true
+}
+
 watch(
   () => oneOnOneStore().currentDate,
-  () => {
-    fetchSession()
-  }
+  () => fetchSession()
 )
 
 watch(

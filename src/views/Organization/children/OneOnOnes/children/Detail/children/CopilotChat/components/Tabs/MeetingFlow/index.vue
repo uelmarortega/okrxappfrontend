@@ -1,5 +1,5 @@
 <template>
-  <div class="h-full flex flex-col">
+  <div class="h-full flex flex-col relative">
     <div class="flex-1">
       <div class="flex items-center justify-between mb-2">
         <h2 class="text-xl font-bold text-primary">Meeting Flow</h2>
@@ -35,14 +35,14 @@
                   </div>
                 </div>
                 <div>
-                  <button type="button" @click="toggleTimer(item)" :class="[
-                    'px-3 py-2 rounded-md font-medium text-xs transition-all duration-200 flex items-center space-x-1 flex-shrink-0',
-                    item.isRunning
-                      ? 'bg-red-500 hover:bg-red-600 text-white shadow-sm'
+                  <button type="button" @click="item.isRunning ? stopTimer(item) : startTimer(item)" :class="[
+                    'px-3 py-2 rounded-md font-medium text-sm transition-all duration-200 flex items-center space-x-1 flex-shrink-0',
+                    item.isRunning 
+                      ? 'bg-red-600 hover:bg-red-700 text-white shadow-sm hover:shadow-md'
                       : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm hover:shadow-md'
                   ]">
-                    <Fa :icon="item.isRunning ? ['fas', 'pause'] : ['fas', 'play']" class="w-3 h-3" />
-                    <span class="hidden sm:inline dark:text-white">{{ item.isRunning ? 'Pause' : 'Start' }}</span>
+                    <Fa :icon="item.isRunning ? ['fas', 'stop'] : ['fas', 'play']" class="w-3 h-3" />
+                    <span class="hidden sm:inline dark:text-white">{{ item.isRunning ? 'Stop' : 'Start' }}</span>
                   </button>
                 </div>
               </div>
@@ -52,6 +52,7 @@
         </div>
       </PerfectScrollbar>
     </div>
+
   </div>
 </template>
 
@@ -67,6 +68,13 @@ interface AgendaItem {
   startTime?: number
   elapsedTime: number
 }
+
+const emit = defineEmits<{
+  startTimer: [item: AgendaItem]
+  stopTimer: [item: AgendaItem]
+}>()
+
+
 
 const agendaItems = ref<AgendaItem[]>([
   {
@@ -113,7 +121,7 @@ const overallTimerDisplay = computed(() => {
   return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
 })
 
-const formatTime = (milliseconds: number): string => {
+function formatTime(milliseconds: number): string {
   const hours = Math.floor(milliseconds / 3600000)
   const minutes = Math.floor((milliseconds % 3600000) / 60000)
   const seconds = Math.floor((milliseconds % 60000) / 1000)
@@ -124,7 +132,7 @@ const formatTime = (milliseconds: number): string => {
   return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
 }
 
-const updateTimers = () => {
+function updateTimers() {
   const now = Date.now()
 
   agendaItems.value.forEach(item => {
@@ -140,22 +148,23 @@ const updateTimers = () => {
   }
 }
 
-const toggleTimer = (item: AgendaItem) => {
-  if (item.isRunning) {
-    item.isRunning = false
-    item.startTime = undefined
-  } else {
-    agendaItems.value.forEach(otherItem => {
-      if (otherItem !== item && otherItem.isRunning) {
-        otherItem.isRunning = false
-        otherItem.startTime = undefined
-      }
-    })
-
-    item.isRunning = true
-    item.startTime = Date.now() - item.elapsedTime
-  }
+function startTimer(item: AgendaItem) {
+  agendaItems.value.forEach(otherItem => {
+    if (otherItem.isRunning && otherItem !== item) {
+      otherItem.isRunning = false
+    }
+  })
+  
+  item.isRunning = true
+  item.startTime = Date.now()
+  emit('startTimer', item)
 }
+
+function stopTimer(item: AgendaItem) {
+  item.isRunning = false
+  emit('stopTimer', item)
+}
+
 
 onMounted(() => {
   timerInterval.value = setInterval(updateTimers, 1000)

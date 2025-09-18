@@ -1,16 +1,27 @@
 <template>
   <div
-    class="fixed z-50 bg-gray-100 dark:bg-black-800  rounded-lg shadow-2xl border border-gray-200 dark:border-gray-600 w-[350px] min-h-[600px]"
-    :style="{
+    class="fixed z-50 bg-gray-100 dark:bg-black-800 rounded-lg shadow-2xl border border-gray-200 dark:border-gray-600 w-[350px] min-h-[600px] transition-shadow duration-200"
+    :class="{
+      'shadow-3xl ring-2 ring-blue-400 ring-opacity-50': isDragging,
+    }" :style="{
       left: position.x + 'px',
       top: position.y + 'px',
+      transform: isDragging ? 'scale(1.02)' : 'scale(1)',
+      transition: isDragging ? 'none' : 'transform 0.2s ease-out, box-shadow 0.2s ease-out'
     }">
 
     <div class="bg-gradient-to-b from-blue-500 to-blue-300 text-white rounded-t-lg">
       <div>
-        <div ref="draggableElement"
-          class="flex items-center justify-center space-x-1 cursor-move active:cursor-grabbing">
-          <Fa :icon="['fal', 'grip-dots']" class="w-10 h-5" />
+        <div ref="draggableElement" class="flex items-center justify-center space-x-1 select-none" :class="{
+          'bg-blue-400/20': isDragging,
+          'hover:bg-blue-400/10': !isDragging,
+          'cursor-move': !isDragging,
+          'cursor-grabbing': isDragging
+        }" role="button" tabindex="0"
+          :aria-label="isDragging ? 'Dragging Co-Pilot window' : 'Drag to move Co-Pilot window'">
+          <Fa :icon="['fal', 'grip-dots']" class="w-10 h-5 transition-colors duration-200"
+            :class="{ 'text-blue-200': isDragging }" />
+          <span class="sr-only">Drag handle - Use arrow keys to move window</span>
         </div>
         <div class="flex items-center justify-between px-4 py-2">
           <div class="flex items-center space-x-3">
@@ -34,7 +45,8 @@
             <span>Main</span>
           </button>
 
-          <button type="button" class="flex flex-col grow items-center px-3 py-2 text-sm transition-colors w-1/3"
+          <button v-if="authOneOnOneUser.role === OneOnOneUserRole.Leader" type="button"
+            class="flex flex-col grow items-center px-3 py-2 text-sm transition-colors w-1/3"
             :class="activeTab === 'intro' ? 'bg-white text-blue-700 rounded-lg' : 'text-white rounded-lg'"
             @click="activeTab = 'intro'">
             <Fa class="w-4 h-4 mb-1" :icon="['fas', 'star']" />
@@ -57,36 +69,36 @@
           <Copilot :sessionableId="session.session_id" />
         </div>
         <div v-show="activeTab === 'intro'" class="space-y-4 overflow-y-auto px-4">
-          <Introduction v-if="oneOnOne && session" :oneOnOne="oneOnOne" :aiInsights="[]" :oneOnOneUser="oneOnOneUser"
-            :session="session" />
+          <Introduction v-if="oneOnOne && session" :oneOnOne="oneOnOne" :aiInsights="[]" :session="session" />
         </div>
         <div v-show="activeTab === 'meeting'" class="px-4">
-          <MeetingFlow />
+          <MeetingFlow @start-timer="handleStartTimer" @stop-timer="handleStopTimer" />
         </div>
       </div>
     </div>
+
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, reactive, onMounted, onUnmounted, computed, type PropType } from 'vue'
+import { ref, computed, type PropType } from 'vue'
+import { useDraggable } from '@vueuse/core'
 
 // types
-import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
-import type { Session } from '@/types/Session/Session';
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser';
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
+import type { Session } from '@/types/Session/Session'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 
-// stores
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
+// enums
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // relative components
 import Introduction from './components/Tabs/Introduction.vue'
 import Copilot from './components/Tabs/Copilot/index.vue'
 import MeetingFlow from './components/Tabs/MeetingFlow/index.vue'
 
-// Props
-const props = defineProps({
+defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
@@ -94,69 +106,46 @@ const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
+  },
+  authOneOnOneUser: {
+    type: Object as PropType<OneOnOneUser>,
+    required: true
   }
 });
 
-// Emits
-defineEmits<{ close: [] }>()
+const emit = defineEmits<{
+  close: []
+  startTimer: [item: any]
+  stopTimer: [item: any]
+}>()
 
-// Computed properties
-const oneOnOneUser = computed(() => {
-  return oneOnOneUserStore().entries.find((entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id)
-});
-
-// Reactive data
 const activeTab = ref('intro')
 const draggableElement = ref<HTMLElement>()
-const position = reactive({ x: window.innerWidth - 380, y: window.innerHeight - 660 })
-const isDragging = ref(false)
-const dragStart = reactive({ x: 0, y: 0 })
 
-// Dragging functionality
-const handleMouseDown = (e: MouseEvent) => {
-  if (!draggableElement.value) return
+const { x, y, isDragging } = useDraggable(draggableElement, {
+  initialValue: {
+    x: window.innerWidth - 380,
+    y: window.innerHeight - 660
+  },
+})
 
-  isDragging.value = true
-  dragStart.x = e.clientX - position.x
-  dragStart.y = e.clientY - position.y
+const position = computed(() => {
+  const elementWidth = 350
+  const elementHeight = 600
+  const maxX = window.innerWidth - elementWidth
+  const maxY = window.innerHeight - elementHeight
 
-  document.addEventListener('mousemove', handleMouseMove)
-  document.addEventListener('mouseup', handleMouseUp)
-
-  e.preventDefault()
-}
-
-const handleMouseMove = (e: MouseEvent) => {
-  if (!isDragging.value) return
-
-  position.x = e.clientX - dragStart.x
-  position.y = e.clientY - dragStart.y
-
-  // Keep within viewport bounds
-  const maxX = window.innerWidth - 400
-  const maxY = window.innerHeight - 600
-
-  position.x = Math.max(0, Math.min(position.x, maxX))
-  position.y = Math.max(0, Math.min(position.y, maxY))
-}
-
-const handleMouseUp = () => {
-  isDragging.value = false
-  document.removeEventListener('mousemove', handleMouseMove)
-  document.removeEventListener('mouseup', handleMouseUp)
-}
-
-onMounted(() => {
-  if (draggableElement.value) {
-    draggableElement.value.addEventListener('mousedown', handleMouseDown)
+  return {
+    x: Math.max(0, Math.min(x.value, maxX)),
+    y: Math.max(0, Math.min(y.value, maxY))
   }
 })
 
-onUnmounted(() => {
-  if (draggableElement.value) {
-    draggableElement.value.removeEventListener('mousedown', handleMouseDown)
-  }
-  document.removeEventListener('mousemove', handleMouseMove)
-  document.removeEventListener('mouseup', handleMouseUp)
-})
+const handleStartTimer = (item: any) => {
+  emit('startTimer', item)
+}
+
+const handleStopTimer = (item: any) => {
+  emit('stopTimer', item)
+}
 </script>

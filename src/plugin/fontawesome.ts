@@ -164,6 +164,7 @@ import {
   faFile,
   faGraduationCap,
   faGripDots,
+  faMaximize,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -577,6 +578,7 @@ library.add(
   faFile,
   faGraduationCap,
   faGripDots,
+  faMaximize,
 )
 
 export default {
