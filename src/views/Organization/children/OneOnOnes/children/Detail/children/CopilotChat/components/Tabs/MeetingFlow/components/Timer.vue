@@ -27,13 +27,13 @@
 
     <div class="p-3 flex flex-col rounded-md bg-white/10">
       <div class="flex items-center space-x-2 mb-1">
-        <input type="checkbox" :checked="false" class="w-4 h-4 text-white border-white rounded focus:ring-white" />
-        <span class="text-white font-normal">{{ timerData.title }}</span>
+        <input type="checkbox" class="w-4 h-4 text-primary border-white rounded" />
+        <span class="text-white font-normal">{{ macro_item?.macro_name }}</span>
       </div>
 
       <div class="text-center">
         <div class="text-4xl font-normal text-white mb-2">
-          {{ formatTime(currentElapsedTime) }}
+          {{ timer ? useTimer().getTimeRunString(timer) : '--:--' }}
         </div>
       </div>
 
@@ -41,17 +41,17 @@
         <div class="flex items-center">
           <span class="text-white text-sm mr-2">Target:</span>
           <div class="bg-white rounded-md px-3 py-1 text-black-800">
-            <span class="text-sm font-medium">{{ timerData.targetMinutes }} min</span>
+            <span class="text-sm font-medium">{{ macro_item?.default_timer_in_milliseconds / (60 * 1000) }} min</span>
           </div>
         </div>
 
         <div class="flex items-center space-x-2">
-          <button v-if="timerData.isRunning" @click="$emit('stop')"
+          <button v-if="macro_item?.is_running" :disabled="session.status !== SessionStatus.InProgress" @click="stopTimer"
             class="bg-white text-blue-600 px-2 py-1 rounded-md font-medium flex items-center space-x-2 hover:bg-red-500 hover:text-white transition-colors">
             <Fa :icon="['fas', 'circle-stop']" class="w-4 h-4" />
             <span>Stop</span>
           </button>
-          <button v-else @click="$emit('start')" 
+          <button v-else :disabled="session.status !== SessionStatus.InProgress" @click="startTimer" 
             class="bg-white text-blue-600 px-2 py-1 rounded-md font-medium flex items-center space-x-2 hover:bg-green-500 hover:text-white transition-colors">
             <Fa :icon="['fal', 'circle-play']" class="w-4 h-4" />
             <span>Resume</span>
@@ -63,31 +63,38 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, type PropType } from 'vue'
 import { useDraggable } from '@vueuse/core'
 
-interface TimerData {
-  title: string
-  targetMinutes: number
-  elapsedTime: number
-  isRunning: boolean
-}
+// types
+import type { MacroItem } from '@/types/Macro/MacroItem'
+import type { Session } from '@/types/Session/Session'
 
-const props = defineProps<{
-  timerData: TimerData
-}>()
+// stores
+import { timerStore } from '@/stores/timer'
 
-const emit = defineEmits<{
-  maximize: []
-  close: []
-  stop: []
-  start: []
-}>()
+// enums
+import TimerType from '@/enum/modules/timer/TimerType'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
+import TimerStatus from '@/enum/modules/timer/TimerStatus'
+
+// composables
+import useTimer from '@/composables/utils/Timer/useTimer'
+
+const props = defineProps({
+  macro_item: {
+    type: Object as PropType<MacroItem>,
+    required: true
+  },
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  }
+})
+
+const emit = defineEmits(['maximize', 'close', 'start','stop'])
 
 const draggableElement = ref<HTMLElement>()
-const currentElapsedTime = ref(0)
-const timerInterval = ref<ReturnType<typeof setInterval> | null>(null)
-const startTime = ref<number | null>(null)
 
 const { x, y, isDragging } = useDraggable(draggableElement, {
   initialValue: {
@@ -108,54 +115,49 @@ const position = computed(() => {
   }
 })
 
-const formatTime = (milliseconds: number): string => {
-  const hours = Math.floor(milliseconds / 3600000)
-  const minutes = Math.floor((milliseconds % 3600000) / 60000)
-  const seconds = Math.floor((milliseconds % 60000) / 1000)
-
-  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
-}
+const timer = computed(() => {
+  return timerStore().entries.find(timer => 
+    timer.timerable_id == props.session.session_id 
+    && timer.timerable_type == 'session' 
+    && timer.purpose == props.macro_item.timer_purpose
+    && timer.type == TimerType.Stopwatch
+  )
+})
 
 function startTimer() {
-  if (!timerInterval.value && props.timerData.isRunning) {
-    startTime.value = Date.now() - currentElapsedTime.value
-    timerInterval.value = setInterval(() => {
-      if (startTime.value) {
-        currentElapsedTime.value = Date.now() - startTime.value
+  if (props.session && props.session.status === SessionStatus.InProgress) {
+    const form = new Form({
+      timerable_id: props.session.session_id,
+      timerable_type: 'session',
+
+      type: TimerType.Stopwatch,
+      purpose: props.macro_item.timer_purpose,
+      status: TimerStatus.InProgress,
+
+      start_timestamp: new Date().getTime(),
+      allocated_time: props.macro_item.default_timer_in_milliseconds,
+    })
+
+    if (timer.value) {
+      if (timer.value.status !== TimerStatus.InProgress) {
+        timerStore().patch(timer.value.timer_id, form)
       }
-    }, 100)
+    } else {
+      timerStore().post(form)
+    }
+    emit('start', props.macro_item)
   }
 }
 
 function stopTimer() {
-  if (timerInterval.value) {
-    clearInterval(timerInterval.value)
-    timerInterval.value = null
+  if (props.session && props.session.status === SessionStatus.InProgress && timer.value) {
+    const form = new Form({
+      status: TimerStatus.Paused,
+      time_run_in_milliseconds: useTimer().getTotalTimeRun(timer.value)
+    })
+
+    timerStore().patch(timer.value.timer_id, form, null, true)
+    emit('stop', props.macro_item)
   }
-  emit('stop')
 }
-
-watch(() => props.timerData.isRunning, (isRunning) => {
-  if (isRunning) {
-    startTimer()
-  } else {
-    stopTimer()
-  }
-}, { immediate: true })
-
-watch(() => props.timerData.elapsedTime, (newTime) => {
-  currentElapsedTime.value = newTime
-}, { immediate: true })
-
-onMounted(() => {
-  if (props.timerData.isRunning) {
-    startTimer()
-  }
-})
-
-onUnmounted(() => {
-  if (timerInterval.value) {
-    clearInterval(timerInterval.value)
-  }
-})
 </script>

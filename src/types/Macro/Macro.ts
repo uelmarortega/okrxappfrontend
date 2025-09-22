@@ -1,9 +1,11 @@
+import MacroName from '@/enum/modules/macro/MacroName'
+
 type Macro = {
   macro_id: number
   organization_id: number
   macroable_id: number
   macroable_type: string
-  name: string
+  name: MacroName
   description: string
 
   meta: any

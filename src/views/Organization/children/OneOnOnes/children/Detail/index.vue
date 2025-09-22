@@ -28,7 +28,6 @@
 
         <div class="ml-auto pr-[40px] flex" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
-          <MacroTimer :session="currentSession" />
         </div>
       </div>
       <!-- show in export preview route -->
@@ -115,7 +114,7 @@
       :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
 
     <!-- CopilotChat Component - Draggable anywhere in the One-on-One view -->
-    <template v-if="currentSession && authOneOnOneUser">
+    <div v-if="currentSession && authOneOnOneUser">
       <transition
         enter-active-class="transition-opacity ease-in-out duration-300"
         leave-active-class="transition-opacity ease-in-out duration-300"
@@ -133,17 +132,20 @@
           :authOneOnOneUser="authOneOnOneUser"
         />
       </transition>
-    </template>
+    </div>
 
     <!-- Timer Component - Draggable timer overlay -->
-    <Timer 
-      v-show="showTimer" 
-      :timerData="currentTimerData" 
-      @maximize="handleMaximizeTimer" 
-      @close="handleCloseTimer" 
-      @stop="handleStopTimer"
-      @start="handleStartTimer" 
-    />
+    <div v-if="macro_item && currentSession">
+      <Timer
+        v-show="showTimer"
+        :macro_item="macro_item"
+        :session="currentSession"
+        @maximize="handleMaximizeTimer"
+        @close="handleCloseTimer"
+        @stop="handleStopTimer"
+          @start="handleStartTimer"
+        />
+    </div>
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
@@ -165,7 +167,6 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // enums
 import Model from '@/enum/modules/Model'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
-
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { sessionStore } from '@/stores/session/session'
@@ -194,10 +195,12 @@ import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
-import MacroTimer from './components/MacroTimer.vue'
 import CopilotChat from './children/CopilotChat/index.vue'
 import CopilotChatButton from './children/CopilotChat/components/Button.vue'
 import Timer from './children/CopilotChat/components/Tabs/MeetingFlow/components/Timer.vue'
+
+// types
+import type { MacroItem } from '@/types/Macro/MacroItem'
 
 // states
 const isLoaded = ref(false)
@@ -212,12 +215,7 @@ const showCopilotChat = ref(false)
 
 // Timer state
 const showTimer = ref(false)
-const currentTimerData = ref({
-  title: 'One-on-One Session',
-  targetMinutes: 30,
-  elapsedTime: 0,
-  isRunning: false
-})
+const macro_item = ref<MacroItem | null>(null)
 
 // computed
 const postMeetingStatus = computed(() => {
@@ -326,13 +324,8 @@ function viewInsights() {
 }
 
 // Timer methods
-function startTimer(item: any) {
-  currentTimerData.value = {
-    title: item.title,
-    targetMinutes: item.targetMinutes,
-    elapsedTime: item.elapsedTime,
-    isRunning: true
-  }
+function startTimer(selected_macro_item: MacroItem) {
+  macro_item.value = selected_macro_item
   showTimer.value = true
   showCopilotChat.value = false
 }
@@ -347,11 +340,15 @@ function handleCloseTimer() {
 }
 
 function handleStopTimer() {
-  currentTimerData.value.isRunning = false
+  if (macro_item.value) {
+    macro_item.value.is_running = false
+  }
 }
 
 function handleStartTimer() {
-  currentTimerData.value.isRunning = true
+  if (macro_item.value) {
+    macro_item.value.is_running = true
+  }
 }
 
 watch(

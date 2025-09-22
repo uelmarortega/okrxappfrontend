@@ -72,7 +72,7 @@
           <Introduction v-if="oneOnOne && session" :oneOnOne="oneOnOne" :aiInsights="[]" :session="session" />
         </div>
         <div v-show="activeTab === 'meeting'" class="px-4">
-          <MeetingFlow @start-timer="handleStartTimer" @stop-timer="handleStopTimer" />
+          <MeetingFlow @start-timer="handleStartTimer" @stop-timer="handleStopTimer" :session="session" />
         </div>
       </div>
     </div>

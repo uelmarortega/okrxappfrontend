@@ -9,40 +9,45 @@
       </div>
 
       <PerfectScrollbar class="space-y-2 h-[400px]">
-        <div v-for="(item, index) in agendaItems" :key="index"
+        <div v-for="(macro) in macros" :key="macro.macro"
           class="flex flex-col bg-white dark:bg-black-700 border border-gray-200 dark:border-gray-600 rounded-lg p-3 shadow-sm hover:shadow-md transition-shadow">
           <div class="flex gap-y-2">
             <div class="flex flex-col grow space-y-2">
               <div class="flex items-center space-x-2">
-                <input type="checkbox" v-model="item.completed"
+                <input type="checkbox" :disabled="session.status !== SessionStatus.InProgress" v-model="macro.completed"
                   class="w-6 h-6 text-blue-600 border-gray-500 rounded focus:ring-blue-500" />
                 <h3 class="font-medium text-gray-900 text-base dark:text-white">
-                  {{ item.title }}
+                  {{ macro.macro_name }}
                 </h3>
               </div>
 
               <div class="text-xl dark:text-white">
-                {{ item.currentTime }}
+                {{ getLiveElapsedTime(macro) }}
               </div>
 
               <div class="flex items-center justify-between gap-2 grow">
                 <div class="flex items-center space-x-2">
                   <span class="text-base dark:text-white">Target:</span>
                   <div class="flex items-center border border-gray-300 rounded-md">
-                    <input type="number"
-                      class="h-[30px] w-20 sm:text-[13px] text-gray-900 border border-gray-300 rounded-md no-focus-visible focus:ring-2 focus:ring-blue-300 disabled:text-slate-400 dark:text-white dark:border-gray-600 dark:bg-black-600"
-                      v-model="item.targetMinutes">
+                    <div
+                      class="h-[30px] w-14 sm:text-[13px] p-2 flex items-center border border-gray-300 rounded-md no-focus-visible dark:border-gray-600 dark:bg-black-600"
+                    >
+                      <p class="text-gray-900 dark:text-white">
+                        {{ macro.default_timer_in_milliseconds / (60 * 1000) }} min
+                      </p>
+                    </div>
                   </div>
                 </div>
                 <div>
-                  <button type="button" @click="item.isRunning ? stopTimer(item) : startTimer(item)" :class="[
-                    'px-3 py-2 rounded-md font-medium text-sm transition-all duration-200 flex items-center space-x-1 flex-shrink-0',
-                    item.isRunning 
-                      ? 'bg-red-600 hover:bg-red-700 text-white shadow-sm hover:shadow-md'
-                      : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm hover:shadow-md'
-                  ]">
-                    <Fa :icon="item.isRunning ? ['fas', 'stop'] : ['fas', 'play']" class="w-3 h-3" />
-                    <span class="hidden sm:inline dark:text-white">{{ item.isRunning ? 'Stop' : 'Start' }}</span>
+                  <button type="button" :disabled="session.status !== SessionStatus.InProgress"
+                    @click="macro.is_running ? stopTimer(macro) : selectMacro(macro)" :class="[
+                      'px-3 py-2 rounded-md font-medium text-sm transition-all duration-200 flex items-center space-x-1 flex-shrink-0',
+                      macro.is_running
+                        ? 'bg-red-600 hover:bg-red-700 text-white shadow-sm hover:shadow-md disabled:bg-red-500/50'
+                        : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm hover:shadow-md disabled:bg-primary/50'
+                    ]">
+                    <Fa :icon="macro.is_running ? ['fas', 'stop'] : ['fas', 'play']" class="w-3 h-3" />
+                    <span class="hidden sm:inline dark:text-white">{{ macro.is_running ? 'Stop' : 'Start' }}</span>
                   </button>
                 </div>
               </div>
@@ -57,122 +62,185 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+// npm dependencies
+import { ref, computed, onMounted, type PropType } from 'vue'
 
-interface AgendaItem {
-  title: string
-  completed: boolean
-  currentTime: string
-  targetMinutes: number
-  isRunning: boolean
-  startTime?: number
-  elapsedTime: number
-}
+// enums
+import MacroName from '@/enum/modules/macro/MacroName'
+import TimerType from '@/enum/modules/timer/TimerType'
+import TimerStatus from '@/enum/modules/timer/TimerStatus'
+import SessionStatus from '@/enum/modules/session/SessionStatus'
+import TimerPurpose from '@/enum/modules/timer/TimerPurpose'
+
+// composables
+import useTimer from '@/composables/utils/Timer/useTimer'
+
+// lib
+import Form from '@/lib/Form'
+
+// types
+import type { Session } from '@/types/Session/Session'
+import type { MacroItem } from '@/types/Macro/MacroItem'
+
+// stores
+import { macrosStore } from '@/stores/macro/macros'
+import { timerStore } from '@/stores/timer'
+
+const props = defineProps({
+  session: {
+    type: Object as PropType<Session>,
+    required: true
+  }
+})
 
 const emit = defineEmits<{
-  startTimer: [item: AgendaItem]
-  stopTimer: [item: AgendaItem]
+  startTimer: [item: MacroItem]
+  stopTimer: [item: MacroItem]
 }>()
 
-
-
-const agendaItems = ref<AgendaItem[]>([
+const macros = ref<MacroItem[]>([
   {
-    title: 'Team Member Check-In',
+    macro: MacroName.checkin,
+    macro_name: 'Team Member Check-In',
     completed: false,
-    currentTime: '00:03:40',
-    targetMinutes: 7,
-    isRunning: false,
-    elapsedTime: 220000
+    default_timer_in_milliseconds: 300000,
+    is_running: false,
+    elapsed_time_run_in_milliseconds: 0,
+    timer_purpose: TimerPurpose.CheckIn
   },
   {
-    title: 'Agenda',
+    macro: MacroName.agenda,
+    macro_name: 'Agenda',
     completed: false,
-    currentTime: '00:00:00',
-    targetMinutes: 5,
-    isRunning: false,
-    elapsedTime: 0
+    default_timer_in_milliseconds: 300000,
+    is_running: false,
+    elapsed_time_run_in_milliseconds: 0,
+    timer_purpose: TimerPurpose.Agenda
   },
   {
-    title: 'OKRx and Scoreboards',
+    macro: MacroName.scoreboards,
+    macro_name: 'OKRx and Scoreboards',
     completed: false,
-    currentTime: '00:00:00',
-    targetMinutes: 5,
-    isRunning: false,
-    elapsedTime: 0
+    default_timer_in_milliseconds: 900000,
+    is_running: false,
+    elapsed_time_run_in_milliseconds: 0,
+    timer_purpose: TimerPurpose.Okrx
   },
-  {
-    title: 'Task Priority',
-    completed: false,
-    currentTime: '00:00:00',
-    targetMinutes: 5,
-    isRunning: false,
-    elapsedTime: 0
-  }
 ])
 
-const totalMeetingTime = ref(30)
-const overallTimer = ref(0)
-const timerInterval = ref<ReturnType<typeof setInterval> | null>(null)
-
 const overallTimerDisplay = computed(() => {
-  const minutes = Math.floor(overallTimer.value / 60000)
-  const seconds = Math.floor((overallTimer.value % 60000) / 1000)
-  return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
+  return Math.round(macros.value.reduce((acc, macro) => acc + getLiveElapsedTimeInMs(macro), 0) / 60000)
 })
 
-function formatTime(milliseconds: number): string {
-  const hours = Math.floor(milliseconds / 3600000)
-  const minutes = Math.floor((milliseconds % 3600000) / 60000)
-  const seconds = Math.floor((milliseconds % 60000) / 1000)
+const totalMeetingTime = computed(() => {
+  return macros.value.reduce((acc, macro) => acc + macro.default_timer_in_milliseconds, 0) / 60000
+})
 
-  if (hours > 0) {
-    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
+function getLiveElapsedTimeInMs(macro: MacroItem): number {
+  const macroTimer = timerStore().entries.find(
+    (i) =>
+      i.timerable_id == props.session?.session_id &&
+      i.timerable_type == 'session' &&
+      i.purpose === macro.timer_purpose &&
+      i.type == TimerType.Stopwatch
+  )
+
+  if (macroTimer) {
+    return useTimer().getTotalTimeRun(macroTimer)
   }
-  return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
+
+  return macro.elapsed_time_run_in_milliseconds
 }
 
-function updateTimers() {
-  const now = Date.now()
+function getLiveElapsedTime(macro: MacroItem): string {
+  return useTimer().getTimeStringFromMilliseconds(getLiveElapsedTimeInMs(macro))
+}
 
-  agendaItems.value.forEach(item => {
-    if (item.isRunning && item.startTime) {
-      item.elapsedTime = now - item.startTime
-      item.currentTime = formatTime(item.elapsedTime)
+function selectMacro(macro: MacroItem) {
+  // Stop any other running timers first
+  macros.value.forEach(m => {
+    if (m.is_running && m !== macro) {
+      m.is_running = false
+      stopTimer(m)
     }
   })
 
-  const hasRunningTimer = agendaItems.value.some(item => item.isRunning)
-  if (hasRunningTimer) {
-    overallTimer.value += 1000
+  macro.is_running = true
+  startTimer(macro)
+  emit('startTimer', macro)
+}
+
+function startTimer(macro: MacroItem) {
+  if (props.session && props.session.status === SessionStatus.InProgress) {
+    const macroTimer = timerStore().entries.find(
+      (i) =>
+        i.timerable_id == props.session?.session_id &&
+        i.timerable_type == 'session' &&
+        i.purpose === macro.timer_purpose &&
+        i.type == TimerType.Stopwatch
+    )
+
+    const form = new Form({
+      timerable_id: props.session.session_id,
+      timerable_type: 'session',
+
+      type: TimerType.Stopwatch,
+      purpose: macro.timer_purpose,
+      status: TimerStatus.InProgress,
+
+      start_timestamp: new Date().getTime(),
+      allocated_time: macro.default_timer_in_milliseconds,
+    })
+
+    if (macroTimer) {
+      if (macroTimer.status !== TimerStatus.InProgress) {
+        timerStore().patch(macroTimer.timer_id, form)
+      }
+    } else {
+      timerStore().post(form)
+    }
   }
 }
 
-function startTimer(item: AgendaItem) {
-  agendaItems.value.forEach(otherItem => {
-    if (otherItem.isRunning && otherItem !== item) {
-      otherItem.isRunning = false
-    }
-  })
-  
-  item.isRunning = true
-  item.startTime = Date.now()
-  emit('startTimer', item)
-}
+function stopTimer(macro: MacroItem) {
+  const timer = timerStore().entries.find(
+    (i) =>
+      i.timerable_id == props.session?.session_id &&
+      i.timerable_type == 'session' &&
+      i.purpose === macro.timer_purpose &&
+      i.type == TimerType.Stopwatch
+  )
 
-function stopTimer(item: AgendaItem) {
-  item.isRunning = false
-  emit('stopTimer', item)
-}
+  if (props.session && props.session.status === SessionStatus.InProgress && timer) {
+    const form = new Form({
+      status: TimerStatus.Paused,
+      time_run_in_milliseconds: getLiveElapsedTimeInMs(macro)
+    })
 
+    timerStore().patch(timer.timer_id, form, null, true)
+    macro.is_running = false
+    emit('stopTimer', macro)
+  }
+}
 
 onMounted(() => {
-  timerInterval.value = setInterval(updateTimers, 1000)
-})
+  macros.value.forEach(item => {
+    let macro = macrosStore().entries.find(macro => macro.name === item.macro)
+    let timer = timerStore().entries.find(timer =>
+      timer.timerable_id == props.session?.session_id &&
+      timer.timerable_type == 'session' &&
+      timer.purpose === item.timer_purpose &&
+      timer.type === TimerType.Stopwatch
+    )
 
-onUnmounted(() => {
-  if (timerInterval.value) {
-    clearInterval(timerInterval.value)
-  }
+    if (macro && macro.meta?.default_timer_in_milliseconds) {
+      item.default_timer_in_milliseconds = macro.meta.default_timer_in_milliseconds
+    }
+
+    if (timer) {
+      item.elapsed_time_run_in_milliseconds = timer.time_run_in_milliseconds
+      item.is_running = timer.status === TimerStatus.InProgress
+    }
+  })
 })
 </script>
