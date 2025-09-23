@@ -10,13 +10,14 @@
 
       <PerfectScrollbar class="space-y-2 h-[400px]">
         <div v-for="(macro) in macros" :key="macro.macro"
-          class="flex flex-col bg-white dark:bg-black-700 border border-gray-200 dark:border-gray-600 rounded-lg p-3 shadow-sm hover:shadow-md transition-shadow">
+          class="flex flex-col border border-gray-400 dark:border-gray-600 rounded-lg p-3 shadow-sm hover:shadow-md transition-shadow"
+          :class="macro.completed ? 'bg-green-500/20' : 'bg-white dark:bg-black-700'">
           <div class="flex gap-y-2">
             <div class="flex flex-col grow space-y-2">
               <div class="flex items-center space-x-2">
                 <input type="checkbox" :disabled="session.status !== SessionStatus.InProgress" v-model="macro.completed"
-                  class="w-6 h-6 text-blue-600 border-gray-500 rounded focus:ring-blue-500" />
-                <h3 class="font-medium text-gray-900 text-base dark:text-white">
+                  class="w-6 h-6 text-green-600 dark:bg-black-700 border-gray-500 rounded focus:ring-0" />
+                <h3 class="font-normal text-gray-900 text-base dark:text-white" :class="{ 'line-through': macro.completed }">
                   {{ macro.macro_name }}
                 </h3>
               </div>
@@ -30,7 +31,7 @@
                   <span class="text-base dark:text-white">Target:</span>
                   <div class="flex items-center border border-gray-300 rounded-md">
                     <div
-                      class="h-[30px] w-14 sm:text-[13px] p-2 flex items-center border border-gray-300 rounded-md no-focus-visible dark:border-gray-600 dark:bg-black-600"
+                      class="bg-white h-[30px] w-14 sm:text-[13px] p-2 flex items-center border border-gray-400 rounded-md no-focus-visible dark:border-gray-600 dark:bg-black-600"
                     >
                       <p class="text-gray-900 dark:text-white">
                         {{ macro.default_timer_in_milliseconds / (60 * 1000) }} min
@@ -39,7 +40,7 @@
                   </div>
                 </div>
                 <div>
-                  <button type="button" :disabled="session.status !== SessionStatus.InProgress"
+                  <button type="button" :disabled="session.status !== SessionStatus.InProgress || macro.completed"
                     @click="macro.is_running ? stopTimer(macro) : selectMacro(macro)" :class="[
                       'px-3 py-2 rounded-md font-medium text-sm transition-all duration-200 flex items-center space-x-1 flex-shrink-0',
                       macro.is_running
@@ -63,7 +64,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, onMounted, type PropType } from 'vue'
+import { ref, computed, onMounted, watch, type PropType } from 'vue'
 
 // enums
 import MacroName from '@/enum/modules/macro/MacroName'
@@ -85,6 +86,7 @@ import type { MacroItem } from '@/types/Macro/MacroItem'
 // stores
 import { macrosStore } from '@/stores/macro/macros'
 import { timerStore } from '@/stores/timer'
+import { sessionStore } from '@/stores/session/session'
 
 const props = defineProps({
   session: {
@@ -223,7 +225,61 @@ function stopTimer(macro: MacroItem) {
   }
 }
 
-onMounted(() => {
+watch(macros, (newMacros) => {
+  updateSessionMeta(newMacros)
+}, { deep: true })
+
+function updateSessionMeta(macrosData: MacroItem[]) {
+  if (!props.session) return
+
+  const existingMeta = props.session.meta || {}
+  
+  const completedMacros = macrosData
+    .filter(macro => macro.completed)
+    .map(macro => ({
+      macro: macro.macro,
+      completed: macro.completed,
+      completed_at: new Date().toISOString()
+    }))
+
+  const existingCompletedMacros = existingMeta.completed_timers || []
+  const mergedCompletedMacros = [...existingCompletedMacros]
+  
+  completedMacros.forEach(completedMacro => {
+    const existingIndex = mergedCompletedMacros.findIndex(
+      existing => existing.macro === completedMacro.macro
+    )
+    
+    if (existingIndex >= 0) {
+      mergedCompletedMacros[existingIndex] = completedMacro
+    } else {
+      mergedCompletedMacros.push(completedMacro)
+    }
+  })
+
+  const currentCompletedMacroNames = macrosData
+    .filter(macro => macro.completed)
+    .map(macro => macro.macro)
+  
+  const filteredCompletedMacros = mergedCompletedMacros.filter(
+    completedMacro => currentCompletedMacroNames.includes(completedMacro.macro)
+  )
+
+  const updatedMeta = {
+    ...existingMeta,
+    completed_timers: filteredCompletedMacros
+  }
+
+  console.log(updatedMeta)
+
+  const form = new Form({
+    meta: updatedMeta
+  })
+
+  sessionStore().patch(props.session.session_id, form, null, true)
+}
+
+function initializeValues() {
   macros.value.forEach(item => {
     let macro = macrosStore().entries.find(macro => macro.name === item.macro)
     let timer = timerStore().entries.find(timer =>
@@ -241,6 +297,21 @@ onMounted(() => {
       item.elapsed_time_run_in_milliseconds = timer.time_run_in_milliseconds
       item.is_running = timer.status === TimerStatus.InProgress
     }
+
+    if (props.session?.meta?.completed_timers) {
+      const completed_timers = props.session.meta.completed_timers
+      const timer = completed_timers.find(
+        (completed: any) => completed.macro === item.macro
+      )
+      
+      if (timer) {
+        item.completed = timer.completed
+      }
+    }
   })
+}
+
+onMounted(() => {
+  initializeValues()
 })
 </script>

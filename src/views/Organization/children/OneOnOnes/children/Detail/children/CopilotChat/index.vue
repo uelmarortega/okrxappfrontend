@@ -63,15 +63,15 @@
       </div>
     </div>
 
-    <div class="flex-1 mt-4 rounded-lg">
+    <div class="flex-1 mt-4 rounded-lg px-4">
       <div>
-        <div v-show="activeTab === 'main'" class="pl-4 pr-2">
+        <div v-show="activeTab === 'main'">
           <Copilot :sessionableId="session.session_id" />
         </div>
-        <div v-show="activeTab === 'intro'" class="space-y-4 overflow-y-auto px-4">
+        <div v-show="activeTab === 'intro'" class="space-y-4 overflow-y-auto">
           <Introduction v-if="oneOnOne && session" :oneOnOne="oneOnOne" :aiInsights="[]" :session="session" />
         </div>
-        <div v-show="activeTab === 'meeting'" class="px-4">
+        <div v-show="activeTab === 'meeting'">
           <MeetingFlow @start-timer="handleStartTimer" @stop-timer="handleStopTimer" :session="session" />
         </div>
       </div>
