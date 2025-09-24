@@ -143,11 +143,6 @@ async function fetch() {
 }
 function toBottomMost() {
   scrollableElement.value.scrollTop = scrollableElement.value.scrollHeight - scrollableElement.value.offsetHeight
-  console.log('scrollableElement', {
-    scrollTop: scrollableElement.value.scrollTop,
-    scrollHeight: scrollableElement.value.scrollHeight,
-    offsetHeight: scrollableElement.value.offsetHeight
-  })
 }
 function handleImageLoaded() {
   if (isKeepBottom.value) {
@@ -185,8 +180,6 @@ function handleMessageUpdated() {
 
 onMounted(() => {
   fetch()
-  console.log('scrollableElement', scrollableElement.value)
-
   if (props.unreadChatsCount > 0) {
     chatStore().markChatsAsRead(props.chatableId, props.chatableType)
   } 

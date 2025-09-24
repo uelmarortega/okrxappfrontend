@@ -15,14 +15,17 @@
           <div class="flex gap-y-2">
             <div class="flex flex-col grow space-y-2">
               <div class="flex items-center space-x-2">
-                <input type="checkbox" :disabled="session.status !== SessionStatus.InProgress" v-model="macro.completed"
+                <input type="checkbox" :disabled="session.status !== SessionStatus.InProgress"
+                  :checked="macro.completed" @change="handleTimerCompletion(macro, !macro.completed)"
                   class="w-6 h-6 text-green-600 dark:bg-black-700 border-gray-500 rounded focus:ring-0" />
-                <h3 class="font-normal text-gray-900 text-base dark:text-white" :class="{ 'line-through': macro.completed }">
+                <h3 class="font-normal text-gray-900 text-base dark:text-white"
+                  :class="{ 'line-through': macro.completed }">
                   {{ macro.macro_name }}
                 </h3>
               </div>
 
-              <div class="text-xl dark:text-white">
+              <div class="text-xl"
+                :class="isTimeExceeded(macro) ? 'text-red-500 dark:text-red-400' : 'dark:text-white'">
                 {{ getLiveElapsedTime(macro) }}
               </div>
 
@@ -31,8 +34,7 @@
                   <span class="text-base dark:text-white">Target:</span>
                   <div class="flex items-center border border-gray-300 rounded-md">
                     <div
-                      class="bg-white h-[30px] w-14 sm:text-[13px] p-2 flex items-center border border-gray-400 rounded-md no-focus-visible dark:border-gray-600 dark:bg-black-600"
-                    >
+                      class="bg-white h-[30px] w-14 sm:text-[13px] p-2 flex items-center border border-gray-400 rounded-md no-focus-visible dark:border-gray-600 dark:bg-black-600">
                       <p class="text-gray-900 dark:text-white">
                         {{ macro.default_timer_in_milliseconds / (60 * 1000) }} min
                       </p>
@@ -138,6 +140,13 @@ const totalMeetingTime = computed(() => {
   return macros.value.reduce((acc, macro) => acc + macro.default_timer_in_milliseconds, 0) / 60000
 })
 
+const isTimeExceeded = computed(() => {
+  return (macro: MacroItem): boolean => {
+    const elapsedTime = getLiveElapsedTimeInMs(macro)
+    return elapsedTime > macro.default_timer_in_milliseconds
+  }
+})
+
 function getLiveElapsedTimeInMs(macro: MacroItem): number {
   const macroTimer = timerStore().entries.find(
     (i) =>
@@ -213,7 +222,7 @@ function stopTimer(macro: MacroItem) {
       i.type == TimerType.Stopwatch
   )
 
-  if (props.session && props.session.status === SessionStatus.InProgress && timer) {
+  if (props.session && props.session.status === SessionStatus.InProgress && timer && timer.status !== TimerStatus.Paused) {
     const form = new Form({
       status: TimerStatus.Paused,
       time_run_in_milliseconds: getLiveElapsedTimeInMs(macro)
@@ -225,58 +234,41 @@ function stopTimer(macro: MacroItem) {
   }
 }
 
-watch(macros, (newMacros) => {
-  updateSessionMeta(newMacros)
-}, { deep: true })
-
-function updateSessionMeta(macrosData: MacroItem[]) {
+function handleTimerCompletion(macro_item: MacroItem, is_completed: boolean) {
   if (!props.session) return
 
   const existingMeta = props.session.meta || {}
-  
-  const completedMacros = macrosData
-    .filter(macro => macro.completed)
-    .map(macro => ({
-      macro: macro.macro,
-      completed: macro.completed,
-      completed_at: new Date().toISOString()
-    }))
+
+  const completedMacro = {
+    macro: macro_item.macro,
+    completed: is_completed,
+    completed_at: new Date().toISOString()
+  }
 
   const existingCompletedMacros = existingMeta.completed_timers || []
   const mergedCompletedMacros = [...existingCompletedMacros]
-  
-  completedMacros.forEach(completedMacro => {
-    const existingIndex = mergedCompletedMacros.findIndex(
-      existing => existing.macro === completedMacro.macro
-    )
-    
-    if (existingIndex >= 0) {
-      mergedCompletedMacros[existingIndex] = completedMacro
-    } else {
-      mergedCompletedMacros.push(completedMacro)
-    }
-  })
 
-  const currentCompletedMacroNames = macrosData
-    .filter(macro => macro.completed)
-    .map(macro => macro.macro)
-  
-  const filteredCompletedMacros = mergedCompletedMacros.filter(
-    completedMacro => currentCompletedMacroNames.includes(completedMacro.macro)
+  const existingIndex = mergedCompletedMacros.findIndex(
+    existing => existing.macro === completedMacro.macro
   )
 
+  if (existingIndex >= 0) {
+    mergedCompletedMacros[existingIndex] = completedMacro
+  } else {
+    mergedCompletedMacros.push(completedMacro)
+  }
   const updatedMeta = {
     ...existingMeta,
-    completed_timers: filteredCompletedMacros
+    completed_timers: mergedCompletedMacros
   }
-
-  console.log(updatedMeta)
 
   const form = new Form({
     meta: updatedMeta
   })
 
   sessionStore().patch(props.session.session_id, form, null, true)
+  macro_item.completed = is_completed
+  stopTimer(macro_item)
 }
 
 function initializeValues() {
@@ -301,15 +293,35 @@ function initializeValues() {
     if (props.session?.meta?.completed_timers) {
       const completed_timers = props.session.meta.completed_timers
       const timer = completed_timers.find(
-        (completed: any) => completed.macro === item.macro
+        (completed: { macro: MacroName; completed: boolean }) => completed.macro === item.macro
       )
-      
+
       if (timer) {
         item.completed = timer.completed
       }
     }
   })
 }
+
+watch(
+  () => props.session?.meta?.completed_timers,
+  (completedTimers) => {
+    if (completedTimers) {
+      macros.value.forEach(macro => {
+        const completedTimer = completedTimers.find(
+          (completed: { macro: MacroName; completed: boolean }) => completed.macro === macro.macro
+        )
+
+        macro.completed = completedTimer ? completedTimer.completed : false
+      })
+    } else {
+      macros.value.forEach(macro => {
+        macro.completed = false
+      })
+    }
+  },
+  { deep: true, immediate: true }
+)
 
 onMounted(() => {
   initializeValues()

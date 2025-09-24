@@ -124,7 +124,6 @@ onMounted(() => {
 
 watch(() => copilotSession.value, () => {
   if (copilotSession.value) {
-    console.log('listening to copilot session', copilotSession.value.copilot_session_id)
     chatStore().listen(copilotSession.value.copilot_session_id, Model.CopilotSession)
   }
 })

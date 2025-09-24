@@ -73,11 +73,8 @@ watch(() => props.chat, () => {
   listenToImageLoaded()
 })
 watch(() => props.chat.message, () => {
-  console.log('message updated', props.chat)
-
   if (props.chat.completion_status == CompletionStatus.InProgress) {
     emits('messageUpdated')
-    console.log('message updated')
   }
 })
 </script>

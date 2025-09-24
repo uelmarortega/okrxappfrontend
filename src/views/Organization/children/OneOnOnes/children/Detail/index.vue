@@ -143,7 +143,7 @@
         @maximize="handleMaximizeTimer"
         @close="handleCloseTimer"
         @stop="handleStopTimer"
-          @start="handleStartTimer"
+        @start="handleStartTimer"
         />
     </div>
   </div>
