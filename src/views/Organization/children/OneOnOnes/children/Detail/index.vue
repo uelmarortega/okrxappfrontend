@@ -28,7 +28,6 @@
 
         <div class="ml-auto pr-[40px] flex" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
-          <MacroTimer :session="currentSession" />
         </div>
       </div>
       <!-- show in export preview route -->
@@ -106,12 +105,47 @@
       </div>
       <div class="bg-white border-l relative w-[60px] dark:bg-black-900 dark:border-l-gray-600" v-if="route.name != 'one_on_one.export_preview'">
         <Macros :session="currentSession" :authRole="authOneOnOneUser?.role" />
+        <CopilotChatButton @click="showCopilotChat = !showCopilotChat" class="absolute bottom-3 right-1" />
       </div>
     </div>
 
     <!-- session recorder modal -->
     <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne"
       :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
+
+    <!-- CopilotChat Component - Draggable anywhere in the One-on-One view -->
+    <div v-if="currentSession && authOneOnOneUser">
+      <transition
+        enter-active-class="transition-opacity ease-in-out duration-300"
+        leave-active-class="transition-opacity ease-in-out duration-300"
+        enter-from-class="opacity-0"
+        enter-to-class="opacity-100"
+        leave-from-class="opacity-100"
+        leave-to-class="opacity-0"
+      >
+        <CopilotChat
+          v-show="showCopilotChat && oneOnOne"
+          @close="showCopilotChat = false"
+          @start-timer="startTimer"
+          :oneOnOne="oneOnOne"
+          :session="currentSession"
+          :authOneOnOneUser="authOneOnOneUser"
+        />
+      </transition>
+    </div>
+
+    <!-- Timer Component - Draggable timer overlay -->
+    <div v-if="macro_item && currentSession">
+      <Timer
+        v-show="showTimer"
+        :macro_item="macro_item"
+        :session="currentSession"
+        @maximize="handleMaximizeTimer"
+        @close="handleCloseTimer"
+        @stop="handleStopTimer"
+        @start="handleStartTimer"
+        />
+    </div>
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
@@ -133,7 +167,6 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // enums
 import Model from '@/enum/modules/Model'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
-
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { sessionStore } from '@/stores/session/session'
@@ -162,7 +195,12 @@ import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
-import MacroTimer from './components/MacroTimer.vue'
+import CopilotChat from './children/CopilotChat/index.vue'
+import CopilotChatButton from './children/CopilotChat/components/Button.vue'
+import Timer from './children/CopilotChat/components/Tabs/MeetingFlow/components/Timer.vue'
+
+// types
+import type { MacroItem } from '@/types/Macro/MacroItem'
 
 // states
 const isLoaded = ref(false)
@@ -173,6 +211,11 @@ const isFetchingSession = ref(true)
 const filterExportForm = ref({})
 let abortController: AbortController
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
+const showCopilotChat = ref(false)
+
+// Timer state
+const showTimer = ref(false)
+const macro_item = ref<MacroItem | null>(null)
 
 // computed
 const postMeetingStatus = computed(() => {
@@ -280,11 +323,37 @@ function viewInsights() {
   }, 100)
 }
 
+// Timer methods
+function startTimer(selected_macro_item: MacroItem) {
+  macro_item.value = selected_macro_item
+  showTimer.value = true
+  showCopilotChat.value = false
+}
+
+function handleMaximizeTimer() {
+  showTimer.value = false
+  showCopilotChat.value = true
+}
+
+function handleCloseTimer() {
+  showTimer.value = false
+}
+
+function handleStopTimer() {
+  if (macro_item.value) {
+    macro_item.value.is_running = false
+  }
+}
+
+function handleStartTimer() {
+  if (macro_item.value) {
+    macro_item.value.is_running = true
+  }
+}
+
 watch(
   () => oneOnOneStore().currentDate,
-  () => {
-    fetchSession()
-  }
+  () => fetchSession()
 )
 
 watch(
