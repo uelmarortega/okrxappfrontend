@@ -14,9 +14,10 @@
       <div class="mx-auto">
         <CountdownTimer v-if="!retrospective.deleted_at" :timerableId="retrospective.retrospective_id" timerableType="retrospective" />
       </div>
-      <div class="flex px-3 items-center">
+      <div class="flex px-3 items-center space-x-1">
         <RetrospectiveUserControls v-if="!retrospective.deleted_at" :retrospective="retrospective" class="border-r mr-3 dark:border-gray-600" />
         <SessionTimer class="mr-3" />
+        <GroundRules /> 
 
         <!-- session recorder -->
         <div>
@@ -103,6 +104,7 @@ import Navigation from './components/Navigation/index.vue'
 import RetrospectiveUserControls from './components/RetrospectiveUserControls/index.vue'
 import useRetrospective from '@/composables/utils/Retrospective/useRetrospective'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
+import GroundRules from './components/GroundRules/index.vue'
 
 // states
 const isLoaded = ref(false)
