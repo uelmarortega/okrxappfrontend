@@ -11,7 +11,7 @@
             <span v-if="broadcaster"
               class="animate-ping left-[8px] top-[8px] absolute inline-flex h-[15px] w-[15px] rounded-full bg-warning opacity-75"></span>
             <button v-if="session?.status === SessionStatus.InProgress" class="p-2 relative dark:text-black-400 dark:hover:text-white" @click="broadcast"
-              v-tippy="'Broadcast Ground Rules'">
+              v-tippy="broadcaster ? (broadcaster.user_id == authStore().user_id ? 'You are broadcasting' : broadcaster.profile?.first_name + ' is broadcasting') : 'Broadcast Ground Rules'">
               <Fa :icon="['fal', 'tower-broadcast']" />
             </button>
           </div>
