@@ -15,8 +15,9 @@
           <div class="flex gap-y-2">
             <div class="flex flex-col grow space-y-2">
               <div class="flex items-center space-x-2">
-                <input type="checkbox" :disabled="session.status !== SessionStatus.InProgress"
-                  :checked="macro.completed" @change="handleTimerCompletion(macro, !macro.completed)"
+                <input v-if="isAuthOneOnOneUserLeader" type="checkbox"
+                  :disabled="session.status !== SessionStatus.InProgress" :checked="macro.completed"
+                  @change="handleTimerCompletion(macro, !macro.completed)"
                   class="w-6 h-6 text-green-600 dark:bg-black-700 border-gray-500 rounded focus:ring-0" />
                 <h3 class="font-normal text-gray-900 text-base dark:text-white"
                   :class="{ 'line-through': macro.completed }">
@@ -41,16 +42,16 @@
                     </div>
                   </div>
                 </div>
-                <div>
+                <div v-if="isAuthOneOnOneUserLeader">
                   <button type="button" :disabled="session.status !== SessionStatus.InProgress || macro.completed"
-                    @click="macro.is_running ? stopTimer(macro) : selectMacro(macro)" :class="[
+                    @click="isRunning(macro) ? stopTimer(macro) : selectMacro(macro)" :class="[
                       'px-3 py-2 rounded-md font-medium text-sm transition-all duration-200 flex items-center space-x-1 flex-shrink-0',
-                      macro.is_running
+                      isRunning(macro)
                         ? 'bg-red-600 hover:bg-red-700 text-white shadow-sm hover:shadow-md disabled:bg-red-500/50'
                         : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm hover:shadow-md disabled:bg-primary/50'
                     ]">
-                    <Fa :icon="macro.is_running ? ['fas', 'stop'] : ['fas', 'play']" class="w-3 h-3" />
-                    <span class="hidden sm:inline dark:text-white">{{ macro.is_running ? 'Stop' : 'Start' }}</span>
+                    <Fa :icon="isRunning(macro) ? ['fas', 'stop'] : ['fas', 'play']" class="w-3 h-3" />
+                    <span class="hidden sm:inline dark:text-white">{{ isRunning(macro) ? 'Stop' : 'Start' }}</span>
                   </button>
                 </div>
               </div>
@@ -90,17 +91,17 @@ import { macrosStore } from '@/stores/macro/macros'
 import { timerStore } from '@/stores/timer'
 import { sessionStore } from '@/stores/session/session'
 
+
 const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
+  },
+  isAuthOneOnOneUserLeader: {
+    type: Boolean,
+    required: true
   }
 })
-
-const emit = defineEmits<{
-  startTimer: [item: MacroItem]
-  stopTimer: [item: MacroItem]
-}>()
 
 const macros = ref<MacroItem[]>([
   {
@@ -108,7 +109,6 @@ const macros = ref<MacroItem[]>([
     macro_name: 'Team Member Check-In',
     completed: false,
     default_timer_in_milliseconds: 300000,
-    is_running: false,
     elapsed_time_run_in_milliseconds: 0,
     timer_purpose: TimerPurpose.CheckIn
   },
@@ -117,7 +117,6 @@ const macros = ref<MacroItem[]>([
     macro_name: 'Agenda',
     completed: false,
     default_timer_in_milliseconds: 300000,
-    is_running: false,
     elapsed_time_run_in_milliseconds: 0,
     timer_purpose: TimerPurpose.Agenda
   },
@@ -126,14 +125,13 @@ const macros = ref<MacroItem[]>([
     macro_name: 'OKRx and Scoreboards',
     completed: false,
     default_timer_in_milliseconds: 900000,
-    is_running: false,
     elapsed_time_run_in_milliseconds: 0,
     timer_purpose: TimerPurpose.Okrx
   },
 ])
 
 const overallTimerDisplay = computed(() => {
-  return Math.round(macros.value.reduce((acc, macro) => acc + getLiveElapsedTimeInMs(macro), 0) / 60000)
+  return Math.trunc(macros.value.reduce((acc, macro) => acc + getLiveElapsedTimeInMs(macro), 0) / 60000)
 })
 
 const totalMeetingTime = computed(() => {
@@ -146,6 +144,18 @@ const isTimeExceeded = computed(() => {
     return elapsedTime > macro.default_timer_in_milliseconds
   }
 })
+
+function isRunning(macro: MacroItem): boolean {
+  const macroTimer = timerStore().entries.find(
+    (i) =>
+      i.timerable_id == props.session?.session_id &&
+      i.timerable_type == 'session' &&
+      i.purpose === macro.timer_purpose &&
+      i.type == TimerType.Stopwatch
+  )
+
+  return macroTimer?.status === TimerStatus.InProgress
+}
 
 function getLiveElapsedTimeInMs(macro: MacroItem): number {
   const macroTimer = timerStore().entries.find(
@@ -170,15 +180,13 @@ function getLiveElapsedTime(macro: MacroItem): string {
 function selectMacro(macro: MacroItem) {
   // Stop any other running timers first
   macros.value.forEach(m => {
-    if (m.is_running && m !== macro) {
-      m.is_running = false
+    if (isRunning(m) && m !== macro) {
       stopTimer(m)
     }
   })
 
-  macro.is_running = true
+  showTimer(macro, true)
   startTimer(macro)
-  emit('startTimer', macro)
 }
 
 function startTimer(macro: MacroItem) {
@@ -229,8 +237,6 @@ function stopTimer(macro: MacroItem) {
     })
 
     timerStore().patch(timer.timer_id, form, null, true)
-    macro.is_running = false
-    emit('stopTimer', macro)
   }
 }
 
@@ -287,7 +293,6 @@ function initializeValues() {
 
     if (timer) {
       item.elapsed_time_run_in_milliseconds = timer.time_run_in_milliseconds
-      item.is_running = timer.status === TimerStatus.InProgress
     }
 
     if (props.session?.meta?.completed_timers) {
@@ -301,6 +306,23 @@ function initializeValues() {
       }
     }
   })
+}
+
+function showTimer(macro_item: MacroItem, show: boolean) {
+  if (!props.session) return
+
+  const existingMeta = props.session.meta || {}
+  const updatedMeta = {
+    ...existingMeta,
+    macro_item: macro_item,
+    show_timer: show
+  }
+
+  const form = new Form({
+    meta: updatedMeta
+  })
+
+  sessionStore().patch(props.session.session_id, form, null, true)
 }
 
 watch(

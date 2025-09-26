@@ -6,9 +6,8 @@ type MacroItem = {
   macro_name: string
   completed: boolean
   default_timer_in_milliseconds: number
-  is_running: boolean
   elapsed_time_run_in_milliseconds: number
-  timer_purpose: TimerPurpose | null
+  timer_purpose: TimerPurpose
 }
 
 export type { MacroItem }

@@ -19,7 +19,7 @@
         <span class="text-white font-normal">Active Timer</span>
       </div>
       <div class="flex items-center space-x-2">
-        <button type="button" @click="$emit('maximize')" class="p-1">
+        <button type="button" @click="handleCloseTimer" class="p-1">
           <Fa :icon="['fal', 'maximize']" class="w-4 h-4 text-white" />
         </button>
       </div>
@@ -27,9 +27,9 @@
 
     <div class="p-3 flex flex-col rounded-md bg-white/10">
       <div class="flex items-center space-x-2 mb-1">
-        <input type="checkbox" v-model="macro_item.completed" @change="handleTimerCompletion"
+        <input type="checkbox" v-model="completed" @change="handleTimerCompletion"
           :disabled="session.status !== SessionStatus.InProgress" class="w-4 h-4 text-primary border-white rounded" />
-        <span class="text-white font-normal" :class="{ 'line-through': macro_item.completed }">{{ macro_item?.macro_name }}</span>
+        <span class="text-white font-normal" :class="{ 'line-through': completed }">{{ macro_item.macro_name }}</span>
       </div>
 
       <div class="text-center">
@@ -42,12 +42,12 @@
         <div class="flex items-center">
           <span class="text-white text-sm mr-2">Target:</span>
           <div class="bg-white rounded-md px-3 py-1 text-black-800">
-            <span class="text-sm font-medium">{{ macro_item?.default_timer_in_milliseconds / (60 * 1000) }} min</span>
+            <span class="text-sm font-medium">{{ defaultTimerInMinutes }} min</span>
           </div>
         </div>
 
-        <div class="flex items-center space-x-2">
-          <button v-if="macro_item?.is_running" :disabled="disableButton" @click="stopTimer"
+        <div class="flex items-center" v-if="isAuthOneOnOneUserLeader">
+          <button v-if="timer?.status === TimerStatus.InProgress" :disabled="disableButton" @click="stopTimer"
             class="bg-white text-blue-600 disabled:text-blue-600/20 px-2 py-1 rounded-md font-medium flex items-center space-x-2 hover:bg-red-500 disabled:hover:bg-white hover:text-white transition-colors">
             <Fa :icon="['fas', 'circle-stop']" class="w-4 h-4" />
             <span>Stop</span>
@@ -68,8 +68,9 @@ import { ref, computed, onMounted, watch, type PropType } from 'vue'
 import { useDraggable } from '@vueuse/core'
 
 // types
-import type { MacroItem } from '@/types/Macro/MacroItem'
+import type { Timer } from '@/types/Timer/Timer'
 import type { Session } from '@/types/Session/Session'
+import type { MacroItem } from '@/types/Macro/MacroItem'
 
 // stores
 import { timerStore } from '@/stores/timer'
@@ -94,11 +95,14 @@ const props = defineProps({
   session: {
     type: Object as PropType<Session>,
     required: true
+  },
+  isAuthOneOnOneUserLeader: {
+    type: Boolean,
+    required: true
   }
 })
 
-const emit = defineEmits(['maximize', 'close', 'start', 'stop'])
-
+const completed = ref(false)
 const draggableElement = ref<HTMLElement>()
 
 const { x, y, isDragging } = useDraggable(draggableElement, {
@@ -120,7 +124,7 @@ const position = computed(() => {
   }
 })
 
-const timer = computed(() => {
+const timer = computed<Timer | undefined>(() => {
   return timerStore().entries.find(timer =>
     timer.timerable_id == props.session.session_id
     && timer.timerable_type == 'session'
@@ -136,8 +140,26 @@ const isTimeExceeded = computed(() => {
 })
 
 const disableButton = computed(() => {
-  return props.session.status !== SessionStatus.InProgress || props.macro_item.completed === true
+  return props.session.status !== SessionStatus.InProgress || completed.value === true
 })
+
+const defaultTimerInMinutes = computed(() => {
+  return props.macro_item ? Math.trunc(props.macro_item?.default_timer_in_milliseconds / (60 * 1000)) : '--:--'
+})
+
+function handleCloseTimer() {
+  const existingMeta = props.session.meta || {}
+  const updatedMeta = {
+    ...existingMeta,
+    show_timer: false
+  }
+
+  const form = new Form({
+    meta: updatedMeta
+  })
+
+  sessionStore().patch(props.session.session_id, form, null, true)
+}
 
 function startTimer() {
   if (props.session && props.session.status === SessionStatus.InProgress) {
@@ -150,7 +172,7 @@ function startTimer() {
       status: TimerStatus.InProgress,
 
       start_timestamp: new Date().getTime(),
-      allocated_time: props.macro_item.default_timer_in_milliseconds,
+      allocated_time: props.macro_item?.default_timer_in_milliseconds,
     })
 
     if (timer.value) {
@@ -160,7 +182,6 @@ function startTimer() {
     } else {
       timerStore().post(form)
     }
-    emit('start', props.macro_item)
   }
 }
 
@@ -176,7 +197,6 @@ function stopTimer() {
     })
 
     timerStore().patch(timer.value.timer_id, form, null, true)
-    emit('stop', props.macro_item)
   }
 }
 
@@ -186,8 +206,8 @@ function handleTimerCompletion() {
   const existingMeta = props.session.meta || {}
 
   const completedMacro = {
-    macro: props.macro_item.macro,
-    completed: props.macro_item.completed,
+    macro: props.macro_item.timer_purpose,
+    completed: completed.value,
     completed_at: new Date().toISOString()
   }
 
@@ -217,7 +237,7 @@ function handleTimerCompletion() {
 
   sessionStore().patch(props.session.session_id, form, null, true)
 
-  if (props.macro_item.completed) {
+  if (completed.value) {
     stopTimer()
   }
 }
@@ -226,11 +246,11 @@ function initializeValues() {
   if (props.session?.meta?.completed_timers) {
     const completed_timers = props.session.meta.completed_timers
     const completedTimer = completed_timers.find(
-      (completed: any) => completed.macro === props.macro_item.macro
+      (completed: any) => completed.macro === props.macro_item.timer_purpose
     )
 
     if (completedTimer) {
-      props.macro_item.completed = completedTimer.completed
+      completed.value = completedTimer.completed
     }
   }
 }
@@ -240,16 +260,16 @@ watch(
   (completedTimers) => {
     if (completedTimers) {
       const completedTimer = completedTimers.find(
-        (completed: any) => completed.macro === props.macro_item.macro
+        (completed: any) => completed.macro === props.macro_item.timer_purpose
       )
 
       if (completedTimer) {
-        props.macro_item.completed = completedTimer.completed
+        completed.value = completedTimer.completed
       } else {
-        props.macro_item.completed = false
+        completed.value = false
       }
     } else {
-      props.macro_item.completed = false
+      completed.value = false
     }
   },
   { deep: true, immediate: true }

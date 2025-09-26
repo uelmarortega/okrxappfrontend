@@ -14,21 +14,21 @@
         </h6>
       </div>
       <div class="space-y-2 w-full">
-        <button type="button"
+        <button type="button" :disabled="isBusy"
           @click="submit('Please generate a meeting overview based on the Pre-Meeting Insight for me.')"
-          class="cursor-pointer block w-full border border-gray-300 text-base text-center text-gray-700 py-2 rounded hover:bg-gray-300 dark:text-white dark:hover:text-gray-900">
+          class="cursor-pointer block w-full border border-gray-300 text-base text-center text-gray-700 py-2 rounded hover:bg-gray-300 dark:text-white dark:hover:text-gray-900 disabled:bg-gray-200">
           Meeting Overview
         </button>
-        <button type="button" @click="submit('Please generate a conversation guide for me.')"
-          class="cursor-pointer block w-full border border-gray-300 text-base text-center text-gray-700 py-2 rounded hover:bg-gray-300 dark:text-white dark:hover:text-gray-900">
+        <button type="button" :disabled="isBusy" @click="submit('Please generate a conversation guide for me.')"
+          class="cursor-pointer block w-full border border-gray-300 text-base text-center text-gray-700 py-2 rounded hover:bg-gray-300 dark:text-white dark:hover:text-gray-900 disabled:bg-gray-200">
           Conversation Guidance
         </button>
-        <button type="button" @click="submit('Please generate possible action items for me.')"
-          class="cursor-pointer block w-full border border-gray-300 text-base text-center text-gray-700 py-2 rounded hover:bg-gray-300 dark:text-white dark:hover:text-gray-900">
+        <button type="button" :disabled="isBusy" @click="submit('Please generate possible action items for me.')"
+          class="cursor-pointer block w-full border border-gray-300 text-base text-center text-gray-700 py-2 rounded hover:bg-gray-300 dark:text-white dark:hover:text-gray-900 disabled:bg-gray-200">
           Action Items Generator
         </button>
-        <button type="button" @click="submit('Please generate OKRx scoreboard insights for me.')"
-          class="cursor-pointer block w-full border border-gray-300 text-base text-center text-gray-700 py-2 rounded hover:bg-gray-300 dark:text-white dark:hover:text-gray-900">
+        <button type="button" :disabled="isBusy" @click="submit('Please generate OKRx scoreboard insights for me.')"
+          class="cursor-pointer block w-full border border-gray-300 text-base text-center text-gray-700 py-2 rounded hover:bg-gray-300 dark:text-white dark:hover:text-gray-900 disabled:bg-gray-200">
           OKRx Scoreboard Insights
         </button>
       </div>
@@ -36,9 +36,13 @@
   </div>
 </template>
 <script setup lang="ts">
+// npm dependencies
 import { chatStore } from '@/stores/chat/chat';
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { authStore } from '@/stores/auth';
+
+// enums
+import CompletionStatus from '@/enum/modules/ai/CompletionStatus';
 
 const props = defineProps({
   chatableId: {
@@ -61,16 +65,16 @@ const form = ref(
     message: null
   })
 )
-const isBusy = ref(false)
+
+const isBusy = computed(() => form.value.busy || chatStore().entries.find(i => i.completion_status == CompletionStatus.InProgress) != null)
 
 // functions
 function submit(message: string) {
   form.value.chatable_id = props.chatableId
   form.value.chatable_type = props.chatableType
   form.value.message = message
-  isBusy.value = true
 
-  if (!form.value.busy) {
+  if (form.value.message) {
     chatStore()
       .post(form.value)
       .then((data) => {
