@@ -45,7 +45,7 @@
             <span>Main</span>
           </button>
 
-          <button v-if="authOneOnOneUser.role === OneOnOneUserRole.Leader" type="button"
+          <button v-if="isAuthCanViewMeetingFlow" type="button"
             class="flex flex-col grow items-center px-3 py-2 text-sm transition-colors w-1/3"
             :class="activeTab === 'intro' ? 'bg-white text-blue-700 rounded-lg' : 'text-white rounded-lg'"
             @click="activeTab = 'intro'">
@@ -72,7 +72,7 @@
           <Introduction v-if="oneOnOne && session" :oneOnOne="oneOnOne" :aiInsights="[]" :session="session" />
         </div>
         <div v-show="activeTab === 'meeting'">
-          <MeetingFlow @start-timer="handleStartTimer" @stop-timer="handleStopTimer" :session="session" />
+          <MeetingFlow @start-timer="handleStartTimer" @stop-timer="handleStopTimer" :session="session" :isAuthOneOnOneUserLeader="isAuthCanViewMeetingFlow" />
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ import Introduction from './components/Tabs/Introduction.vue'
 import Copilot from './components/Tabs/Copilot/index.vue'
 import MeetingFlow from './components/Tabs/MeetingFlow/index.vue'
 
-defineProps({
+const props = defineProps({
   oneOnOne: {
     type: Object as PropType<OneOnOne>,
     required: true
@@ -119,7 +119,8 @@ const emit = defineEmits<{
   stopTimer: [item: any]
 }>()
 
-const activeTab = ref('intro')
+const isAuthCanViewMeetingFlow = computed(() => props.authOneOnOneUser.role === OneOnOneUserRole.Leader)
+const activeTab = ref(isAuthCanViewMeetingFlow.value ? 'intro' : 'main')
 const draggableElement = ref<HTMLElement>()
 
 const { x, y, isDragging } = useDraggable(draggableElement, {
