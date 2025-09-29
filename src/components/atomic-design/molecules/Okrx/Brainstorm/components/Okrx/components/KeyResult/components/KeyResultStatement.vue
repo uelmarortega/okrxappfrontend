@@ -1,6 +1,7 @@
 <template>
   <input @change="submit" @keydown.enter="$emit('enter')" ref="input" v-model="form.key_result_statement" type="text"
-    class="pl-8 bg-transparent border-0 border-gray-300 text-gray-900 text-sm rounded rounded-t-none focus:ring-blue-300 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-300 dark:focus:border-blue-500"
+    :class="form.errors.any() ? 'border border-red-500' : 'border-0'"
+    class="pl-8 bg-transparent text-gray-900 text-sm rounded rounded-t-none focus:ring-blue-300 focus:border-blue-500 block w-full p-1 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-300 dark:focus:border-blue-500"
     placeholder="Type your Key Result here" required />
 </template>
 <script setup lang="ts">
@@ -29,7 +30,19 @@ const form = ref(
 
 // methods
 function submit() {
-  okrxStore().patch(props.okrx.okrx_id, form.value)
+  okrxStore()
+    .patch(props.okrx.okrx_id, form.value)
+    .catch((error) => {
+      if (error.response && error.response.status === 422) {
+        const errors = error.response.data.errors
+        const errorMessages = Object.values(errors).flat().join('\n')
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: errorMessages
+        })
+      }
+    })
 }
 function focus() {
   var _input = input.value as HTMLElement
