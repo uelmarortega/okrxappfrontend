@@ -106,7 +106,7 @@ function generateOtherOptions() {
   isNoMessage.value = false
 }
 
-onMounted(() => {
+function fetchCopilotSession() {
   copilotSessionStore().get({
     params: {
       sessionable_id: props.sessionableId,
@@ -120,12 +120,26 @@ onMounted(() => {
         initiateCopilotSession()
       }
     })
-})
+}
 
-watch(() => copilotSession.value, () => {
-  if (copilotSession.value) {
-    chatStore().listen(copilotSession.value.copilot_session_id, Model.CopilotSession)
+watch(
+  () => props.sessionableId,
+  () => {
+    fetchCopilotSession()
   }
+)
+
+watch(
+  () => copilotSession.value,
+  () => {
+    if (copilotSession.value) {
+      chatStore().listen(copilotSession.value.copilot_session_id, Model.CopilotSession)
+    }
+  }
+)
+
+onMounted(() => {
+  fetchCopilotSession()
 })
 </script>
 
