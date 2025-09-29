@@ -35,7 +35,19 @@ const form = ref(
 
 // methods
 function submit() {
-  okrxStore().patch(props.okrx.okrx_id, form.value)
+  okrxStore()
+    .patch(props.okrx.okrx_id, form.value)
+    .catch((error) => {
+      if (error.response && error.response.status === 422) {
+        const errors = error.response.data.errors
+        const errorMessages = Object.values(errors).flat().join('\n')
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: errorMessages
+        })
+      }
+    })
 }
 
 onMounted(() => {
