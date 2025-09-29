@@ -20,7 +20,7 @@
       </div>
       <div class="flex items-center space-x-2">
         <button type="button" @click="handleCloseTimer" class="p-1">
-          <Fa :icon="['fal', 'maximize']" class="w-4 h-4 text-white" />
+          <Fa :icon="['fal', 'xmark']" class="w-4 h-4 text-white" />
         </button>
       </div>
     </div>
