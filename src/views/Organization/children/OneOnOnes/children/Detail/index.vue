@@ -28,7 +28,6 @@
 
         <div class="ml-auto pr-[40px] flex" :class="{ hidden: route.name == 'one_on_one.export_preview' }">
           <SessionTimer />
-          <MacroTimer :session="currentSession" />
         </div>
       </div>
       <!-- show in export preview route -->
@@ -57,7 +56,8 @@
         <!-- session recorder -->
         <div v-if="currentSession?.status == SessionStatus.Completed"
           :class="{ 'border-l pl-2': authOneOnOneUser?.role == OneOnOneUserRole.Leader }" class="ml-2">
-          <Button v-if="postMeetingStatus == SessionStatus.Completed" outlined @click="viewInsights" class="dark:bg-primary dark:text-white">
+          <Button v-if="postMeetingStatus == SessionStatus.Completed" outlined @click="viewInsights"
+            class="dark:bg-primary dark:text-white">
             <Fa class="mr-2 animate-pulse" :icon="['fas', 'sparkles']" />
             View Insights
           </Button>
@@ -81,7 +81,8 @@
             </div>
           </PerfectScrollbar>
         </div>
-        <div v-if="!isVideoFeedExpanded" class="flex-1 relative border-l bg-gray-50 dark:bg-black-700 dark:border-l-gray-600">
+        <div v-if="!isVideoFeedExpanded"
+          class="flex-1 relative border-l bg-gray-50 dark:bg-black-700 dark:border-l-gray-600">
           <div v-if="isFetchingSession" class="p-6 absolute-center w-[80%]">
             <LoaderPlaceholder />
           </div>
@@ -96,7 +97,8 @@
           leave-active-class="transition-opacity ease-in-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
           leave-from-class="opacity-100" leave-to-class="opacity-0">
           <!-- <CoPilot v-if="copilotSessionStore().isWidgetExpanded" @close="handleCloseCopilot" :oneOnOne="oneOnOne" /> -->
-          <Copilot class="w-[350px] border-l dark:border-l-gray-600" v-if="currentSession && copilotSessionStore().isWidgetExpanded"
+          <Copilot class="w-[350px] border-l dark:border-l-gray-600"
+            v-if="currentSession && copilotSessionStore().isWidgetExpanded"
             :sessionableId="currentSession.session_id" />
         </transition>
 
@@ -104,14 +106,28 @@
         <ExportMacro class="border-l" v-if="route.name == 'one_on_one.export_preview'"
           @filter-form-export="filterExport" />
       </div>
-      <div class="bg-white border-l relative w-[60px] dark:bg-black-900 dark:border-l-gray-600" v-if="route.name != 'one_on_one.export_preview'">
+      <div class="bg-white border-l relative w-[60px] dark:bg-black-900 dark:border-l-gray-600"
+        v-if="route.name != 'one_on_one.export_preview'">
         <Macros :session="currentSession" :authRole="authOneOnOneUser?.role" />
+        <CopilotChatButton v-if="currentSession" @click="showCopilotChat = !showCopilotChat"
+          class="absolute bottom-3 right-1" />
       </div>
     </div>
 
     <!-- session recorder modal -->
     <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne"
       :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
+
+    <!-- CopilotChat Component - Draggable anywhere in the One-on-One view -->
+    <div v-if="currentSession && authOneOnOneUser">
+      <CopilotChat v-show="showCopilotChat && oneOnOne" @close="showCopilotChat = false" :oneOnOne="oneOnOne"
+        :session="currentSession" :authOneOnOneUser="authOneOnOneUser" />
+    </div>
+
+    <!-- Timer Component - Draggable timer overlay -->
+    <div v-if="currentSession && macro_item">
+      <Timer v-show="show_timer" :macro_item="macro_item" :session="currentSession" :isAuthOneOnOneUserLeader="authOneOnOneUser?.role === OneOnOneUserRole.Leader" />
+    </div>
   </div>
   <UnableToAccessPage v-else-if="isLoaded" />
   <div class="absolute-center" v-else>
@@ -133,7 +149,6 @@ import { useDateFormatter } from '@/composables/utils/useDateFormatter'
 // enums
 import Model from '@/enum/modules/Model'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
-
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
 import { sessionStore } from '@/stores/session/session'
@@ -162,7 +177,9 @@ import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
-import MacroTimer from './components/MacroTimer.vue'
+import CopilotChat from './children/CopilotChat/index.vue'
+import CopilotChatButton from './children/CopilotChat/components/Button.vue'
+import Timer from './children/CopilotChat/components/Tabs/MeetingFlow/components/Timer.vue'
 
 // states
 const isLoaded = ref(false)
@@ -173,6 +190,11 @@ const isFetchingSession = ref(true)
 const filterExportForm = ref({})
 let abortController: AbortController
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
+const showCopilotChat = ref(false)
+
+// Timer state
+const show_timer = ref(false)
+const macro_item = ref(null)
 
 // computed
 const postMeetingStatus = computed(() => {
@@ -282,8 +304,20 @@ function viewInsights() {
 
 watch(
   () => oneOnOneStore().currentDate,
-  () => {
-    fetchSession()
+  () => fetchSession()
+)
+
+watch(
+  () => currentSession.value?.meta?.show_timer,
+  (show) => {
+    show_timer.value = show
+  }
+)
+
+watch(
+  () => currentSession.value?.meta?.macro_item,
+  (item) => {
+    macro_item.value = item
   }
 )
 

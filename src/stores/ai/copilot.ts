@@ -25,6 +25,6 @@ export const copilotStore = defineStore('copilot', () => {
 
   return {
     voice,
-    setAIVoice
+    setAIVoice,
   }
 })
