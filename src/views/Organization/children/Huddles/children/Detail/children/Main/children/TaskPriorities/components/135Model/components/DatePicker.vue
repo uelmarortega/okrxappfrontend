@@ -1,8 +1,8 @@
 <template>
   <div>
-    <Dropdown align="center" width="[300px]" :dont-close-on-content-click="isDateClicked">
+    <Dropdown dontCloseOnContentClick ref="dropdown" align="center" width="[300px]">
       <template #trigger>
-        <button class="dark:text-white">
+        <button type="button" class="dark:text-white">
           {{ formattedDate }}
         </button>
       </template>
@@ -30,9 +30,9 @@ import { timerStore } from '@/stores/timer';
 import { useThemeStore } from '@/stores/theme/theme'
 
 const props = defineProps(['modelValue'])
-const isDateClicked = ref(true)
 const emits = defineEmits(['update:modelValue'])
 const isDark = computed(() => useThemeStore().theme === "dark")
+const dropdown = ref<InstanceType<typeof Dropdown>>()
 
 // states
 const currentDate = ref<Date>()
@@ -43,7 +43,7 @@ const maxDate = computed(() => subDays(timerStore().date, 1))
 
 // methods
 function handleUpdate(date: Date) {
-  isDateClicked.value = false
+  dropdown.value?.close()
   if (date.getTime() != currentDate.value?.getDate()) {
     currentDate.value = date
     emits('update:modelValue', format(date, 'yyyy-MM-dd'))
