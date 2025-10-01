@@ -38,7 +38,7 @@
           </a>
         </router-link>
         <router-link
-          v-if="winWinClientPoc && isAuthFacilitator"
+          v-if="isAuthCanViewClientFeedback"
           :to="{ name: 'win_win_report.tsd_feedback.client_feedback' }"
           custom
           v-slot="{ isActive, href, navigate }"
@@ -84,15 +84,20 @@ import { computed, type PropType } from 'vue'
 // stores
 import { winWinClientPocStore } from '@/stores/win_win/win_win_client_poc';
 import { authStore } from '@/stores/auth';
-import usePermission from '@/composables/usePermission';
+import { sessionStore } from '@/stores/session/session';
 
 // types
 import type { WinWinReport } from '@/types/WinWinReport/WinWinReport'
 
+// enums
+import Model from '@/enum/modules/Model';
+import SessionStatus from '@/enum/modules/session/SessionStatus';
+
+// composables
+import usePermission from '@/composables/usePermission';
+
 // relative components
 import AISummaryBtn from './components/AISummaryBtn.vue';
-import { sessionStore } from '@/stores/session/session';
-import Model from '@/enum/modules/Model';
 
 const props = defineProps({
   winWinReport: {
@@ -104,8 +109,26 @@ const props = defineProps({
 // computed
 const winWinClientPoc = computed(() => winWinClientPocStore().entries.find(i => i.win_win_report_id === props.winWinReport.win_win_report_id))
 const isAuthFacilitator = computed(() => {
-  return props.winWinReport.facilitator_id == authStore().user_id || usePermission().isAdmin
+  return props.winWinReport.facilitator_id == authStore().user_id || (authStore().user_id === props.winWinReport.facilitator_id && usePermission().isAdmin())
 })
 const currentSession = computed(() => sessionStore().entries.find(i => i.sessionable_id == props.winWinReport.win_win_report_id && i.sessionable_type == Model.WinWinReport))
 const sessionMeta = computed(() => currentSession.value?.meta)
+const isAuthCanViewClientFeedback = computed(() => {
+  if (!winWinClientPoc.value) {
+    return false
+  }
+
+  if (isAuthFacilitator.value) {
+    return true
+  }
+
+  if (
+    props.winWinReport.user_id == authStore().user_id && 
+    (props.winWinReport.status === 'completed' || currentSession.value?.status === SessionStatus.InProgress || currentSession.value?.status === SessionStatus.Completed)
+  ) {
+    return true
+  }
+
+  return false
+})
 </script>
