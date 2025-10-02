@@ -56,7 +56,7 @@
 
       <div class="border-t dark:border-t-gray-600" v-if="session"></div>
 
-      <button
+      <!-- <button
         v-if="session"
         v-tippy="{ content: 'Copilot', placement: 'left' }"
         :class="
@@ -71,7 +71,7 @@
           :icon="['fas', 'sparkles']"
           class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
         />
-      </button>
+      </button> -->
 
       <router-link
         :to="{ name: 'one_on_one.export_preview', query: routeRedirection.query }"
@@ -112,7 +112,6 @@ import type { Session } from '@/types/Session/Session'
 
 // stores
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one'
-import { copilotSessionStore } from '@/stores/ai/copilot_session'
 import { macrosStore } from '@/stores/macro/macros'
 import { useThemeStore } from '@/stores/theme/theme'
 import { aiInsightStore } from '@/stores/ai/ai_insight'
