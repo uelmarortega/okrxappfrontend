@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Dropdown dontCloseOnContentClick ref="dropdown" align="center" width="[300px]">
+    <Dropdown ref="dropdown" align="center" width="[300px]">
       <template #trigger>
         <button type="button" class="dark:text-white">
           {{ formattedDate }}
