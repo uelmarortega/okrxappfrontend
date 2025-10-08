@@ -5,14 +5,15 @@
     </div>
 
     <!-- Full Screen Dropdown Overlay -->
-    <div v-show="open" class="fixed inset-0 z-[51]" @click="handleOverlayClick"></div>
+    <div v-show="open" class="fixed inset-0 z-[51]" @click="open = false"></div>
 
     <Transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
       enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-75"
       leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
       <div v-show="open" class="absolute !z-[10000] mt-1 rounded-md shadow-lg"
-        :class="[widthClass, alignmentClasses, forceWidth]" style="display: none">
-        <div class="rounded-md ring-0 ring-opacity-5" :class="contentClasses" @click="handleContentClick">
+        :class="[widthClass, alignmentClasses, forceWidth]" style="display: none"
+        @click="open = dontCloseOnContentClick">
+        <div class="rounded-md ring-0 ring-opacity-5" :class="contentClasses">
           <slot name="content" v-bind="{ close }" />
         </div>
       </div>
@@ -85,16 +86,6 @@ function show() {
 
 function close() {
   open.value = false
-}
-
-function handleOverlayClick() {
-  open.value = false
-}
-
-function handleContentClick(event) {
-  if (props.dontCloseOnContentClick) {
-    event.stopPropagation()
-  }
 }
 
 defineExpose({
