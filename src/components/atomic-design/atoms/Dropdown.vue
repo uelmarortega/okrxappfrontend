@@ -83,7 +83,6 @@ const open = ref(false)
 function show() {
   open.value = true
 }
-
 function close() {
   open.value = false
 }
