@@ -78,6 +78,20 @@ const form = ref<Form>(
     member_user_id: null,
     observer_users: [],
     observers: [],
+    macros: {
+      checkin: {
+        is_enabled: true,
+        default_timer_in_minutes: 5,
+      },
+      agenda: {
+        is_enabled: true,
+        default_timer_in_minutes: 5,
+      },
+      scoreboards: {
+        is_enabled: true,
+        default_timer_in_minutes: 15,
+      },
+    },
 
     //winwin
     user_id: null,
