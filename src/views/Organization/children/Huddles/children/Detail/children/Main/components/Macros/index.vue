@@ -1,36 +1,38 @@
 <template>
   <div>
-    <!-- @vue-ignore -->
-    <WidgetContainer @close="chatStore().isWidgetExpanded = false, noteStore().isKeepNoteWidgetExpanded = false"
-      ref="widgetContainer" :macroableId="macroableId" :macroableType="macroableType" />
+    <WidgetContainer @close="handleClose" ref="widgetContainer" :macroableId="macroableId"
+      :macroableType="macroableType" />
     <PerfectScrollbar class="!absolute w-full h-full p-2">
       <router-link :to="{ name: 'huddle.main.top_priorities' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'Task Priorities', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2" :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-      " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
-        <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'primary white' : 'gray'" width="20" />
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+          "
+          :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600' : '')">
+          <TaskPriority class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+            :class="isActive ? 'primary white' : 'gray'" width="20" />
         </a>
       </router-link>
       <router-link :to="{ name: 'huddle.main.power_moves' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'Power Moves', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : 'warning')">
-          <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" :class="isActive ? 'white' : 'default'" width="50" />
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+          " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : 'warning')">
+          <PowerMove class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+            :class="isActive ? 'white' : 'default'" width="50" />
         </a>
       </router-link>
       <router-link :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'KPIs', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)  
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : '')">
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+          " :class="macroControl.getClass(route.name) + (isActive ? 'bg-blue-100 dark:bg-black-600' : '')">
           <Kpi :is-active="isActive" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
             width="20" />
         </a>
@@ -45,23 +47,24 @@
         </div>
       </button>
       <button v-tippy="{ content: 'Keep Notes Widget', placement: 'left' }"
-        :class="[{ 'text-primary dark:text-white': isKeepNoteWidgetExpanded }]" @click="expandNoteWidget()"
-        class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400" v-if="hasPermission(authStore().user?.user_id)">
+        :class="[{ 'text-primary dark:text-white': noteStore().isKeepNoteWidgetExpanded }]" @click="expandNoteWidget()"
+        class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400"
+        v-if="hasPermission(authStore().user?.user_id)">
         <Fa :icon="['fas', 'notes']" class="absolute-center" />
       </button>
       <router-link :to="{ name: 'huddle.main.history' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'Huddle History', placement: 'left' }"
           class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400" :href="href" @click="(evt) => {
-        navigate(evt)
-        macroControl.updateCurrentPage(route.name)
-      }
-        " :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600 dark:text-white' : '')"
-        >
+            navigate(evt)
+            macroControl.updateCurrentPage(route.name)
+          }
+          "
+          :class="macroControl.getClass(route.name) + (isActive ? 'text-primary bg-blue-100 dark:bg-black-600 dark:text-white' : '')">
           <Fa :icon="['fas', 'clock']" class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]" />
         </a>
       </router-link>
       <div class="border-t dark:border-t-gray-600"></div>
-      <Okrx :macroControl="macroControl" class="mt-2"/>
+      <Okrx :macroControl="macroControl" class="mt-2" />
     </PerfectScrollbar>
   </div>
 </template>
@@ -108,9 +111,6 @@ const unreadChatsCount = computed(() => {
   return count
 })
 
-// @ts-ignore
-const isKeepNoteWidgetExpanded = computed(() => noteStore().isKeepNoteWidgetExpanded)
-
 const huddleUsers = computed(() =>
   huddleUserStore().entries.filter((i: any) => i.huddle_id == props.macroableId).sort((a: any, b: any) => a.order - b.order)
 )
@@ -120,54 +120,53 @@ const redirectedFromGeneralNotes = computed(() => noteStore().redirectedFromGene
 // methods
 function expandWidget() {
   chatStore().toggleChatWidget()
+
+  widgetContainer.value?.expand(chatStore().isWidgetExpanded)
+  widgetContainer.value?.widgetSelection('chat')
+
+  if (chatStore().isWidgetExpanded && noteStore().isKeepNoteWidgetExpanded) {
+    noteStore().isKeepNoteWidgetExpanded = false
+  }
 }
 
 function expandNoteWidget() {
-  // @ts-ignore
   noteStore().toggleKeepNoteWidget()
+
+  widgetContainer.value?.expand(noteStore().isKeepNoteWidgetExpanded)
+  widgetContainer.value?.widgetSelection('note')
+
+  if (noteStore().isKeepNoteWidgetExpanded && chatStore().isWidgetExpanded) {
+    chatStore().isWidgetExpanded = false
+  }
+}
+
+function handleClose() {
+  if (widgetContainer.value?.activeWidget === 'chat') {
+    chatStore().isWidgetExpanded = false
+  } else if (widgetContainer.value?.activeWidget === 'note') {
+    noteStore().isKeepNoteWidgetExpanded = false
+  }
 }
 
 function hasPermission(userId: any) {
   return huddleUsers.value && huddleUsers.value.some(user => user.user_id === userId);
 }
 
-watch(() => chatStore().isWidgetExpanded, (isWidgetExpanded) => {
-  widgetContainer.value?.expand(isWidgetExpanded)
-  widgetContainer.value?.widgetSelection('chat')
-})
-
-watch(() => isKeepNoteWidgetExpanded.value, (isKeepNoteWidgetExpanded) => {
-  widgetContainer.value?.expand(isKeepNoteWidgetExpanded)
-  widgetContainer.value?.widgetSelection('note')
-})
-
-watch(() => isKeepNoteWidgetExpanded.value, (isKeepNoteWidgetExpanded) => {
-  widgetContainer.value?.expand(isKeepNoteWidgetExpanded)
-  widgetContainer.value?.widgetSelection('note')
-})
-
 watch(() => redirectedFromGeneralNotes.value, (value) => {
-  if(value){
+  if (value) {
     widgetContainer.value?.expand(value)
     widgetContainer.value?.widgetSelection('note')
   }
-
 })
 
-
-
 onBeforeMount(() => {
-
   // making sure that states reset to false if opened in other huddle
-      // @ts-ignore
-      noteStore().isKeepNoteWidgetExpanded = false
-    // @ts-ignore
-    noteStore().isKeepNoteArchiveExpanded = false
-  
+  noteStore().isKeepNoteWidgetExpanded = false
+  noteStore().isKeepNoteArchiveExpanded = false
 })
 
 onMounted(() => {
-  if(redirectedFromGeneralNotes.value){
+  if (redirectedFromGeneralNotes.value) {
     expandNoteWidget()
     noteStore().redirectedFromGeneralNotes = false
   }

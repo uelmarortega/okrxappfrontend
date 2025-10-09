@@ -37,7 +37,6 @@ const displayedInitially = ref(false)
 
 const chatWidget = ref<InstanceType<typeof ChatWidget>>()
 const noteWidget = ref<InstanceType<typeof NoteWidget>>()
-
 const activeWidget = ref('') // Default to 'chat'
 
 // methods
@@ -87,6 +86,7 @@ function expand(yes: boolean) {
 function widgetSelection(selected: string) {
   activeWidget.value = selected
 }
+
 function handleClose() {
   expand(false)
   emits('close')
@@ -95,5 +95,6 @@ function handleClose() {
 defineExpose({
   expand,
   widgetSelection,
+  activeWidget
 })
 </script>
