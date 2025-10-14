@@ -45,9 +45,16 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Activity from './components/Activity/index.vue'
 import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
 
-// store
-import { scheduleStore } from '@/stores/schedule/schedule'
+// types
 import type { TimeSlot } from '@/types/Schedule/TimeSlot';
+import type { Macro } from '@/types/Macro/Macro';
+
+// stores
+import { scheduleStore } from '@/stores/schedule/schedule'
+import { macrosStore } from '@/stores/macro/macros';
+
+// enums
+import MacroName from '@/enum/modules/macro/MacroName';
 
 const $toast = useToast();
 const modal: any = ref(null)
@@ -138,6 +145,8 @@ function prefillForm(time_slot?: TimeSlot) {
   form.value.frequency_on = 'day-of-month'
   form.value.frequency_number = 1
   form.value.is_recurring = true
+
+  prefillOrganizationMacros()
 }
 
 function validateParticipants() {
@@ -166,6 +175,24 @@ function validateParticipants() {
   }
 
   return true
+}
+
+function prefillOrganizationMacros() {
+  const getEnumKeyByValue = <T extends Record<string, string>>(enumObj: T, value: string): keyof T | undefined => {
+    return (Object.keys(enumObj) as Array<keyof T>).find(key => enumObj[key] === value);
+  }
+
+  macrosStore().entries
+    .filter((i: Macro) => ![MacroName.checkin, MacroName.agenda, MacroName.scoreboards].includes(i.name as MacroName))
+    .map((i: Macro) => {
+      const macroAlias = getEnumKeyByValue(MacroName, i.name)
+      if (macroAlias) {
+        form.value.macros[macroAlias] = {
+        is_enabled: i.is_enabled,
+          default_timer_in_minutes: null,
+        }
+      }
+    })
 }
 
 function show(time_slot?: TimeSlot) {
