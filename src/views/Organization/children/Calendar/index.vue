@@ -31,11 +31,12 @@
 
 <script setup lang="ts">
 //npm dependencies
-import { onBeforeMount, ref } from 'vue'
+import { onBeforeMount, onMounted, ref } from 'vue'
 import { Button } from 'flowbite-vue'
 
 // stores
 import { scheduleStore } from '@/stores/schedule/schedule'
+import { macrosStore } from '@/stores/macro/macros'
 
 // relative components
 import Filters from './components/Filters/index.vue'
@@ -65,9 +66,24 @@ function createSchedule() {
   create.value.show()
 }
 
+function organizationMacros() {
+  macrosStore().get({
+    params: {
+      macroable_id: '',
+      macroable_type: '',
+      not_paginated: true,
+    },
+    use_fetch_history: true,
+  })
+}
+
 onBeforeMount(() => {
   scheduleStore().listen()
   scheduleStore().entries = []
   scheduleStore().fetch_histories = []
+})
+
+onMounted(() => {
+  organizationMacros()
 })
 </script>
