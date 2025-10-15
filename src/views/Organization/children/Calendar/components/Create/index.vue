@@ -183,12 +183,12 @@ function prefillOrganizationMacros() {
   }
 
   macrosStore().entries
-    .filter((i: Macro) => ![MacroName.checkin, MacroName.agenda, MacroName.scoreboards].includes(i.name as MacroName))
-    .map((i: Macro) => {
-      const macroAlias = getEnumKeyByValue(MacroName, i.name)
+    .filter((macro: Macro) => ![MacroName.checkin, MacroName.agenda, MacroName.scoreboards].includes(macro.name as MacroName) && macro.is_enabled === true)
+    .map((macro: Macro) => {
+      const macroAlias = getEnumKeyByValue(MacroName, macro.name)
       if (macroAlias) {
         form.value.macros[macroAlias] = {
-        is_enabled: i.is_enabled,
+        is_enabled: macro.is_enabled,
           default_timer_in_minutes: null,
         }
       }
