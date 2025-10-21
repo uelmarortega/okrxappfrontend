@@ -45,9 +45,16 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Activity from './components/Activity/index.vue'
 import Integration from '@/components/atomic-design/molecules/Schedule/Integration.vue'
 
-// store
-import { scheduleStore } from '@/stores/schedule/schedule'
+// types
 import type { TimeSlot } from '@/types/Schedule/TimeSlot';
+import type { Macro } from '@/types/Macro/Macro';
+
+// stores
+import { scheduleStore } from '@/stores/schedule/schedule'
+import { macrosStore } from '@/stores/macro/macros';
+
+// enums
+import MacroName from '@/enum/modules/macro/MacroName';
 
 const $toast = useToast();
 const modal: any = ref(null)
@@ -78,6 +85,20 @@ const form = ref<Form>(
     member_user_id: null,
     observer_users: [],
     observers: [],
+    macros: {
+      checkin: {
+        is_enabled: true,
+        default_timer_in_minutes: 5,
+      },
+      agenda: {
+        is_enabled: true,
+        default_timer_in_minutes: 5,
+      },
+      scoreboards: {
+        is_enabled: true,
+        default_timer_in_minutes: 15,
+      },
+    },
 
     //winwin
     user_id: null,
@@ -124,6 +145,8 @@ function prefillForm(time_slot?: TimeSlot) {
   form.value.frequency_on = 'day-of-month'
   form.value.frequency_number = 1
   form.value.is_recurring = true
+
+  prefillOrganizationMacros()
 }
 
 function validateParticipants() {
@@ -152,6 +175,24 @@ function validateParticipants() {
   }
 
   return true
+}
+
+function prefillOrganizationMacros() {
+  const getEnumKeyByValue = <T extends Record<string, string>>(enumObj: T, value: string): keyof T | undefined => {
+    return (Object.keys(enumObj) as Array<keyof T>).find(key => enumObj[key] === value);
+  }
+
+  macrosStore().entries
+    .filter((macro: Macro) => ![MacroName.checkin, MacroName.agenda, MacroName.scoreboards].includes(macro.name as MacroName) && macro.is_enabled === true)
+    .map((macro: Macro) => {
+      const macroAlias = getEnumKeyByValue(MacroName, macro.name)
+      if (macroAlias) {
+        form.value.macros[macroAlias] = {
+        is_enabled: macro.is_enabled,
+          default_timer_in_minutes: null,
+        }
+      }
+    })
 }
 
 function show(time_slot?: TimeSlot) {
