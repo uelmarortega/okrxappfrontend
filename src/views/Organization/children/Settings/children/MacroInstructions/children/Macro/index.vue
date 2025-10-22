@@ -176,7 +176,7 @@ const macros = computed(() => [
     checked: organization_macros.value.find((i) => i.name === MacroName.linkedin_learning)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.linkedin_learning),
     disabled: false,
-    is_visible: true,
+    is_visible: authStore().isCurrentOrganizationGoTeam,
   },
 ])
 
