@@ -24,6 +24,7 @@ type Huddle = {
   rotation_frequency: string
   default_report_minutes_per_member: number
   is_recording_default_enabled: boolean
+  start_automatically: boolean
 
   sort: number,
   is_in_chart: boolean,
