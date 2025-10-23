@@ -87,6 +87,7 @@ import AiInsightType from '@/enum/modules/ai/AiInsightType'
 import MacroIcon from '@/components/atomic-design/atoms/icons/oneOnOne/index.vue'
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
+import { macrosStore } from '@/stores/macro/macros'
 
 const props = defineProps({
   session: {
@@ -125,6 +126,11 @@ const aiInsight = computed(() => {
       i.ai_insightable_type == 'session' &&
       i.type == AiInsightType.MeetingFlowSuggestion
   )
+})
+const enabledMacros = computed(() => macrosStore().entries.filter((macro) => macro.is_enabled))
+const suggestedMacros = computed(() => {
+  return JSON.parse(aiInsight.value?.content || '[]')
+  .filter((macro: any) => enabledMacros.value.find((m) => m.name === macro.macro))
 })
 
 // functions
@@ -171,8 +177,7 @@ function apply() {
 }
 function fillMacros() {
   macros.value = []
-  const ai_insights = JSON.parse(aiInsight.value?.content || '[]')
-  ai_insights.forEach((macro: { macro: string; alias: string; reason: string }) => {
+  suggestedMacros.value.forEach((macro: { macro: string; alias: string; reason: string }) => {
     const _macro = Object.keys(oneOnOneMacros).find(
       (_key) => oneOnOneMacros[_key as keyof typeof oneOnOneMacros] === macro.macro
     )
