@@ -109,7 +109,7 @@ const oneOnOneMacros = {
   scoreboards: MacroName.scoreboards,
   top_priorities: MacroName.top_priorities,
   retro_stats: MacroName.retro_stats,
-  coaching_log: MacroName.coaching,
+  coaching_log: MacroName.coaching_log,
   frameworks: MacroName.frameworks,
   power_hour: MacroName.power_hour,
   room_history: MacroName.room_history,
