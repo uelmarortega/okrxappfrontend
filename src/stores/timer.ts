@@ -53,29 +53,6 @@ export const timerStore = defineStore('timer', () => {
     }
   }
 
-  // Computed property to track running timers
-  const runningTimers = computed(() => 
-    crud.entries.value.filter((timer: Timer) => timer.status === TimerStatus.InProgress)
-  )
-
-  // Watch for changes in running timers to manage the interval
-  watch(runningTimers, (newRunningTimers, oldRunningTimers) => {
-    const hadRunningTimers = (oldRunningTimers?.length || 0) > 0
-    const hasRunningTimers = newRunningTimers.length > 0
-    
-    // Start timer when first timer becomes active
-    if (!hadRunningTimers && hasRunningTimers) {
-      console.log('initiateTimer')
-      initiateTimer()
-    }
-    
-    // Stop timer when no timers are running
-    if (hadRunningTimers && !hasRunningTimers) {
-      console.log('stopTimer')
-      stopTimer()
-    }
-  }, { immediate: true })
-
   /**
    * Listen to Broadcast Channel
    */
@@ -103,6 +80,27 @@ export const timerStore = defineStore('timer', () => {
   function setCurrentDate(date: Date) {
     dateTime.value = date
   }
+
+  // Computed property to track running timers
+  const runningTimers = computed(() => 
+    crud.entries.value.filter((timer: Timer) => timer.status === TimerStatus.InProgress)
+  )
+
+  // Watch for changes in running timers to manage the interval
+  watch(runningTimers, (newRunningTimers, oldRunningTimers) => {
+    const hadRunningTimers = (oldRunningTimers?.length || 0) > 0
+    const hasRunningTimers = newRunningTimers.length > 0
+    
+    // Start timer when first timer becomes active
+    if (!hadRunningTimers && hasRunningTimers) {
+      initiateTimer()
+    }
+    
+    // Stop timer when no timers are running
+    if (hadRunningTimers && !hasRunningTimers) {
+      stopTimer()
+    }
+  }, { immediate: true })
 
   return {
     ...crud,
