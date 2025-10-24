@@ -116,6 +116,7 @@ import { macrosStore } from '@/stores/macro/macros'
 import { useThemeStore } from '@/stores/theme/theme'
 import { aiInsightStore } from '@/stores/ai/ai_insight'
 import { videoRoomStore } from '@/stores/video_room/video_room'
+import { authStore } from '@/stores/auth'
 
 // enums
 import Model from '@/enum/modules/Model'
@@ -161,8 +162,12 @@ const macros = computed(() => {
     MacroName.power_hour,
     MacroName.room_history,
     MacroName.teramind,
-    MacroName.linkedin_learning,
   ]
+
+  // only GoTeam organization has access to LinkedIn Learning
+  if (authStore().isCurrentOrganizationGoTeam) {
+    _ordered_macros.push(MacroName.linkedin_learning)
+  }
 
   return macrosStore().entries.filter(
     (i) =>

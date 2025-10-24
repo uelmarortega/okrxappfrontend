@@ -162,7 +162,7 @@ const macro_list = [
     alias: 'power_hour',
     description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
     disabled: false,
-    is_visible: authStore().currentOrganization?.organization_id === 1,
+    is_visible: authStore().isCurrentOrganizationGoTeam,
   },
   {
     icon: markRaw(RoomHistoryIcon),
@@ -186,7 +186,7 @@ const macro_list = [
     alias: 'linkedin_learning',
     description: 'View enrolled LinkedIn Learning courses',
     disabled: false,
-    is_visible: !is_on_another_organization.value,
+    is_visible: authStore().isCurrentOrganizationGoTeam,
   },
 ]
 
