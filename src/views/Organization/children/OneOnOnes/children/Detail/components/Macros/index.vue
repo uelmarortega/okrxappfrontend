@@ -176,7 +176,7 @@ const macros = computed(() => {
       alias: alias || '',
       index
     }
-  }).filter(i => i.index != -1).sort((a, b) => a.index - b.index)
+  }).filter(i => i.index != -1 && i.is_enabled).sort((a, b) => a.index - b.index)
 })
 const aiInsight = computed(() => {
   return aiInsightStore().entries.find(

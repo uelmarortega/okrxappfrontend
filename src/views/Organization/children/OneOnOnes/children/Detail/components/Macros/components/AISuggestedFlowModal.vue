@@ -88,6 +88,7 @@ import MacroIcon from '@/components/atomic-design/atoms/icons/oneOnOne/index.vue
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import Draggable from '@/components/atomic-design/molecules/Draggable.vue'
 import { macrosStore } from '@/stores/macro/macros'
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   session: {
@@ -104,7 +105,7 @@ const form = ref(
     content: ''
   })
 )
-const oneOnOneMacros = {
+const oneOnOneMacros: any = {
   checkin: MacroName.checkin,
   agenda: MacroName.agenda,
   scoreboards: MacroName.scoreboards,
@@ -115,7 +116,6 @@ const oneOnOneMacros = {
   power_hour: MacroName.power_hour,
   room_history: MacroName.room_history,
   teramind: MacroName.teramind,
-  linkedin_learning: MacroName.linkedin_learning
 }
 
 // computed
@@ -199,6 +199,10 @@ function displayDialog() {
 
 onMounted(() => {
   displayDialog()
+
+  if (authStore().isCurrentOrganizationGoTeam) {
+    oneOnOneMacros.linkedin_learning = MacroName.linkedin_learning
+  }
 })
 
 watch(
