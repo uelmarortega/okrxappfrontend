@@ -19,7 +19,7 @@ export const timerStore = defineStore('timer', () => {
   // states
   const dateTime = ref<Date>(new Date())
   const date = ref<Date>(startOfDay(new Date()))
-  let intervalId: number | null = null
+  let intervalId: ReturnType<typeof setInterval> | null = null
 
   const crud = useCrud({
     resource: {
