@@ -1,5 +1,5 @@
 // npm dependencies
-import { ref, type Ref } from 'vue'
+import { ref, computed, watch, type Ref } from 'vue'
 import { defineStore } from 'pinia'
 import { isSameDay, startOfDay } from 'date-fns'
 
@@ -9,6 +9,7 @@ import useSessionAttendanceTimer from '@/composables/utils/Timer/useSessionAtten
 
 // types
 import type { Timer } from '@/types/Timer/Timer'
+import TimerStatus from '@/enum/modules/timer/TimerStatus'
 
 // stores
 import { authStore } from './auth'
@@ -18,6 +19,7 @@ export const timerStore = defineStore('timer', () => {
   // states
   const dateTime = ref<Date>(new Date())
   const date = ref<Date>(startOfDay(new Date()))
+  let intervalId: ReturnType<typeof setInterval> | null = null
 
   const crud = useCrud({
     resource: {
@@ -33,13 +35,22 @@ export const timerStore = defineStore('timer', () => {
 
   // methods
   function initiateTimer() {
-    setInterval(() => {
+    if (intervalId) return // Prevent multiple intervals
+    
+    intervalId = setInterval(() => {
       dateTime.value = new Date()
 
       if (!isSameDay(date.value, new Date())) {
         date.value = startOfDay(new Date())
       }
     }, 1000)
+  }
+
+  function stopTimer() {
+    if (intervalId) {
+      clearInterval(intervalId)
+      intervalId = null
+    }
   }
 
   /**
@@ -70,6 +81,27 @@ export const timerStore = defineStore('timer', () => {
     dateTime.value = date
   }
 
+  // Computed property to track running timers
+  const runningTimers = computed(() => 
+    crud.entries.value.filter((timer: Timer) => timer.status === TimerStatus.InProgress)
+  )
+
+  // Watch for changes in running timers to manage the interval
+  watch(runningTimers, (newRunningTimers, oldRunningTimers) => {
+    const hadRunningTimers = (oldRunningTimers?.length || 0) > 0
+    const hasRunningTimers = newRunningTimers.length > 0
+    
+    // Start timer when first timer becomes active
+    if (!hadRunningTimers && hasRunningTimers) {
+      initiateTimer()
+    }
+    
+    // Stop timer when no timers are running
+    if (hadRunningTimers && !hasRunningTimers) {
+      stopTimer()
+    }
+  }, { immediate: true })
+
   return {
     ...crud,
     entries: crud.entries as Ref<Timer[]>,
@@ -77,6 +109,7 @@ export const timerStore = defineStore('timer', () => {
     dateTime,
     date,
     initiateTimer,
+    stopTimer,
     ...useSessionAttendanceTimer(crud),
     setCurrentDate
   }
