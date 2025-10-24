@@ -24,12 +24,22 @@
               <Acknowledgement :winWinReport="winWinReport" :member="member" :leader="leader" :form="form"
                 :acknowledged="acknowledged" class="mt-6" @updateAcknowledgement="handleAcknowledgement" />
 
-              <div class="flex justify-center mt-3" v-if="isCurrentUserLeader && winWinReport.child_count === 0"
-                v-tooltip.hover
-                :title="!isAcknowledged ? 'WIN:WIN needs to be acknowledged by the leader and member before you can proceed with completion.' : ''">
-                <Button class="mr-2" @click="nextWinWinSchedule" :disabled="!isAcknowledged">
+              <div v-if="!isAcknowledged" class="text-sm text-gray-500 dark:text-black-400 mb-5">
+                WIN:WIN needs to be acknowledged by the leader and member before you can proceed with completion.
+              </div>
+              <div class="flex justify-center mt-3" v-if="isCurrentUserLeader && winWinReport.child_count === 0">
+                <!-- <Button class="mr-2" @click="nextWinWinSchedule" :disabled="!isAcknowledged">
                   Schedule next WIN:WIN Review
                   <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
+                </Button> -->
+                <Button :disabled="!isAcknowledged" type="button" color="light" class="dark:!bg-black-600 dark:border-gray-600 dark:text-white"
+                  @click="nextWinWinSchedule">
+                  Schedule next WIN:WIN Review
+                  <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
+                </Button>
+                <Button :disabled="!isAcknowledged" class="ml-2" type="button" @click="completeWithoutNext">
+                  Complete
+                  <Fa :icon="['fal', 'check']" class="ml-1" />
                 </Button>
               </div>
             </div>
@@ -135,8 +145,44 @@ async function fetch() {
 function nextWinWinSchedule() {
   router.push({
     name: 'win_win_report.complete',
-    params: { win_win_report_id: props.winWinReport.win_win_report_id }
+    params: { win_win_report_id: props.winWinReport.win_win_report_id },
+    query: { schedule_next: 'true' }
   })
+}
+
+function completeWithoutNext() {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'You are about to complete this WIN:WIN Review without scheduling the next one.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
+    confirmButtonText: 'Confirm',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    preConfirm: () => {
+      return completeWinWin()
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.fire('WIN:WIN Review Completed', 'success')
+      router.push({
+        name: 'win_win_report.huddle_statistics'
+      })
+    }
+  })
+}
+
+function completeWinWin() {
+  winWinReportStore().patch(props.winWinReport.win_win_report_id, new Form({
+    status: 'completed',
+  }))
+    .catch(() => {
+      toast.error('Failed to complete Win:Win.', {
+        position: 'top-right',
+      })
+    })
 }
 
 // re-initialized signature here - ensuring it is loaded inside 
