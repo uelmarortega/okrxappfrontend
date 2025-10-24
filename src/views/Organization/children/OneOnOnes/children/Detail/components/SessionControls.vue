@@ -7,6 +7,7 @@
     sessionableType="one_on_one"
     isOneSessionPerDay
     isChatDisabled
+    isDefaultEmojiHidden
     sessionName="1on1"
     :doNotDisplayCompletedStatus="currentSession?.pmi_status != null"
   />
