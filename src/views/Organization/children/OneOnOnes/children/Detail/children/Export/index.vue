@@ -32,7 +32,8 @@
               <CheckIn :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro scoreboards" v-if="filterExportForm.scoreboard">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro scoreboards"
+            v-if="filterExportForm.scoreboard">
             <div class="p-4 overflow-auto">
               <Scoreboard :oneOnOne="oneOnOne" />
             </div>
@@ -42,7 +43,8 @@
               <ActionItem :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div> -->
-          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.coachingLog">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro"
+            v-if="filterExportForm.coachingLog">
             <div class="p-4 overflow-auto">
               <CoachingLog :oneOnOne="oneOnOne" :currentDate="currentDate" :session="session" />
             </div>
@@ -54,23 +56,27 @@
           </div>
         </div>
         <div class="flex flex-col space-y-4" :class="{ 'pt-4': oneOnOneStore().isExportPdfDownloaded }">
-          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro agenda" v-if="filterExportForm.agenda">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro agenda"
+            v-if="filterExportForm.agenda">
             <div class="p-4 overflow-auto">
               <Agenda :oneOnOne="oneOnOne" :session="session" isExport />
             </div>
           </div>
-          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro task-priority" v-if="filterExportForm.taskPriority">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro task-priority"
+            v-if="filterExportForm.taskPriority">
             <div class="p-4 overflow-auto">
               <TaskPriority :oneOnOne="oneOnOne" />
             </div>
           </div>
-          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.retroStat">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro"
+            v-if="filterExportForm.retroStat">
             <div class="p-4 overflow-auto">
               <RetroStat :oneOnOne="oneOnOne" />
             </div>
           </div>
 
-          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro" v-if="filterExportForm.framework">
+          <div class="border bg-white dark:border-gray-600 dark:bg-black-600/50 macro"
+            v-if="filterExportForm.framework">
             <div class="p-4 overflow-auto">
               <Framework :oneOnOne="oneOnOne" />
             </div>
@@ -101,13 +107,13 @@ import { Spinner } from 'flowbite-vue';
 
 // types
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
-import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 import type { Session } from '@/types/Session/Session'
+import type { SessionAttendance } from '@/types/Session/SessionAttendance'
 
 // stores
-import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 import { userStore } from '@/stores/user';
+import { sessionAttendanceStore } from '@/stores/session/session_attendance';
 
 // composables
 import { useDateFormatter } from '@/composables/utils/useDateFormatter'
@@ -145,17 +151,14 @@ const props = defineProps({
 
 const busy = ref(false)
 const previewContainer: any = ref(null)
-const oneOnOneUsers = computed<OneOnOneUser[]>(() =>
-  oneOnOneUserStore().entries.filter(
-    (entry: OneOnOneUser) => entry.one_on_one_id === props.oneOnOne.one_on_one_id
-  )
-)
 const leaderProfile = computed(() =>
-  userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'leader')?.user_id
+  userStore().entries.find((i: any) =>
+    i.user_id == sessionAttendanceStore().entries.find((i: SessionAttendance) => i.session_id == props.session?.session_id && i.role == 'leader')?.user_id
   )?.profile)
 
 const memberProfile = computed(() =>
-  userStore().entries.find((i: any) => i.user_id == oneOnOneUsers.value.find((i: any) => i.role == 'member')?.user_id
+  userStore().entries.find((i: any) =>
+    i.user_id == sessionAttendanceStore().entries.find((i: SessionAttendance) => i.session_id == props.session?.session_id && i.role == 'member')?.user_id
   )?.profile)
 
 const anyFilterTrue = computed(() => {
