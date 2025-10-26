@@ -27,12 +27,12 @@
               <div v-if="!isAcknowledged" class="text-sm text-gray-500 dark:text-black-400 mb-5">
                 WIN:WIN needs to be acknowledged by the leader and member before you can proceed with completion.
               </div>
-              <div class="flex justify-center mt-3" v-if="isCurrentUserLeader && winWinReport.child_count === 0">
+              <div class="flex justify-center mt-3" v-if="isCurrentUserLeader">
                 <!-- <Button class="mr-2" @click="nextWinWinSchedule" :disabled="!isAcknowledged">
                   Schedule next WIN:WIN Review
                   <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
                 </Button> -->
-                <Button :disabled="!isAcknowledged" type="button" color="light" class="dark:!bg-black-600 dark:border-gray-600 dark:text-white"
+                <Button v-if="winWinReport.child_count === 0" :disabled="!isAcknowledged" type="button" color="light" class="dark:!bg-black-600 dark:border-gray-600 dark:text-white"
                   @click="nextWinWinSchedule">
                   Schedule next WIN:WIN Review
                   <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
