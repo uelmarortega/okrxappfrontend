@@ -1,5 +1,5 @@
 // npm dependencies
-import { computed, ref, type Ref, watch } from 'vue'
+import { ref, computed, watch, type Ref } from 'vue'
 import { defineStore } from 'pinia'
 import { isSameDay, startOfDay } from 'date-fns'
 
