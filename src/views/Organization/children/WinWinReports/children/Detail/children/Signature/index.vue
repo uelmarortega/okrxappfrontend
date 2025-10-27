@@ -37,7 +37,7 @@
                   Schedule next WIN:WIN Review
                   <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
                 </Button>
-                <Button :disabled="!isAcknowledged" class="ml-2" type="button" @click="completeWithoutNext">
+                <Button v-if="winWinReport.status !== 'completed'" :disabled="!isAcknowledged" class="ml-2" type="button" @click="completeWithoutNext">
                   Complete
                   <Fa :icon="['fal', 'check']" class="ml-1" />
                 </Button>
