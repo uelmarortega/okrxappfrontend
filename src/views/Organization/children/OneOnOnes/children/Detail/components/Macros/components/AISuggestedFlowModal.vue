@@ -198,11 +198,11 @@ function displayDialog() {
 }
 
 onMounted(() => {
-  displayDialog()
-
   if (authStore().isCurrentOrganizationGoTeam) {
     oneOnOneMacros.linkedin_learning = MacroName.linkedin_learning
   }
+  
+  displayDialog()
 })
 
 watch(
