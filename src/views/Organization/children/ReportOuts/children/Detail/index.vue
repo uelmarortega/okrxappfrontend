@@ -51,7 +51,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 // stores
@@ -141,8 +141,12 @@ function fetch() {
     })
 }
 
-onMounted(async () => {
-  reportOutStore().listen(parseInt(route.params.report_out_id.toString()))
-  fetch()
-})
+watch(
+  () => route.params.report_out_id, 
+  async () => {
+    reportOutStore().listen(parseInt(route.params.report_out_id.toString()))
+    await fetch()
+  },
+  { immediate: true }
+)
 </script>
