@@ -37,9 +37,8 @@ export const timerStore = defineStore('timer', () => {
 
   // methods
   function initiateTimer() {
-    // Clear existing interval if any
     if (timerInterval !== null) {
-      clearInterval(timerInterval)
+      return
     }
 
     timerInterval = setInterval(() => {
