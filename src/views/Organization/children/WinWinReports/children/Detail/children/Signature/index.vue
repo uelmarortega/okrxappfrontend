@@ -24,23 +24,25 @@
               <Acknowledgement :winWinReport="winWinReport" :member="member" :leader="leader" :form="form"
                 :acknowledged="acknowledged" class="mt-6" @updateAcknowledgement="handleAcknowledgement" />
 
-              <div v-if="!isAcknowledged" class="text-sm text-gray-500 dark:text-black-400 mb-5">
-                WIN:WIN needs to be acknowledged by the leader and member before you can proceed with completion.
-              </div>
-              <div class="flex justify-center mt-3" v-if="isCurrentUserLeader">
-                <!-- <Button class="mr-2" @click="nextWinWinSchedule" :disabled="!isAcknowledged">
-                  Schedule next WIN:WIN Review
-                  <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
-                </Button> -->
-                <Button v-if="winWinReport.child_count === 0" :disabled="!isAcknowledged" type="button" color="light" class="dark:!bg-black-600 dark:border-gray-600 dark:text-white"
-                  @click="nextWinWinSchedule">
-                  Schedule next WIN:WIN Review
-                  <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
-                </Button>
-                <Button v-if="winWinReport.status !== 'completed'" :disabled="!isAcknowledged" class="ml-2" type="button" @click="completeWithoutNext">
-                  Complete
-                  <Fa :icon="['fal', 'check']" class="ml-1" />
-                </Button>
+              <div v-if="isCurrentUserLeader">
+                <div v-if="!isAcknowledged" class="text-sm text-gray-500 dark:text-black-400 mb-5">
+                  WIN:WIN needs to be acknowledged by the leader and member before you can proceed with completion.
+                </div>
+                <div class="flex justify-center mt-3">
+                  <!-- <Button class="mr-2" @click="nextWinWinSchedule" :disabled="!isAcknowledged">
+                    Schedule next WIN:WIN Review
+                    <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
+                  </Button> -->
+                  <Button v-if="isAbleToScheduleNextWinWin" :disabled="!isAcknowledged" type="button" color="light" class="dark:!bg-black-600 dark:border-gray-600 dark:text-white"
+                    @click="nextWinWinSchedule">
+                    Schedule next WIN:WIN Review
+                    <Fa :icon="['fal', 'arrow-right']" class="ml-1" />
+                  </Button>
+                  <Button v-if="winWinReport.status !== 'completed'" :disabled="!isAcknowledged" class="ml-2" type="button" @click="completeWithoutNext">
+                    Complete
+                    <Fa :icon="['fal', 'check']" class="ml-1" />
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
@@ -103,6 +105,11 @@ const memberAndLeader = computed(() => {
   if (leader.value) combinedUsers.push(leader.value)
   return combinedUsers
 })
+const isAbleToScheduleNextWinWin = computed(() => {
+  const siblings = winWinReportStore().entries.filter(i => i.parent_id === props.winWinReport.parent_id).sort((a, b) => a.win_win_report_id - b.win_win_report_id)
+
+  return (props.winWinReport.child_count === 0 && props.winWinReport.parent_id == null) || siblings.length === 0 || siblings[siblings.length - 1].win_win_report_id === props.winWinReport.win_win_report_id
+})
 
 const acknowledged = computed(() => {
   return acknowledgementStore().entries.filter((i: any) =>
@@ -133,6 +140,7 @@ const form = ref(new Form({
 async function fetch() {
   return winWinReportStore()
     .find(props.winWinReport.win_win_report_id, {
+      eager_loads: ['parent.children'],
     })
     .then(() => {
       isLoaded.value = true
