@@ -98,7 +98,7 @@ const isAcknowledged = computed(() => {
 
 const user = computed(() => {
   const { role, coachingLog, oneOnOneUser } = props;
-  let user_id = null
+  let user_id: number | undefined;
 
   if (isAcknowledged.value) {
     if (role === 'Leader') {
