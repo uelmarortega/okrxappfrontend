@@ -108,10 +108,10 @@ const memberAndLeader = computed(() => {
 const isAbleToScheduleNextWinWin = computed(() => {
   const siblings = winWinReportStore().entries.filter(i => i.parent_id === props.winWinReport.parent_id).sort((a, b) => a.win_win_report_id - b.win_win_report_id)
 
-  console.log('props.winWinReport.child_count === 0 && props.winWinReport.parent_id != null', props.winWinReport.child_count, props.winWinReport.parent_id)
+  console.log('props.winWinReport.child_count === 0 && props.winWinReport.parent_id == null', props.winWinReport.child_count, props.winWinReport.parent_id)
   console.log('siblings', siblings)
   console.log('siblings[siblings.length - 1].win_win_report_id === props.winWinReport.win_win_report_id', siblings[siblings.length - 1].win_win_report_id, props.winWinReport.win_win_report_id)
-  return (props.winWinReport.child_count === 0 && props.winWinReport.parent_id != null) || siblings.length === 0 || siblings[siblings.length - 1].win_win_report_id === props.winWinReport.win_win_report_id
+  return (props.winWinReport.child_count === 0 && props.winWinReport.parent_id == null) || siblings.length === 0 || siblings[siblings.length - 1].win_win_report_id === props.winWinReport.win_win_report_id
 })
 
 const acknowledged = computed(() => {
