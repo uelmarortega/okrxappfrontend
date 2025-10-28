@@ -28,6 +28,7 @@
 })(window, document, 'prodcamp-js', 'script')
 
 import { shallowRef } from 'vue'
+import { timerStore } from '@/stores/timer'
 
 var layouts = {}
 
@@ -70,6 +71,7 @@ export default {
   },
   beforeMount() {
     this.resolveLayouts()
+    timerStore().initiateTimer()
   }
 }
 </script>
