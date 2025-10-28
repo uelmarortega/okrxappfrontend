@@ -165,7 +165,7 @@ const isAbleToScheduleNextWinWin = computed(() => {
   return (
     (props.winWinReport.child_count === 0 && props.winWinReport.parent_id == null) ||
     siblings.length === 0 ||
-    siblings[siblings.length - 1].win_win_report_id === props.winWinReport.win_win_report_id
+    siblings[siblings.length - 1]?.win_win_report_id === props.winWinReport.win_win_report_id
   )
 })
 
