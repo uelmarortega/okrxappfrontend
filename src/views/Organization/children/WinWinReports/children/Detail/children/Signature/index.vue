@@ -159,7 +159,7 @@ const isAbleToScheduleNextWinWin = computed(() => {
   console.log('siblings', siblings)
   console.log(
     'siblings[siblings.length - 1].win_win_report_id === props.winWinReport.win_win_report_id',
-    siblings[siblings.length - 1].win_win_report_id,
+    siblings[siblings.length - 1]?.win_win_report_id,
     props.winWinReport.win_win_report_id
   )
   return (
