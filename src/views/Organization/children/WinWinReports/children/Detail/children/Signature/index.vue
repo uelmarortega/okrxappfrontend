@@ -146,7 +146,6 @@ const isAbleToScheduleNextWinWin = computed(() => {
     .entries.filter(
       (i) =>
         i.parent_id === props.winWinReport.parent_id &&
-        i.win_win_report_id != props.winWinReport.win_win_report_id &&
         i.parent_id != null
     )
     .sort((a, b) => a.win_win_report_id - b.win_win_report_id)
@@ -164,7 +163,7 @@ const isAbleToScheduleNextWinWin = computed(() => {
   )
   return (
     (props.winWinReport.child_count === 0 && props.winWinReport.parent_id == null) ||
-    (siblings.length === 0 && props.winWinReport.parent_id != null) ||
+    (siblings.length === 1 && props.winWinReport.parent_id != null) ||
     siblings[siblings.length - 1]?.win_win_report_id === props.winWinReport.win_win_report_id
   )
 })
