@@ -18,6 +18,7 @@ import type { Session } from '@/types/Session/Session'
 // store
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { userStore } from '@/stores/user'
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // enums
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
@@ -35,19 +36,27 @@ const props = defineProps({
 
 // computed
 const leader = computed(() => {
-  const leader = oneOnOneUserStore().entries.find(i => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.role == OneOnOneUserRole.Leader)
+  let leader_user_id = sessionAttendanceStore().entries.find(i => i.session_id == props.session.session_id && i.role == 'leader')?.user_id
 
-  if (leader) {
-    return userStore().entries.find(i => i.user_id == leader.user_id)
+  if (!leader_user_id) {
+    leader_user_id = oneOnOneUserStore().entries.find(i => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.role == OneOnOneUserRole.Leader)?.user_id
   }
 
-  return
+  if (leader_user_id) {
+    return userStore().entries.find(i => i.user_id == leader_user_id)
+  }
+
+  return null
 })
 const member = computed(() => {
-  const member = oneOnOneUserStore().entries.find(i => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.role == OneOnOneUserRole.Member)
+  let member_user_id = sessionAttendanceStore().entries.find(i => i.session_id == props.session.session_id && i.role == 'member')?.user_id
 
-  if (member) {
-    return userStore().entries.find(i => i.user_id == member.user_id)
+  if (!member_user_id) {
+    member_user_id = oneOnOneUserStore().entries.find(i => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.role == OneOnOneUserRole.Member)?.user_id
+  }
+
+  if (member_user_id) {
+    return userStore().entries.find(i => i.user_id == member_user_id)
   }
 
   return

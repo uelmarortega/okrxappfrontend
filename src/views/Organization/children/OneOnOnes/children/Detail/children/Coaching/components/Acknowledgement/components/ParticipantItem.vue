@@ -49,6 +49,7 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 // store
 import { userStore } from '@/stores/user'
 import { authStore } from '@/stores/auth'
+import { sessionAttendanceStore } from '@/stores/session/session_attendance'
 
 // atomic components
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
@@ -97,13 +98,31 @@ const isAcknowledged = computed(() => {
 
 const user = computed(() => {
   const { role, coachingLog, oneOnOneUser } = props;
-  const userId = isAcknowledged.value
-    ? role === 'Leader'
-      ? coachingLog?.leader_id
-      : coachingLog?.member_id
-    : oneOnOneUser?.user_id;
+  let user_id: number | undefined;
 
-  return userStore().entries.find((i: any) => i.user_id === userId);
+  if (isAcknowledged.value) {
+    if (role === 'Leader') {
+      user_id = coachingLog?.leader_id
+    } else if (role === 'Member') {
+      user_id = coachingLog?.member_id
+    }
+  } else {
+    const session_attendances = sessionAttendanceStore().entries.filter(i => i.session_id == props.session?.session_id)
+    
+    if (session_attendances.length > 0) {
+      if (role === 'Leader') {
+        user_id = session_attendances.find(i => i.role === 'leader')?.user_id
+      } else if (role === 'Member') {
+        user_id = session_attendances.find(i => i.role === 'member')?.user_id
+      }
+    }
+  }
+
+  if (!user_id) {
+    user_id = oneOnOneUser?.user_id
+  }
+
+  return userStore().entries.find((i: any) => i.user_id === user_id);
 })
 
 const isCurrentUser = computed(() => authStore().user_id == user.value?.user_id)
@@ -182,17 +201,11 @@ watch(() => isAcknowledged.value, () => {
 })
 
 onMounted(async () => {
-  //making sure we load user state from old participant in this 1:1
-  const { role, coachingLog, oneOnOneUser } = props;
-  const userId = isAcknowledged.value
-    ? role === 'Leader'
-      ? coachingLog?.leader_id
-      : coachingLog?.member_id
-    : oneOnOneUser?.user_id;
-
-  await userStore().find(userId, {
-    eager_loads: ['profile'],
-  }, undefined, true)
+  if (user.value) {
+    await userStore().find(user.value.user_id, {
+      eager_loads: ['profile'],
+    }, undefined, true)
+  }
 })
 </script>
 
