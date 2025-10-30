@@ -161,6 +161,7 @@ function fetchHuddle() {
       form.value.team_purpose = huddle.team_purpose
       form.value.default_report_minutes_per_member = huddle.default_report_minutes_per_member
       form.value.is_recording_default_enabled = huddle.is_recording_default_enabled
+      form.value.start_automatically = huddle.start_automatically
       form.value.task_priority_format = huddle.task_priority_format
       form.value.rotation_enabled = huddle.rotation_enabled
       form.value.rotation_type = huddle.rotation_type
