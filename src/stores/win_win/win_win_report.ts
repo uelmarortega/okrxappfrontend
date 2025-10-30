@@ -31,6 +31,12 @@ export const winWinReportStore = defineStore('win_win_report', () => {
       if (win_win_report.user) {
         userStore().insert(win_win_report.user)
       }
+      if (win_win_report.parent) {
+        winWinReportStore().insert(win_win_report.parent)
+      }
+      if (win_win_report.children) {
+        winWinReportStore().merge(win_win_report.children)
+      }
       if (win_win_report.facilitator) {
         userStore().insert(win_win_report.facilitator)
       }
