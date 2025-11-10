@@ -114,19 +114,19 @@ function handleSelectedLeader(item: any) {
 function clearLeader() {
   // clear in participants
   props.participants.users = props.participants.users.filter(
-    (i: any) => i.user.user_id !== props.form.leader_user_id
+    (i: any) => i.user.user_id !== props.form.facilitator_id
   )
   // clear in form
-  props.form.leader_user_id = null
+  props.form.facilitator_id = null
 }
 
 function clearMember() {
   // clear in participants
   props.participants.users = props.participants.users.filter(
-    (i: any) => i.user.user_id !== props.form.member_user_id
+    (i: any) => i.user.user_id !== props.form.user_id
   )
   // clear in form
-  props.form.member_user_id = null
+  props.form.user_id = null
   props.form.role = null
 }
 
