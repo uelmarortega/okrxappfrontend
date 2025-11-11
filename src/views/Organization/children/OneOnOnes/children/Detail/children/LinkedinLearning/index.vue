@@ -207,7 +207,9 @@ useInfiniteScroll(
 )
 
 onMounted(() => {
-  coursesApi.fetchCourses({ page: 1, additionalParams: { enrolled_email: memberOneOnOneUser.value?.email ?? '' } })
-  coursesApi.fetchStatNumbers({ enrolled_email: memberOneOnOneUser.value?.email ?? '' })
+  if (authStore().isCurrentOrganizationGoTeam) {
+    coursesApi.fetchCourses({ page: 1, additionalParams: { enrolled_email: memberOneOnOneUser.value?.email ?? '' } })
+    coursesApi.fetchStatNumbers({ enrolled_email: memberOneOnOneUser.value?.email ?? '' })
+  }
 })  
 </script>
