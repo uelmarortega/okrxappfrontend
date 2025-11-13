@@ -69,6 +69,7 @@ import MacroName from '@/enum/modules/macro/MacroName'
 const router = useRouter()
 
 const organization_macros = ref<Macro[]>([])
+let abort_controller: AbortController
 
 const macros = computed(() => [
   {
@@ -197,15 +198,22 @@ function fetchMacros() {
 function toggleEnableMacro(macro: Macro | undefined, event: Event) {
   if (!macro) return
 
+  if (abort_controller) {
+    abort_controller.abort()
+  }
+  
+  abort_controller = new AbortController()
+
   const is_enabled = ((event.target as HTMLInputElement).checked)
 
   macrosStore().patch(
     macro.macro_id,
     new Form({
       is_enabled: is_enabled
-    })
+    }),
+    abort_controller,
+    true
   ).then(() => {
-    macro.is_enabled = is_enabled
     toast.success('Successfully updated macro', {
       position: 'top-right',
     })
