@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4">
+  <div class="p-4" v-if="authStore().isCurrentOrganizationGoTeam">
     <div class="container">
       <div class="text-lg font-semibold mb-5 dark:text-white">LinkedIn Learning</div>
     </div>
@@ -141,6 +141,12 @@
       </div>
     </div>
   </div>
+
+  <div class="flex" v-else>
+    <div class="container text-center absolute-center">
+      <div class="text-lg font-semibold mb-5 dark:text-white">LinkedIn Learning is not available in this organization</div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -156,6 +162,7 @@ import type { OneOnOne } from '@/types/OneOnOne/OneOnOne';
 import { coursesStore } from '@/stores/dothis/courses'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user';
 import { userStore } from '@/stores/user';
+import { authStore } from '@/stores/auth';
 
 // enums
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
@@ -200,7 +207,9 @@ useInfiniteScroll(
 )
 
 onMounted(() => {
-  coursesApi.fetchCourses({ page: 1, additionalParams: { enrolled_email: memberOneOnOneUser.value?.email ?? '' } })
-  coursesApi.fetchStatNumbers({ enrolled_email: memberOneOnOneUser.value?.email ?? '' })
+  if (authStore().isCurrentOrganizationGoTeam) {
+    coursesApi.fetchCourses({ page: 1, additionalParams: { enrolled_email: memberOneOnOneUser.value?.email ?? '' } })
+    coursesApi.fetchStatNumbers({ enrolled_email: memberOneOnOneUser.value?.email ?? '' })
+  }
 })  
 </script>
