@@ -33,6 +33,6 @@ const props = defineProps({
   },
 })
 
-const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer'))
+const sessionAttendances = computed(() => sessionAttendanceStore().entries.filter(i => i.session_id === props.session.session_id && i.role != 'observer' && i.is_present === true))
 
 </script>
