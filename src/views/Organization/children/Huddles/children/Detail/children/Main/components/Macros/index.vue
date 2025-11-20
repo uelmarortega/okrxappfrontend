@@ -39,7 +39,7 @@
       </router-link>
       <button v-tippy="{ content: 'Team Chat', placement: 'left' }"
         :class="[{ 'text-primary dark:text-white': chatStore().isWidgetExpanded }, `${macroableType}-${macroableId}-chat-indicator`]"
-        @click="expandWidget()" class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400">
+        @click="chatStore().toggleChatWidget()" class="block relative w-full h-[40px] rounded mb-2 text-lg dark:text-black-400">
         <Fa :icon="['fas', 'message-lines']" class="absolute-center" />
         <div v-if="unreadChatsCount > 0"
           class="absolute top-[0px] right-[-0px] rounded text-sm text-white bg-danger px-1">
@@ -118,17 +118,6 @@ const huddleUsers = computed(() =>
 const redirectedFromGeneralNotes = computed(() => noteStore().redirectedFromGeneralNotes)
 
 // methods
-function expandWidget() {
-  chatStore().toggleChatWidget()
-
-  widgetContainer.value?.expand(chatStore().isWidgetExpanded)
-  widgetContainer.value?.widgetSelection('chat')
-
-  if (chatStore().isWidgetExpanded && noteStore().isKeepNoteWidgetExpanded) {
-    noteStore().isKeepNoteWidgetExpanded = false
-  }
-}
-
 function expandNoteWidget() {
   noteStore().toggleKeepNoteWidget()
 
@@ -136,6 +125,7 @@ function expandNoteWidget() {
   widgetContainer.value?.widgetSelection('note')
 
   if (noteStore().isKeepNoteWidgetExpanded && chatStore().isWidgetExpanded) {
+    chatStore().preventDefault()
     chatStore().isWidgetExpanded = false
   }
 }
@@ -156,6 +146,19 @@ watch(() => redirectedFromGeneralNotes.value, (value) => {
   if (value) {
     widgetContainer.value?.expand(value)
     widgetContainer.value?.widgetSelection('note')
+  }
+})
+
+watch(() => chatStore().isWidgetExpanded, (value) => {
+  if (chatStore().isPreventDefault) {
+    return
+  }
+
+  widgetContainer.value?.expand(value)
+  widgetContainer.value?.widgetSelection('chat')
+
+  if (chatStore().isWidgetExpanded && noteStore().isKeepNoteWidgetExpanded) {
+    noteStore().isKeepNoteWidgetExpanded = false
   }
 })
 
