@@ -11,6 +11,7 @@ type FormField = {
   meta_data: any
   placeholder: string
   is_required: boolean
+  is_hidden: boolean
   order: number
 }
 
