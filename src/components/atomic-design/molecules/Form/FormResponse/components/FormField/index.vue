@@ -8,9 +8,9 @@
       </div>
       <div class="mr-2">
         <button type="button" v-if="canHideResponse" @click="toggleHideResponse">
-          <Fa :icon="vFormField.is_hidden ? ['fal', 'eye-slash'] : ['fal', 'eye']"
+          <Fa :icon="formResponse.is_hidden ? ['fal', 'eye-slash'] : ['fal', 'eye']"
             class="w-5 h-5 outline-none focus:outline-none"
-            v-tippy="{ content: vFormField.is_hidden ? 'Show response' : 'Hide response' }" />
+            v-tippy="{ content: formResponse.is_hidden ? 'Show response' : 'Hide response' }" />
         </button>
       </div>
     </div>
@@ -46,10 +46,10 @@ import Semantic from './components/Semantic.vue'
 
 // stores
 import { formStore } from '@/stores/form/form'
-import { formFieldStore } from '@/stores/form/form_field'
 import { winWinReportStore } from '@/stores/win_win/win_win_report'
 import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
 import { authStore } from '@/stores/auth'
+import { formResponseStore } from '@/stores/form/form_response'
 
 const props = defineProps({
   formField: {
@@ -80,15 +80,15 @@ const canViewReponse = computed(() => {
     return true
   }
 
-  return !vFormField.value.is_hidden
+  return !formResponse.value?.is_hidden
 })
 
 function toggleHideResponse() {
   let form = new Form({
-    is_hidden: !vFormField.value.is_hidden
+    is_hidden: !formResponse.value?.is_hidden
   })
 
-  formFieldStore().patch(vFormField.value.form_field_id, form, null, true)
+  formResponseStore().patch(formResponse.value?.form_response_id, form, null, true)
 }
 
 watch(
