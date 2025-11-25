@@ -73,7 +73,7 @@ const tsdFeedbackForm = computed(() => tsdFeedbackFormStore().entries.find((i) =
 const winWinReport = computed(() => winWinReportStore().entries.find((i) => i.tsd_feedback_id === tsdFeedbackForm.value?.tsd_feedback_id))
 const isMember = computed(() => winWinReport.value?.user_id === authStore().user?.user_id)
 
-const canHideResponse = computed(() => forms.value?.title === 'Team Feedback Form' && winWinReport.value?.facilitator_id === authStore().user?.user_id)
+const canHideResponse = computed(() => forms.value?.title.includes('Team Feedback') && winWinReport.value?.facilitator_id === authStore().user?.user_id)
 
 const canViewReponse = computed(() => {
   if (!isMember.value) {
