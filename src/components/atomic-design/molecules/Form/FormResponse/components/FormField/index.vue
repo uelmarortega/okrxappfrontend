@@ -71,12 +71,12 @@ const formResponse = computed<FormResponseType>(() => props.formField.form_respo
 const forms = computed(() => formStore().entries.find((i) => i.form_id === vFormField.value.form_id))
 const tsdFeedbackForm = computed(() => tsdFeedbackFormStore().entries.find((i) => i.form_id === forms.value?.form_id))
 const winWinReport = computed(() => winWinReportStore().entries.find((i) => i.tsd_feedback_id === tsdFeedbackForm.value?.tsd_feedback_id))
-const isMember = computed(() => winWinReport.value?.user_id === authStore().user?.user_id)
+const isLeader = computed(() => winWinReport.value?.facilitator_id === authStore().user?.user_id)
 
-const canHideResponse = computed(() => forms.value?.title.includes('Team Feedback') && winWinReport.value?.facilitator_id === authStore().user?.user_id)
+const canHideResponse = computed(() => forms.value?.title.includes('Team Feedback') && isLeader.value)
 
 const canViewReponse = computed(() => {
-  if (!isMember.value) {
+  if (isLeader.value) {
     return true
   }
 
