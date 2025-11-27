@@ -33,6 +33,7 @@
         :key="tsd_feedback_form_user.tsd_feedback_form_user_id"
         :form="form"
         :userId="tsd_feedback_form_user.user_id"
+        :isAbleToHideResponse="isAbleToHideResponse"
       />
     </div>
   </div>
@@ -51,6 +52,7 @@ import type { WinWinReport } from '@/types/WinWinReport/WinWinReport';
 // stores
 import { formStore } from '@/stores/form/form'
 import { tsdFeedbackFormUserStore } from '@/stores/tsd_feedback/tsd_feedback_form_user'
+import { authStore } from '@/stores/auth'
 
 // relative components
 import TsdFeedbackFormUser from './components/TsdFeedbackFormUser/index.vue'
@@ -83,6 +85,12 @@ const tsdFeedbackFormUsers = computed(() =>
 )
 const link = computed(() => {
   return { name: 'tsd_feedback_form', params: { win_win_report_id: props.winWinReport.win_win_report_id, tsd_feedback_form_id: props.tsdFeedbackForm.tsd_feedback_form_id } }
+})
+
+const isLeader = computed(() => props.winWinReport.facilitator_id === authStore().user?.user_id)
+
+const isAbleToHideResponse = computed(() => {
+  return form.value?.title.includes('Team Feedback') && isLeader.value
 })
 
 // methods

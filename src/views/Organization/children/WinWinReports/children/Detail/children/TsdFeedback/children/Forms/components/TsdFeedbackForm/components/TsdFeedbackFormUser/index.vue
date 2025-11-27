@@ -18,7 +18,7 @@
     </div>
 
     <FormResponse v-show="responseDate" :form="form"
-    :formResponseableId="userId" formResponseableType="user" @emitResponseDate="handleResponseDate"/>
+    :formResponseableId="userId" formResponseableType="user" @emitResponseDate="handleResponseDate" :isAbleToHideResponse="isAbleToHideResponse" />
     <div v-if="!responseDate" class="text-gray-500">No response yet.</div>
   </div>
 </template>
@@ -47,6 +47,10 @@ const props = defineProps({
   userId: {
     type: Number,
     required: true
+  },
+  isAbleToHideResponse: {
+    type: Boolean,
+    default: false
   }
 })
 
