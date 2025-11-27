@@ -11,7 +11,7 @@
       </div>
 
       <FormFieldV class="mb-5" :form-field="form_field" v-for="form_field in formFields"
-        :key="form_field.form_field.form_field_id" />
+        :key="form_field.form_field.form_field_id" :isAbleToHideResponse="isAbleToHideResponse" />
     </div>
     <div class="mb-4 border-b dark:border-b-gray-600"></div>
   </div>
@@ -44,6 +44,10 @@ const props = defineProps({
   formResponseableType : {
     type: String,
     default: 'win_win_client_poc'
+  },
+  isAbleToHideResponse: {
+    type: Boolean,
+    default: false
   }
 })
 

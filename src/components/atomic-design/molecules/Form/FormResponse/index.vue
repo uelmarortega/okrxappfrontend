@@ -2,7 +2,7 @@
   <div>
     <div class="mb-5" v-for="form_field in formFields" :key="form_field.form_field.form_field_id">
       <Section v-if="form_field.form_field.type === FormFieldType.Section" :formField="form_field" :formResponseableId="formResponseableId" :formResponseableType="formResponseableType" @emitResponseDate="$event => $emit('emitResponseDate', $event)" />
-      <FormField v-else :form-field="form_field" />
+      <FormField v-else :form-field="form_field" :isAbleToHideResponse="isAbleToHideResponse" />
     </div>
   </div>
 </template>
@@ -35,6 +35,10 @@ const props = defineProps({
   formResponseableType: {
     type: String,
     default: 'user'
+  },
+  isAbleToHideResponse: {
+    type: Boolean,
+    default: false
   }
 })
 
