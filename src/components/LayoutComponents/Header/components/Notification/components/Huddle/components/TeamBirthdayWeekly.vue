@@ -13,6 +13,10 @@
 //npm
 import { computed, type PropType } from 'vue';
 import { setMonth, setDate } from 'date-fns'
+
+// stores
+import { authStore } from '@/stores/auth';
+
 //type
 import type { Notification } from '@/types/Notification/Notification'
 
@@ -28,7 +32,20 @@ const props = defineProps({
 })
 
 const notificationRedirectRoute = computed(() => {
-  return { name: 'huddle.main', params: {huddle_id: props.notification.data.huddle_id}}
+  const route = {
+    name: 'huddle.main',
+    params: { huddle_id: props.notification.data.huddle_id, uuid: null }
+  }
+
+  const organization = authStore().organizations.find(
+    (i: any) => i.organization_id == (props.notification.data.huddleUser || props.notification.data.huddle_user).organization_id
+  )
+
+  if (organization) {
+    route.params.uuid = organization.uuid
+  }
+
+  return route
 })
 
 
