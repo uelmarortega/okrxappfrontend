@@ -45,14 +45,26 @@ const props = defineProps({
 // computed
 const authOneOnOneUser = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id === props.notification.data.one_on_one_id && i.user_id === authStore().user_id))
 const notificationRedirectRoute = computed(() => {
+  let route: any = {}
+
   switch (authOneOnOneUser.value?.role) {
     case OneOnOneUserRole.Member:
-      return { name: 'one_on_one.ai_powered.check_in', params: { one_on_one_id: props.notification.data.one_on_one_id } }
+      route = { name: 'one_on_one.ai_powered.check_in', params: { one_on_one_id: props.notification.data.one_on_one_id } }
+      break
     case OneOnOneUserRole.Leader:
-      return { name: 'one_on_one.ai_powered.insights', params: { one_on_one_id: props.notification.data.one_on_one_id } }
+      route = { name: 'one_on_one.ai_powered.insights', params: { one_on_one_id: props.notification.data.one_on_one_id } }
+      break
     default:
-      return { name: 'one_on_one.main', params: { one_on_one_id: props.notification.data.one_on_one_id } }
+      route = { name: 'one_on_one.main', params: { one_on_one_id: props.notification.data.one_on_one_id } }
   }
+
+  const organization = authStore().organizations.find((i: any) => i.organization_id == props.notification.data.one_on_one.organization_id)
+
+  if (organization) {
+    route.params.uuid = organization.uuid
+  }
+
+  return route
 })
 
 </script>
