@@ -1,7 +1,6 @@
 // composables
 import useSession from '@/composables/pinia/Session/useSession'
 import useCrud from '@/composables/pinia/useCrud'
-
 import { defineStore } from 'pinia'
 import { authStore } from '../auth'
 import { sessionAttendanceStore } from './session_attendance'
@@ -15,6 +14,7 @@ import { reportOutStore } from '../report_out/report_out'
 import useSessionPresence from '@/composables/pinia/Session/useSessionPresence'
 import { coachingLogStore } from '../macro/coaching_log'
 import axios from 'axios'
+import Model from '@/enum/modules/Model'
 
 export const sessionStore = defineStore('session', () => {
   const crud = useCrud({
@@ -59,9 +59,14 @@ export const sessionStore = defineStore('session', () => {
    */
   const listen = (sessionable_id: number, sessionable_type: string) => {
     return new Promise<void>((resolve) => {
-      const channel_name = `organizations.${authStore().currentOrganization
-        ?.organization_id}.sessions.${sessionable_id}.${sessionable_type}`
-
+      let channel_name: String;
+      if (sessionable_type === Model.OneOnOne) {
+        channel_name = `sessions.${sessionable_id}.${sessionable_type}`
+      } else {
+        channel_name = `organizations.${authStore().currentOrganization
+          ?.organization_id}.sessions.${sessionable_id}.${sessionable_type}`
+      }
+      
       crud.listen(channel_name).then((channel) => {
         if (!channel.existing) {
           channel.private_channel
