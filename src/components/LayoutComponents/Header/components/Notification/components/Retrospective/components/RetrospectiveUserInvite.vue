@@ -15,6 +15,7 @@
 import { computed, type PropType } from 'vue';
 //type
 import type { Notification } from '@/types/Notification/Notification'
+import { authStore } from '@/stores/auth';
 
 const props = defineProps({
     notification: {
@@ -31,6 +32,14 @@ const retrospective = computed(() => {
     return props.notification.data.retrospective
 })
 const notificationRedirectRoute = computed(() => {
-    return { name: 'retrospective.introduction', params: { retrospective_id: retrospective.value.retrospective_id } }
+    const route = { name: 'retrospective.introduction', params: { retrospective_id: retrospective.value.retrospective_id, uuid: null } }
+
+    const organization = authStore().organizations.find((i: any) => i.organization_id == retrospective.value.organization_id)
+
+    if (organization) {
+        route.params.uuid = organization.uuid
+    }
+    
+    return route
 })
 </script>

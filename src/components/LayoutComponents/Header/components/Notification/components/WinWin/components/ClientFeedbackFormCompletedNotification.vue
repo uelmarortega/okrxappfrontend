@@ -19,6 +19,7 @@ import { computed, type PropType } from 'vue'
 
 //type
 import type { Notification } from '@/types/Notification/Notification'
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   notification: {
@@ -32,10 +33,18 @@ const props = defineProps({
 })
 
 const notificationRedirectRoute = computed(() => {
-  return {
+  const route = {
     name: 'win_win_report.tsd_feedback.client_feedback',
-    params: { win_win_report_id: props.notification.data.win_win_report.win_win_report_id }
+    params: { win_win_report_id: props.notification.data.win_win_report.win_win_report_id, uuid: null }
   }
+
+  const organization = authStore().organizations.find((i: any) => i.organization_id == props.notification.data.win_win_report.organization_id)
+
+  if (organization) {
+    route.params.uuid = organization.uuid
+  }
+
+  return route
 })
 
 const teamMember = computed(() => {

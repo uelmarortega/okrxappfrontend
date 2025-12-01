@@ -39,8 +39,8 @@ currentDate:{
 })
 
 const notificationRedirectRoute = computed(() => {
-  return props.notification.data.win_win_report_id? { name: 'win_win_report.huddle_statistics', params: {win_win_report_id: props.notification.data.win_win_report_id}} : 
-  { name: 'win_win_report.huddle_statistics', params: {win_win_report_id: props.notification.data.win_win_report.win_win_report_id}} 
+  return props.notification.data.win_win_report_id? { name: 'win_win_report.huddle_statistics', params: {win_win_report_id: props.notification.data.win_win_report_id, uuid: props.notification.data.organization_uuid}} : 
+  { name: 'win_win_report.huddle_statistics', params: {win_win_report_id: props.notification.data.win_win_report.win_win_report_id, uuid: props.notification.data.organization_uuid}} 
 })
 
 const facilitator = computed(() => {
