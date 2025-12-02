@@ -7,7 +7,7 @@
         </label>
       </div>
       <div class="mr-2">
-        <button type="button" v-if="canHideResponse" @click="toggleHideResponse">
+        <button type="button" v-if="isAbleToHideResponse" @click="toggleHideResponse">
           <Fa :icon="formResponse.is_hidden ? ['fal', 'eye-slash'] : ['fal', 'eye']"
             class="w-5 h-5 outline-none focus:outline-none"
             v-tippy="{ content: formResponse.is_hidden ? 'Show response' : 'Hide response' }" />
@@ -45,16 +45,16 @@ import Likert from './components/Likert.vue'
 import Semantic from './components/Semantic.vue'
 
 // stores
-import { formStore } from '@/stores/form/form'
-import { winWinReportStore } from '@/stores/win_win/win_win_report'
-import { tsdFeedbackFormStore } from '@/stores/tsd_feedback/tsd_feedback_form'
-import { authStore } from '@/stores/auth'
 import { formResponseStore } from '@/stores/form/form_response'
 
 const props = defineProps({
   formField: {
     type: Object,
     required: true
+  },
+  isAbleToHideResponse: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -68,15 +68,9 @@ const form = ref<Form>(
 // computed
 const vFormField = computed<FormFieldType>(() => props.formField.form_field)
 const formResponse = computed<FormResponseType>(() => props.formField.form_response)
-const forms = computed(() => formStore().entries.find((i) => i.form_id === vFormField.value.form_id))
-const tsdFeedbackForm = computed(() => tsdFeedbackFormStore().entries.find((i) => i.form_id === forms.value?.form_id))
-const winWinReport = computed(() => winWinReportStore().entries.find((i) => i.tsd_feedback_id === tsdFeedbackForm.value?.tsd_feedback_id))
-const isLeader = computed(() => winWinReport.value?.facilitator_id === authStore().user?.user_id)
-
-const canHideResponse = computed(() => forms.value?.title.includes('Team Feedback') && isLeader.value)
 
 const canViewReponse = computed(() => {
-  if (isLeader.value) {
+  if (props.isAbleToHideResponse) {
     return true
   }
 
