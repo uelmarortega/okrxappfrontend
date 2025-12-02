@@ -9,7 +9,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 // composables
@@ -63,8 +63,9 @@ const fetch = () => {
     })
 }
 
-onMounted(async () => {
+watch(() => route.params.huddle_id.toString(), () => {
+  isLoaded.value = false
   huddleStore().listen(route.params.huddle_id.toString())
   fetch()
-})
+}, { immediate: true })
 </script>
