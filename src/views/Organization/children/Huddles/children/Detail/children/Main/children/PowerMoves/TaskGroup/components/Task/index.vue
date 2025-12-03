@@ -61,11 +61,13 @@
     <!-- @vue-ignore -->
     <EditModal ref="editModal" :task-priority="task" />
   </div>
+
+  <EditModal ref="editModal" v-if="task_priority" :task-priority="task_priority" />
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType } from 'vue'
+import { computed, type PropType, ref } from 'vue'
 import { ListGroup, ListGroupItem } from 'flowbite-vue'
 import Swal from 'sweetalert2'
 
@@ -76,6 +78,7 @@ import type { Task } from '@/types/Task/Task';
 import { powerMoveStore } from '@/stores/power_moves/power_move'
 import { userStore } from '@/stores/user';
 import { taskStore } from '@/stores/task/task'
+import { taskPriorityStore } from '@/stores/task/task_priority'
 
 // common components
 import PowerMoveIcon from '@/components/atomic-design/atoms/icons/huddle/PowerMove.vue'
@@ -84,7 +87,7 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
 // relative components
 import PowerMove from './components/PowerMove/index.vue'
-import EditModal from '../../../../TaskPriorities/components/135Model/components/Group/components/TaskPriority/components/EditModal.vue'
+import EditModal from '@/views/Organization/children/Huddles/children/Detail/children/Main/children/TaskPriorities/components/135Model/components/Group/components/TaskPriority/components/EditModal.vue'
 
 const props = defineProps({
   task: {
@@ -92,10 +95,13 @@ const props = defineProps({
     required: true
   },
 })
+
 const editModal = ref<InstanceType<typeof EditModal>>()
 const powerMoves = computed(() =>
   powerMoveStore().entries.filter((i: any) => i.task_id === props.task.task_id)
 )
+
+const task_priority = computed(() => taskPriorityStore().entries.find((i: any) => i.task_id === props.task.task_id))
 
 const user = computed(() =>
   userStore().entries.find((i: any) => i.user_id === props.task.assigned_user_id)
