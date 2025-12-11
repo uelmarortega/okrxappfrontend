@@ -223,6 +223,10 @@ const reviewTypes = ref([
     name: "30 Days Performance Review",
   },
   {
+    value: "60 Days Performance Review",
+    name: "60 Days Performance Review",
+  },
+  {
     value: "90 Days Performance Review",
     name: "90 Days Performance Review",
   },
