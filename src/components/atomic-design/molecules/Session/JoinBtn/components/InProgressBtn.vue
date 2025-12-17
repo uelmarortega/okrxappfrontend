@@ -1,9 +1,12 @@
 <template>
   <div>
-    <button class="__join __report-status" @click="submit" v-if="link">
+    <button v-if="isAbleToJoin && link" class="__join __report-status" @click="submit">
       <Fa class="mr-2" :icon="['fal', 'right-to-bracket']" />
       Join
     </button>
+    <div v-else class="font-bold whitespace-nowrap bg-warning/10 text-warning px-2 py-1 rounded">
+      In-progress
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -12,9 +15,11 @@ import { computed, type PropType } from 'vue'
 
 // types
 import type { Session } from '@/types/Session/Session'
-import useModule from '@/composables/utils/useModule';
+import useModule from '@/composables/utils/useModule'
 
-import { useRouter } from 'vue-router';
+import { useRouter } from 'vue-router'
+import Model from '@/enum/modules/Model'
+import useOneOnOne from '@/composables/utils/OneOnOne/useOneOnOne'
 
 const props = defineProps({
   session: {
@@ -28,6 +33,12 @@ const router = useRouter()
 // computed
 const link = computed(() => {
   return useModule().getModuleLink(props.session.sessionable_id, props.session.sessionable_type)
+})
+const isAbleToJoin = computed(() => {
+  if (props.session.sessionable_type === Model.OneOnOne) {
+    return useOneOnOne().getAuthOneOnOneUser(props.session.sessionable_id) != null
+  }
+  return true
 })
 
 function submit() {
