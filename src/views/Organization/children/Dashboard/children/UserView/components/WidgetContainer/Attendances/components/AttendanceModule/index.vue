@@ -2,10 +2,10 @@
   <div>
     <div class="flex items-center mb-4">
       <div class="ml-auto">
-        <div class="hidden lg:inline xl:hidden 2xl:inline">
+        <div class="hidden wide:inline">
           <ButtonGroup v-model="view" :options="dateOptions" size="sm" />
         </div>
-        <div class="hidden lg:hidden xl:inline 2xl:hidden">
+        <div class="wide:hidden">
           <PopoverDateFilter :referenceProps="{ class: 'grow flex-col flex' }" :view="view" :date-options="dateOptions"
             @selected-view="setView">
             <Button class="rounded-md py-[0.4rem] dark:!bg-black-600" color="light" size="xs" v-tippy="'Date filters'">
@@ -349,7 +349,7 @@ const winWinQuery = ref({
   ]
 })
 
-const view = ref('all-time')
+const view = ref('quarter')
 const moduleType = ref('huddle')
 const visibility = ref(false)
 const huddleStat = computed(() => props.attendances.filter((attendance: any) => attendance?.session_name === Model.Huddle))
@@ -358,11 +358,11 @@ const winWinStat = computed(() => props.attendances.filter((attendance: any) => 
 const retroStat = computed(() => props.attendances.filter((attendance: any) => attendance?.session_name === Model.Retrospective))
 
 const dateOptions = [
-  { label: 'All Time', value: 'all-time' },
+  { label: 'This Quarter', value: 'quarter' },
   { label: 'Today', value: 'today' },
   { label: 'This Week', value: 'week' },
   { label: 'This Month', value: 'month' },
-  { label: 'This Quarter', value: 'quarter' },
+  { label: 'All Time', value: 'all-time' },
 ]
 
 const query = computed(() => {
