@@ -65,11 +65,6 @@ function filterView(view: string) {
   viewType.value = view
 }
 
-onMounted(() => {
-  fetch()
-})
-
-
 watch([
   () => viewType.value,
 ], ([viewValue]) => {
