@@ -61,7 +61,7 @@
 // npm dependencies
 import { computed, ref, type PropType } from 'vue'
 import { ListGroupItem } from 'flowbite-vue'
-import { endOfDay, isWithinInterval, startOfDay } from 'date-fns'
+import { endOfDay, isAfter, isWithinInterval, startOfDay } from 'date-fns'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'
@@ -104,9 +104,9 @@ const user = computed(() => userStore().entries.find(i => i.user_id === props.hu
 const latest_user_leave = computed(() => {
   const leave_entry = userLeaveStore().entries.find((i: any) => i.user_id == props.huddleUser.user_id)
   if (leave_entry) {
-    const start = startOfDay(new Date(leave_entry.start_date))
     const end = endOfDay(new Date(leave_entry.end_date))
-    if (isWithinInterval(new Date(), { start: start, end: end })) {
+    // check of leave end date is in the future
+    if (isAfter(end, new Date())) {
       return leave_entry
     }
   }
