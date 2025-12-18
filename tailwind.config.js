@@ -78,6 +78,7 @@ module.exports = {
         lg: "1024px", // Large screens (e.g. laptops)
         xl: "1280px", // Extra large screens (e.g. desktops)
         "2xl": "1536px", // 2x Extra large screens (e.g. large desktops)
+        "wide": "1850px", // Wide screens (1850px and above)
         "3xl": "1920px", // 3x Extra large screens
         "4xl": "2260px", // 4x Extra large screens
         smMinMax: { min: '640px', max: '767px' },  // Small screens (640px - 767px)

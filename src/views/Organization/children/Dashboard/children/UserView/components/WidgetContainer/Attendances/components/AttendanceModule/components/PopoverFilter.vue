@@ -36,7 +36,7 @@ defineProps({
 const emits = defineEmits(['selectedView'])
 // state
 const popper = ref<InstanceType<typeof Popper>>()
-const view = ref('all-time')
+const view = ref('quarter')
 
 watch(() => view.value, (val) => {
   emits('selectedView', val)
