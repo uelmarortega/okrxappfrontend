@@ -12,6 +12,7 @@ import Permissions from '@/configs/Role/Permissions';
 
 // relative components
 import Permission from './components/Permission/index.vue'
+import usePermission from '@/composables/utils/Permission/usePermission';
 
 defineProps({
   form: {
@@ -21,5 +22,5 @@ defineProps({
 })
 
 // computed
-const permissions = computed(() => Permissions)
+const permissions = computed(() => usePermission().getEnabledPermissions())
 </script>
