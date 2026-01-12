@@ -23,7 +23,7 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'calendar' }"
+      <RouterLink v-if="isCurrentOrganizationGoTeam" v-slot="{ href, isActive, navigate }" :to="{ name: 'calendar' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -60,7 +60,7 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'"
+      <RouterLink v-if="isCurrentOrganizationGoTeam" v-permission="'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own'"
         v-slot="{ href, isActive, navigate }" :to="{ name: 'win_win_reports' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
@@ -85,7 +85,7 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'Goal Canvas.view-all|Goal Canvas.manage'" v-slot="{ href, isActive, navigate }"
+      <RouterLink v-if="isCurrentOrganizationGoTeam" v-permission="'Goal Canvas.view-all|Goal Canvas.manage'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'goal-canvas' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
@@ -97,7 +97,7 @@
         </a>
       </RouterLink>
 
-      <RouterLink v-permission="'Team Members.view-all'" v-slot="{ href, isActive, navigate }" :to="{ name: 'members' }"
+      <RouterLink v-if="isCurrentOrganizationGoTeam" v-permission="'Team Members.view-all'" v-slot="{ href, isActive, navigate }" :to="{ name: 'members' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
         <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
           class="sidebar-link flex items-center rounded">
@@ -121,6 +121,7 @@
       </RouterLink>
 
       <RouterLink
+        v-if="isCurrentOrganizationGoTeam"
         v-permission="'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-retrospective-reports|Reports.view-scoreboard-activity-reports'"
         v-slot="{ href, isActive, navigate }" :to="{ name: 'reporting' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
@@ -192,6 +193,7 @@ defineProps({
 })
 
 const currentOrganization = computed(() => authStore().currentOrganization)
+const isCurrentOrganizationGoTeam = computed(() => authStore().isCurrentOrganizationGoTeam)
 </script>
 
 <style lang="scss">
