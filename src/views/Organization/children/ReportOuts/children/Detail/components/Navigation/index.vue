@@ -33,7 +33,7 @@
     </div>
 
     <div class="border-l dark:border-l-gray-600 flex">
-      <router-link :to="{ name: 'report_outs.wins' }" custom v-slot="{ route, isActive, href, navigate }">
+      <router-link v-if="isCurrentOrganizationGoTeam" :to="{ name: 'report_outs.wins' }" custom v-slot="{ route, isActive, href, navigate }">
         <a class="block relative p-3 dark:text-black-400" :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
@@ -53,7 +53,7 @@
           <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0 dark:bg-white"></div>
         </a>
       </router-link>
-      <router-link v-if="canNavigateToKPI" :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
+      <router-link v-if="canNavigateToKPI && isCurrentOrganizationGoTeam" :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
         <a class="block relative p-3 dark:text-black-400" :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
@@ -68,7 +68,8 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, type PropType } from 'vue'
+import { computed, onMounted, type PropType } from 'vue'
+import { useRouter } from 'vue-router'
 
 // types
 import type { ReportOut } from '@/types/ReportOut/ReportOut'
@@ -87,6 +88,7 @@ import Model from '@/enum/modules/Model'
 import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { sessionStore } from '@/stores/session/session'
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
+import { authStore } from '@/stores/auth'
 
 defineProps({
   reportOut: {
@@ -95,10 +97,13 @@ defineProps({
   }
 })
 
+const router = useRouter()
+
 // state
 const macroControl = useMacroControl()
 
 // computed
+const isCurrentOrganizationGoTeam = computed(() => authStore().isCurrentOrganizationGoTeam)
 const reportOutReporter = computed(() =>
   reportOutReporterStore().entries.find(
     (i) => sessionStore().meta?.report_out_reporter_id == i.report_out_reporter_id
@@ -115,5 +120,11 @@ const huddle = computed(() =>
 )
 const canNavigateToKPI = computed(() => {
   return reportOutReporter.value?.reporter_type === Model.Huddle || reportOutReporter.value?.reporter_type === Model.User
+})
+
+onMounted(() => {
+  if (!isCurrentOrganizationGoTeam.value) {
+    router.replace({ name: 'report_outs.okrxs', params: { report_out_id: router.currentRoute.value.params.report_out_id } })
+  }
 })
 </script>
