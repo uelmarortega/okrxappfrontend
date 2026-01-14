@@ -45,7 +45,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, ref, onMounted, computed, onBeforeMount } from 'vue'
+import { type PropType, ref, onMounted, computed } from 'vue'
 import { Spinner } from 'flowbite-vue'
 
 // types
@@ -54,7 +54,6 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 // stores
 import { okrxStore } from '@/stores/okrx/okrx'
 import { authStore } from '@/stores/auth'
-import { okrxIntegrationStore } from '@/stores/okrx/okrx_integration'
 
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
@@ -125,14 +124,6 @@ function submit() {
       })
     })
 }
-
-onBeforeMount(async () => {
-  await okrxIntegrationStore().get({
-    params: {
-      created_by: authStore().user?.user_id
-    }
-  })
-})
 
 onMounted(() => {
   form.value.fill(props.okrx)

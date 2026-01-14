@@ -1,16 +1,10 @@
 <template>
   <div>
     <div class="relative pb-6 dark:bg-black-600" :class="topBackgroundClasses.bg_class">
-      <div
-        class="absolute progress h-full flex w-[0px] items-end transition-all duration-500 cursor-pointer"
-        :class="toleranceClasses.bg_class"
-        :style="{ width: progressPercentage + '%' }"
-      >
+      <div class="absolute progress h-full flex w-[0px] items-end transition-all duration-500 cursor-pointer"
+        :class="toleranceClasses.bg_class" :style="{ width: progressPercentage + '%' }">
         <!-- progress bar -->
-        <div
-          @click="editCurrentValue"
-          class="z-20 overflow-hidden text-white text-right absolute w-full"
-        >
+        <div @click="editCurrentValue" class="z-20 overflow-hidden text-white text-right absolute w-full">
           <span class="px-2 font-bold inline-block" v-tippy="'Current Progress'">{{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
               okrx.measurement_type,
@@ -19,29 +13,21 @@
           }}</span>
         </div>
         <div @click="editCurrentValue" class="ml-auto relative z-10">
-          <span class="px-2 font-bold inline-block" :class="topBackgroundClasses.text_color" tippy="'Current Progress'">{{
-            useOkrxMeasurementType().getValueWithMeasurementTypeStr(
-              okrx.measurement_type,
-              okrx.current_value
-            )
-          }}</span>
+          <span class="px-2 font-bold inline-block" :class="topBackgroundClasses.text_color"
+            tippy="'Current Progress'">{{
+              useOkrxMeasurementType().getValueWithMeasurementTypeStr(
+                okrx.measurement_type,
+                okrx.current_value
+              )
+            }}</span>
         </div>
       </div>
-      <div
-        @click="editCurrentValue"
-        class="cursor-pointer h-[30px] absolute w-full bottom-[0px]"
-      ></div>
-      <ProgressInput
-        ref="progressInput"
-        @blur="isEditing = false"
-        v-show="isEditing"
-        class="w-full absolute bottom-[1px] z-20"
-        :okrx="okrx"
-       
-      />
+      <div @click="editCurrentValue" class="cursor-pointer h-[30px] absolute w-full bottom-[0px]"></div>
+      <ProgressInput ref="progressInput" @blur="isEditing = false" v-show="isEditing"
+        class="w-full absolute bottom-[1px] z-20" :okrx="okrx" />
 
       <div class="flex relative p-2 cursor-default">
-        <div class="font-semibold" :class="{'dark:text-white' : !topBackgroundClasses.bg_class}" v-tippy="'Start'">
+        <div class="font-semibold" :class="{ 'dark:text-white': !topBackgroundClasses.bg_class }" v-tippy="'Start'">
           <!-- start value -->
           {{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
@@ -51,13 +37,10 @@
           }}
         </div>
         <!-- Full Name Preview  -->
-        <div
-          @click="$emit('fullNameClicked')"
-          class="grow px-3 text-center line-clamp-2 cursor-pointer"
-          :class="{'dark:text-white' : !topBackgroundClasses.bg_class}"
-          v-html="useFullNamePreview().getFullNamePreview(okrx)"
-        />
-        <div class="font-semibold" :class="{'dark:text-white' : !topBackgroundClasses.bg_class}" v-tippy="'Finish'">
+        <div @click="$emit('fullNameClicked')" class="grow px-3 text-center line-clamp-2 cursor-pointer"
+          :class="{ 'dark:text-white': !topBackgroundClasses.bg_class }"
+          v-html="useFullNamePreview().getFullNamePreview(okrx)" />
+        <div class="font-semibold" :class="{ 'dark:text-white': !topBackgroundClasses.bg_class }" v-tippy="'Finish'">
           <!-- target value -->
           {{
             useOkrxMeasurementType().getValueWithMeasurementTypeStr(
@@ -69,11 +52,8 @@
       </div>
     </div>
     <div class="relative bg-gray-100 dark:bg-black-800/50">
-      <div
-        v-if="okrx.enable_stretch_target"
-        class="bg-purple-500 flex absolute h-full"
-        :style="{ width: stretchTargetPercentage + '%' }"
-      >
+      <div v-if="okrx.enable_stretch_target" class="bg-purple-500 flex absolute h-full"
+        :style="{ width: stretchTargetPercentage + '%' }">
         <!-- stretch target bar -->
         <div class="overflow-hidden text-white text-right absolute w-full">
           <div>
@@ -148,6 +128,7 @@ import type { Trend } from '@/types/Okrx/OkrxTrend'
 
 // relative components
 import ProgressInput from './components/ProgressInput.vue'
+import { okrxIntegrationStore } from '@/stores/okrx/okrx_integration'
 
 const props = defineProps({
   okrx: {
@@ -192,7 +173,11 @@ const topBackgroundClasses = computed(() => {
 })
 // methods
 function editCurrentValue() {
-  if(props.okrx.progress_type === 'cumulative' || props.okrx.status === Status.Retired) {
+  if (
+    props.okrx.progress_type === 'cumulative' || 
+    props.okrx.status === Status.Retired || 
+    okrxIntegrationStore().isAlreadyIntegrated(props.okrx.okrx_id)
+  ) {
     return;
   }
 

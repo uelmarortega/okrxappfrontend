@@ -78,6 +78,7 @@ import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 import useFloat from '@/composables/utils/useFloat'
 import useOkrxTargetValue from '@/composables/utils/Okrx/Lead/useOkrxTargetValue'
 import useOkrxProgress from '@/composables/utils/Okrx/Lead/useOkrxProgress'
+import { okrxIntegrationStore } from '@/stores/okrx/okrx_integration'
 
 // relative components
 import ProgressInput from './components/ProgressInput.vue'
@@ -153,7 +154,7 @@ const waypointPercentage = computed(() => {
 
 // methods
 function edit() {
-  if (props.okrx.status === Status.Retired) {
+  if (props.okrx.status === Status.Retired || okrxIntegrationStore().isAlreadyIntegrated(props.okrx.okrx_id)) {
     return
   }
   
