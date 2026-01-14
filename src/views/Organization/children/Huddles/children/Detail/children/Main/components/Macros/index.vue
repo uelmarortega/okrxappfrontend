@@ -26,7 +26,7 @@
             :class="isActive ? 'white' : 'default'" width="50" />
         </a>
       </router-link>
-      <router-link :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
+      <router-link v-if="isCurrentOrganizationGoTeam" :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'KPIs', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
             navigate(evt)
@@ -81,14 +81,16 @@ import TaskPriority from '@/components/atomic-design/atoms/icons/huddle/TaskPrio
 import PowerMove from '@/components/atomic-design/atoms/icons/huddle/PowerMove.vue'
 import Kpi from '@/components/atomic-design/atoms/icons/huddle/Kpi.vue'
 
-// relative components
-import WidgetContainer from './components/WidgetContainer/index.vue'
-import Okrx from './components/Okrx.vue'
+// stores
 import { huddleStore } from '@/stores/huddle/huddle'
 import { chatStore } from '@/stores/chat/chat'
 import { noteStore } from '@/stores/note/note'
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
 import { authStore } from '@/stores/auth'
+
+// relative components
+import WidgetContainer from './components/WidgetContainer/index.vue'
+import Okrx from './components/Okrx.vue'
 
 const props = defineProps({
   macroableId: {
@@ -102,6 +104,7 @@ const props = defineProps({
 })
 
 // state
+const isCurrentOrganizationGoTeam = computed(() => authStore().isCurrentOrganizationGoTeam)
 const macroControl = useMacroControl()
 const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
 
