@@ -1,6 +1,6 @@
 import useCrud from '@/composables/pinia/useCrud'
 import { defineStore } from 'pinia'
-import type { Ref } from 'vue'
+import { type Ref } from 'vue'
 import type { OkrxIntegration } from '@/types/Okrx/OkrxIntegration'
 
 export const okrxIntegrationStore = defineStore('okrx_integration', () => {
@@ -11,8 +11,13 @@ export const okrxIntegrationStore = defineStore('okrx_integration', () => {
     }
   })
 
+  const isAlreadyIntegrated = (okrxId: number) => {
+    return crud.entries.value.some((integration: OkrxIntegration) => integration.okrx_id === okrxId)
+  }
+
   return {
     ...crud,
-    entries: crud.entries as Ref<OkrxIntegration[]>
+    isAlreadyIntegrated,
+    entries: crud.entries as Ref<OkrxIntegration[]>,
   }
 })

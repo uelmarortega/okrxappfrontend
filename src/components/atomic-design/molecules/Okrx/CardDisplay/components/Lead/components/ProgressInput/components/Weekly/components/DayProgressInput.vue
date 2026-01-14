@@ -1,7 +1,7 @@
 <template>
   <div class="relative z-[1]">
     <input
-      :disabled="okrx.status === Status.Retired"
+      :disabled="isDisabled"
       @change="submit"
       v-model="form.value"
       type="text"
@@ -26,6 +26,7 @@ import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
 import Form from '@/lib/Form'
 import useStringMath from '@/composables/utils/useStringMath'
+import { okrxIntegrationStore } from '@/stores/okrx/okrx_integration'
 
 // enum
 import Status from '@/enum/modules/okrx/Status'
@@ -63,6 +64,11 @@ const okrxEntry = computed(() =>
 )
 const dayAcronym = computed(() => props.dailyTarget.day.substring(0, 1))
 const isToday = computed(() => isSameDay(new Date(), parseISO(props.dailyTarget.date)))
+
+
+const isDisabled = computed(() => {
+  return props.okrx.status === Status.Retired || okrxIntegrationStore().isAlreadyIntegrated(props.okrx.okrx_id)
+})
 
 // methods
 function submit() {

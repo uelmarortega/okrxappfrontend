@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <input :disabled="okrx.status === Status.Retired" @focus="$emit('showTooltip', tooltipContent)" @blur="$emit('hideTooltip')" @change="submit"
+    <input :disabled="isDisabled" @focus="$emit('showTooltip', tooltipContent)" @blur="$emit('hideTooltip')" @change="submit"
       v-model="form.value" type="text" :class="(isToday ? 'border-primary ' : '') + classes"
       class="p-0 text-sm w-full text-center border border-gray-300 dark:border-gray-600 dark:text-white dark:bg-black-800/50 border-b-0 leading-none disabled:bg-gray-100" />
     <div class="absolute text-center top-full w-full text-[10px] text-gray-600 dark:text-black-400 whitespace-nowrap">
@@ -25,6 +25,7 @@ import type { OkrxEntry } from '@/types/Okrx/OkrxEntry'
 // store
 import { okrxEntryStore } from '@/stores/okrx/okrx_entry'
 import useStringMath from '@/composables/utils/useStringMath'
+import { okrxIntegrationStore } from '@/stores/okrx/okrx_integration'
 
 // enum
 import Status from '@/enum/modules/okrx/Status'
@@ -140,6 +141,10 @@ const classes = computed(() => {
     }
   }
   return
+})
+
+const isDisabled = computed(() => {
+  return props.okrx.status === Status.Retired || okrxIntegrationStore().isAlreadyIntegrated(props.okrx.okrx_id)
 })
 
 // methods
