@@ -161,11 +161,11 @@ const macros = computed(() => {
     MacroName.frameworks,
     MacroName.power_hour,
     MacroName.room_history,
-    MacroName.teramind,
   ]
 
   // only GoTeam organization has access to LinkedIn Learning
   if (authStore().isCurrentOrganizationGoTeam) {
+    _ordered_macros.push(MacroName.teramind)
     _ordered_macros.push(MacroName.linkedin_learning)
   }
 
