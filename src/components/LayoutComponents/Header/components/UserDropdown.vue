@@ -34,7 +34,7 @@
           </svg>
           Switch Organization
         </button>
-        <router-link :to="{ name: 'member.profile', params: { member_id: auth?.user_id } }"
+        <router-link v-if="authStore().isCurrentOrganizationGoTeam" :to="{ name: 'member.profile', params: { member_id: auth?.user_id } }"
           class="flex items-center w-full px-4 py-2 text-left text-[14px] leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:text-black-400 dark:hover:bg-black-600 dark:hover:text-white"
           @click="profile()">
           <svg class="w-4 h-3 text-gray-700 dark:text-white mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -44,6 +44,15 @@
           </svg>
           Manage Profile
         </router-link>
+        <a v-else :href="`${multiplaiUrl}/d/account/profile`" class="flex items-center w-full px-4 py-2 text-left text-[14px] leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:text-black-400 dark:hover:bg-black-600 dark:hover:text-white"
+          @click="profile()">
+          <svg class="w-4 h-3 text-gray-700 dark:text-white mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+            fill="none" viewBox="0 0 14 18">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M7 8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-2 3h4a4 4 0 0 1 4 4v2H1v-2a4 4 0 0 1 4-4Z" />
+          </svg>
+          Manage Profile
+        </a>
 
         <!-- <button
           class="flex items-center w-full px-4 py-2 text-left text-[14px] leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out"
@@ -80,6 +89,8 @@ import { authStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
 
 const auth = computed(() => authStore().user)
+const multiplaiUrl = computed(() => import.meta.env.VITE_MULTIPLAI_URL)
+
 const router = useRouter()
 
 function logout() {

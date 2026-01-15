@@ -7,8 +7,8 @@
 // npm dependencies
 import { computed } from 'vue';
 
-// constants
-import Permissions from '@/configs/Role/Permissions';
+// composables
+import usePermission from '@/composables/utils/Permission/usePermission';
 
 // relative components
 import Permission from './components/Permission/index.vue'
@@ -21,5 +21,5 @@ defineProps({
 })
 
 // computed
-const permissions = computed(() => Permissions)
+const permissions = computed(() => usePermission().getEnabledPermissions())
 </script>
