@@ -87,99 +87,101 @@ const props = defineProps({
 
 const macros = ref()
 
-const macro_list: Macro[] = [
-  {
-    icon: markRaw(TeamMemberCheckInIcon),
-    title: 'Team Member Check-in',
-    alias: 'checkin',
-    description: "Get to know your team member's mood for the day",
-    disabled: true,
-    is_visible: true,
-  },
-  {
-    icon: markRaw(AgendaIcon),
-    title: 'Agenda',
-    alias: 'agenda',
-    description: 'List of important matters you need to discuss',
-    disabled: true,
-    is_visible: true,
-  },
-  {
-    icon: markRaw(OkrxIcon),
-    title: 'Scoreboards',
-    alias: 'scoreboards',
-    description: 'Goals and scoreboards to measure team members progress',
-    disabled: true,
-    is_visible: true,
-  },
-  {
-    icon: markRaw(TopPriorityIcon),
-    title: 'Task Priorities',
-    alias: 'top_priorities',
-    description: 'Big, medium and small things that team members must perform for the day',
-    disabled: false,
-    is_visible: true,
-  },
-  {
-    icon: markRaw(RetrospectiveIcon),
-    title: 'Retrospective Statistics',
-    alias: 'retro_stats',
-    description: 'Displays your personals retrospective statistics based solely on your own performance data ',
-    disabled: false,
-    is_visible: true,
-  },
-  {
-    icon: markRaw(CoachingLogIcon),
-    title: 'Coaching Log',
-    alias: 'coaching_log',
-    description: 'Tracks individual coaching sessions with structured fields for discussion topics, outcomes and follow-ups',
-    disabled: false,
-    is_visible: true,
-  },
-  {
-    icon: markRaw(FrameworksIcon),
-    title: 'Frameworks',
-    alias: 'frameworks',
-    description: 'Available helpful frameworks visible during your session as training guide',
-    disabled: false,
-    is_visible: true,
-  },
-  {
-    icon: markRaw(PowerHourIcon),
-    title: 'Power Hour',
-    alias: 'power_hour',
-    description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
-    disabled: false,
-    is_visible: authStore().isCurrentOrganizationGoTeam,
-  },
-  {
-    icon: markRaw(RoomHistoryIcon),
-    title: '1:1 Meeting Room History',
-    alias: 'room_history',
-    description: "Logs and organizes historical 1:1 meeting details",
-    disabled: false,
-    is_visible: true,
-  },
-  {
-    icon: markRaw(TeramindIcon),
-    title: 'Teramind',
-    alias: 'teramind',
-    description: "Tracks user activity: hours worked, idle time and productivity status",
-    disabled: false,
-    is_visible: true,
-  },
-  {
-    icon: markRaw(LinkedInLearningIcon),
-    title: 'LinkedIn Learning',
-    alias: 'linkedin_learning',
-    description: 'View enrolled LinkedIn Learning courses',
-    disabled: false,
-    is_visible: authStore().isCurrentOrganizationGoTeam,
-  },
-]
-
 watchEffect(() => {
   macros.value = []
+  const macro_list: Macro[] = [
+    {
+      icon: markRaw(TeamMemberCheckInIcon),
+      title: 'Team Member Check-in',
+      alias: 'checkin',
+      description: "Get to know your team member's mood for the day",
+      disabled: true,
+      is_visible: true,
+    },
+    {
+      icon: markRaw(AgendaIcon),
+      title: 'Agenda',
+      alias: 'agenda',
+      description: 'List of important matters you need to discuss',
+      disabled: true,
+      is_visible: true,
+    },
+    {
+      icon: markRaw(OkrxIcon),
+      title: 'Scoreboards',
+      alias: 'scoreboards',
+      description: 'Goals and scoreboards to measure team members progress',
+      disabled: true,
+      is_visible: true,
+    },
+    {
+      icon: markRaw(TopPriorityIcon),
+      title: 'Task Priorities',
+      alias: 'top_priorities',
+      description: 'Big, medium and small things that team members must perform for the day',
+      disabled: false,
+      is_visible: true,
+    },
+    {
+      icon: markRaw(RetrospectiveIcon),
+      title: 'Retrospective Statistics',
+      alias: 'retro_stats',
+      description: 'Displays your personals retrospective statistics based solely on your own performance data ',
+      disabled: false,
+      is_visible: true,
+    },
+    {
+      icon: markRaw(CoachingLogIcon),
+      title: 'Coaching Log',
+      alias: 'coaching_log',
+      description: 'Tracks individual coaching sessions with structured fields for discussion topics, outcomes and follow-ups',
+      disabled: false,
+      is_visible: true,
+    },
+    {
+      icon: markRaw(FrameworksIcon),
+      title: 'Frameworks',
+      alias: 'frameworks',
+      description: 'Available helpful frameworks visible during your session as training guide',
+      disabled: false,
+      is_visible: true,
+    },
+    {
+      icon: markRaw(PowerHourIcon),
+      title: 'Power Hour',
+      alias: 'power_hour',
+      description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
+      disabled: false,
+      is_visible: authStore().isCurrentOrganizationGoTeam,
+    },
+    {
+      icon: markRaw(RoomHistoryIcon),
+      title: '1:1 Meeting Room History',
+      alias: 'room_history',
+      description: "Logs and organizes historical 1:1 meeting details",
+      disabled: false,
+      is_visible: true,
+    },
+    ...(authStore().isCurrentOrganizationGoTeam ? [
+      {
+        icon: markRaw(TeramindIcon),
+        title: 'Teramind',
+        alias: 'teramind',
+        description: "Tracks user activity: hours worked, idle time and productivity status",
+        disabled: false,
+        is_visible: true,
+      },
+      {
+        icon: markRaw(LinkedInLearningIcon),
+        title: 'LinkedIn Learning',
+        alias: 'linkedin_learning',
+        description: 'View enrolled LinkedIn Learning courses',
+        disabled: false,
+        is_visible: true,
+      },
+    ] : []),
+  ]
+  
   for (const macro of macro_list) {
     if (props.form.macros[`${macro.alias}`]) {
       macros.value.push({
