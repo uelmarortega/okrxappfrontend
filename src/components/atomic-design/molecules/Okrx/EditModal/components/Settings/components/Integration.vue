@@ -20,7 +20,7 @@
             <p v-if="isAlreadyConnectedToOtherScoreboard(provider)" class="text-base text-right dark:text-black-400">
               Already connected to another scoreboard
             </p>
-            <Button v-else :disabled="form.busy" @click="disconnect(provider)" size="md" variant="primary">
+            <Button v-else :disabled="form.busy" @click="disconnect(provider)" size="md" variant="danger">
               <Spinner color="purple" v-if="false" class="inline-block mr-2" />
               Disconnect
             </Button>
@@ -74,9 +74,9 @@ const integrations = computed(() => {
 const providers = computed(() => {
   return [
     {
-      name: 'DeepWorkZone',
+      name: 'Deep Work Zone',
       provider: OkrxIntegrationProvider.DeepWorkZone,
-      description: 'Track your DeepWorkZone sessions',
+      description: 'Track your Deep Work Zone sessions',
     }
   ]
 })
