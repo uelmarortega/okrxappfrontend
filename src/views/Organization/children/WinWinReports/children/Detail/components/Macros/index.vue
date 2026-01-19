@@ -101,7 +101,7 @@
       </router-link>
 
 
-      <router-link :to="{ name: 'win_win_report.teramind' }" custom v-slot="{ route, isActive, href, navigate }">
+      <router-link v-if="authStore().isCurrentOrganizationGoTeam" :to="{ name: 'win_win_report.teramind' }" custom v-slot="{ route, isActive, href, navigate }">
         <a v-tippy="{ content: 'Teramind', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
             navigate(evt)
