@@ -53,7 +53,7 @@ const roleFilter = computed(() => [
 const sortFilter = computed(() => [
   { label: 'Sort By Field', value: null },
   { label: 'Status', value: 'status' },
-  { label: 'Date', value: 'date' },
+  { label: 'Schedule', value: 'schedule' },
   { label: 'Team Member', value: 'member' },
   { label: 'Type', value: 'review_type' },
   { label: 'Leader/Facilitator', value: 'facilitator' },
