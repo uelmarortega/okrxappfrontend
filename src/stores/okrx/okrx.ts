@@ -17,6 +17,7 @@ import Status from '@/enum/modules/okrx/Status'
 import { kpiDetailStore } from '../kpi/kpi_detail'
 import { huddleUserStore } from '../huddle/huddle_user'
 import useOkrxSession from '@/composables/pinia/Okrx/useOkrxSession'
+import { okrxIntegrationStore } from './okrx_integration'
 
 export const okrxStore = defineStore('okrx', () => {
   const crud = useCrud({
@@ -46,6 +47,10 @@ export const okrxStore = defineStore('okrx', () => {
         kpiDetailStore().insert(okrx.kpi_detail)
       }
 
+      if (okrx.okrx_integrations) {
+        okrxIntegrationStore().merge(okrx.okrx_integrations)
+      }
+
       if (okrx.okrxable) {
         switch (okrx.okrxable_type) {
           case Model.Huddle:
@@ -66,16 +71,17 @@ export const okrxStore = defineStore('okrx', () => {
     }
   })
 
-  const duplicate = (id: number, include_progress = false, abort_controller: AbortController | null = null) => {
+  const duplicate = (
+    id: number,
+    include_progress = false,
+    abort_controller: AbortController | null = null
+  ) => {
     return new Promise((resolve, reject) => {
       axios
-        .post(
-          `${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/duplicate`,
-          {
-            include_progress: include_progress,
-            signal: abort_controller ? abort_controller.signal : null
-          }
-        )
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/duplicate`, {
+          include_progress: include_progress,
+          signal: abort_controller ? abort_controller.signal : null
+        })
         .then(({ data: { data } }) => {
           crud.insert(data)
           resolve(data)
@@ -96,7 +102,11 @@ export const okrxStore = defineStore('okrx', () => {
     })
   }
 
-  const transfer = (id: number, form: Form, abort_controller: AbortController | undefined = undefined) => {
+  const transfer = (
+    id: number,
+    form: Form,
+    abort_controller: AbortController | undefined = undefined
+  ) => {
     return new Promise((resolve, reject) => {
       form
         .post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/transfer`, {
@@ -115,7 +125,8 @@ export const okrxStore = defineStore('okrx', () => {
 
   const updateRecipient = (id: number, form: Form) => {
     return new Promise((resolve, reject) => {
-      form.patch(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/update_recipient`)
+      form
+        .patch(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/` + id + `/update_recipient`)
         .then(({ data: { data } }: any) => {
           crud.insert(data)
 
@@ -129,7 +140,8 @@ export const okrxStore = defineStore('okrx', () => {
 
   const storeKpi = (form: Form) => {
     return new Promise((resolve, reject) => {
-      form.post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/store_kpi`)
+      form
+        .post(`${import.meta.env.VITE_BACKEND_URL}/api/okrxs/store_kpi`)
         .then(({ data: { data } }: any) => {
           crud.insert(data)
 
@@ -148,7 +160,8 @@ export const okrxStore = defineStore('okrx', () => {
     immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {
-      crud.patch(id, form, abort_controller, immediate)
+      crud
+        .patch(id, form, abort_controller, immediate)
         .then((data) => {
           resolve(data)
           const okrx = data as Okrx
@@ -180,7 +193,8 @@ export const okrxStore = defineStore('okrx', () => {
     immediate: boolean = false
   ) => {
     return new Promise((resolve, reject) => {
-      crud.delete(id, params, abort_controller, immediate)
+      crud
+        .delete(id, params, abort_controller, immediate)
         .then(resolve)
         .catch((error) => {
           reject(error)
@@ -203,7 +217,13 @@ export const okrxStore = defineStore('okrx', () => {
    */
   const validateAccess = (okrx_id: number, params: object | null = null) => {
     return new Promise((resolve, reject) => {
-      axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/okrxs/${okrx_id}/validate_access`, { params })
+      axios
+        .get(
+          `${
+            import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''
+          }/api/okrxs/${okrx_id}/validate_access`,
+          { params }
+        )
         .then(({ data }) => {
           resolve(data)
         })
@@ -235,8 +255,8 @@ export const okrxStore = defineStore('okrx', () => {
             crud.insert(e.model)
           })
           .listen('.okrx.updated', (e: { model: any }) => {
-            const okrx = crud.entries.value.find(i => i.okrx_id === e.model.okrx_id)
-            // check if there is a change in the following values: 
+            const okrx = crud.entries.value.find((i) => i.okrx_id === e.model.okrx_id)
+            // check if there is a change in the following values:
             if (!okrx || useOkrx().checkAnyScoreboardRelevantChanges(e.model, okrx)) {
               okrxTrendStore().fetch([okrx.okrx_id], true)
             }
@@ -248,7 +268,7 @@ export const okrxStore = defineStore('okrx', () => {
           })
           .listen('.okrx.new_chat', (e: { model: any }) => {
             chatStore().insert(e.model)
-            const okrx = crud.entries.value.find(i => i.okrx_id === e.model.chatable_id)
+            const okrx = crud.entries.value.find((i) => i.okrx_id === e.model.chatable_id)
 
             if (okrx) {
               okrxStore().insert({
@@ -293,6 +313,6 @@ export const okrxStore = defineStore('okrx', () => {
     validateAccess,
     updateRecipient,
     storeKpi,
-    isKpi,
+    isKpi
   }
 })

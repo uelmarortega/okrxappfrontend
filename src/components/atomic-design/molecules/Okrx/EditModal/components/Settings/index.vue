@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="mx-auto max-w-[800px] p-4 py-6">
+    <PerfectScrollbar class="mx-auto max-w-[800px] max-h-[600px] overflow-y-auto p-4 py-6">
       <div class="mb-3 bg-white dark:bg-black-800 p-3 border dark:border-gray-600 rounded">
         <div class="font-semibold mb-4 dark:text-black-400">Scoreboard Settings</div>
         <div v-if="okrx.type === OkrxType.Okr" class="mb-6">
@@ -36,9 +36,11 @@
         </div>
       </div>
 
+      <Integration v-if="isAbleToIntegrate" :okrx="okrx" />
+
       <Retire v-if="okrx.status === Status.Active" :okrx="okrx" />
       <Restore @restored="$emit('restored')" v-if="okrx.status === Status.Retired" :okrx="okrx" />
-    </div>
+    </PerfectScrollbar>
   </div>
 </template>
 <script setup lang="ts">
@@ -51,6 +53,7 @@ import type { Okrx } from '@/types/Okrx/Okrx'
 
 // stores
 import { okrxStore } from '@/stores/okrx/okrx'
+import { authStore } from '@/stores/auth'
 
 // common components
 import FormInput from '@/components/atomic-design/molecules/FormInput.vue'
@@ -60,11 +63,13 @@ import Radio from '@/components/atomic-design/atoms/Radio.vue'
 // relative components
 import Retire from './components/Retire.vue'
 import Restore from './components/Restore.vue'
+import Integration from './components/Integration.vue'
 
 //enums
 import OkrxType from '@/enum/modules/okrx/OkrxType'
 import OkrxMeasurementType from '@/enum/modules/okrx/OkrxMeasurementType'
 import Status from '@/enum/modules/okrx/Status'
+import Model from '@/enum/modules/Model'
 
 const props = defineProps({
   okrx: {
@@ -89,7 +94,7 @@ const isNotAllowedForCumulativeAverage = computed(() => {
 
   const connectedOkrxs = okrxStore().entries.filter(okrx => (okrx.parent_id === props.okrx.okrx_id || okrx.recipient_id === props.okrx.okrx_id) && okrx.status === Status.Active)
 
-  if (! connectedOkrxs.length) {
+  if (!connectedOkrxs.length) {
     return true
   }
 
@@ -106,6 +111,10 @@ const isNotAllowedForCumulativeAverage = computed(() => {
   return true
 })
 
+const isAbleToIntegrate = computed<boolean>(() => {
+  return props.okrx.okrxable_type === Model.User && props.okrx.okrxable_id === authStore().user?.user_id
+})
+
 // methods
 function submit() {
   okrxStore().patch(props.okrx.okrx_id, form.value)
@@ -115,7 +124,6 @@ function submit() {
       })
     })
 }
-
 
 onMounted(() => {
   form.value.fill(props.okrx)
