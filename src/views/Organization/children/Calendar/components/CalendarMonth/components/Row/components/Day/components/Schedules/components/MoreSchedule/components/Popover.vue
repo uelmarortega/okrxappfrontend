@@ -17,7 +17,7 @@
             </div>
           </div>
           <div class="mb-2 px-2">
-            <ScheduleDetail :schedule="schedule" :day="day" v-for="schedule in displayableSchedules"
+            <ScheduleDetail :schedule="schedule" :day="day" v-for="schedule in hiddenSchedules"
               :key="schedule.schedule_id" />
           </div>
         </div>
@@ -61,4 +61,5 @@ const props = defineProps({
 const title = computed(() => {
   return format(props.day, 'eeee, dd MMMM yyyy')
 })
+const hiddenSchedules = computed(() => props.schedules.filter((schedule) => !props.displayableSchedules.includes(schedule)))
 </script>
