@@ -137,6 +137,7 @@ function fetch() {
         okrxable_id: props.okrxableId,
         okrxable_type: props.okrxableType,
         not_paginated: true,
+        eager_loads: ['okrxIntegrations'],
         // eager_loads: ['okrxWaypoints', 'okrxEntries'],
         // include_trends: true,
         eager_load_counts: ['unreadChats'],
