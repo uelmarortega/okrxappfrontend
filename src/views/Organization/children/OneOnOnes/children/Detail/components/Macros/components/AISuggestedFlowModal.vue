@@ -115,7 +115,6 @@ const oneOnOneMacros: any = {
   frameworks: MacroName.frameworks,
   power_hour: MacroName.power_hour,
   room_history: MacroName.room_history,
-  teramind: MacroName.teramind,
 }
 
 // computed
@@ -199,6 +198,7 @@ function displayDialog() {
 
 onMounted(() => {
   if (authStore().isCurrentOrganizationGoTeam) {
+    oneOnOneMacros.teramind = MacroName.teramind
     oneOnOneMacros.linkedin_learning = MacroName.linkedin_learning
   }
   
