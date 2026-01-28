@@ -230,7 +230,7 @@ export const sessionTranscriberStore = defineStore('session_transcriber', () => 
 
   function mergeCurrentUserAudio() {
     if (merger.value?.result && videoRoomStore().webrtc?.mainHandle?.audioStream?.merger?.result) {
-      console.log('add audio stream to merger')
+      // console.log('add audio stream to merger')
       const _stream = videoRoomStore().webrtc?.mainHandle.audioStream?.merger?.result
 
       if (_stream) {

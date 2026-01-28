@@ -14,6 +14,8 @@ type Session = {
 
   status: SessionStatus
   recording_status: SessionRecordingStatus
+  recording_stream_key: string
+  recording_ingest_endpoint: string
   transcription_status: TranscriptionStatus
   pmi_status: SessionStatus
   video_recording_url: string
