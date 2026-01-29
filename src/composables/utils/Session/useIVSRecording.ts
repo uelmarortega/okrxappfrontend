@@ -18,7 +18,7 @@ export default function useIVSRecording() {
     return new Promise((resolve, reject) => {
       useSessionRecorder().setRecordingStatus(SessionRecordingStatus.Pending)
       .then(async () => {
-        await sessionStore().initializeVideoRecording(session.session_id)
+        session = await sessionStore().initializeVideoRecording(session.session_id) as Session
 
         ivsClient = IVSBroadcastClient.create({
           ingestEndpoint: session.recording_ingest_endpoint,

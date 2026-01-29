@@ -106,8 +106,14 @@ function toggleRecord() {
     }
   } else if (recordingStatus.value == 'pending' || recordingStatus.value == 'stopped') {
     ivsRecording.startRecording(sessionStore().currentSession as Session)
-    .catch(() => {
-      Swal.fire('Error', 'Failed to start recording', 'error')
+    .catch((err) => {
+      console.error(err)
+      // check if NotAllowedError: Permission denied by user
+      if(err.message.includes('Permission denied by user')) {
+        toast.warning('User has cancelled the recording.')
+      } else {
+        Swal.fire('Error', 'Failed to start recording', 'error')
+      }
     })
     .finally(() => {
       isBusy.value = false
