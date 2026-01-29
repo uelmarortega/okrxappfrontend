@@ -13,6 +13,7 @@ import { watch } from 'vue';
 
 export default function useIVSRecording() {
   let ivsClient: AmazonIVSBroadcastClient | null
+  let screenStream: MediaStream | null
 
   async function startRecording(session: Session) {
     return new Promise((resolve, reject) => {
@@ -25,13 +26,15 @@ export default function useIVSRecording() {
           streamConfig: BASIC_FULL_HD_LANDSCAPE
         })
 
-        const stream = await navigator.mediaDevices.getDisplayMedia({
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
           audio: true,
           selfBrowserSurface: "include",
           video: true
         } as any)
 
-        ivsClient.addVideoInputDevice(stream, 'screen-source', { index: 0 });
+        detectWhenScreenStreamEnds()
+
+        ivsClient.addVideoInputDevice(screenStream, 'screen-source', { index: 0 });
         mergeCurrentUserAudio()
         mergeExistingParticipantAudio()
         await ivsClient.startBroadcast(session.recording_stream_key)
@@ -44,10 +47,27 @@ export default function useIVSRecording() {
     })
   }
 
+  function detectWhenScreenStreamEnds() {
+    screenStream?.getVideoTracks()[0].addEventListener('ended', () => {
+      stopRecording()
+      screenStream = null
+    })
+  }
+
+  function destroyScreenStream() {
+    if (screenStream) {
+      screenStream.getTracks().map((track) => {
+        track.stop()
+      })
+      screenStream = null
+    }
+  }
+
   function stopRecording() {
     if (ivsClient) {
       ivsClient.stopBroadcast()
       ivsClient = null
+      destroyScreenStream()
       
       return useSessionRecorder().setRecordingStatus(SessionRecordingStatus.Stopped)
     }
