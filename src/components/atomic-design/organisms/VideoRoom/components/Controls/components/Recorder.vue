@@ -78,6 +78,7 @@ const recordingBtnColor = computed(() => {
   switch (recordingStatus.value) {
     case 'pending':
     case 'stopped':
+    case 'completed':
       return 'text-white';
     case 'recording':
       return 'text-danger';
@@ -104,7 +105,7 @@ function toggleRecord() {
       isBusy.value = false
       Swal.fire('Unavailable', `${currentRecorder.value?.profile?.first_name} is currently recording.`, 'warning')
     }
-  } else if (recordingStatus.value == 'pending' || recordingStatus.value == 'stopped') {
+  } else if (recordingStatus.value == 'pending' || recordingStatus.value == 'stopped' || recordingStatus.value == 'completed') {
     ivsRecording.startRecording(sessionStore().currentSession as Session)
     .catch((err) => {
       console.error(err)
