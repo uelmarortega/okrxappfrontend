@@ -4,9 +4,9 @@
       <Spinner color="purple" size="6" class="spinner" variant="light" label="Loading..." />
     </div>
     <video v-else class="w-full video-js rounded-md bg-[#0000000a]" ref="video" />
-    <div class="flex mt-2">
+    <div v-if="sessionIVSRecordings.length > 1" class="flex mt-2">
       <div class="mx-auto border bg-gray-100 rounded-md px-3 py-1 gap-2 flex">
-        <div v-for="(recording, index) in sessionIVSRecordings" :key="recording.session_ivs_recording_id"
+        <div v-for="(recording, index) in sessionIVSRecordings" :key="recording.session_ivs_recording_id" v-tippy="{ content: 'Recording ' + (index + 1) }"
           class="cursor-pointer w-4 h-4 rounded-full" :class="index === currentIndex ? 'bg-primary' : 'bg-gray-400'"
           @click="currentIndex = index; updateCurrentVideo(true)"></div>
       </div>
