@@ -1,6 +1,6 @@
 <template>
   <div>
-    <button :disabled="sessionRecorderStore().isLoading" v-if="recordingStatus == SessionRecordingStatus.Pending || recordingStatus == SessionRecordingStatus.Stopped"
+    <button :disabled="sessionRecorderStore().isLoading" v-if="recordingStatus == SessionRecordingStatus.Pending || recordingStatus == SessionRecordingStatus.Stopped || recordingStatus == SessionRecordingStatus.Completed"
       @click="toggleRecord" v-tippy="{ content: 'Start Recording' }"
       class="active:opacity-75 w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
       :class="recordingBtnColor">
