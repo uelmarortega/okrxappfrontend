@@ -28,13 +28,13 @@ export default function useSessionRecorder() {
   function setRecordingStatus(status: string) {
     return new Promise((resolve, reject) => {
       checkRecorderAccess()
-      .then(() => {
+      .then(async () => {
         const form = new Form({
           last_recorded_by: authStore().user?.user_id,
           recording_status: status
         })
 
-        sessionStore().patch(sessionId.value || sessionStore().currentSession?.session_id || 0, form)
+        await sessionStore().patch(sessionId.value || sessionStore().currentSession?.session_id || 0, form)
         resolve(true)
       })
       .catch(reject)
