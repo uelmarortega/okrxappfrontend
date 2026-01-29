@@ -56,10 +56,10 @@ function initializeVideoPlayer() {
   player = videojs(video.value || '', {
     controls: true,
     sources: [{
-      src: `https:dev.okrx.app/${currentRecording.value.recording_s3_key_prefix}/media/hls/master.m3u8`,
+      src: `${ import.meta.env.VITE_ENV === 'local' ? 'https://dev.okrx.app' : '' }/${currentRecording.value.recording_s3_key_prefix}/media/hls/master.m3u8`,
       type: 'application/x-mpegURL'
     }],
-    poster: `https:dev.okrx.app/${currentRecording.value.recording_s3_key_prefix}/media/thumbnails/thumb0.jpg`
+    poster: `${ import.meta.env.VITE_ENV === 'local' ? 'https://dev.okrx.app' : '' }/${currentRecording.value.recording_s3_key_prefix}/media/thumbnails/thumb0.jpg`
   })
 
   player.on('ended', () => {
@@ -74,7 +74,7 @@ function initializeVideoPlayer() {
 }
 
 function updateCurrentVideo(play: boolean = false) {
-  player?.src(`https:dev.okrx.app/${currentRecording.value.recording_s3_key_prefix}/media/hls/master.m3u8`)
+  player?.src(`${ import.meta.env.VITE_ENV === 'local' ? 'https://dev.okrx.app' : '' }/${currentRecording.value.recording_s3_key_prefix}/media/hls/master.m3u8`)
 
   if(play) {
     player?.play()
