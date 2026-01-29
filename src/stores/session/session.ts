@@ -103,8 +103,8 @@ export const sessionStore = defineStore('session', () => {
     return new Promise((resolve, reject) => {
       axios.post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/sessions/${session_id}/initialize_video_recording`)
       .then((response) => {
-        crud.insert(response.data)
-        resolve(response.data)
+        crud.insert(response.data.data)
+        resolve(response.data.data)
       })
       .catch(reject)
     })
