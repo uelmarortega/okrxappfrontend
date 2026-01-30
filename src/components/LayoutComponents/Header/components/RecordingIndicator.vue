@@ -122,11 +122,11 @@ onBeforeUnmount(() => {
   window.removeEventListener('beforeunload', attemptToPreventUnload);
 })
 
-watch(() => currentSession.value?.status, (new_value, old_value) => {
-  if (old_value == SessionStatus.InProgress && new_value != SessionStatus.InProgress && currentSession.value?.recording_status == SessionRecordingStatus.Recording && currentSession.value?.last_recorded_by == authStore().user?.user_id) {
-    sessionRecorderStore().stopRecording()
-  }
-})
+// watch(() => currentSession.value?.status, (new_value, old_value) => {
+//   if (old_value == SessionStatus.InProgress && new_value != SessionStatus.InProgress && currentSession.value?.recording_status == SessionRecordingStatus.Recording && currentSession.value?.last_recorded_by == authStore().user?.user_id) {
+//     sessionRecorderStore().stopRecording()
+//   }
+// })
 watch(() => currentSession.value?.session_id, () => {
   if (currentSession.value) {
     timerStore().listen(currentSession.value.session_id, 'session-recorder')
