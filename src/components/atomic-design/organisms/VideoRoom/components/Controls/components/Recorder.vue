@@ -45,7 +45,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onBeforeMount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import Swal from 'sweetalert2'
 
 // composables
@@ -134,7 +134,7 @@ onMounted(() => {
   }
 })
 
-onBeforeMount(() => {
+onBeforeUnmount(() => {
   ivsRecording.stopRecording()
 })
 </script>
