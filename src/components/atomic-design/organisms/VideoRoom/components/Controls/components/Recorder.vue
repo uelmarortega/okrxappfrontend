@@ -1,19 +1,19 @@
 <template>
   <div>
-    <button :disabled="sessionRecorderStore().isLoading" v-if="recordingStatus == SessionRecordingStatus.Pending || recordingStatus == SessionRecordingStatus.Stopped"
-      @click="toggleRecord" v-tippy="{ content: recordingBtnTooltip }"
+    <button :disabled="sessionRecorderStore().isLoading" v-if="recordingStatus == SessionRecordingStatus.Pending || recordingStatus == SessionRecordingStatus.Stopped || recordingStatus == SessionRecordingStatus.Completed"
+      @click="toggleRecord" v-tippy="{ content: 'Start Recording' }"
       class="active:opacity-75 w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center"
       :class="recordingBtnColor">
       <Fa :icon="['fas', 'record-vinyl']" />
     </button>
     <button :disabled="sessionRecorderStore().isLoading"
       v-else-if="recordingStatus == SessionRecordingStatus.Paused || recordingStatus == SessionRecordingStatus.Recording"
-      @click="toggleRecord" v-tippy="{ content: 'Stop Recording' }"
+      @click="toggleRecord" v-tippy="{ content: recordingBtnTooltip }"
       class="active:opacity-75 text-danger w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fas', 'circle']" />
     </button>
 
-    <button :disabled="sessionRecorderStore().isLoading" v-show="recordingStatus == SessionRecordingStatus.Paused"
+    <!-- <button :disabled="sessionRecorderStore().isLoading" v-show="recordingStatus == SessionRecordingStatus.Paused"
       @click="togglePauseContinue" v-tippy="{ content: 'Continue Recording' }"
       class="active:opacity-75 text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fal', 'circle-play']" />
@@ -22,9 +22,9 @@
       @click="togglePauseContinue" v-tippy="{ content: 'Pause Recording' }"
       class="active:opacity-75 text-white w-[40px] p-2 focus:ring-blue-300 focus:outline-none focus:ring-2 rounded text-center">
       <Fa :icon="['fas', 'pause']" />
-    </button>
+    </button> -->
 
-    <Teleport to="body" v-if="recordingStatus == 'requesting' || isBusy">
+    <Teleport to="body" v-if="isBusy">
       <div class="fixed h-full w-full bg-black/50 top-0 left-0 z-[100] flex">
         <div class="w-[600px] mx-auto my-auto bg-white rounded p-5 dark:bg-black-700 shadow-lg border">
           <div class="text-center">
@@ -45,7 +45,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import Swal from 'sweetalert2'
 
 // composables
@@ -59,9 +59,13 @@ import { sessionRecorderStore } from '@/stores/session/session_recorder';
 import { sessionStore } from '@/stores/session/session';
 import { authStore } from '@/stores/auth';
 import { userStore } from '@/stores/user';
+import useIVSRecording from '@/composables/utils/Session/useIVSRecording';
+import type { Session } from '@/types/Session/Session';
 
 // refs
 const isBusy = ref(false);
+
+const ivsRecording = useIVSRecording()
 
 // computed
 const isAllowedToRecord = computed(() => {
@@ -74,6 +78,7 @@ const recordingBtnColor = computed(() => {
   switch (recordingStatus.value) {
     case 'pending':
     case 'stopped':
+    case 'completed':
       return 'text-white';
     case 'recording':
       return 'text-danger';
@@ -86,19 +91,7 @@ const recordingBtnColor = computed(() => {
   return
 })
 const recordingBtnTooltip = computed(() => {
-  switch (recordingStatus.value) {
-    case 'pending':
-    case 'stopped':
-      return 'Start Recording (Beta)';
-    case 'recording':
-      return isAllowedToRecord.value ? 'Recording in progress (Click to stop)' : `${currentRecorder.value?.profile?.first_name} is recording this call`;
-    case 'requesting':
-      return 'Requesting to start recording';
-    case 'stopping':
-      return 'Uploading recording';
-  }
-
-  return
+  return isAllowedToRecord.value ? 'Recording in progress (Click to stop)' : `${currentRecorder.value?.profile?.first_name} is recording this call`;
 })
 
 // methods
@@ -106,33 +99,26 @@ function toggleRecord() {
   isBusy.value = true
   if (recordingStatus.value == 'recording' || recordingStatus.value == SessionRecordingStatus.Paused) {
     if (isAllowedToRecord.value) {
-      sessionRecorderStore().stopRecording()
+      ivsRecording.stopRecording()
       isBusy.value = false
     } else {
       isBusy.value = false
       Swal.fire('Unavailable', `${currentRecorder.value?.profile?.first_name} is currently recording.`, 'warning')
     }
-  } else if (recordingStatus.value == 'pending' || recordingStatus.value == 'stopped') {
-    sessionRecorderStore().startRecording()
-      .finally(() => {
-        isBusy.value = false
-      })
-  }
-}
-
-function togglePauseContinue() {
-  if (recordingStatus.value == 'paused') {
-    if (isAllowedToRecord.value) {
-      sessionRecorderStore().continueRecording()
-    } else {
-      Swal.fire('Unavailable', `${currentRecorder.value?.profile?.first_name} is currently recording.`, 'warning')
-    }
-  } else if (recordingStatus.value == 'recording') {
-    if (isAllowedToRecord.value) {
-      sessionRecorderStore().pauseRecording()
-    } else {
-      Swal.fire('Unavailable', `${currentRecorder.value?.profile?.first_name} is currently recording.`, 'warning')
-    }
+  } else if (recordingStatus.value == 'pending' || recordingStatus.value == 'stopped' || recordingStatus.value == 'completed') {
+    ivsRecording.startRecording(sessionStore().currentSession as Session)
+    .catch((err) => {
+      console.error(err)
+      // check if NotAllowedError: Permission denied by user
+      if(err.message.includes('Permission denied by user')) {
+        toast.warning('User has cancelled the recording.')
+      } else {
+        Swal.fire('Error', 'Failed to start recording', 'error')
+      }
+    })
+    .finally(() => {
+      isBusy.value = false
+    })
   }
 }
 
@@ -146,5 +132,9 @@ onMounted(() => {
     sessionRecorderStore().startRecordingImmediately = false
     toggleRecord()
   }
+})
+
+onBeforeUnmount(() => {
+  ivsRecording.stopRecording()
 })
 </script>

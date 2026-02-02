@@ -27,7 +27,7 @@
     <div v-if="isExpanded && form" class="p-3 border-t dark:border-t-gray-600 dark:!text-black-400">
       <Form
         ref="vForm"
-        @submitted="isEditingResponse = false"
+        @submitted="handleSubmitted"
         v-if="isEditingResponse"
         :readonly="readonly"
         :form="form"
@@ -130,6 +130,14 @@ const responseDate = computed(() => {
   }
   return null
 })
+
+function handleSubmitted() {
+  isEditingResponse.value = false
+
+  if (vForm.value) {
+    vForm.value.$el.closest('.ps').scrollTop = 0
+  }
+}
 
 onBeforeMount(() => {
   if (formResponses.value.length > 0 && !props.readonly) {

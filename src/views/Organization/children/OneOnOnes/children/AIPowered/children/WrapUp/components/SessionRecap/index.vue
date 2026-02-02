@@ -33,8 +33,7 @@
           </div>
         </div>
 
-        <Recorder :isSummaryVisible="false" :actionableData="oneOnOne" :actionableId="oneOnOne.one_on_one_id"
-          :session="prevSession" v-else />
+        <Recorder :isSummaryVisible="false" :session="prevSession" v-else />
       </div>
     </div>
 
