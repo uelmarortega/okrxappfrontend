@@ -158,8 +158,8 @@ const macros = computed(() => {
     MacroName.top_priorities,
     MacroName.retro_stats,
     MacroName.coaching_log,
+    MacroName.deep_work_zone,
     MacroName.frameworks,
-    MacroName.power_hour,
     MacroName.room_history,
   ]
 
@@ -227,8 +227,8 @@ function getRouteName(macro: string) {
       return { name: 'one_on_one.coaching', query: route.query }
     case MacroName.frameworks:
       return { name: 'one_on_one.frameworks', query: route.query }
-    case MacroName.power_hour:
-      return { name: 'one_on_one.powerhour', query: route.query }
+    case MacroName.deep_work_zone:
+      return { name: 'one_on_one.deep_work_zone', query: route.query }
     case MacroName.room_history:
       return { name: 'one_on_one.histories', query: route.query }
     case MacroName.teramind:

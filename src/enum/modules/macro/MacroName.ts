@@ -14,6 +14,7 @@ enum MacroName {
     power_hour = 'Power Hour',
     coaching_log = 'Coaching Log',
     linkedin_learning = 'LinkedIn Learning',
+    deep_work_zone = 'Deep Work Zone',
   }
   
   export default MacroName
