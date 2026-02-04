@@ -1,6 +1,5 @@
 <template>
   <div class="bg-white dark:bg-black-700 rounded-lg shadow-sm overflow-hidden">
-    <!-- Header Table -->
     <table class="table-fixed w-full">
       <thead>
         <tr class="bg-gray-50 dark:bg-black-800">
@@ -24,7 +23,6 @@
       </thead>
     </table>
 
-    <!-- Scrollable Body with PerfectScrollbar -->
     <PerfectScrollbar class="w-full h-[400px]">
       <table class="table-fixed w-full">
         <tbody>
@@ -37,7 +35,7 @@
             </td>
             <td class="w-[15%] px-6 py-4 whitespace-nowrap">
               <span class="text-sm font-medium text-gray-800 dark:text-gray-200">
-                {{ session.sessionType }}
+                {{ session.session_type }}
               </span>
             </td>
             <td class="w-[15%] px-6 py-4 whitespace-nowrap">
@@ -46,11 +44,10 @@
               </span>
             </td>
             <td class="w-[45%] px-6 py-4">
-              <PresenceScoreBar :score="session.presenceScore" :segments="session.segments" />
+              <PresenceScoreBar :score="session.presence_score" :segments="session.segments" />
             </td>
           </tr>
 
-          <!-- Empty State -->
           <tr v-if="sessions.length === 0">
             <td colspan="4" class="px-6 py-12 text-center">
               <div class="flex flex-col items-center">
@@ -83,9 +80,9 @@ interface Segment {
 interface Session {
   id: string | number
   date: Date | string
-  sessionType: 'Standard' | 'Drop-in'
+  session_type: 'Standard' | 'Drop-in'
   duration: number
-  presenceScore: number
+  presence_score: number
   segments?: Segment[]
 }
 
@@ -96,7 +93,7 @@ defineProps({
   }
 })
 
-const formatDate = (date: Date | string): string => {
+function formatDate(date: Date | string): string {
   const d = typeof date === 'string' ? new Date(date) : date
   return format(d, 'MMM dd, yyyy - hh:mma').toLowerCase().replace(/(\d{2}:\d{2})([ap]m)/, '$1$2')
 }
