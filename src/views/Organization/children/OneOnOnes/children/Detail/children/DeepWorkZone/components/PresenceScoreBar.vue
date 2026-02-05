@@ -15,15 +15,15 @@
 
     <div :class="[
       'px-2 py-1 rounded text-xs font-semibold text-white min-w-[45px] text-center',
-      getScoreBgColor(score)
+      getPresenceBgColor(presence)
     ]">
-      {{ score }}%
+      {{ presence }}%
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, type PropType } from 'vue'
 
 type SegmentType = 'focused' | 'warning' | 'distracted' | 'empty'
 
@@ -33,32 +33,45 @@ interface Segment {
 }
 
 const props = defineProps({
-  score: {
+  presence: {
     type: Number,
     required: true,
     validator: (value: number) => value >= 0 && value <= 100
   },
-  segments: {
-    type: Array as () => Segment[],
-    default: null
+  presence_data: {
+    type: Array as PropType<(number | null)[]>,
+    default: () => []
   }
 })
 
 const normalized_segments = computed<Segment[]>(() => {
-  if (props.segments && props.segments.length > 0) {
-    return props.segments
+  if (props.presence_data && props.presence_data.length > 0) {
+    const segments: Segment[] = []
+    const segment_width = 100 / props.presence_data.length
+
+    props.presence_data.forEach((value) => {
+      let type: SegmentType = 'empty'
+      if (value !== null) {
+        if (value >= 80) type = 'focused'
+        else if (value >= 50) type = 'warning'
+        else type = 'distracted'
+      }
+      segments.push({ type, width: segment_width })
+    })
+
+    return segments
   }
 
-  const score = props.score
+  const presence = props.presence
   const result: Segment[] = []
 
-  if (score === 0) {
+  if (presence === 0) {
     return [{ type: 'empty', width: 100 }]
   }
 
-  const focused_width = score * 0.7
-  const warning_width = Math.min(15, score * 0.15)
-  const distracted_width = Math.min(8, score * 0.08)
+  const focused_width = presence * 0.7
+  const warning_width = Math.min(15, presence * 0.15)
+  const distracted_width = Math.min(8, presence * 0.08)
   const empty_width = 100 - focused_width - warning_width - distracted_width
 
   if (focused_width > 0) {
@@ -94,11 +107,11 @@ function getSegmentColor(type: SegmentType): string {
   }
 }
 
-function getScoreBgColor(score: number): string {
-  if (score >= 90) return 'bg-purple-600'
-  if (score >= 70) return 'bg-purple-600'
-  if (score >= 50) return 'bg-orange-500'
-  if (score > 0) return 'bg-red-500'
+function getPresenceBgColor(presence: number): string {
+  if (presence >= 90) return 'bg-purple-600'
+  if (presence >= 70) return 'bg-purple-600'
+  if (presence >= 50) return 'bg-orange-500'
+  if (presence > 0) return 'bg-red-500'
   return 'bg-gray-400'
 }
 </script>

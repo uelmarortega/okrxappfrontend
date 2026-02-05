@@ -30,21 +30,21 @@
             class="border-b border-gray-100 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-black-600 transition-colors">
             <td class="w-[20%] px-6 py-4 whitespace-nowrap">
               <span class="text-sm font-medium text-gray-800 dark:text-gray-200">
-                {{ formatDate(session.date) }}
+                {{ session.date }}
+              </span>
+            </td>
+            <td class="w-[15%] px-6 py-4 whitespace-nowrap">
+              <span class="text-sm font-medium text-gray-800 dark:text-gray-200 capitalize">
+                {{ session.type }}
               </span>
             </td>
             <td class="w-[15%] px-6 py-4 whitespace-nowrap">
               <span class="text-sm font-medium text-gray-800 dark:text-gray-200">
-                {{ session.session_type }}
-              </span>
-            </td>
-            <td class="w-[15%] px-6 py-4 whitespace-nowrap">
-              <span class="text-sm font-medium text-gray-800 dark:text-gray-200">
-                {{ session.duration }} mins
+                {{ session.duration }}
               </span>
             </td>
             <td class="w-[45%] px-6 py-4">
-              <PresenceScoreBar :score="session.presence_score" :segments="session.segments" />
+              <PresenceScoreBar :presence="session.presence" :presence_data="session.presence_data" />
             </td>
           </tr>
 
@@ -67,34 +67,14 @@
 </template>
 
 <script setup lang="ts">
-import { format } from 'date-fns'
+import type { PropType } from 'vue'
 import PresenceScoreBar from './PresenceScoreBar.vue'
-
-type SegmentType = 'focused' | 'warning' | 'distracted' | 'empty'
-
-interface Segment {
-  type: SegmentType
-  width: number
-}
-
-interface Session {
-  id: string | number
-  date: Date | string
-  session_type: 'Standard' | 'Drop-in'
-  duration: number
-  presence_score: number
-  segments?: Segment[]
-}
+import type { DeepWorkZoneSessionHistoryData } from '@/types/DeepWorkZone/DeepWorkZone'
 
 defineProps({
   sessions: {
-    type: Array as () => Session[],
+    type: Array as PropType<DeepWorkZoneSessionHistoryData[]>,
     default: () => []
   }
 })
-
-function formatDate(date: Date | string): string {
-  const d = typeof date === 'string' ? new Date(date) : date
-  return format(d, 'MMM dd, yyyy - hh:mma').toLowerCase().replace(/(\d{2}:\d{2})([ap]m)/, '$1$2')
-}
 </script>
