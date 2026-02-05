@@ -15,6 +15,7 @@ import useSessionPresence from '@/composables/pinia/Session/useSessionPresence'
 import { coachingLogStore } from '../macro/coaching_log'
 import axios from 'axios'
 import Model from '@/enum/modules/Model'
+import { sessionIVSRecordingStore } from './session_ivs_recording'
 
 export const sessionStore = defineStore('session', () => {
   const crud = useCrud({
@@ -50,6 +51,9 @@ export const sessionStore = defineStore('session', () => {
       }
       if (session.coaching_log) {
         coachingLogStore().insert(session.coaching_log)
+      }
+      if (session.session_ivs_recordings) {
+        sessionIVSRecordingStore().merge(session.session_ivs_recordings)
       }
     }
   })
@@ -95,6 +99,17 @@ export const sessionStore = defineStore('session', () => {
     return axios.get(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/sessions/${session_id}/ai_usage`)
   }
 
+  function initializeVideoRecording(session_id: number) {
+    return new Promise((resolve, reject) => {
+      axios.post(`${import.meta.env.VITE_ENV === 'local' ? import.meta.env.VITE_BACKEND_URL : ''}/api/sessions/${session_id}/initialize_video_recording`)
+      .then((response) => {
+        crud.insert(response.data.data)
+        resolve(response.data.data)
+      })
+      .catch(reject)
+    })
+  }
+
   return {
     ...crud,
     entries: crud.entries.value as Session[],
@@ -102,5 +117,6 @@ export const sessionStore = defineStore('session', () => {
     fetchAiUsage,
     ...useSession(crud),
     ...useSessionPresence(),
+    initializeVideoRecording
   }
 })

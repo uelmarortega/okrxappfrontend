@@ -1,6 +1,6 @@
 <template>
   <button @click="showVideo" class="flex items-center border-l pl-3 font-semibold dark:border-l-gray-600"
-    v-if="recorderStatus != 'pending' && recorderStatus != 'stopped'">
+    v-if="recorderStatus != SessionRecordingStatus.Pending && recorderStatus != SessionRecordingStatus.Stopped && !(recorderStatus == SessionRecordingStatus.Completed && currentSession?.status == SessionStatus.InProgress)">
     <div class="flex items-center dark:text-black-400" :class="recordingClass">
       <div class="mr-2 relative border-4 border-gray-500 rounded-full inline-block w-[26px] h-[26px] dark:border-gray-600">
         <Fa v-if="recorderStatus != SessionRecordingStatus.Completed" :class="recordingBtnColor" class="absolute-center"
@@ -122,11 +122,11 @@ onBeforeUnmount(() => {
   window.removeEventListener('beforeunload', attemptToPreventUnload);
 })
 
-watch(() => currentSession.value?.status, (new_value, old_value) => {
-  if (old_value == SessionStatus.InProgress && new_value != SessionStatus.InProgress && currentSession.value?.recording_status == SessionRecordingStatus.Recording && currentSession.value?.last_recorded_by == authStore().user?.user_id) {
-    sessionRecorderStore().stopRecording()
-  }
-})
+// watch(() => currentSession.value?.status, (new_value, old_value) => {
+//   if (old_value == SessionStatus.InProgress && new_value != SessionStatus.InProgress && currentSession.value?.recording_status == SessionRecordingStatus.Recording && currentSession.value?.last_recorded_by == authStore().user?.user_id) {
+//     sessionRecorderStore().stopRecording()
+//   }
+// })
 watch(() => currentSession.value?.session_id, () => {
   if (currentSession.value) {
     timerStore().listen(currentSession.value.session_id, 'session-recorder')

@@ -1,7 +1,10 @@
 <template>
   <div class="container">
-    <!-- video playback -->
-    <VideoPlayback v-if="session.recording_status == SessionRecordingStatus.Completed"
+    <!-- check if there is recording_stream_key. it means it is IVS Recording -->
+    <div v-if="session.recording_stream_key">
+      <IVSRecordings :session="session" />
+    </div>
+    <VideoPlayback v-else-if="session.recording_status == SessionRecordingStatus.Completed"
       :videoUrl="session?.video_recording_url" :session="session" :is-modal="isModal" :start-time="startTimeDuration" />
     <div v-else class="bg-gray-200 p-3 rounded text-center text-gray-500 dark:bg-black-800">
       No Playback Video Available
@@ -136,6 +139,7 @@ import Transcript from './components/Transcript/index.vue'
 import Summary from './components/Summary/index.vue'
 import SessionRecordingStatus from '@/enum/modules/session/SessionRecordingStatus'
 import Participation from './components/Participation/index.vue'
+import IVSRecordings from './components/IVSRecordings.vue'
 
 const props = defineProps({
   session: {
@@ -171,8 +175,7 @@ const navItems = computed(() => {
 })
 
 function fetchSessionAttendance() {
-  isFetchingSession.value = true
-  sessionAttendanceStore()
+  return sessionAttendanceStore()
     .get({
       params: {
         session_id: props.session.session_id,
@@ -180,19 +183,21 @@ function fetchSessionAttendance() {
       },
       use_fetch_history: true
     })
-    .finally(() => {
-      isFetchingSession.value = false
-    })
 }
 
 function redirectDuration(duration: number) {
   startTimeDuration.value = duration
 }
 
-onMounted(() => {
+onMounted(async () => {
+  isFetchingSession.value = true
+
   if (props.session.transcription_status == TranscriptionStatus.Completed) {
-    fetchSessionAttendance()
+    await fetchSessionAttendance()
   }
+
+  isFetchingSession.value = false
+
 
   if (!props.isSummaryVisible) {
     view.value = 'transcript'
@@ -203,7 +208,11 @@ watch(
   () => props.session.transcription_status,
   () => {
     if (props.session.transcription_status == TranscriptionStatus.Completed) {
+      isFetchingSession.value = true
       fetchSessionAttendance()
+      .then(() => {
+        isFetchingSession.value = false
+      })
     }
   }
 )
