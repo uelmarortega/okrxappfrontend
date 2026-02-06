@@ -2,19 +2,21 @@
   <div class="p-4 bg-gray-50 dark:bg-black-900 min-h-full">
     <Header />
 
-    <StatsBar :level="store.level" />
+    <StatsBar :user_stat="store.user_stat" />
 
-    <SessionFilters
-      @filter-session-type="handleSessionTypeFilter"
-      @filter-date="handleDateFilter"
+    <SessionFilters @search="handleSearch" @filter-session-type="handleSessionTypeFilter"
+      @filter-date="handleDateFilter" />
+
+    <SessionsTable 
+      :session_history="store.session_history" 
+      :is_loading_more="store.isLoadingMore"
+      @load-more="handleLoadMore" 
     />
-
-    <SessionsTable :sessions="filtered_sessions" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, type PropType } from 'vue'
+import { ref, computed, onMounted, watch, type PropType } from 'vue'
 
 // store
 import { deepWorkZoneStore } from '@/stores/deepworkzone/deepworkzone'
@@ -31,7 +33,6 @@ import SessionFilters from './components/SessionFilters.vue'
 import SessionsTable from './components/SessionsTable.vue'
 
 // types
-import type { DeepWorkZoneSessionHistoryData } from '@/types/DeepWorkZone/DeepWorkZone'
 import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 const props = defineProps({
@@ -43,23 +44,16 @@ const props = defineProps({
 
 const store = deepWorkZoneStore()
 
+const search_query = ref('')
 const session_type_filter = ref('')
 const date_filter = ref('')
 
 const oneOnOneUserMember = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.role == OneOnOneUserRole.Member))
 const member = computed(() => userStore().entries.find(i => i.user_id == oneOnOneUserMember.value?.user_id))
 
-const filtered_sessions = computed<DeepWorkZoneSessionHistoryData[]>(() => {
-  let result = store.sessionHistory
-
-  if (session_type_filter.value) {
-    result = result.filter(session =>
-      session.type.toLowerCase() === session_type_filter.value.toLowerCase()
-    )
-  }
-
-  return result
-})
+function handleSearch(search: string) {
+  search_query.value = search
+}
 
 function handleSessionTypeFilter(type: string) {
   session_type_filter.value = type
@@ -69,21 +63,56 @@ function handleDateFilter(date: string) {
   date_filter.value = date
 }
 
-function fetchDeepWorkZoneData() {
+function fetchUserStat() {
   const go_team_id = member.value?.go_team_id
 
   if (!go_team_id) {
     return
   }
 
-  store.fetchDeepWorkZone({
-    go_team_id: go_team_id,
-    reference: 'current',
-    range: 'week'
+  store.fetchUserStat({
+    go_team_id: go_team_id
   })
 }
 
+function fetchSessionHistory() {
+  const go_team_id = member.value?.go_team_id
+
+  if (!go_team_id) {
+    return
+  }
+
+  store.fetchSessionHistory({
+    go_team_id: go_team_id,
+    keyword: search_query.value || undefined,
+    type: session_type_filter.value || undefined,
+    date: date_filter.value || undefined
+  })
+}
+
+function handleLoadMore(page: number) {
+  const go_team_id = member.value?.go_team_id
+
+  if (!go_team_id) {
+    return
+  }
+
+  store.fetchMoreSessions({
+    go_team_id: go_team_id,
+    keyword: search_query.value || undefined,
+    type: session_type_filter.value || undefined,
+    date: date_filter.value || undefined,
+    page: page
+  })
+}
+
+// Watch filters and refetch session history when they change
+watch([search_query, session_type_filter, date_filter], () => {
+  fetchSessionHistory()
+})
+
 onMounted(() => {
-  fetchDeepWorkZoneData()
+  fetchUserStat()
+  fetchSessionHistory()
 })
 </script>

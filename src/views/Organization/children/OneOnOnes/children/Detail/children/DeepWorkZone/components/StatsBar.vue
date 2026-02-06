@@ -5,7 +5,7 @@
       <div class="w-8 h-8 flex items-center justify-center">
         <img :src="title_badge" alt="Skill Level Badge" />
       </div>
-      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ level?.title ?? 'Beginner' }}</span>
+      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ user_stat?.data?.level?.rank ?? 'NA' }}</span>
     </div>
 
     <div
@@ -13,7 +13,7 @@
       <div class="w-8 h-8 flex items-center justify-center">
         <img src="/images/deepworkzone/gold_cup.svg" alt="Trophy Icon" />
       </div>
-      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ level?.rank ?? 'Starter' }}</span>
+      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ user_stat?.data?.level?.rank ?? 'NA' }}</span>
     </div>
 
     <div
@@ -21,7 +21,7 @@
       <div class="w-8 h-8 flex items-center justify-center">
         <img src="/images/deepworkzone/diamond.svg" alt="Diamond Icon" />
       </div>
-      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ formatNumber(level?.points ?? 0) }}</span>
+      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ user_stat?.ffs_earned ?? 0 }}</span>
     </div>
 
     <div
@@ -32,25 +32,25 @@
       <div class="flex-1 relative group">
         <div class="w-full bg-gray-400 dark:bg-gray-600 rounded-full h-2">
           <div class="bg-purple-600 h-2 rounded-full transition-all duration-300"
-            :style="{ width: `${level?.progress ?? 0}%` }" />
+            :style="{ width: `${user_stat?.data?.level?.progress ?? 0}%` }" />
         </div>
         <div
           class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-          {{ formatNumber(level?.points ?? 0) }} / {{ formatNumber(level?.max ?? 0) }}
+          {{ formatNumber(user_stat?.data?.level?.points ?? 0) }} / {{ formatNumber(user_stat?.data?.level?.max ?? 0) }}
         </div>
       </div>
-      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ (level?.progress ?? 0).toFixed(2) }}%</span>
+      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ (user_stat?.data?.level?.progress ?? 0).toFixed(2) }}%</span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, type PropType } from 'vue'
-import type { DeepWorkZoneLevel } from '@/types/DeepWorkZone/DeepWorkZone'
+import type { DeepWorkZoneUserStat } from '@/types/DeepWorkZone/DeepWorkZone'
 
 const props = defineProps({
-  level: {
-    type: Object as PropType<DeepWorkZoneLevel | null>,
+  user_stat : {
+    type: Object as PropType<DeepWorkZoneUserStat | null>,
     default: null
   }
 })
@@ -64,8 +64,8 @@ const title_badges: Record<string, string> = {
 }
 
 const title_badge = computed(() => {
-  const title = props.level?.title?.toLowerCase() ?? 'beginner'
-  return title_badges[title] ?? title_badges['beginner']
+  const rank = props.user_stat?.data?.level?.rank?.toLowerCase() ?? 'starter'
+  return title_badges[rank] ?? title_badges['starter']
 })
 
 function formatNumber(num: number): string {

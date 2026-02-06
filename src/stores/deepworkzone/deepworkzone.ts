@@ -1,40 +1,43 @@
 // npm dependencies
 import { defineStore } from 'pinia'
-import axios from 'axios'
-import { ref, computed } from 'vue'
+import axios, { type AxiosResponse } from 'axios'
+import { ref } from 'vue'
 
 // types
 import type {
-  DeepWorkZone,
-  DeepWorkZoneParams,
-  DeepWorkZoneUserStatData,
-  DeepWorkZoneSessionHistoryData
+  DeepWorkZoneSessionHistory,
+  DeepWorkZoneUserStat,
+  DeepWorkZoneUserStatParams,
+  DeepWorkZoneSessionHistoryParams
 } from '@/types/DeepWorkZone/DeepWorkZone'
 
 export const deepWorkZoneStore = defineStore('deepworkzone', () => {
-  const deepWorkZoneData = ref<DeepWorkZone | null>(null)
+  const user_stat = ref<DeepWorkZoneUserStat | null>(null)
+  const session_history = ref<DeepWorkZoneSessionHistory | null>(null)
   const isLoading = ref(false)
+  const isLoadingMore = ref(false)
 
-  // Computed getters for easy access
-  const userStat = computed<DeepWorkZoneUserStatData | null>(() => {
-    return deepWorkZoneData.value?.user_stat?.data ?? null
-  })
+  function fetchUserStat(params: DeepWorkZoneUserStatParams) {
+    return new Promise((resolve, reject) => {
+      axios
+        .get(`${import.meta.env.VITE_BACKEND_URL}/api/deepworkzone/user-stat`, { params })
+        .then((response: AxiosResponse<DeepWorkZoneUserStat>) => {
+          user_stat.value = response.data
+          resolve(response)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
+  }
 
-  const sessionHistory = computed<DeepWorkZoneSessionHistoryData[]>(() => {
-    return deepWorkZoneData.value?.session_history?.data ?? []
-  })
-
-  const level = computed(() => {
-    return userStat.value?.level ?? null
-  })
-
-  function fetchDeepWorkZone(params: DeepWorkZoneParams) {
+  function fetchSessionHistory(params: DeepWorkZoneSessionHistoryParams) {
     isLoading.value = true
     return new Promise((resolve, reject) => {
       axios
-        .get(`${import.meta.env.VITE_BACKEND_URL}/api/deepworkzone`, { params })
-        .then((response: any) => {
-          deepWorkZoneData.value = response.data.data
+        .get(`${import.meta.env.VITE_BACKEND_URL}/api/deepworkzone/session-history`, { params })
+        .then((response: AxiosResponse<DeepWorkZoneSessionHistory>) => {
+          session_history.value = response.data
           resolve(response)
         })
         .catch((error: any) => {
@@ -46,17 +49,39 @@ export const deepWorkZoneStore = defineStore('deepworkzone', () => {
     })
   }
 
-  function clear() {
-    deepWorkZoneData.value = null
+  function fetchMoreSessions(params: DeepWorkZoneSessionHistoryParams) {
+    if (isLoadingMore.value) return Promise.resolve()
+
+    isLoadingMore.value = true
+    return new Promise((resolve, reject) => {
+      axios
+        .get(`${import.meta.env.VITE_BACKEND_URL}/api/deepworkzone/session-history`, { params })
+        .then((response: AxiosResponse<DeepWorkZoneSessionHistory>) => {
+          if (session_history.value && response.data) {
+            // Append new data to existing data
+            session_history.value = {
+              ...response.data,
+              data: [...session_history.value.data, ...response.data.data]
+            }
+          }
+          resolve(response)
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+        .finally(() => {
+          isLoadingMore.value = false
+        })
+    })
   }
 
   return {
-    deepWorkZoneData,
     isLoading,
-    userStat,
-    sessionHistory,
-    level,
-    fetchDeepWorkZone,
-    clear
+    isLoadingMore,
+    user_stat,
+    session_history,
+    fetchUserStat,
+    fetchSessionHistory,
+    fetchMoreSessions
   }
 })
