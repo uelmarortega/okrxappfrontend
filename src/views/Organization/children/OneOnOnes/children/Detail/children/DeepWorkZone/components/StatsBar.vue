@@ -13,7 +13,7 @@
       <div class="w-8 h-8 flex items-center justify-center">
         <img src="/images/deepworkzone/gold_cup.svg" alt="Trophy Icon" />
       </div>
-      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ user_stat?.data?.level?.rank ?? 'NA' }}</span>
+      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ user_stat?.data?.level?.rank ?? 0 }}</span>
     </div>
 
     <div

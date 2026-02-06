@@ -58,7 +58,6 @@ export const deepWorkZoneStore = defineStore('deepworkzone', () => {
         .get(`${import.meta.env.VITE_BACKEND_URL}/api/deepworkzone/session-history`, { params })
         .then((response: AxiosResponse<DeepWorkZoneSessionHistory>) => {
           if (session_history.value && response.data) {
-            // Append new data to existing data
             session_history.value = {
               ...response.data,
               data: [...session_history.value.data, ...response.data.data]

@@ -106,7 +106,6 @@ function handleLoadMore(page: number) {
   })
 }
 
-// Watch filters and refetch session history when they change
 watch([search_query, session_type_filter, date_filter], () => {
   fetchSessionHistory()
 })
