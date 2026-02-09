@@ -8,6 +8,7 @@ import type { BirdProfile } from '../Profile/BirdProfile'
 
 type User = {
   user_id: number
+  go_team_id?: number
   email: string
   is_dummy: boolean
 

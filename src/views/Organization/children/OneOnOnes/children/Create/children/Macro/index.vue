@@ -57,7 +57,7 @@ import FrameworksIcon from '@/components/atomic-design/atoms/icons/macro/Framewo
 import TopPriorityIcon from '@/components/atomic-design/atoms/icons/macro/TopPriority.vue'
 import CoachingLogIcon from '@/components/atomic-design/atoms/icons/macro/CoachingLog.vue'
 import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHistory.vue'
-import PowerHourIcon from '@/components/atomic-design/atoms/icons/macro/PowerHour.vue'
+import DeepWorkZoneIcon from '@/components/atomic-design/atoms/icons/macro/DeepWorkZone.vue'
 import TeramindIcon from '@/components/atomic-design/atoms/icons/macro/Teramind.vue'
 import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/macro/Retrospective.vue'
 import LinkedInLearningIcon from '@/components/atomic-design/atoms/icons/macro/LinkedInLearning.vue'
@@ -147,10 +147,10 @@ watchEffect(() => {
       is_visible: true,
     },
     {
-      icon: markRaw(PowerHourIcon),
-      title: 'Power Hour',
-      alias: 'power_hour',
-      description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
+      icon: markRaw(DeepWorkZoneIcon),
+      title: 'Deep Work Zone',
+      alias: 'deep_work_zone',
+      description: "Tracks your team member's deep work zone productivity to minimize distractions and boost results",
       disabled: false,
       is_visible: authStore().isCurrentOrganizationGoTeam,
     },
