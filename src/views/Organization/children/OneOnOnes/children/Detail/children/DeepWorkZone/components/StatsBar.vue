@@ -8,13 +8,13 @@
       <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ user_stat?.data?.level?.rank ?? 'NA' }}</span>
     </div>
 
-    <div
+    <!-- <div
       class="flex items-center justify-center px-2 py-1 bg-gray-200/75 dark:bg-black-700 rounded-full border border-gray-200 dark:border-gray-600">
       <div class="w-8 h-8 flex items-center justify-center">
         <img src="/images/deepworkzone/gold_cup.svg" alt="Trophy Icon" />
       </div>
       <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ user_stat?.data?.level?.rank ?? 0 }}</span>
-    </div>
+    </div> -->
 
     <div
       class="flex items-center justify-center px-2 py-1 bg-gray-200/75 dark:bg-black-700 rounded-full border border-gray-200 dark:border-gray-600">
