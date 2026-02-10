@@ -21,9 +21,9 @@ export interface DeepWorkZone {
 
 // User Stat
 export interface DeepWorkZoneUserStat {
+  points: number
   status: string
   message: string
-  ffs_earned: number
   data: DeepWorkZoneUserStatData
 }
 interface DeepWorkZoneUserStatData {
