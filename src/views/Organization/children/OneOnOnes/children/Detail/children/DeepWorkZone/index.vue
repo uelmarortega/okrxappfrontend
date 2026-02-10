@@ -71,7 +71,9 @@ function fetchUserStat() {
   }
 
   store.fetchUserStat({
-    go_team_id: go_team_id
+    go_team_id: go_team_id,
+    reference: 'current',
+    range: 'year'
   })
 }
 
