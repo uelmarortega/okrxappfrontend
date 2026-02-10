@@ -30,17 +30,17 @@
             <tr v-for="session in session_history.data" :key="session.id"
               class="border-b border-gray-100 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-black-600 transition-colors">
               <td class="w-[20%] px-6 py-4 whitespace-nowrap">
-                <span class="text-sm font-medium text-gray-800 dark:text-gray-200">
+                <span class="text-base font-medium text-gray-700 dark:text-gray-200">
                   {{ session.date }}
                 </span>
               </td>
               <td class="w-[15%] px-6 py-4 whitespace-nowrap">
-                <span class="text-sm font-medium text-gray-800 dark:text-gray-200 capitalize">
+                <span class="text-base font-medium text-gray-700 dark:text-gray-200 capitalize">
                   {{ session.type }}
                 </span>
               </td>
               <td class="w-[15%] px-6 py-4 whitespace-nowrap">
-                <span class="text-sm font-medium text-gray-800 dark:text-gray-200">
+                <span class="text-base font-medium text-gray-700 dark:text-gray-200">
                   {{ session.duration }}
                 </span>
               </td>
@@ -62,21 +62,27 @@
               </div>
             </td>
           </tr>
-
-          <!-- Loading indicator -->
-          <tr v-if="is_loading_more">
-            <td colspan="4" class="px-6 py-4 text-center">
-              <div class="flex items-center justify-center gap-2">
-                <svg class="animate-spin h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span class="text-sm text-gray-500 dark:text-gray-400">Loading more...</span>
-              </div>
-            </td>
-          </tr>
         </tbody>
       </table>
+
+      <!-- Sentinel for infinite scroll + Load more button (LinkedIn Learning pattern) -->
+      <div
+        v-if="session_history?.data?.length && (hasMorePages || is_loading_more)"
+        ref="target"
+        class="h-14 flex items-center justify-center border-t border-gray-100 dark:border-gray-600"
+      >
+        <div v-if="is_loading_more" class="text-gray-600 dark:text-gray-400 animate-pulse text-sm">
+          Loading more sessions...
+        </div>
+        <button
+          v-else-if="hasMorePages"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-black-600 border border-gray-300 dark:border-gray-500 rounded-lg hover:bg-gray-50 dark:hover:bg-black-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors"
+          @click="onLoadMoreClick"
+        >
+          Load more
+        </button>
+      </div>
     </PerfectScrollbar>
   </div>
 </template>
@@ -101,19 +107,27 @@ const props = defineProps({
 const emit = defineEmits(['load-more'])
 
 const scrollbar = ref<HTMLElement | null>(null)
+const target = ref<HTMLElement | null>(null)
 
 const meta = computed(() => props.session_history?.meta)
 const hasMorePages = computed(() => {
   if (!meta.value) return false
-  return meta.value.current_page < meta.value.last_page
+  return meta.value.pagination.current_page < meta.value.pagination.last_page
 })
 
+function loadMore() {
+  if (props.is_loading_more || !hasMorePages.value || !meta.value) return
+  emit('load-more', meta.value.pagination.current_page + 1)
+}
+
+function onLoadMoreClick() {
+  loadMore()
+}
+
 useInfiniteScroll(
-  scrollbar,
+  target,
   () => {
-    if (!props.is_loading_more && hasMorePages.value && meta.value) {
-      emit('load-more', meta.value.current_page + 1)
-    }
+    loadMore()
   },
   { distance: 10 }
 )

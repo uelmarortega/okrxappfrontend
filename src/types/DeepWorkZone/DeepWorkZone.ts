@@ -53,10 +53,12 @@ export interface DeepWorkZoneSessionHistory {
 }
 
 export interface DeepWorkZoneSessionHistoryMeta {
-  current_page: number
-  per_page: number
-  total: number
-  last_page: number
+  pagination: {
+    current_page: number
+    per_page: number
+    total: number
+    last_page: number
+  }
 }
 
 export interface DeepWorkZoneSessionHistoryData {
