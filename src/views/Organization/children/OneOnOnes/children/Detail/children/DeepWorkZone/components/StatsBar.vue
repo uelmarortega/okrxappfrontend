@@ -21,7 +21,7 @@
       <div class="w-8 h-8 flex items-center justify-center">
         <img src="/images/deepworkzone/diamond.svg" alt="Diamond Icon" />
       </div>
-      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ user_stat?.points ?? 0 }}</span>
+      <span class="text-base font-medium text-gray-800 dark:text-gray-300">{{ user_stat?.data?.level?.points ?? 0 }}</span>
     </div>
 
     <div
