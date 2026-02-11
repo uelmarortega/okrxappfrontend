@@ -117,5 +117,6 @@ watch([search_query, session_type_filter, date_filter], () => {
 
 onMounted(() => {
   fetchUserStat()
+  fetchSessionHistory()
 })
 </script>
