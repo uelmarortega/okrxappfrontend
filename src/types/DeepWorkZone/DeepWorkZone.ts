@@ -10,7 +10,8 @@ export interface DeepWorkZoneSessionHistoryParams {
   go_team_id: number | string
   keyword?: string
   type?: string
-  date?: string
+  date_start?: string
+  date_end?: string
   page?: number
 }
 
@@ -52,15 +53,6 @@ export interface DeepWorkZoneSessionHistory {
   meta: DeepWorkZoneSessionHistoryMeta
 }
 
-export interface DeepWorkZoneSessionHistoryMeta {
-  pagination: {
-    current_page: number
-    per_page: number
-    total: number
-    last_page: number
-  }
-}
-
 export interface DeepWorkZoneSessionHistoryData {
   id: number
   date: string
@@ -73,4 +65,13 @@ export interface DeepWorkZoneSessionHistoryData {
   time_end: string
   joined_at: string
   presence_data: (number | null)[]
+}
+
+export interface DeepWorkZoneSessionHistoryMeta {
+  pagination: {
+    current_page: number
+    per_page: number
+    total: number
+    last_page: number
+  }
 }

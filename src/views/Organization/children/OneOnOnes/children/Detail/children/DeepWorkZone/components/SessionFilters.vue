@@ -54,6 +54,18 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import {
+  format,
+  startOfWeek,
+  endOfWeek,
+  startOfMonth,
+  endOfMonth,
+  subMonths
+} from 'date-fns'
+
+export type DateRangePayload = { date_start: string; date_end: string } | null
+
+const ISO_DATE = 'yyyy-MM-dd'
 
 defineProps({
   searchPlaceholder: {
@@ -78,13 +90,48 @@ defineProps({
   }
 })
 
-const emit = defineEmits(['search', 'filter-session-type', 'filter-date'])
+const emit = defineEmits<{
+  search: [value: string]
+  'filter-session-type': [value: string]
+  'filter-date': [payload: DateRangePayload]
+}>()
 
 const searchQuery = ref('')
 const selectedSessionType = ref('')
 const selectedDate = ref('')
 
 let debounceTimeout: ReturnType<typeof setTimeout> | null = null
+
+function getDateRangeForPreset(preset: string): DateRangePayload {
+  const now = new Date()
+  const weekOpt = { weekStartsOn: 1 as const } // Monday
+
+  switch (preset) {
+    case 'today': {
+      const d = format(now, ISO_DATE)
+      return { date_start: d, date_end: d }
+    }
+    case 'this-week':
+      return {
+        date_start: format(startOfWeek(now, weekOpt), ISO_DATE),
+        date_end: format(endOfWeek(now, weekOpt), ISO_DATE)
+      }
+    case 'this-month':
+      return {
+        date_start: format(startOfMonth(now), ISO_DATE),
+        date_end: format(endOfMonth(now), ISO_DATE)
+      }
+    case 'last-month': {
+      const lastMonth = subMonths(now, 1)
+      return {
+        date_start: format(startOfMonth(lastMonth), ISO_DATE),
+        date_end: format(endOfMonth(lastMonth), ISO_DATE)
+      }
+    }
+    default:
+      return null
+  }
+}
 
 function handleSearch() {
   if (debounceTimeout) {
@@ -100,11 +147,8 @@ function handleSessionTypeChange() {
 }
 
 function handleDateChange() {
-  if (!selectedDate.value) {
-    return
-  }
-
-  emit('filter-date', selectedDate.value)
+  const payload = selectedDate.value ? getDateRangeForPreset(selectedDate.value) : null
+  emit('filter-date', payload)
 }
 </script>
 

@@ -88,10 +88,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, type PropType } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, type PropType } from 'vue'
 import { useInfiniteScroll } from '@vueuse/core'
+import { type PerfectScrollbarExpose } from 'vue3-perfect-scrollbar'
+import { deepWorkZoneStore } from '@/stores/deepworkzone/deepworkzone'
 import PresenceScoreBar from './PresenceScoreBar.vue'
 import type { DeepWorkZoneSessionHistory } from '@/types/DeepWorkZone/DeepWorkZone'
+
+const store = deepWorkZoneStore()
 
 const props = defineProps({
   session_history: {
@@ -106,7 +110,7 @@ const props = defineProps({
 
 const emit = defineEmits(['load-more'])
 
-const scrollbar = ref<HTMLElement | null>(null)
+const scrollbar = ref<PerfectScrollbarExpose | null>(null)
 const target = ref<HTMLElement | null>(null)
 
 const meta = computed(() => props.session_history?.meta)
@@ -114,6 +118,64 @@ const hasMorePages = computed(() => {
   if (!meta.value) return false
   return meta.value.pagination.current_page < meta.value.pagination.last_page
 })
+
+function scrollToTop() {
+  nextTick(() => {
+    if (scrollbar.value?.ps?.element) {
+      scrollbar.value.ps.element.scrollTop = 0
+    }
+    store.sessionHistoryScrollTop = 0
+  })
+}
+
+function restoreScroll() {
+  const saved = store.sessionHistoryScrollTop
+  if (saved <= 0 || !scrollbar.value?.ps?.element) return
+  nextTick(() => {
+    if (scrollbar.value?.ps?.element) {
+      const el = scrollbar.value.ps.element
+      el.scrollTop = Math.min(saved, el.scrollHeight - el.offsetHeight)
+    }
+  })
+}
+
+function saveScroll() {
+  if (scrollbar.value?.ps?.element) {
+    store.sessionHistoryScrollTop = scrollbar.value.ps.element.scrollTop
+  }
+}
+
+onMounted(() => {
+  nextTick(() => {
+    if (props.session_history?.data?.length && store.sessionHistoryScrollTop > 0) {
+      restoreScroll()
+    }
+  })
+})
+
+watch(
+  () => scrollbar.value,
+  (el) => {
+    if (el && props.session_history?.data?.length && store.sessionHistoryScrollTop > 0) {
+      restoreScroll()
+    }
+  },
+  { flush: 'post' }
+)
+
+onBeforeUnmount(() => {
+  saveScroll()
+})
+
+watch(
+  () => props.session_history,
+  (newHistory) => {
+    if (newHistory?.meta?.pagination?.current_page === 1) {
+      scrollToTop()
+    }
+  },
+  { deep: true }
+)
 
 function loadMore() {
   if (props.is_loading_more || !hasMorePages.value || !meta.value) return

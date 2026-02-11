@@ -34,6 +34,7 @@ export const deepWorkZoneStore = defineStore('deepworkzone', () => {
   const session_history = ref<DeepWorkZoneSessionHistory | null>(null)
   const isLoading = ref(false)
   const isLoadingMore = ref(false)
+  const sessionHistoryScrollTop = ref(0)
 
   function fetchUserStat(params: DeepWorkZoneUserStatParams) {
     return new Promise((resolve, reject) => {
@@ -94,6 +95,7 @@ export const deepWorkZoneStore = defineStore('deepworkzone', () => {
     isLoadingMore,
     user_stat,
     session_history,
+    sessionHistoryScrollTop,
     fetchUserStat,
     fetchSessionHistory,
     fetchMoreSessions

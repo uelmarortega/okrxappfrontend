@@ -30,6 +30,7 @@ import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 import Header from './components/Header.vue'
 import StatsBar from './components/StatsBar.vue'
 import SessionFilters from './components/SessionFilters.vue'
+import type { DateRangePayload } from './components/SessionFilters.vue'
 import SessionsTable from './components/SessionsTable.vue'
 
 // types
@@ -46,7 +47,7 @@ const store = deepWorkZoneStore()
 
 const search_query = ref('')
 const session_type_filter = ref('')
-const date_filter = ref('')
+const date_filter = ref<DateRangePayload>(null)
 
 const oneOnOneUserMember = computed(() => oneOnOneUserStore().entries.find(i => i.one_on_one_id == props.oneOnOne.one_on_one_id && i.role == OneOnOneUserRole.Member))
 const member = computed(() => userStore().entries.find(i => i.user_id == oneOnOneUserMember.value?.user_id))
@@ -59,8 +60,8 @@ function handleSessionTypeFilter(type: string) {
   session_type_filter.value = type
 }
 
-function handleDateFilter(date: string) {
-  date_filter.value = date
+function handleDateFilter(payload: DateRangePayload) {
+  date_filter.value = payload
 }
 
 function fetchUserStat() {
@@ -88,7 +89,8 @@ function fetchSessionHistory() {
     go_team_id: go_team_id,
     keyword: search_query.value || undefined,
     type: session_type_filter.value || undefined,
-    date: date_filter.value || undefined
+    date_start: date_filter.value?.date_start,
+    date_end: date_filter.value?.date_end
   })
 }
 
@@ -103,7 +105,8 @@ function handleLoadMore(page: number) {
     go_team_id: go_team_id,
     keyword: search_query.value || undefined,
     type: session_type_filter.value || undefined,
-    date: date_filter.value || undefined,
+    date_start: date_filter.value?.date_start,
+    date_end: date_filter.value?.date_end,
     page: page
   })
 }
@@ -114,6 +117,5 @@ watch([search_query, session_type_filter, date_filter], () => {
 
 onMounted(() => {
   fetchUserStat()
-  fetchSessionHistory()
 })
 </script>
