@@ -49,7 +49,7 @@ import FrameworksIcon from '@/components/atomic-design/atoms/icons/macro/Framewo
 import TopPriorityIcon from '@/components/atomic-design/atoms/icons/macro/TopPriority.vue'
 import CoachingLogIcon from '@/components/atomic-design/atoms/icons/macro/CoachingLog.vue'
 import RoomHistoryIcon from '@/components/atomic-design/atoms/icons/macro/RoomHistory.vue'
-import PowerHourIcon from '@/components/atomic-design/atoms/icons/macro/PowerHour.vue'
+import DeepWorkZoneIcon from '@/components/atomic-design/atoms/icons/macro/DeepWorkZone.vue'
 import TeramindIcon from '@/components/atomic-design/atoms/icons/macro/Teramind.vue'
 import RetrospectiveIcon from '@/components/atomic-design/atoms/icons/macro/Retrospective.vue'
 import LinkedInLearningIcon from '@/components/atomic-design/atoms/icons/macro/LinkedInLearning.vue'
@@ -140,14 +140,14 @@ const macros = computed(() => [
     is_visible: true,
   },
   {
-    icon: markRaw(PowerHourIcon),
-    title: 'Power Hour',
-    alias: 'power_hour',
-    description: "Tracks your team member's 60-minute Power Hour productivity to minimize distractions and boost results",
-    checked: organization_macros.value.find((i) => i.name === MacroName.power_hour)?.is_enabled === true,
-    details: organization_macros.value.find((i) => i.name === MacroName.power_hour),
+    icon: markRaw(DeepWorkZoneIcon),
+    title: 'Deep Work Zone',
+    alias: 'deep_work_zone',
+    description: "Tracks your team member's deep work zone productivity to minimize distractions and boost results",
+    checked: organization_macros.value.find((i) => i.name === MacroName.deep_work_zone)?.is_enabled === true,
+    details: organization_macros.value.find((i) => i.name === MacroName.deep_work_zone),
     disabled: false,
-    is_visible: authStore().currentOrganization?.organization_id === 1,
+    is_visible: authStore().isCurrentOrganizationGoTeam,
   },
   {
     icon: markRaw(RoomHistoryIcon),
