@@ -8,7 +8,13 @@
       <div class="space-y-2">
         <div class="flex items-start space-x-2" id="date_time">
           <div class="">
-            <DatePicker @dayClick="updateSchedule" :form="form" field="start_date" :expanded="false" :min-date="new Date(form.start_date)" />
+            <DatePicker
+              @dayClick="updateSchedule"
+              :form="form"
+              field="start_date"
+              :expanded="false"
+              :min-date="new Date()"
+            />
           </div>
           <div class="">
             <TimeSelect @change="updateSchedule" v-model:start-time="form.start_time" v-model:end-time="form.end_time" />
