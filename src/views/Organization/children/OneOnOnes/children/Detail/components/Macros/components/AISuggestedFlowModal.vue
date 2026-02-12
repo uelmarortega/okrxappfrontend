@@ -113,7 +113,7 @@ const oneOnOneMacros: any = {
   retro_stats: MacroName.retro_stats,
   coaching_log: MacroName.coaching_log,
   frameworks: MacroName.frameworks,
-  power_hour: MacroName.power_hour,
+  deep_work_zone: MacroName.deep_work_zone,
   room_history: MacroName.room_history,
 }
 
