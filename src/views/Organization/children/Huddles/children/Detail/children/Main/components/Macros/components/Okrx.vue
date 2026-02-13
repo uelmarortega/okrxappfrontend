@@ -16,7 +16,7 @@
       </a>
     </router-link>
 
-    <router-link :to="{ name: 'huddle.main.okrxs', query: { sub: 'chatgpt' } }" custom v-slot="{ isActive, href, navigate, route }">
+    <router-link v-if="useSubscription().hasSubscriptionTier(Tier.Advanced)" :to="{ name: 'huddle.main.okrxs', query: { sub: 'chatgpt' } }" custom v-slot="{ isActive, href, navigate, route }">
       <a id="okrx-generator-icon" v-tippy="{ content: 'OKRx Generator', placement: 'left' }" class="block relative w-[35px] h-[35px] rounded mb-2 text-lg mx-auto" :href="href" @click="(evt) => {
           navigate(evt)
           macroControl.updateCurrentPage(route.name)
@@ -36,6 +36,8 @@ import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import ChatGptIcon from '@/components/atomic-design/atoms/icons/macro/ChatGpt.vue'
 //related components
 import okrxMacroIcons from './OkrxMacroIcons.vue'
+import useSubscription from '@/composables/utils/Subscription/useSubscription';
+import Tier from '@/enum/modules/subscription/Tier';
 
 defineProps({
   macroControl: {

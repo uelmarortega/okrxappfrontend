@@ -10,6 +10,7 @@
         Keep Notes
       </div>
       <div
+        v-if="useSubscription().hasSubscriptionTier(Tier.Advanced)"
         class="cursor-pointer px-3 py-2 dark:text-black-400"
         :class="{ 'text-primary border-primary border-b dark:text-white dark:border-white': view == 'insights' }"
         @click="view = 'insights'"
@@ -61,6 +62,8 @@ import type { Session } from '@/types/Session/Session'
 // relative components
 import Notes from './components/Notes/index.vue'
 import AiInsights from './components/AiInsights/index.vue'
+import useSubscription from '@/composables/utils/Subscription/useSubscription'
+import Tier from '@/enum/modules/subscription/Tier'
 
 defineProps({
   oneOnOne: {
