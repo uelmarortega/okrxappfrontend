@@ -63,9 +63,11 @@ const fetch = () => {
     })
 }
 
-watch(() => route.params.huddle_id.toString(), () => {
+watch(() => route.params.huddle_id, () => {
   isLoaded.value = false
-  huddleStore().listen(route.params.huddle_id.toString())
-  fetch()
+  if (route.params.huddle_id) {
+    huddleStore().listen(route.params.huddle_id.toString())
+    fetch()
+  }
 }, { immediate: true })
 </script>

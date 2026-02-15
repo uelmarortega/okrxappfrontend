@@ -3,27 +3,29 @@
     <h1 class="font-semibold text-lg dark:text-white">Integration</h1>
     <p class="text-base dark:text-black-400">Connect this scoreboard to other <b>Multiplai</b> tools</p>
     <div class="flex flex-col mt-4">
-      <div class="flex items-center justify-between rounded bg-gray-100/50 p-3 border border-100 dark:border-gray-600"
+      <div
         v-for="provider in providers" :key="provider.name">
-        <div>
-          <h2 class="font-semibold text-[15px] text-blue-500 dark:text-white">{{ provider.name }}</h2>
-          <p class="text-base dark:text-black-400">{{ provider.description }}</p>
-        </div>
-        <div>
-          <div v-if="isNotConnected(provider)">
-            <Button :disabled="form.busy" @click="connect(provider)" size="md" variant="primary">
-              <Spinner color="purple" v-if="form.busy" class="inline-block mr-2" />
-              Connect
-            </Button>
+        <div class="flex items-center justify-between rounded bg-gray-100/50 p-3 border border-100 dark:border-gray-600">
+          <div>
+            <h2 class="font-semibold text-[15px] text-blue-500 dark:text-white">{{ provider.name }}</h2>
+            <p class="text-base dark:text-black-400">{{ provider.description }}</p>
           </div>
-          <div v-else>
-            <p v-if="isAlreadyConnectedToOtherScoreboard(provider)" class="text-base text-right dark:text-black-400">
-              Already connected to another scoreboard
-            </p>
-            <Button v-else :disabled="form.busy" @click="disconnect(provider)" size="md" variant="danger">
-              <Spinner color="purple" v-if="false" class="inline-block mr-2" />
-              Disconnect
-            </Button>
+          <div>
+            <div v-if="isNotConnected(provider)">
+              <Button :disabled="form.busy" @click="connect(provider)" size="md" variant="primary">
+                <Spinner color="purple" v-if="form.busy" class="inline-block mr-2" />
+                Connect
+              </Button>
+            </div>
+            <div v-else>
+              <p v-if="isAlreadyConnectedToOtherScoreboard(provider)" class="text-base text-right dark:text-black-400">
+                Already connected to another scoreboard
+              </p>
+              <Button :disabled="form.busy" @click="disconnect(provider)" size="md" variant="danger">
+                <Spinner color="purple" v-if="false" class="inline-block mr-2" />
+                Disconnect
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -34,7 +36,7 @@
 <script setup lang="ts">
 // npm dependencies
 import type { Okrx } from '@/types/Okrx/Okrx'
-import { type PropType, computed, ref } from 'vue'
+import { type PropType, computed, ref, onMounted } from 'vue'
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue'
@@ -45,7 +47,6 @@ import OkrxIntegrationProvider from '@/enum/modules/okrx/OkrxIntegrationProvider
 
 // stores
 import { okrxIntegrationStore } from '@/stores/okrx/okrx_integration'
-import { authStore } from '@/stores/auth'
 
 type Provider = {
   name: string
@@ -68,15 +69,36 @@ const form = ref<Form>(
 )
 
 const integrations = computed(() => {
-  return okrxIntegrationStore().entries.filter(integration => integration.created_by === authStore().user?.user_id)
+  return okrxIntegrationStore().entries.filter(integration => integration.okrx_id === props.okrx.okrx_id)
 })
 
 const providers = computed(() => {
   return [
     {
+      name: 'AI Command Room Value Impact',
+      provider: OkrxIntegrationProvider.CommandRoomValueImpact,
+      description: 'Track your AI Command Room Value Impact.',
+      is_only_system_integration: true,
+      is_active: integrations.value.find((i) => i.provider === OkrxIntegrationProvider.CommandRoomValueImpact) != null
+    },
+    {
       name: 'Deep Work Zone',
       provider: OkrxIntegrationProvider.DeepWorkZone,
       description: 'Track your Deep Work Zone sessions',
+    },
+    {
+      name: 'AI Command Room AI Agent Execution Tracking',
+      provider: OkrxIntegrationProvider.CommandRoomAIAgentTracking,
+      description: 'Track your AI Command Room AI Agent Execution Tracking.',
+      is_only_system_integration: true,
+      is_active: integrations.value.find((i) => i.provider === OkrxIntegrationProvider.CommandRoomAIAgentTracking) != null
+    },
+    {
+      name: 'AI Command Room Backlog Tracking',
+      provider: OkrxIntegrationProvider.CommandRoomBacklogTracking,
+      description: 'Track Deep Optimization Process Improvement Project Ideas in AI Command Room.',
+      is_only_system_integration: true,
+      is_active: integrations.value.find((i) => i.provider === OkrxIntegrationProvider.CommandRoomBacklogTracking) != null
     }
   ]
 })
@@ -118,4 +140,8 @@ function disconnect(provider: Provider) {
       toast.error(`Failed to disconnect from ${provider.name}.`)
     })
 }
+
+onMounted(() => {
+  console.log(okrxIntegrationStore().entries)
+})
 </script>
