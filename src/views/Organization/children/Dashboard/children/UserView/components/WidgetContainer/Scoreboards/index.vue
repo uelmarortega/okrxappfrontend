@@ -12,7 +12,7 @@
                 <div class="line-nav flex border-b w-full dark:border-b-gray-600">
                   <div class="nav-item px-3 py-2 cursor-pointer"
                     :class="view == 'team-member' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500 dark:text-black-400'"
-                    @click="view = 'team-member'">Team Member Scoreboard</div>
+                    @click="view = 'team-member'">Your Scoreboards</div>
                   <div class="nav-item px-3 py-2 cursor-pointer"
                     :class="view == 'single-scoreboard' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500 dark:text-black-400'"
                     @click="view = 'single-scoreboard'">Team Scoreboard</div>
