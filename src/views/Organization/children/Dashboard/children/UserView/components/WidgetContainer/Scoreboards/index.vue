@@ -162,7 +162,7 @@
               <!-- Team Member Scoreboards -->
               <div v-if="view == 'team-member' && !isSettingsActive" class="py-5">
                 <Button class="!text-base !px-2 !py-1 mb-3 !rounded mt-1" outlined variant="primary" @click="create">
-                  <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add Scoreboard</span>
+                  <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add OKRx</span>
                 </Button>
                 <Brainstorm class="w-[94%]" ref="userBrainstorm" :okrxable-id="current_member.user_id" okrxable-type="user" :mode="'okrx-display-user'" />
               </div>
