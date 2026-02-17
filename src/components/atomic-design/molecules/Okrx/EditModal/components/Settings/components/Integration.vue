@@ -77,7 +77,7 @@ const providers = computed(() => {
     {
       name: 'AI Command Room Value Impact',
       provider: OkrxIntegrationProvider.CommandRoomValueImpact,
-      description: 'Track your AI Command Room Value Impact. System-only integration cannot be disconnected.',
+      description: 'Track your AI Command Room Value Impact. This integration is system-only and cannot be disconnected.',
       is_only_system_integration: true,
       is_active: integrations.value.find((i) => i.provider === OkrxIntegrationProvider.CommandRoomValueImpact) != null
     },
@@ -89,14 +89,14 @@ const providers = computed(() => {
     {
       name: 'AI Command Room AI Agent Execution Tracking',
       provider: OkrxIntegrationProvider.CommandRoomAIAgentTracking,
-      description: 'Track your AI Command Room AI Agent Execution Tracking. System-only integration cannot be disconnected.',
+      description: 'Track your AI Command Room AI Agent Execution Tracking. This integration is system-only and cannot be disconnected.',
       is_only_system_integration: true,
       is_active: integrations.value.find((i) => i.provider === OkrxIntegrationProvider.CommandRoomAIAgentTracking) != null
     },
     {
       name: 'AI Command Room Backlog Tracking',
       provider: OkrxIntegrationProvider.CommandRoomBacklogTracking,
-      description: 'Track Deep Optimization Process Improvement Project Ideas in AI Command Room. System-only integration cannot be disconnected.',
+      description: 'Track Deep Optimization Process Improvement Project Ideas in AI Command Room. This integration is system-only and cannot be disconnected.',
       is_only_system_integration: true,
       is_active: integrations.value.find((i) => i.provider === OkrxIntegrationProvider.CommandRoomBacklogTracking) != null
     }
