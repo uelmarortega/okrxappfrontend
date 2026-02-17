@@ -5,12 +5,12 @@
     <div class="flex flex-col mt-4">
       <div
         v-for="provider in providers" :key="provider.name">
-        <div class="flex items-center justify-between rounded bg-gray-100/50 p-3 border border-100 dark:border-gray-600">
+        <div v-if="(!isSytemOnlyIntegrationActive && !provider.is_only_system_integration) || provider.is_active" class="flex items-center justify-between rounded bg-gray-100/50 p-3 border border-100 dark:border-gray-600">
           <div>
             <h2 class="font-semibold text-[15px] text-blue-500 dark:text-white">{{ provider.name }}</h2>
             <p class="text-base dark:text-black-400">{{ provider.description }}</p>
           </div>
-          <div>
+          <div v-if="!provider.is_only_system_integration">
             <div v-if="isNotConnected(provider)">
               <Button :disabled="form.busy" @click="connect(provider)" size="md" variant="primary">
                 <Spinner color="purple" v-if="form.busy" class="inline-block mr-2" />
@@ -77,7 +77,7 @@ const providers = computed(() => {
     {
       name: 'AI Command Room Value Impact',
       provider: OkrxIntegrationProvider.CommandRoomValueImpact,
-      description: 'Track your AI Command Room Value Impact.',
+      description: 'Track your AI Command Room Value Impact. System-only integration cannot be disconnected.',
       is_only_system_integration: true,
       is_active: integrations.value.find((i) => i.provider === OkrxIntegrationProvider.CommandRoomValueImpact) != null
     },
@@ -89,19 +89,20 @@ const providers = computed(() => {
     {
       name: 'AI Command Room AI Agent Execution Tracking',
       provider: OkrxIntegrationProvider.CommandRoomAIAgentTracking,
-      description: 'Track your AI Command Room AI Agent Execution Tracking.',
+      description: 'Track your AI Command Room AI Agent Execution Tracking. System-only integration cannot be disconnected.',
       is_only_system_integration: true,
       is_active: integrations.value.find((i) => i.provider === OkrxIntegrationProvider.CommandRoomAIAgentTracking) != null
     },
     {
       name: 'AI Command Room Backlog Tracking',
       provider: OkrxIntegrationProvider.CommandRoomBacklogTracking,
-      description: 'Track Deep Optimization Process Improvement Project Ideas in AI Command Room.',
+      description: 'Track Deep Optimization Process Improvement Project Ideas in AI Command Room. System-only integration cannot be disconnected.',
       is_only_system_integration: true,
       is_active: integrations.value.find((i) => i.provider === OkrxIntegrationProvider.CommandRoomBacklogTracking) != null
     }
   ]
 })
+const isSytemOnlyIntegrationActive = computed(() => providers.value.some(provider => provider.is_only_system_integration && provider.is_active))
 
 function isNotConnected(provider: Provider) {
   return integrations.value.find((i) => i.provider === provider.provider) == null
