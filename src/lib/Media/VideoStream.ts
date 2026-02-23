@@ -22,18 +22,28 @@ export default class VideoStream {
     return new Promise((resolve: Function) => {
       const video = this.mediaDeviceManager.camera
         ? {
-            deviceId: { exact: this.mediaDeviceManager.camera.deviceId }
+            deviceId: { exact: this.mediaDeviceManager.camera.deviceId },
+            aspectRatio: 16 / 9
           }
-        : true
+        : {
+            aspectRatio: 16 / 9
+          }
       navigator.mediaDevices.getUserMedia({ audio: false, video }).then((stream: MediaStream) => {
+        // const settings = this.getStreamResolutions(stream)
+        const width = 1280
+        const height = Math.round(width / (16 / 9))
+
         if (this.merger == null) {
           //  @ts-ignore
           this.merger = new VideoStreamMerger({
-            width: this.getStreamResolutions(stream).width || 640,
-            height: this.getStreamResolutions(stream).height || 480
+            width,
+            height
           })
 
           this.merger.start()
+        } else {
+          this.merger.width = width
+          this.merger.height = height
         }
 
         this.setStream(stream)
