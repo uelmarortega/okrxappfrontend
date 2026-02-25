@@ -116,8 +116,8 @@ export default class VirtualBackgroundDrawer {
         this.drawCoordinates.sHeight,
         this.drawCoordinates.x,
         this.drawCoordinates.y,
-        this.drawCoordinates.width,
-        this.drawCoordinates.height
+        frame_coordinates.width,
+        frame_coordinates.height,
       )
       ctx.restore()
     } else {

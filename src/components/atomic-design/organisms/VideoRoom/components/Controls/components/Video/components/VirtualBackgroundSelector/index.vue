@@ -50,7 +50,10 @@ const virtualBackgrounds = computed(() => {
   return [
     { value: null, label: 'None' },
     { value: DefaultVirtualBackgrounds.systemBlur, label: 'Blur' },
-    { value: DefaultVirtualBackgrounds.goTeam, label: 'GoTeam' },
+    { value: DefaultVirtualBackgrounds.goTeam1, label: 'GoTeam 1' },
+    { value: DefaultVirtualBackgrounds.goTeam2, label: 'GoTeam 2' },
+    { value: DefaultVirtualBackgrounds.multiplai1, label: 'Multiplai 1' },
+    { value: DefaultVirtualBackgrounds.multiplai2, label: 'Multiplai 2' },
     { value: DefaultVirtualBackgrounds.homeOffice, label: 'Home Office' }
   ]
 })
