@@ -1,14 +1,15 @@
 <template>
   <Modal @hidden="hidden" ref="modal">
-    <div class="h-[700px] w-[1000px] bg-white rounded relative dark:bg-black-700">
+    <div class="w-[1000px] bg-white rounded relative dark:bg-black-700">
       <VideoPlayer
         class="rounded absolute object-cover w-[100%] h-[100%]"
         :video-feed="videoFeed"
         :is-self="isSelf"
       />
-      <div class="flex items-center text-white px-6 py-4 relative">
+      <div class="flex items-center text-white px-6 py-4 absolute top-0 right-0">
         <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer text-lg" @click="hide" />
       </div>
+      <Spatial class="w-[100%]" />
     </div>
   </Modal>
 </template>
@@ -18,6 +19,7 @@ import { ref, type PropType } from 'vue'
 
 // common components
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
+import Spatial from '@/components/atomic-design/atoms/icons/Spatial.vue'
 
 // relative components
 import VideoPlayer from './VideoPlayer.vue'
