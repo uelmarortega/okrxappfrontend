@@ -135,8 +135,6 @@ const toleranceClasses = computed(() => {
     currentTargetValue.value
   )
 
-  console.log(props.okrx, tolerance, currentTargetValue.value)
-
   return useOkrxTolerance().getToleranceClasses(props.okrx, tolerance).bg_class
 })
 const progressPercentage = computed(() => {
