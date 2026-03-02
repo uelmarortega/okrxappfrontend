@@ -507,12 +507,20 @@ export default <RouteRecordRaw[]>[
                     '@/views/Organization/children/OneOnOnes/children/Detail/children/Export/index.vue'
                   )
               },
+              // {
+              //   path: 'powerhour',
+              //   name: 'one_on_one.powerhour',
+              //   component: () =>
+              //     import(
+              //       '@/views/Organization/children/OneOnOnes/children/Detail/children/Powerhour/index.vue'
+              //     )
+              // },
               {
-                path: 'powerhour',
-                name: 'one_on_one.powerhour',
+                path: 'deep_work_zone',
+                name: 'one_on_one.deep_work_zone',
                 component: () =>
                   import(
-                    '@/views/Organization/children/OneOnOnes/children/Detail/children/Powerhour/index.vue'
+                    '@/views/Organization/children/OneOnOnes/children/Detail/children/DeepWorkZone/index.vue'
                   )
               },
               {

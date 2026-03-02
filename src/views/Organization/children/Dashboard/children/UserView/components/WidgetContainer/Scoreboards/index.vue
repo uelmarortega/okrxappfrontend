@@ -6,12 +6,13 @@
 
           <div class="w-full my-4 rounded">
             <div class="text-gray-600 text-base">
-              <div class="flex items-center space-x-4"
-                :class="{ 'justify-between': !usePermission().isAdmin() || !selectedOptions.multiple }"
+              <div class="flex items-center space-x-4 justify-between"
                 v-if="!isSettingsActive">
 
-                <div class="line-nav flex border-b w-full dark:border-b-gray-600"
-                  v-if="usePermission().isAdmin() && selectedOptions.multiple">
+                <div class="line-nav flex border-b w-full dark:border-b-gray-600">
+                  <div class="nav-item px-3 py-2 cursor-pointer"
+                    :class="view == 'team-member' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500 dark:text-black-400'"
+                    @click="view = 'team-member'">Your Scoreboards</div>
                   <div class="nav-item px-3 py-2 cursor-pointer"
                     :class="view == 'single-scoreboard' ? 'active text-primary border-b-2 border-primary dark:text-white dark:border-white' : 'text-gray-500 dark:text-black-400'"
                     @click="view = 'single-scoreboard'">Team Scoreboard</div>
@@ -20,11 +21,6 @@
                     @click="view = 'multiple-scoreboard'">All Scoreboards <span
                       class="text-xs bg-[#4d11f62e] text-primary p-1 rounded dark:bg-black-800 dark:text-white">For
                       Leaders</span></div>
-                </div>
-
-                <div v-else>
-                  <HuddleGroupSelect :query="computedQuery" @isSelectedLoading="handleLoading"
-                    @selectedHuddle="handleSelectedHuddle" />
                 </div>
 
                 <Button class="!rounded !p-2 !px-3 ml-auto dark:!bg-black-600 dark:!border-gray-600 dark:!text-white" color="light" @click="isSettingsActive = !isSettingsActive"
@@ -163,6 +159,13 @@
                 </div>
               </div>
 
+              <!-- Team Member Scoreboards -->
+              <div v-if="view == 'team-member' && !isSettingsActive" class="py-5">
+                <Button class="!text-base !px-2 !py-1 mb-3 !rounded mt-1" outlined variant="primary" @click="create">
+                  <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add OKRx</span>
+                </Button>
+                <Brainstorm class="w-[94%]" ref="userBrainstorm" :okrxable-id="current_member.user_id" okrxable-type="user" :mode="'okrx-display-user'" />
+              </div>
               <!-- SINGLE SCOREBOARD -->
               <div v-if="view == 'single-scoreboard'" class="py-3">
                 <div class="flex items-center pb-5 mt-2"
@@ -271,6 +274,7 @@ import LoaderPlaceholder from '@/components/atomic-design/atoms/LoaderPlaceholde
 import OkrxDisplays from '@/components/atomic-design/molecules/Okrx/OkrxDisplays/index.vue'
 import OKRxIcon from '@/components/atomic-design/atoms/icons/huddle/OKRx.vue'
 import Switch from './components/SwitchFilter.vue'
+import Brainstorm from '@/components/atomic-design/molecules/Okrx/Brainstorm/index.vue'
 
 // relative components
 import Accordion from '../../Accordion.vue'
@@ -309,6 +313,7 @@ const activeHuddle = ref(null)
 const isActiveHuddleLoad = ref(false)
 const isSettingsActive = ref(false)
 const addTopGoalModal = ref<InstanceType<typeof AddTopGoal>>()
+const userBrainstorm = ref<InstanceType<typeof Brainstorm>>()
 
 const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
 const computedQuery = computed(() => {
@@ -327,7 +332,7 @@ const topGoalOkrx = computed(() => {
     i.type === OkrxDisplayType.TopGoalOkr).sort((a, b) => a.order - b.order)
 })
 
-const view = ref('single-scoreboard')
+const view = ref('team-member')
 
 function handleLoading(isLoading: boolean) {
   isSelectedLoading.value = isLoading
@@ -370,6 +375,10 @@ function getMultipleOkrxs() {
     },
     // use_fetch_history: true
   })
+}
+
+function create() {
+  userBrainstorm.value?.focusCreate()
 }
 
 onMounted(() => {

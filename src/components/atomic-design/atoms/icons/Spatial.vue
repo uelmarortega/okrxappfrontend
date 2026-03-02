@@ -3,7 +3,7 @@
     xmlns="http://www.w3.org/2000/svg"
     version="1.0"
     width="20px"
-    viewBox="0 0 3.000000 2.000000"
+    viewBox="0 0 16 9"
     preserveAspectRatio="xMidYMid meet"
   >
     <g
