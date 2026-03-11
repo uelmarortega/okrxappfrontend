@@ -1,72 +1,74 @@
 <template>
   <Modal ref="modal">
-    <div v-if="isLoading" class="p-4 w-[500px] bg-white dark:bg-black-700 rounded">
-      <Spinner color="purple" class="mx-auto" size="10" />
-    </div>
-    <div v-else class="w-[1100px] bg-white dark:bg-black-700 rounded">
-      <div class="flex items-center border-b dark:border-gray-600 px-4 py-4">
-        <p class="font-bold dark:text-white">
-          {{ objectiveState }}
-        </p>
-        <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" @click="hide" />
+    <div data-okrx-edit-modal-shell class="rounded">
+      <div v-if="isLoading" class="p-4 w-[500px] bg-white dark:bg-black-700 rounded" data-okrx-edit-modal>
+        <Spinner color="purple" class="mx-auto" size="10" />
       </div>
-      <div v-html="fullNamePreview" class="bg-gray-100 dark:bg-black-800 dark:text-white p-6 text-center text-primary text-xl font-semibold" />
-      <div v-if="!isReadOnly">
-        <div class="border-b dark:border-gray-600">
-          <!-- navigation -->
-          <div class="flex">
-            <div @click="view = 'status'" class="p-3 cursor-pointer"
-              :class="view == 'status' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
-              <Fa :icon="['fas', 'signal-bars']" class="mr-2 dark:text-black-400" />
-              Status
-            </div>
-            <div @click="view = 'waypoints'" class="p-3 cursor-pointer"
-              :class="view == 'waypoints' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
-              <Fa :icon="['fas', 'chart-line']" class="mr-2 dark:text-black-400" />
-              Waypoints
-            </div>
-            <div @click="view = 'description'" class="p-3 cursor-pointer"
-              :class="view == 'description' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
-              <Fa :icon="['fas', 'file-lines']" class="mr-2 dark:text-black-400" />
-              Description
-            </div>
-            <div @click="view = 'settings'" class="p-3 cursor-pointer"
-              :class="view == 'settings' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
-              <Fa :icon="['fal', 'gear']" class="mr-2 dark:text-black-400" />
-              Settings
-            </div>
-            <div @click="view = 'connections'" class="p-3 cursor-pointer"
-              :class="view == 'connections' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
-              <Fa :icon="['fas', 'chart-network']" class="mr-2 dark:text-black-400" />
-              Connections
-            </div>
-            <div v-if="okrx.type === OkrxType.Xfactor" @click="view = 'sourcewiki_sop'"
-              class="p-3 cursor-pointer flex items-center"
-              :class="view == 'sourcewiki_sop' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
-              <SourceWikiLogo class="mr-2 dark:text-black-400" />
-              SourceWiki SOP
-            </div>
-            <div @click="view = 'activities'" class="p-3 cursor-pointer"
-              :class="view == 'activities' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
-              <Fa :icon="['fas', 'list']" class="mr-2 dark:text-black-400" />
-              Activities
+      <div v-else class="w-[1100px] bg-white dark:bg-black-700 rounded" data-okrx-edit-modal>
+        <div class="flex items-center border-b dark:border-gray-600 px-4 py-4">
+          <p class="font-bold dark:text-white">
+            {{ objectiveState }}
+          </p>
+          <Fa :icon="['fal', 'times']" class="ml-auto cursor-pointer dark:text-black-400" data-okrx-edit-modal-close @click="hide" />
+        </div>
+        <div v-html="fullNamePreview" class="bg-gray-100 dark:bg-black-800 dark:text-white p-6 text-center text-primary text-xl font-semibold" />
+        <div v-if="!isReadOnly">
+          <div class="border-b dark:border-gray-600">
+            <!-- navigation -->
+            <div class="flex">
+              <div @click="view = 'status'" class="p-3 cursor-pointer"
+                :class="view == 'status' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
+                <Fa :icon="['fas', 'signal-bars']" class="mr-2 dark:text-black-400" />
+                Status
+              </div>
+              <div @click="view = 'waypoints'" class="p-3 cursor-pointer"
+                :class="view == 'waypoints' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
+                <Fa :icon="['fas', 'chart-line']" class="mr-2 dark:text-black-400" />
+                Waypoints
+              </div>
+              <div @click="view = 'description'" class="p-3 cursor-pointer"
+                :class="view == 'description' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
+                <Fa :icon="['fas', 'file-lines']" class="mr-2 dark:text-black-400" />
+                Description
+              </div>
+              <div @click="view = 'settings'" class="p-3 cursor-pointer"
+                :class="view == 'settings' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
+                <Fa :icon="['fal', 'gear']" class="mr-2 dark:text-black-400" />
+                Settings
+              </div>
+              <div @click="view = 'connections'" class="p-3 cursor-pointer"
+                :class="view == 'connections' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
+                <Fa :icon="['fas', 'chart-network']" class="mr-2 dark:text-black-400" />
+                Connections
+              </div>
+              <div v-if="okrx.type === OkrxType.Xfactor" @click="view = 'sourcewiki_sop'"
+                class="p-3 cursor-pointer flex items-center"
+                :class="view == 'sourcewiki_sop' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
+                <SourceWikiLogo class="mr-2 dark:text-black-400" />
+                SourceWiki SOP
+              </div>
+              <div @click="view = 'activities'" class="p-3 cursor-pointer"
+                :class="view == 'activities' ? 'border-b-2 border-primary dark:border-white dark:text-white' : 'text-gray-500 dark:text-black-400'">
+                <Fa :icon="['fas', 'list']" class="mr-2 dark:text-black-400" />
+                Activities
+              </div>
             </div>
           </div>
+          <div class="min-h-[500px] relative bg-gray-100 dark:bg-black-800">
+            <Status :okrx="okrx" v-if="view == 'status'" />
+            <Waypoints :okrx="okrx" v-else-if="view == 'waypoints'" />
+            <Description :okrx="okrx" v-else-if="view == 'description'" />
+            <Settings @restored="handleRestored" :okrx="okrx" v-else-if="view == 'settings'" />
+            <Connections :okrx="okrx" v-else-if="view == 'connections'" />
+            <SourceWiki :okrx="okrx" v-else-if="view == 'sourcewiki_sop'" />
+            <Activities :okrx="okrx" v-else-if="view == 'activities'" class="mx-auto max-w-[800px] p-4 py-6" />
+          </div>
         </div>
-        <div class="min-h-[500px] relative bg-gray-100 dark:bg-black-800">
-          <Status :okrx="okrx" v-if="view == 'status'" />
-          <Waypoints :okrx="okrx" v-else-if="view == 'waypoints'" />
-          <Description :okrx="okrx" v-else-if="view == 'description'" />
-          <Settings @restored="handleRestored" :okrx="okrx" v-else-if="view == 'settings'" />
-          <Connections :okrx="okrx" v-else-if="view == 'connections'" />
-          <SourceWiki :okrx="okrx" v-else-if="view == 'sourcewiki_sop'" />
-          <Activities :okrx="okrx" v-else-if="view == 'activities'" class="mx-auto max-w-[800px] p-4 py-6" />
+        <div v-else>
+          <GraphicalDisplay class="bg-white p-3 h-[300px] dark:bg-black-900 dark:text-white dark:border-gray-600" :okrx="okrx" />
         </div>
+        <Footer :okrx="okrx" />
       </div>
-      <div v-else>
-        <GraphicalDisplay class="bg-white p-3 h-[300px] dark:bg-black-900 dark:text-white dark:border-gray-600" :okrx="okrx" />
-      </div>
-      <Footer :okrx="okrx" />
     </div>
   </Modal>
 </template>

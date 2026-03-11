@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div data-okrx-xfactor-card>
     <div class="border border-gray-300 bg-white dark:bg-black-600 dark:border-gray-600 rounded w-full">
       <div class="relative xfactor" :class="{ 'xfactorConnectorOverflow': isMultipleScoreboardDashboard }">
         <div class="absolute top-[50%] translate-y-[-50%] left-2">
