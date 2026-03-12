@@ -51,7 +51,7 @@
           </div>
         </div>
 
-        <div class="pb-2">
+        <div v-if="authStore().isCurrentOrganizationGoTeam" class="pb-2">
           <label for="sync_to_dothisto" class="text-[.875rem] text-gray-800 font-medium leading-normal dark:text-black-400">
             Sync to <span class="text-blue-500">DothisTo</span>
           </label>
@@ -108,6 +108,7 @@ import { ref, computed } from 'vue'
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
+import { authStore } from '@/stores/auth'
 
 //types
 import { type Huddle } from '@/types/Huddle/Huddle'
