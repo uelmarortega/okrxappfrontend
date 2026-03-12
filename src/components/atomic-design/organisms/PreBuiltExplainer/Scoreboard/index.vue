@@ -36,7 +36,10 @@ import type { DriveStep } from 'driver.js'
 
 //
 import { useDriverPreBuiltExplainer } from '@/composables/utils/useDriverPreBuiltExplainer'
+import OkrxType from '@/enum/modules/okrx/OkrxType'
+import Status from '@/enum/modules/okrx/Status'
 import PrebuiltExplainerType from '@/enum/modules/prebuilt_explainer/PrebuiltExplainerType'
+import { okrxStore } from '@/stores/okrx/okrx'
 
 // relative components
 import WelcomeSlide from './components/WelcomeSlide.vue'
@@ -68,9 +71,15 @@ const FIRST_OBJECTIVE_EDIT_OPTION_SELECTOR = `${FIRST_OKRX_CONTAINER_SELECTOR} [
 const OBJECTIVE_EDIT_MODAL_SELECTOR = '[data-okrx-edit-modal-shell]'
 const OBJECTIVE_EDIT_MODAL_CLOSE_SELECTOR = '[data-okrx-edit-modal-close]'
 const ADD_OKRX_BUTTON_SELECTOR = `${WIDGET_SELECTOR} [data-okrx-add-button]`
+const DEFAULT_FIRST_OBJECTIVE_DESCRIPTION =
+  'Your main objective appears here. It represents the high-level outcome you want to achieve and provides overall direction for the scoreboard.'
+const AMPLIFIED_INTELLIGENCE_OBJECTIVE_STATEMENT = 'Amplified Intelligence'
+const AMPLIFIED_INTELLIGENCE_OBJECTIVE_DESCRIPTION =
+  'Amplified Intelligence is a qualitative objective focused on maximizing your operational impact through AI. It serves as an inspirational goal to leverage advanced tools and AI-driven workflows to drive significant, measurable value across your projects by the end of 2026.'
 const showIntroModal = ref(false)
 const introStep = ref<'welcome' | 'whatYouCanDo'>('welcome')
 const forceRunTour = ref(false)
+const okrx = okrxStore()
 
 function clickElement(selector: string) {
   const element = document.querySelector(selector)
@@ -149,6 +158,18 @@ function withWalkthroughProgress(step: DriveStep, currentStep: number): DriveSte
   }
 }
 
+function getFirstObjectiveDescription() {
+  const hasAmplifiedIntelligenceObjective = okrx.entries.some((entry) =>
+    entry.type === OkrxType.Okr &&
+    entry.objective_statement === AMPLIFIED_INTELLIGENCE_OBJECTIVE_STATEMENT &&
+    entry.status === Status.Active
+  )
+
+  return hasAmplifiedIntelligenceObjective
+    ? AMPLIFIED_INTELLIGENCE_OBJECTIVE_DESCRIPTION
+    : DEFAULT_FIRST_OBJECTIVE_DESCRIPTION
+}
+
 function getSteps(): DriveStep[] {
   const steps: DriveStep[] = [
     {
@@ -187,8 +208,7 @@ function getSteps(): DriveStep[] {
       element: FIRST_OBJECTIVE_SELECTOR,
       popover: {
         title: 'Objective',
-        description:
-          'Your main objective appears here. It represents the high-level outcome you want to achieve and provides overall direction for the scoreboard.',
+        description: getFirstObjectiveDescription(),
         side: 'right',
         align: 'start',
         showButtons: ['previous', 'next', 'close'],
