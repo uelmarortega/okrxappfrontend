@@ -4,7 +4,7 @@
       <div v-if="isLoading" class="p-4 w-[500px] bg-white dark:bg-black-700 rounded" data-okrx-edit-modal>
         <Spinner color="purple" class="mx-auto" size="10" />
       </div>
-      <div v-else class="w-[1100px] bg-white dark:bg-black-700 rounded" data-okrx-edit-modal>
+      <div v-else class="w-[1100px] bg-white dark:bg-black-700 rounded" data-okrx-edit-modal data-okrx-edit-modal-ready>
         <div class="flex items-center border-b dark:border-gray-600 px-4 py-4">
           <p class="font-bold dark:text-white">
             {{ objectiveState }}

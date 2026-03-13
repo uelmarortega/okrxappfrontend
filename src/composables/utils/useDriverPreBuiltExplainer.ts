@@ -40,6 +40,7 @@ export function useDriverPreBuiltExplainer(
   const driverRef = ref<Driver | null>(null)
   const hasHydrated = ref(false)
   const completionHandled = ref(false)
+  const isInternalDestroy = ref(false)
   const { status, seen, fetchStatus, markSeen } = usePrebuiltExplainer(moduleKey)
 
   const isCurrentOrganizationGoTeam = computed(
@@ -86,6 +87,7 @@ export function useDriverPreBuiltExplainer(
 
     await markExplainerSeen(true)
     onComplete?.()
+    isInternalDestroy.value = true
     driverRef.value?.destroy()
   }
 
@@ -103,6 +105,7 @@ export function useDriverPreBuiltExplainer(
     }
 
     if (destroy) {
+      isInternalDestroy.value = true
       driverRef.value?.destroy()
     }
   }
@@ -123,12 +126,19 @@ export function useDriverPreBuiltExplainer(
       overlayColor: '#000',
       overlayOpacity: 0.7,
       smoothScroll: true,
+      disableActiveInteraction: true,
       steps,
       nextBtnText: 'Next →',
       prevBtnText: '← Back',
       doneBtnText: 'Got it',
       onDestroyed() {
+        const wasInternalDestroy = isInternalDestroy.value
+        isInternalDestroy.value = false
         driverRef.value = null
+
+        if (!wasInternalDestroy && !completionHandled.value) {
+          void skipExplainer({ destroy: false, emit: true })
+        }
       },
       onCloseClick() {
         void skipExplainer()

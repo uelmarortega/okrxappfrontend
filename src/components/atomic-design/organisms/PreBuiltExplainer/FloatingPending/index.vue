@@ -83,8 +83,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { nextTick } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 // enums
@@ -95,15 +94,22 @@ import PrebuiltExplainerType, {
 
 // stores
 import { authStore } from '@/stores/auth'
+import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting'
 import { prebuiltExplainerStore } from '@/stores/user_prebuilt_explainer'
 
 const store = prebuiltExplainerStore()
 const open = ref(false)
 const route = useRoute()
 const router = useRouter()
+const SCOREBOARD_EXPLAINER_TARGET_SELECTOR = '[data-okrx-scoreboard-widget] .okrx-brainstorms-list .okrx-container'
+const hasScoreboardExplainerTargets = ref(false)
+let scoreboardObserver: MutationObserver | null = null
 
 const currentOrganizationId = computed(
   () => authStore().currentOrganization?.organization_id ?? null
+)
+const isScoreboardWidgetEnabled = computed(
+  () => dashboardSettingStore().currentUserWidget?.scoreboards !== false
 )
 
 const isCurrentOrganizationGoTeam = computed(
@@ -115,6 +121,10 @@ const pendingExplainers = computed(() =>
     .map((type) => store.getStatus(type))
     .filter((status): status is NonNullable<typeof status> => !!status)
     .filter((status) => status.seen && !status.is_navigated)
+    .filter((status) =>
+      status.type_of_explainer !== PrebuiltExplainerType.Scoreboard
+      || (isScoreboardWidgetEnabled.value && hasScoreboardExplainerTargets.value)
+    )
 )
 
 const shouldShowLauncher = computed(
@@ -159,6 +169,12 @@ async function hydrateExplainers() {
   )
 }
 
+function syncScoreboardExplainerTargets() {
+  hasScoreboardExplainerTargets.value = Boolean(
+    document.querySelector(SCOREBOARD_EXPLAINER_TARGET_SELECTOR)
+  )
+}
+
 function togglePopover() {
   open.value = !open.value
 }
@@ -189,12 +205,34 @@ async function exploreExplainer(type_of_explainer: PrebuiltExplainerType) {
 }
 
 onMounted(() => {
+  syncScoreboardExplainerTargets()
+
+  scoreboardObserver = new MutationObserver(() => {
+    syncScoreboardExplainerTargets()
+  })
+
+  scoreboardObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+  })
+
   void hydrateExplainers()
+})
+
+onBeforeUnmount(() => {
+  scoreboardObserver?.disconnect()
+  scoreboardObserver = null
 })
 
 watch(currentOrganizationId, () => {
   open.value = false
+  syncScoreboardExplainerTargets()
   void hydrateExplainers()
+})
+
+watch(() => route.fullPath, async () => {
+  await nextTick()
+  syncScoreboardExplainerTargets()
 })
 
 watch(shouldShowLauncher, (value) => {
