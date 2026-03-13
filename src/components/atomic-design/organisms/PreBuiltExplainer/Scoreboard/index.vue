@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { DriveStep } from 'driver.js'
 
 //
@@ -40,6 +40,7 @@ import OkrxType from '@/enum/modules/okrx/OkrxType'
 import Status from '@/enum/modules/okrx/Status'
 import PrebuiltExplainerType from '@/enum/modules/prebuilt_explainer/PrebuiltExplainerType'
 import { okrxStore } from '@/stores/okrx/okrx'
+import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting'
 
 // relative components
 import WelcomeSlide from './components/WelcomeSlide.vue'
@@ -75,6 +76,9 @@ const showIntroModal = ref(false)
 const introStep = ref<'welcome' | 'whatYouCanDo'>('welcome')
 const forceRunTour = ref(false)
 const okrx = okrxStore()
+const isScoreboardWidgetEnabled = computed(
+  () => dashboardSettingStore().currentUserWidget?.scoreboards !== false
+)
 let scoreboardObserver: MutationObserver | null = null
 let isStepSevenActive = false
 let isHandlingStepSevenNavigation = false
@@ -130,7 +134,7 @@ function waitForElementRemoval(selector: string, callback: () => void, timeout =
 }
 
 function hasScoreboardExplainerTargets() {
-  return Boolean(document.querySelector(OBJECTIVE_AND_KEY_RESULTS_SELECTOR))
+  return isScoreboardWidgetEnabled.value && Boolean(document.querySelector(OBJECTIVE_AND_KEY_RESULTS_SELECTOR))
 }
 
 function waitForScoreboardExplainerTargets(timeout = 2500): Promise<boolean> {
@@ -160,7 +164,7 @@ function waitForScoreboardExplainerTargets(timeout = 2500): Promise<boolean> {
 }
 
 function syncExplainerVisibility() {
-  if (hasScoreboardExplainerTargets()) return
+  if (isScoreboardWidgetEnabled.value && hasScoreboardExplainerTargets()) return
 
   isStepSevenActive = false
   isHandlingStepSevenNavigation = false
@@ -502,6 +506,7 @@ function getSteps(): DriveStep[] {
 }
 
 function openIntroModal(force: boolean = false) {
+  if (!isScoreboardWidgetEnabled.value) return
   if (!force && !shouldShowExplainer.value) return
   forceRunTour.value = force
   introStep.value = 'welcome'
@@ -524,6 +529,12 @@ async function handleNext() {
     return
   }
 
+  if (!isScoreboardWidgetEnabled.value) {
+    showIntroModal.value = false
+    forceRunTour.value = false
+    return
+  }
+
   const hasExplainerTargets = await waitForScoreboardExplainerTargets()
   const shouldForceRunTour = forceRunTour.value
   forceRunTour.value = false
@@ -539,6 +550,7 @@ async function handleNext() {
 async function start(options: { force?: boolean } = {}) {
   const { force = false } = options
   await hydrateExplainerState()
+  if (!isScoreboardWidgetEnabled.value) return
   const hasExplainerTargets = await waitForScoreboardExplainerTargets()
   if (!hasExplainerTargets) return
   openIntroModal(force)
@@ -565,6 +577,12 @@ onBeforeUnmount(() => {
   scoreboardObserver = null
   isStepSevenActive = false
   isHandlingStepSevenNavigation = false
+})
+
+watch(isScoreboardWidgetEnabled, (isEnabled) => {
+  if (!isEnabled) {
+    syncExplainerVisibility()
+  }
 })
 
 defineExpose({

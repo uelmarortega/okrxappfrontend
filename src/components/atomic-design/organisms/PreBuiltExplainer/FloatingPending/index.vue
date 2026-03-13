@@ -94,6 +94,7 @@ import PrebuiltExplainerType, {
 
 // stores
 import { authStore } from '@/stores/auth'
+import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting'
 import { prebuiltExplainerStore } from '@/stores/user_prebuilt_explainer'
 
 const store = prebuiltExplainerStore()
@@ -107,6 +108,9 @@ let scoreboardObserver: MutationObserver | null = null
 const currentOrganizationId = computed(
   () => authStore().currentOrganization?.organization_id ?? null
 )
+const isScoreboardWidgetEnabled = computed(
+  () => dashboardSettingStore().currentUserWidget?.scoreboards !== false
+)
 
 const isCurrentOrganizationGoTeam = computed(
   () => authStore().isCurrentOrganizationGoTeam
@@ -118,7 +122,8 @@ const pendingExplainers = computed(() =>
     .filter((status): status is NonNullable<typeof status> => !!status)
     .filter((status) => status.seen && !status.is_navigated)
     .filter((status) =>
-      status.type_of_explainer !== PrebuiltExplainerType.Scoreboard || hasScoreboardExplainerTargets.value
+      status.type_of_explainer !== PrebuiltExplainerType.Scoreboard
+      || (isScoreboardWidgetEnabled.value && hasScoreboardExplainerTargets.value)
     )
 )
 
