@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { nextTick, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { DriveStep } from 'driver.js'
 
 //
@@ -53,13 +53,6 @@ const emit = defineEmits<{
 
 const POPOVER_CLASS = 'okrx-scoreboard-explainer-popover'
 
-const { shouldShowExplainer, hydrateExplainerState, runTour, completeExplainer, skipExplainer, driverRef } = useDriverPreBuiltExplainer({
-  moduleKey: PrebuiltExplainerType.Scoreboard,
-  getSteps,
-  onComplete: () => emit('complete'),
-  onSkip: () => emit('skip'),
-})
-
 const WIDGET_SELECTOR = '[data-okrx-scoreboard-widget]'
 const FIRST_OKRX_CONTAINER_SELECTOR = `${WIDGET_SELECTOR} .okrx-brainstorms-list .okrx-container:first-of-type`
 const OBJECTIVE_AND_KEY_RESULTS_SELECTOR = `${WIDGET_SELECTOR} .okrx-brainstorms-list .okrx-container`
@@ -69,17 +62,22 @@ const FIRST_XFACTOR_SELECTOR = `${FIRST_OKRX_CONTAINER_SELECTOR} [data-okrx-xfac
 const FIRST_OBJECTIVE_OPTIONS_TRIGGER_SELECTOR = `${FIRST_OKRX_CONTAINER_SELECTOR} [data-okrx-options-trigger]`
 const FIRST_OBJECTIVE_EDIT_OPTION_SELECTOR = `${FIRST_OKRX_CONTAINER_SELECTOR} [data-okrx-edit-option]`
 const OBJECTIVE_EDIT_MODAL_SELECTOR = '[data-okrx-edit-modal-shell]'
+const OBJECTIVE_EDIT_MODAL_READY_SELECTOR = '[data-okrx-edit-modal-ready]'
 const OBJECTIVE_EDIT_MODAL_CLOSE_SELECTOR = '[data-okrx-edit-modal-close]'
+const OBJECTIVE_EDIT_MODAL_BLOCKER_SELECTOR = '[data-okrx-edit-modal-blocker]'
 const ADD_OKRX_BUTTON_SELECTOR = `${WIDGET_SELECTOR} [data-okrx-add-button]`
 const DEFAULT_FIRST_OBJECTIVE_DESCRIPTION =
   'Your main objective appears here. It represents the high-level outcome you want to achieve and provides overall direction for the scoreboard.'
 const AMPLIFIED_INTELLIGENCE_OBJECTIVE_STATEMENT = 'Amplified Intelligence'
 const AMPLIFIED_INTELLIGENCE_OBJECTIVE_DESCRIPTION =
-  'Amplified Intelligence is a qualitative objective focused on maximizing your operational impact through AI. It serves as an inspirational goal to leverage advanced tools and AI-driven workflows to drive significant, measurable value across your projects by the end of 2026.'
+  '<strong>Amplified Intelligence</strong> is a qualitative objective focused on maximizing your operational impact through AI. It serves as an inspirational goal to leverage advanced tools and AI-driven workflows to drive significant, measurable value across your projects by the end of 2026.'
 const showIntroModal = ref(false)
 const introStep = ref<'welcome' | 'whatYouCanDo'>('welcome')
 const forceRunTour = ref(false)
 const okrx = okrxStore()
+let scoreboardObserver: MutationObserver | null = null
+let isStepSevenActive = false
+let isHandlingStepSevenNavigation = false
 
 function clickElement(selector: string) {
   const element = document.querySelector(selector)
@@ -131,12 +129,128 @@ function waitForElementRemoval(selector: string, callback: () => void, timeout =
   check()
 }
 
+function hasScoreboardExplainerTargets() {
+  return Boolean(document.querySelector(OBJECTIVE_AND_KEY_RESULTS_SELECTOR))
+}
+
+function waitForScoreboardExplainerTargets(timeout = 2500): Promise<boolean> {
+  if (hasScoreboardExplainerTargets()) {
+    return Promise.resolve(true)
+  }
+
+  return new Promise((resolve) => {
+    const startedAt = Date.now()
+
+    const check = () => {
+      if (hasScoreboardExplainerTargets()) {
+        resolve(true)
+        return
+      }
+
+      if (Date.now() - startedAt >= timeout) {
+        resolve(false)
+        return
+      }
+
+      window.setTimeout(check, 50)
+    }
+
+    check()
+  })
+}
+
+function syncExplainerVisibility() {
+  if (hasScoreboardExplainerTargets()) return
+
+  isStepSevenActive = false
+  isHandlingStepSevenNavigation = false
+  showIntroModal.value = false
+  forceRunTour.value = false
+  setObjectiveEditModalInteractivity(true)
+  closeObjectiveEditModal()
+  driverRef.value?.destroy()
+}
+
+function handleStepSevenModalDismissed() {
+  if (!isStepSevenActive || isHandlingStepSevenNavigation) return
+
+  isStepSevenActive = false
+  void skipExplainer({ emit: true })
+}
+
 function openFirstObjectiveEditModal() {
   clickElement(FIRST_OBJECTIVE_OPTIONS_TRIGGER_SELECTOR)
   window.setTimeout(() => {
     clickElement(FIRST_OBJECTIVE_EDIT_OPTION_SELECTOR)
   }, 120)
 }
+
+function closeObjectiveEditModal() {
+  if (!document.querySelector(OBJECTIVE_EDIT_MODAL_SELECTOR)) return
+  clickElement(OBJECTIVE_EDIT_MODAL_CLOSE_SELECTOR)
+}
+
+function setObjectiveEditModalInteractivity(isEnabled: boolean) {
+  const modalShell = document.querySelector(OBJECTIVE_EDIT_MODAL_READY_SELECTOR)
+  if (!(modalShell instanceof HTMLElement)) return
+  const closeButton = modalShell.querySelector(OBJECTIVE_EDIT_MODAL_CLOSE_SELECTOR)
+
+  if (isEnabled) {
+    const blocker = modalShell.querySelector(OBJECTIVE_EDIT_MODAL_BLOCKER_SELECTOR)
+    blocker?.remove()
+    modalShell.style.position = ''
+    if (closeButton instanceof HTMLElement) {
+      closeButton.style.position = ''
+      closeButton.style.zIndex = ''
+    }
+    return
+  }
+
+  if (modalShell.querySelector(OBJECTIVE_EDIT_MODAL_BLOCKER_SELECTOR)) return
+
+  modalShell.style.position = 'relative'
+
+  const blocker = document.createElement('div')
+  blocker.setAttribute('data-okrx-edit-modal-blocker', 'true')
+  blocker.setAttribute('aria-hidden', 'true')
+  blocker.style.position = 'absolute'
+  blocker.style.inset = '0'
+  blocker.style.zIndex = '1000'
+  blocker.style.background = 'transparent'
+  blocker.style.cursor = 'default'
+  blocker.addEventListener('click', (event) => {
+    event.preventDefault()
+    event.stopPropagation()
+  })
+  blocker.addEventListener('mousedown', (event) => {
+    event.preventDefault()
+    event.stopPropagation()
+  })
+  blocker.addEventListener('mouseup', (event) => {
+    event.preventDefault()
+    event.stopPropagation()
+  })
+
+  modalShell.appendChild(blocker)
+
+  if (closeButton instanceof HTMLElement) {
+    closeButton.style.position = 'relative'
+    closeButton.style.zIndex = '1001'
+  }
+}
+
+const { shouldShowExplainer, hydrateExplainerState, runTour, completeExplainer, skipExplainer, driverRef } = useDriverPreBuiltExplainer({
+  moduleKey: PrebuiltExplainerType.Scoreboard,
+  getSteps,
+  onComplete: () => emit('complete'),
+  onSkip: () => {
+    isStepSevenActive = false
+    isHandlingStepSevenNavigation = false
+    setObjectiveEditModalInteractivity(true)
+    closeObjectiveEditModal()
+    emit('skip')
+  },
+})
 
 function withWalkthroughProgress(step: DriveStep, currentStep: number): DriveStep {
   const existingPopover = step.popover || {}
@@ -271,7 +385,7 @@ function getSteps(): DriveStep[] {
         popoverClass: POPOVER_CLASS,
         onNextClick: () => {
           openFirstObjectiveEditModal()
-          waitForElement(OBJECTIVE_EDIT_MODAL_SELECTOR, () => {
+          waitForElement(OBJECTIVE_EDIT_MODAL_READY_SELECTOR, () => {
             const driver = driverRef.value
             if (!driver) return
             // Jump directly to step 7 so step 6 popover is replaced immediately.
@@ -284,12 +398,16 @@ function getSteps(): DriveStep[] {
       },
     },
     {
-      element: OBJECTIVE_EDIT_MODAL_SELECTOR,
+      element: OBJECTIVE_EDIT_MODAL_READY_SELECTOR,
       stagePadding: 16,
       stageRadius: 16,
       onHighlightStarted: () => {
-        // Ensure modal remains the active anchor before rendering the step 7 popover.
-        waitForElement(OBJECTIVE_EDIT_MODAL_SELECTOR, () => { })
+        isStepSevenActive = true
+        isHandlingStepSevenNavigation = false
+        // Wait for the fully rendered modal, not the loading state.
+        waitForElement(OBJECTIVE_EDIT_MODAL_READY_SELECTOR, () => {
+          setObjectiveEditModalInteractivity(false)
+        })
       },
       popover: {
         title: 'Customize Your Targets',
@@ -307,9 +425,13 @@ function getSteps(): DriveStep[] {
         onPrevClick: () => {
           const driver = driverRef.value
           if (!driver) return
+          isStepSevenActive = false
+          isHandlingStepSevenNavigation = true
+          setObjectiveEditModalInteractivity(true)
           clickElement(OBJECTIVE_EDIT_MODAL_CLOSE_SELECTOR)
           waitForElementRemoval(OBJECTIVE_EDIT_MODAL_SELECTOR, () => {
             window.setTimeout(() => {
+              isHandlingStepSevenNavigation = false
               driver.drive(5)
             }, 50)
           })
@@ -317,9 +439,13 @@ function getSteps(): DriveStep[] {
         onNextClick: () => {
           const driver = driverRef.value
           if (!driver) return
+          isStepSevenActive = false
+          isHandlingStepSevenNavigation = true
+          setObjectiveEditModalInteractivity(true)
           clickElement(OBJECTIVE_EDIT_MODAL_CLOSE_SELECTOR)
           waitForElementRemoval(OBJECTIVE_EDIT_MODAL_SELECTOR, () => {
             window.setTimeout(() => {
+              isHandlingStepSevenNavigation = false
               driver.drive(7)
             }, 50)
           })
@@ -343,7 +469,7 @@ function getSteps(): DriveStep[] {
         popoverClass: POPOVER_CLASS,
         onPrevClick: () => {
           openFirstObjectiveEditModal()
-          waitForElement(OBJECTIVE_EDIT_MODAL_SELECTOR, () => {
+          waitForElement(OBJECTIVE_EDIT_MODAL_READY_SELECTOR, () => {
             const driver = driverRef.value
             if (!driver) return
             window.requestAnimationFrame(() => {
@@ -392,15 +518,19 @@ function handleBack() {
   introStep.value = 'welcome'
 }
 
-function handleNext() {
+async function handleNext() {
   if (introStep.value === 'welcome') {
     introStep.value = 'whatYouCanDo'
     return
   }
 
+  const hasExplainerTargets = await waitForScoreboardExplainerTargets()
   const shouldForceRunTour = forceRunTour.value
   forceRunTour.value = false
   showIntroModal.value = false
+
+  if (!hasExplainerTargets) return
+
   nextTick(() => {
     void runTour({ force: shouldForceRunTour })
   })
@@ -409,8 +539,33 @@ function handleNext() {
 async function start(options: { force?: boolean } = {}) {
   const { force = false } = options
   await hydrateExplainerState()
+  const hasExplainerTargets = await waitForScoreboardExplainerTargets()
+  if (!hasExplainerTargets) return
   openIntroModal(force)
 }
+
+onMounted(() => {
+  const widget = document.querySelector(WIDGET_SELECTOR) ?? document.body
+
+  scoreboardObserver = new MutationObserver(() => {
+    syncExplainerVisibility()
+    if (!document.querySelector(OBJECTIVE_EDIT_MODAL_SELECTOR)) {
+      handleStepSevenModalDismissed()
+    }
+  })
+
+  scoreboardObserver.observe(widget, {
+    childList: true,
+    subtree: true,
+  })
+})
+
+onBeforeUnmount(() => {
+  scoreboardObserver?.disconnect()
+  scoreboardObserver = null
+  isStepSevenActive = false
+  isHandlingStepSevenNavigation = false
+})
 
 defineExpose({
   runTour,
@@ -426,6 +581,12 @@ defineExpose({
   fill: #000 !important;
   opacity: 0.7 !important;
 }
+
+
+.driver-popover {
+  max-width: 430px !important;
+}
+
 
 /* Intro slides (body): centered, wider modal */
 .okrx-scoreboard-explainer-popover--intro.driver-popover {
