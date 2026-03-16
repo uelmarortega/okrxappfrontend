@@ -66,7 +66,7 @@ export default function useSubscription() {
   }
 
   function redirectToTopUp() {
-    window.location.href = `${import.meta.env.VITE_MULTIPLAI_URL}/d/product-subscription/${import.meta.env.VITE_CREDIT_SKU}`
+    window.location.href = subscriptionStore().subscription?.credit_billing_url || ''
   }
 
   return {
