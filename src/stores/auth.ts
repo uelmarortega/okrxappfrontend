@@ -33,7 +33,7 @@ export const authStore = defineStore({
     },
     isCurrentOrganizationGoTeam() {
       // @ts-ignore
-      return this.currentOrganization.organization_id == (import.meta.env.VITE_GOTEAM_ORG_ID || 1)
+      return this.currentOrganization?.organization_id == (import.meta.env.VITE_GOTEAM_ORG_ID || 1)
     },
     authenticatedAccounts(): any[] {
       return userStore().entries.filter((i: { [x: string]: any }) =>

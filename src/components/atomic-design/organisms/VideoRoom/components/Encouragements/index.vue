@@ -14,7 +14,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { type PropType, computed, watch } from 'vue'
+import { type PropType, computed } from 'vue'
 
 // store
 import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'

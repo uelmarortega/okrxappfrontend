@@ -7,7 +7,7 @@
     <div class="flex items-center p-4 border-b dark:border-b-gray-600">
       <div class="text-lg mr-auto dark:text-white">Pre-meeting Insights</div>
       <div class="flex">
-        
+
         <!-- @vue-ignore -->
         <SessionButton v-if="authOneOnOneUser && session.meta?.pre_meeting_insight_status == 'completed'"
           :session="session" :oneOnOneUser="authOneOnOneUser" :userMember="userMemberTyped" />
@@ -15,7 +15,7 @@
     </div>
 
     <div class="gap-4 grid grid-cols-12 flex-1">
-      <div class="w-full h-full flex flex-col"
+      <div class="w-full h-full flex flex-col" v-if="hasEnoughAiCredits || session.meta?.pre_meeting_insight_status"
         :class="session.meta?.pre_meeting_insight_status ? 'col-span-6 border-r dark:border-r-gray-600' : 'col-span-12'">
 
 
@@ -168,7 +168,8 @@
               <Fa class="text-danger" size="4x" :icon="['fal', 'user-robot-xmarks']" />
             </div>
             <div class="text-center">
-              <h2 class="text-lg font-medium dark:text-black-400">Something went wrong while generating AI insights...</h2>
+              <h2 class="text-lg font-medium dark:text-black-400">Something went wrong while generating AI insights...
+              </h2>
 
               <button :disabled="isRequestingToGenerate" @click="generateAIInsights"
                 class="text-primary border border-primary rounded px-3 mt-3 dark:border-white">
@@ -188,6 +189,31 @@
             <div>
               <h2 class="text-lg font-medium animate-pulse dark:text-white">Generating AI Insights...</h2>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-if="!hasEnoughAiCredits && !session.meta?.pre_meeting_insight_status"
+      class="w-full h-full col-span-6 relative">
+      <!-- Inform use that he doesn't have enough credits to view Pre-Meeting Insights -->
+      <div class="absolute-center">
+        <div class="flex flex-col items-center gap-3">
+          <div>
+            <Fa class="text-danger" size="4x" :icon="['fad', 'laptop-slash']" />
+          </div>
+          <div class="text-center">
+            <h2 class="text-lg font-medium dark:text-black-400">You don't have enough credits to view Pre-Meeting
+              Insights</h2>
+            <div class="text-md mb-5 dark:text-black-400">
+              Please top up your AI credits to view Pre-Meeting Insights.
+            </div>
+          </div>
+          <div class="text-center">
+            <button
+              @click="redirectToTopUp"
+              class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg bg-primary text-white hover:bg-blue-800">
+              Top up AI Credits
+            </button>
           </div>
         </div>
       </div>
@@ -263,6 +289,7 @@ import SessionButton from './components/SessionButton.vue'
 import GeneratedModal from './components/Generated/components/GeneratedModal.vue'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 import CoachingLog from './components/CoachingLog/index.vue'
+import useSubscription from '@/composables/utils/Subscription/useSubscription';
 
 const props = defineProps({
   oneOnOne: {
@@ -307,6 +334,7 @@ const timeSlot = computed(() => {
 })
 
 const userMemberTyped = computed<User>(() => userMember.value as User)
+const hasEnoughAiCredits = computed(() => useSubscription().hasEnoughAICredits(Model.OneOnOne))
 
 // functions
 function reload() {
@@ -356,6 +384,10 @@ function handleDownload() {
       element?.classList.remove('print');
     }, 500)
   });
+}
+
+function redirectToTopUp() {
+  useSubscription().redirectToTopUp()
 }
 
 onMounted(() => {

@@ -298,6 +298,7 @@ import {
   faBarsFilter,
   faComments as faCommentsDuotone,
   faLightbulbOn as faLightbulbOnDuotone,
+  faLaptopSlash as faLaptopSlashDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -594,6 +595,7 @@ library.add(
   faGraduationCap,
   faGripDots,
   faMaximize,
+  faLaptopSlashDuotone
 )
 
 export default {
