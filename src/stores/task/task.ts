@@ -32,8 +32,6 @@ export const taskStore = defineStore('task', () => {
       crud.post(form, abort_controller)
       .then((data) => {
         resolve(data)
-        // submit task to dothis.to
-        useTask().submit(data as Task)
       })
       .catch(reject)
     })
