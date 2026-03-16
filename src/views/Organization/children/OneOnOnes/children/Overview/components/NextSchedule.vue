@@ -15,7 +15,7 @@
           </p>
         </div>
 
-        <div v-if="useSubscription().hasSubscriptionTier(Tier.Advanced)" class="flex flex-col justify-center ml-auto">
+        <div class="flex flex-col justify-center ml-auto">
           <button v-if="authOneOnOneUser?.role === OneOnOneUserRole.Member && !currentSession" @click="handleCheckIn"
             type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
@@ -30,13 +30,6 @@
           <button v-else @click="handlePreMeetingInsights" type="button"
             class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
             View Pre-Meeting Insights
-            <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
-          </button>
-        </div>
-        <div v-else class="flex flex-col justify-center ml-auto">
-          <!-- view 1on1 session btn -->
-          <button type="button" @click="handleViewOneOnOneSession" class="px-4 py-2 text-md font-medium text-center inline-flex items-center border bg-blue text-white hover:bg-white hover:text-primary !border-white rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300">
-            View 1:1 Session
             <Fa class="ml-2 text-md" :icon="['fal', 'arrow-right']" />
           </button>
         </div>
@@ -70,8 +63,6 @@ import { oneOnOneStore } from '@/stores/one_on_one/one_on_one';
 import TimeSchedule from '@/components/atomic-design/atoms/TimeSchedule.vue'
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole';
 import getNextSchedule from '@/lib/Schedule/GetNextSchedule';
-import useSubscription from '@/composables/utils/Subscription/useSubscription';
-import Tier from '@/enum/modules/subscription/Tier';
 
 const props = defineProps({
   oneOnOne: {
@@ -195,9 +186,4 @@ function handlePostMeetingInsights() {
     router.push({ name: 'one_on_one.ai_powered.wrap_up' });
   }, 100)
 }
-
-function handleViewOneOnOneSession() {
-  router.push({ name: 'one_on_one.main', params: { one_on_one_id: props.oneOnOne.one_on_one_id } })
-}
-
 </script>

@@ -1,10 +1,16 @@
 // types
+import Model from '@/enum/modules/Model'
 import Tier from '@/enum/modules/subscription/Tier'
+import { authStore } from '@/stores/auth'
 import { subscriptionStore } from '@/stores/organization/subscription'
 
 export default function useSubscription() {
   function hasSubscriptionTier(tier: Tier) {
     const subscription = subscriptionStore().subscription
+
+    if (authStore().isCurrentOrganizationGoTeam) {
+      return true
+    }
 
     if (!subscription || subscription.status !== 'active') {
       return false
@@ -12,7 +18,7 @@ export default function useSubscription() {
 
     // Define tier hierarchy (higher index = higher tier)
     const tierHierarchy: Record<string, number> = {
-      [Tier.Freemium]: 0,
+      [Tier.FreeTrial]: 0,
       [Tier.Basic]: 1,
       [Tier.Essential]: 2,
       [Tier.Advanced]: 3,
@@ -32,7 +38,40 @@ export default function useSubscription() {
     return subscriptionLevel >= requestedLevel
   }
 
+  function hasEnoughAICredits(feature: string) {
+    const subscription = subscriptionStore().subscription
+    const credits = subscription?.consumables[0]?.total_balance || 0
+
+    switch (feature) {
+      case Model.OneOnOne:
+        return credits >= getOneOnOneAICreditsConsumption()
+    }
+
+    return false
+  }
+
+  function getOneOnOneAICreditsConsumption() {
+    const subscription = subscriptionStore().subscription
+
+    switch (subscription?.tier_key) {
+      case Tier.Essential:
+        return 5
+      case Tier.Advanced:
+        return 6
+      case Tier.Enterprise:
+        return 8
+    }
+
+    return 0
+  }
+
+  function redirectToTopUp() {
+    window.location.href = `${import.meta.env.VITE_MULTIPLAI_URL}/d/product-subscription/${import.meta.env.VITE_CREDIT_SKU}`
+  }
+
   return {
     hasSubscriptionTier,
+    hasEnoughAICredits,
+    redirectToTopUp
   }
 }

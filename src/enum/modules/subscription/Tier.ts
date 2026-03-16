@@ -3,7 +3,7 @@ enum Tier {
   Advanced = 'advanced_plan',
   Essential = 'essential_plan',
   Basic = 'basic_plan',
-  Freemium = 'freemium_plan',
+  FreeTrial = 'free_trial_plan',
 }
 
 export default Tier

@@ -8,7 +8,7 @@
           </svg>
         </div>
         <h2 class="mt-2 text-3xl font-extrabold text-gray-900 dark:text-white">
-          Subscription Required
+          No Active Subscription
         </h2>
         <p class="mt-4 text-lg text-gray-500 dark:text-gray-400">
           You do not have an active subscription. Please complete the subscription process to unlock access.
@@ -19,7 +19,7 @@
           variant="primary"
           size="lg"
           class="w-full justify-center shadow-md"
-          :to="{ path: '/' }" 
+          @click="redirectToSignup"
         >
           Complete Subscription
         </Button>
@@ -29,9 +29,43 @@
 </template>
 
 <script setup lang="ts">
+// npm dependencies
+import { onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
+
+// types
+import type { Subscription } from '@/types/Subscription/Subscription';
+
+// stores
+import { authStore } from '@/stores/auth';
+import { subscriptionStore } from '@/stores/organization/subscription';
+
+// common components
 import Button from '@/components/atomic-design/atoms/Button.vue';
 
 defineOptions({
   layout: 'basic'
+})
+
+const route = useRoute()
+const subscription = ref<Subscription | null>(null)
+
+function redirectToSignup() {
+  window.location.href = `${import.meta.env.VITE_MULTIPLAI_URL}/d/product-subscription/${import.meta.env.VITE_PRODUCT_SKU}`
+}
+
+function fetchSubscription() {
+  const organization = authStore().organizations.find((i: any) => i.uuid == route.params.uuid)
+
+  if (organization) {
+    subscriptionStore().fetch(organization)
+    .then((data: any) => {
+      subscription.value = data
+    })
+  }
+}
+
+onMounted(() => {
+  fetchSubscription()
 })
 </script>
