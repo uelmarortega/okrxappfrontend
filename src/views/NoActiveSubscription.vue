@@ -11,10 +11,10 @@
           No Active Subscription
         </h2>
         <p class="mt-4 text-lg text-gray-500 dark:text-gray-400">
-          You do not have an active subscription. Please complete the subscription process to unlock access.
+          The organization <strong>{{ organizationName }}</strong> does not have an active subscription. Please complete the subscription process to unlock access.
         </p>
       </div>
-      <div class="mt-6">
+      <div v-if="usePermission().isAdmin()" class="mt-6">
         <Button
           variant="primary"
           size="lg"
@@ -24,14 +24,26 @@
           Complete Subscription
         </Button>
       </div>
+      <div class="mt-6 text-center">
+        <a class="text-sm text-gray-500 dark:text-gray-400 cursor-pointer" @click="switchOrganization">
+          <Fa :icon="['fal', 'fa-chevron-left']" class="d-block dark:text-black-400 mr-2" />
+          Switch Organization
+        </a>
+      </div>
     </div>
   </div>
 </template>
 
+<script lang="ts">
+export default {
+  middleware: ['check-organization']
+}
+</script>
+
 <script setup lang="ts">
 // npm dependencies
-import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { onMounted, ref, computed } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
 // types
 import type { Subscription } from '@/types/Subscription/Subscription';
@@ -42,13 +54,19 @@ import { subscriptionStore } from '@/stores/organization/subscription';
 
 // common components
 import Button from '@/components/atomic-design/atoms/Button.vue';
+import Cookies from 'js-cookie';
+import usePermission from '@/composables/usePermission';
 
 defineOptions({
   layout: 'basic'
 })
 
 const route = useRoute()
+const router = useRouter()
 const subscription = ref<Subscription | null>(null)
+
+// computed
+const organizationName = computed(() => authStore().organizations.find((i: any) => i.uuid == route.params.uuid)?.name)
 
 function redirectToSignup() {
   window.location.href = `${import.meta.env.VITE_MULTIPLAI_URL}/d/product-subscription/${import.meta.env.VITE_PRODUCT_SKU}`
@@ -61,8 +79,19 @@ function fetchSubscription() {
     subscriptionStore().fetch(organization)
     .then((data: any) => {
       subscription.value = data
+
+      if (subscriptionStore().hasActiveSubscription) {
+        window.location.href = '/'
+      }
     })
   }
+}
+
+function switchOrganization() {
+  Cookies.set('isSwitchingOrganization', 'true')
+  router.push({
+    name: 'organization_selection'
+  })
 }
 
 onMounted(() => {

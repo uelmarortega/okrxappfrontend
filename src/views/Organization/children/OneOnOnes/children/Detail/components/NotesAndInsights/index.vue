@@ -48,7 +48,7 @@
           </div>
           <div v-else class="text-sm text-gray-500">
             You don't have enough credits to view Pre-Meeting Insights. Please top up your AI credits to view Pre-Meeting Insights.
-            <div class="text-center mt-3">
+            <div v-if="usePermission().isAdmin()" class="text-center mt-3">
               <button
                 @click="useSubscription().redirectToTopUp"
                 class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg bg-primary text-white hover:bg-blue-800">
@@ -75,6 +75,7 @@ import AiInsights from './components/AiInsights/index.vue'
 import useSubscription from '@/composables/utils/Subscription/useSubscription'
 import Tier from '@/enum/modules/subscription/Tier'
 import Model from '@/enum/modules/Model'
+import usePermission from '@/composables/usePermission'
 
 defineProps({
   oneOnOne: {
