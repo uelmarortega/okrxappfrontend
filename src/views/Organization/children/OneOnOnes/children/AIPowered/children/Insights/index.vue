@@ -208,7 +208,7 @@
               Please top up your AI credits to view Pre-Meeting Insights.
             </div>
           </div>
-          <div class="text-center">
+          <div v-if="usePermission().isAdmin()" class="text-center">
             <button
               @click="redirectToTopUp"
               class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg bg-primary text-white hover:bg-blue-800">
@@ -290,6 +290,7 @@ import GeneratedModal from './components/Generated/components/GeneratedModal.vue
 import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 import CoachingLog from './components/CoachingLog/index.vue'
 import useSubscription from '@/composables/utils/Subscription/useSubscription';
+import usePermission from '@/composables/usePermission';
 
 const props = defineProps({
   oneOnOne: {
