@@ -18,6 +18,8 @@ import { okrxStore } from '../okrx/okrx'
 import { userStore } from '../user'
 import useTask from '@/composables/utils/dothis/useTask'
 import type { Task } from '@/types/Task/Task'
+import { huddleUserStore } from '../huddle/huddle_user'
+import type { HuddleUser } from '@/types/Huddle/HuddleUser'
 
 export const taskPriorityStore = defineStore('task_priority', () => {
   const current_date = ref(format(new Date(), 'yyyy-MM-dd'))
@@ -44,7 +46,9 @@ export const taskPriorityStore = defineStore('task_priority', () => {
       crud.post(form, abort_controller)
       .then((data: any) => {
         resolve(data)
-        if (data.task) {
+        const is_synched_to_dothisto = huddleUserStore().entries.find((i: HuddleUser) => i.huddle_id == data.huddle_id && i.user_id == data.user_id)?.is_synched_to_dothisto
+
+        if (data.task && is_synched_to_dothisto) {
           // submit task to dothis.to
           useTask().submit(data.task as Task)
         }

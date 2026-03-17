@@ -276,7 +276,8 @@ function syncTaskPrioritiesToDothisto(is_synched_to_dothisto: boolean) {
       is_synched_to_dothisto: is_synched_to_dothisto
     }))
       .then(() => {
-        toast.success('Task priorities synced to Dothisto', {
+        let message = is_synched_to_dothisto ? 'Task priorities synced to Dothisto' : 'Task priorities un-synced from Dothisto'
+        toast.success(message, {
           position: 'top-right',
         })
       })
