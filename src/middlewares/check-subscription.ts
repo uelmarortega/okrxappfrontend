@@ -7,7 +7,7 @@ export default async (to: any, from: any, next: any) => {
     await subscriptionStore().fetch(organization)
   }
 
-  if (subscriptionStore().subscription?.status != 'active' && !authStore().isCurrentOrganizationGoTeam) {
+  if (subscriptionStore().subscription?.status != 'active' && organization.organization_id != authStore().goTeamOrganizationId) {
     next({ name: 'no-active-subscription', params: { uuid: to.params.uuid }, replace: true })
   }
 
