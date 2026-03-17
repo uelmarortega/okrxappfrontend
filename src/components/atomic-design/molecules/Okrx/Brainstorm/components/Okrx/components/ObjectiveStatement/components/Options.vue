@@ -2,7 +2,7 @@
   <div>
     <dropdown text="Bottom" placement="left" class="!z-50">
       <template #trigger>
-        <span class="cursor-pointer px-1">
+        <span class="cursor-pointer px-1" data-okrx-options-trigger>
           <Fa :icon="['fas', 'ellipsis-v']" class="dark:text-black-400 dark:hover:text-white"></Fa>
         </span>
       </template>
@@ -15,7 +15,7 @@
             Graphical View
           </span>
         </list-group-item>
-        <list-group-item v-if="isActive" @click="editOkrx('description')" class="dark:bg-black-600">
+        <list-group-item v-if="isActive" @click="editOkrx('description')" class="dark:bg-black-600" data-okrx-edit-option>
           <template #prefix>
             <Fa :icon="['fal', 'pen']"></Fa>
           </template>

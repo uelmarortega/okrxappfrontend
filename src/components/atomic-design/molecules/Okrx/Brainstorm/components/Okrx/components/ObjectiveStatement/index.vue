@@ -1,5 +1,5 @@
 <template>
-  <div class="relative">
+  <div class="relative" data-okrx-objective>
     <div class="absolute top-[50%] translate-y-[-50%] left-2">
       <ObjectiveIcon v-tippy="'Objective'" />
     </div>

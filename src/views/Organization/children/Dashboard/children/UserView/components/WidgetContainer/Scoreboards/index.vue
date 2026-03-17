@@ -1,5 +1,9 @@
 <template>
-  <div>
+  <div data-okrx-scoreboard-widget>
+    <PreBuiltExplainerScoreboard
+      v-if="!isCurrentOrganizationGoTeam"
+      ref="scoreboardExplainerRef"
+    />
     <Accordion title="OKRx Scoreboard">
       <div class="space-y-2 bg-white rounded dark:bg-black-700">
         <div class="flex">
@@ -161,7 +165,7 @@
 
               <!-- Team Member Scoreboards -->
               <div v-if="view == 'team-member' && !isSettingsActive" class="py-5">
-                <Button class="!text-base !px-2 !py-1 mb-3 !rounded mt-1" outlined variant="primary" @click="create">
+                <Button class="!text-base !px-2 !py-1 mb-3 !rounded mt-1" outlined variant="primary" @click="create" data-okrx-add-button>
                   <Fa :icon="['fa', 'plus']" class="fa-xs cursor-pointer" /> <span class=" text-[12px]">Add OKRx</span>
                 </Button>
                 <Brainstorm class="w-[94%]" ref="userBrainstorm" :okrxable-id="current_member.user_id" okrxable-type="user" :mode="'okrx-display-user'" />
@@ -253,7 +257,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed, type PropType, watch, onMounted, nextTick } from 'vue';
+import { ref, computed, type PropType, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { Button } from 'flowbite-vue'
 import Cookies from 'js-cookie'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
@@ -261,6 +265,9 @@ import usePermission from '@/composables/usePermission'
 
 // enum
 import OkrxDisplayType from '@/enum/modules/okrx/OkrxDisplayType'
+import PrebuiltExplainerType, {
+  PREBUILT_EXPLAINER_OPEN_EVENT,
+} from '@/enum/modules/prebuilt_explainer/PrebuiltExplainerType'
 
 //types
 import type { User } from '@/types/User/User';
@@ -283,7 +290,8 @@ import DateFilter from './components/DateFilter.vue'
 import AddTopGoal from './components/TopGoalOkrx/components/Add.vue'
 import SortTopGoal from './components/TopGoalOkrx/components/Sort.vue'
 import TopGoalOkrx from './components/TopGoalOkrx/index.vue'
-import MultipleScoreboard from './components/MultipleScoreboard/index.vue';
+import MultipleScoreboard from './components/MultipleScoreboard/index.vue'
+import PreBuiltExplainerScoreboard from '@/components/atomic-design/organisms/PreBuiltExplainer/Scoreboard/index.vue'
 
 const props = defineProps({
   current_member: {
@@ -314,8 +322,10 @@ const isActiveHuddleLoad = ref(false)
 const isSettingsActive = ref(false)
 const addTopGoalModal = ref<InstanceType<typeof AddTopGoal>>()
 const userBrainstorm = ref<InstanceType<typeof Brainstorm>>()
+const scoreboardExplainerRef = ref<InstanceType<typeof PreBuiltExplainerScoreboard> | null>(null)
 
 const currentOrganizationId = computed(() => authStore().currentOrganization.organization_id)
+const isCurrentOrganizationGoTeam = computed(() => authStore().isCurrentOrganizationGoTeam)
 const computedQuery = computed(() => {
   return {
     user_id: props.current_member.user_id, eager_loads: [
@@ -333,6 +343,16 @@ const topGoalOkrx = computed(() => {
 })
 
 const view = ref('team-member')
+
+function handleOpenPrebuiltExplainer(event: Event) {
+  const customEvent = event as CustomEvent<{ type_of_explainer?: PrebuiltExplainerType }>
+
+  if (customEvent.detail?.type_of_explainer !== PrebuiltExplainerType.Scoreboard) {
+    return
+  }
+
+  scoreboardExplainerRef.value?.start({ force: true })
+}
 
 function handleLoading(isLoading: boolean) {
   isSelectedLoading.value = isLoading
@@ -382,7 +402,6 @@ function create() {
 }
 
 onMounted(() => {
-
   // Initial load
   updateActiveHuddle();
   getTopGoalOkrxs()
@@ -397,6 +416,11 @@ onMounted(() => {
     });
   }, 1000)
 
+  // Run OKRx Scoreboard explainer once per org (never in GoTeam)
+  nextTick(() => {
+    scoreboardExplainerRef.value?.start()
+  })
+
   const savedOptions = Cookies.get(`widget_scoreboards_types_${currentOrganizationId.value}`)
   if (savedOptions) {
     selectedOptions.value = JSON.parse(savedOptions)
@@ -408,6 +432,12 @@ onMounted(() => {
     setDateCoverage.value = savedDateFilterAvailability
   }
 
+  window.addEventListener(PREBUILT_EXPLAINER_OPEN_EVENT, handleOpenPrebuiltExplainer as EventListener)
+
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener(PREBUILT_EXPLAINER_OPEN_EVENT, handleOpenPrebuiltExplainer as EventListener)
 })
 
 
