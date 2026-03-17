@@ -31,6 +31,9 @@ export const authStore = defineStore({
     organizations() {
       return (this.user as any)?.organizations || []
     },
+    goTeamOrganizationId() {
+      return import.meta.env.VITE_GOTEAM_ORG_ID || 1
+    },
     isCurrentOrganizationGoTeam() {
       // @ts-ignore
       return this.currentOrganization?.organization_id == (import.meta.env.VITE_GOTEAM_ORG_ID || 1)
