@@ -91,7 +91,7 @@ export const prebuiltExplainerStore = defineStore('prebuilt_explainer', () => {
     loading.value[key] = true
 
     try {
-      const { data } = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/user/explainer`, {
+      const { data } = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/prebuilt_explainers`, {
         params: {
           type_of_explainer,
         },
@@ -128,7 +128,7 @@ export const prebuiltExplainerStore = defineStore('prebuilt_explainer', () => {
       )
     }
 
-    const { data } = await axios.put(`${import.meta.env.VITE_BACKEND_URL}/api/user/explainer`, payload)
+    const { data } = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/prebuilt_explainers`, payload)
 
     const status = normalizeStatus(
       {
