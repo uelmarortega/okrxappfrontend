@@ -49,6 +49,18 @@ export const prebuiltExplainerStore = defineStore('prebuilt_explainer', () => {
     }
   }
 
+  function extractStatusPayload(
+    response: Partial<UserPrebuiltExplainerStatus> | { data?: Partial<UserPrebuiltExplainerStatus> } | undefined
+  ): Partial<UserPrebuiltExplainerStatus> | undefined {
+    if (!response) {
+      return undefined
+    }
+
+    const resourceResponse = response as { data?: Partial<UserPrebuiltExplainerStatus> }
+
+    return resourceResponse.data ?? (response as Partial<UserPrebuiltExplainerStatus>)
+  }
+
   function getStatus(type_of_explainer: PrebuiltExplainerType) {
     const key = getEntryKey(type_of_explainer)
 
@@ -79,13 +91,13 @@ export const prebuiltExplainerStore = defineStore('prebuilt_explainer', () => {
     loading.value[key] = true
 
     try {
-      const { data } = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/user/explainer-status`, {
+      const { data } = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/prebuilt_explainers`, {
         params: {
           type_of_explainer,
         },
       })
 
-      const status = normalizeStatus(data, type_of_explainer)
+      const status = normalizeStatus(extractStatusPayload(data), type_of_explainer)
       entries.value[key] = status
 
       return status
@@ -116,12 +128,12 @@ export const prebuiltExplainerStore = defineStore('prebuilt_explainer', () => {
       )
     }
 
-    const { data } = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/user/explainer-seen`, payload)
+    const { data } = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/prebuilt_explainers`, payload)
 
     const status = normalizeStatus(
       {
         seen: true,
-        ...data,
+        ...extractStatusPayload(data),
       },
       payload.type_of_explainer
     )

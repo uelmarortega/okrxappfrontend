@@ -1,34 +1,36 @@
 <template>
   <Teleport to="body">
-    <div :class="{ 'absolute z-[2000] top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl ': onClick }">
-      <div v-if="isVisible" class="absolute z-50 top-0 right-0 h-full w-[400px] bg-white flex flex-col dark:bg-black-700" ref="notificationPanel"
-        :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]" :style="{ opacity: mounted ? '1' : '0' }">
+    <div v-if="isRendered" class="fixed inset-0 z-[2000] shadow-xl" :class="{ 'bg-neutral-500/50': onClick }">
+      <div class="absolute top-0 right-0 z-[2001] flex h-full w-[400px] max-w-full flex-col bg-white dark:bg-black-700"
+        ref="notificationPanel" :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]">
         <div class="p-4 border-b-2 dark:border-b-gray-600 dark:border-b">
           <span class="font-bold dark:text-white">Keep Notes</span>
-          <Fa :icon="['fal', 'times']" class="text-gray-600 cursor-pointer float-right hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
+          <Fa :icon="['fal', 'times']"
+            class="text-gray-600 cursor-pointer float-right hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
             @click="onClick = false" />
         </div>
         <div>
           <NotableTypeToggle :filter="filter" />
         </div>
         <div>
-          <PrivacyOptions @update-privacy="handlePrivacyUpdate"/>
+          <PrivacyOptions @update-privacy="handlePrivacyUpdate" />
         </div>
         <div class="mb-3">
-          <Search :query="query"/>
+          <Search :query="query" />
         </div>
 
         <div ref="scrollbar" class="overflow-y-auto flex-1 pb-3">
           <div v-if="isChecked">
             <div v-if="hasKeepNotes">
               <div v-for="note in noteList" :key="note.note_id">
-                <HuddleNotes :note="note" v-if="note.noteable_type === 'huddle'" @generalNotesClose="onClick=false" />
-                <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'" @generalNotesClose="onClick=false" />
+                <HuddleNotes :note="note" v-if="note.noteable_type === 'huddle'" @generalNotesClose="onClick = false" />
+                <OneOnOneNotes :note="note" v-if="note.session && note.session.sessionable_type === 'one_on_one'"
+                  @generalNotesClose="onClick = false" />
                 <WinWinReportNotes :note="note" v-if="note.noteable_type === 'win_win_report'" />
               </div>
               <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
             </div>
-            <div class="p-4" v-else >
+            <div class="p-4" v-else>
               <span class="text-gray-600 text-[14px] dark:text-black-400">No Notes</span>
             </div>
           </div>
@@ -38,14 +40,14 @@
         </div>
 
 
-        
+
       </div>
     </div>
   </Teleport>
 </template>
 <script setup lang="ts">
 //npm
-import { ref, onMounted,computed,watch, onUpdated } from 'vue';
+import { ref, computed, watch, onUpdated, onBeforeUnmount } from 'vue';
 import { useInfiniteScroll, onClickOutside } from '@vueuse/core'
 //atom component
 import LoaderPlaceholder from '@/components/LayoutComponents/Header/components/Notification/components/LoaderPlaceHolder.vue';
@@ -66,11 +68,12 @@ const notificationPanel = ref(null)
 const isLoaded = ref(false)
 const isChecked = ref(false)
 const onClick = ref(false)
-const mounted = ref(false)
+const isRendered = ref(false)
 const noteList = ref<any>([])
 const meta: any = ref(null)
-const noteableType = ref(['huddle','session','win_win_report'])
-const isVisible = ref(false)
+const noteableType = ref(['huddle', 'session', 'win_win_report'])
+const ANIMATION_DURATION_MS = 300
+let dismissTimeout: number | undefined
 
 const hasKeepNotes = computed(() => {
   return noteStore().entries.length > 0
@@ -87,7 +90,7 @@ useInfiniteScroll(
   scrollbar,
   () => {
     if (isLoaded.value && (meta.value.current_page && meta.value.current_page <= meta.value.last_page)) {
-        fetch(meta.value.current_page+1)
+      fetch(meta.value.current_page + 1)
     }
   },
   { distance: 10 }
@@ -95,13 +98,13 @@ useInfiniteScroll(
 
 
 const query = ref<any>({
-    search:'',
-    auth_have_access: true,
-    eager_loads: ['noteable', 'creator.profile'],
-    noteableType: noteableType.value,
-    exclude_text_empty:true,
-    order_by: 'id',
-    order_direction: 'desc',
+  search: '',
+  auth_have_access: true,
+  eager_loads: ['noteable', 'creator.profile'],
+  noteableType: noteableType.value,
+  exclude_text_empty: true,
+  order_by: 'id',
+  order_direction: 'desc',
 })
 
 async function fetch(page?: number) {
@@ -120,13 +123,13 @@ async function fetch(page?: number) {
 const handlePrivacyUpdate = (privacy: string) => {
   noteList.value = []
 
-  if(privacy === '') {
-    query.value= {
-      search:'',
+  if (privacy === '') {
+    query.value = {
+      search: '',
       auth_have_access: true,
       noteableType: noteableType.value.length > 0 ? noteableType.value : ['none'],
       eager_loads: ['noteable', 'creator.profile'],
-      exclude_text_empty:true,
+      exclude_text_empty: true,
       order_by: 'id',
       order_direction: 'desc',
     }
@@ -134,9 +137,9 @@ const handlePrivacyUpdate = (privacy: string) => {
   } else {
     if (privacy === 'private') {
       query.value.privacy = 'private'
-    } else if(privacy === 'shared'){
-    query.value.privacy = 'shared'
-    } 
+    } else if (privacy === 'shared') {
+      query.value.privacy = 'shared'
+    }
   }
   fetch()
 }
@@ -147,14 +150,14 @@ onClickOutside(notificationPanel, () => {
 
 
 function generalNotesShow() {
-    if (noteList.value.length === 0) {
-      fetch()
-    }
-    isChecked.value = true
-    onClick.value = !onClick.value
+  if (noteList.value.length === 0) {
+    fetch()
+  }
+  isChecked.value = true
+  onClick.value = !onClick.value
 }
 
-const updateNoteableType = (type:string, value:boolean) => {
+const updateNoteableType = (type: string, value: boolean) => {
   noteList.value = []
   meta.value = null
 
@@ -165,7 +168,7 @@ const updateNoteableType = (type:string, value:boolean) => {
   }
   query.value.noteableType = noteableType.value.length ? noteableType.value : ['none'];
   noteList.value = [];
-    fetch();
+  fetch();
 };
 
 defineExpose({
@@ -174,12 +177,6 @@ defineExpose({
 
 
 
-onMounted(async () => {
-  setTimeout(() => {
-    mounted.value = true
-  }, 1000);
-})
-
 watch(() => filter.value.showHuddles, (value) => updateNoteableType('huddle', value));
 watch(() => filter.value.showOneOnOnes, (value) => updateNoteableType('session', value));
 watch(() => filter.value.showWinWinReports, (value) => updateNoteableType('win_win_report', value));
@@ -187,23 +184,35 @@ watch(() => filter.value.showWinWinReports, (value) => updateNoteableType('win_w
 watch(() => query.value.search, () => {
   noteList.value = []
   meta.value = null
-    fetch()
-})
-let setVisibleTimeout: any = null
-watch(() => onClick.value, () => {
-  clearTimeout(setVisibleTimeout)
-  if (onClick.value) {
-    isVisible.value = true
-  } else {
-    setVisibleTimeout = setTimeout(() => {
-      isVisible.value = false
-    }, 300);
-  }
+  fetch()
 })
 
 onUpdated(() => {
-  if(scrollbar.value?.offsetHeight === scrollbar.value?.scrollHeight && meta.value && meta.value.current_page < meta.value.last_page) {
-    fetch(meta.value.current_page+1)
+  if (scrollbar.value?.offsetHeight === scrollbar.value?.scrollHeight && meta.value && meta.value.current_page < meta.value.last_page) {
+    fetch(meta.value.current_page + 1)
+  }
+})
+
+watch(() => onClick.value, (isOpen) => {
+  if (dismissTimeout) {
+    window.clearTimeout(dismissTimeout)
+    dismissTimeout = undefined
+  }
+
+  if (isOpen) {
+    isRendered.value = true
+    return
+  }
+
+  dismissTimeout = window.setTimeout(() => {
+    isRendered.value = false
+    dismissTimeout = undefined
+  }, ANIMATION_DURATION_MS)
+}, { immediate: true })
+
+onBeforeUnmount(() => {
+  if (dismissTimeout) {
+    window.clearTimeout(dismissTimeout)
   }
 })
 
