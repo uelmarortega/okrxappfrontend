@@ -1,11 +1,12 @@
 <template>
   <Teleport to="body">
-    <div :class="{ 'absolute z-[100] top-0 right-0 h-full w-full bg-neutral-500/50 shadow-xl': onClick }">
-      <div class="absolute z-[100] top-0 right-0 h-full w-[400px] bg-white flex-col flex dark:bg-black-700" ref="notificationPanel"
-        :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]" :style="{ opacity: mounted ? '1' : '0' }">
+    <div v-if="isRendered" class="fixed inset-0 z-[100] shadow-xl" :class="{ 'bg-neutral-500/50': onClick }">
+      <div class="absolute top-0 right-0 z-[101] flex h-full w-[400px] max-w-full flex-col bg-white dark:bg-black-700"
+        ref="notificationPanel" :class="[{ 'dismiss': !onClick }, { 'selected': onClick }]">
         <div class="p-4 border-b-2 dark:border-b-gray-600 dark:border-b">
           <span class="font-bold dark:!text-white">Notifications</span>
-          <Fa :icon="['fal', 'times']" class="text-gray-600 cursor-pointer float-right hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
+          <Fa :icon="['fal', 'times']"
+            class="text-gray-600 cursor-pointer float-right hover:text-gray-800 dark:text-black-400 dark:hover:text-white"
             @click="onClick = false" />
         </div>
 
@@ -19,9 +20,9 @@
                 <WinWinNotification :notification="notification" v-if="isMatch('win_win', notification.type)" />
                 <RetrospectiveNotification :notification="notification"
                   v-if="isMatch('retrospective', notification.type)" />
-                  <ReportOut :notification="notification"
-                  v-if="isMatch('report_out', notification.type)" />
-                <CoachingLogNotification :notification="notification" v-if="isMatch('coaching_log', notification.type)" />
+                <ReportOut :notification="notification" v-if="isMatch('report_out', notification.type)" />
+                <CoachingLogNotification :notification="notification"
+                  v-if="isMatch('coaching_log', notification.type)" />
               </div>
               <LoaderPlaceholder v-if="!isLoaded" class="p-5" />
             </div>
@@ -39,7 +40,7 @@
 </template>
 <script setup lang="ts">
 //npm
-import { ref, computed, onMounted, watch } from 'vue';
+import { ref, computed, watch, onBeforeUnmount } from 'vue';
 import { useInfiniteScroll, onClickOutside } from '@vueuse/core'
 //store
 import { notificationStore } from '@/stores/notification';
@@ -58,8 +59,10 @@ const notificationPanel = ref(null)
 const isLoaded = ref(false)
 const isChecked = ref(false)
 const onClick = ref(false)
+const isRendered = ref(false)
 const dataCount = ref(0)
-const mounted = ref(false)
+const ANIMATION_DURATION_MS = 300
+let dismissTimeout: number | undefined
 
 function fetch() {
   if (dataCount.value == 15 || dataCount.value == 0 || isFromWebsocket.value) {
@@ -101,16 +104,16 @@ function isMatch(component: string, type: any) {
     "win_win": "App\\Notifications\\WinWin",
     "one_on_one": "App\\Notifications\\OneOnOne",
     "retrospective": "App\\Notifications\\Retrospective",
-    "report_out":  "App\\Notifications\\ReportOut",
-    "coaching_log":  "App\\Notifications\\CoachingLog",
+    "report_out": "App\\Notifications\\ReportOut",
+    "coaching_log": "App\\Notifications\\CoachingLog",
   }
   return type.includes(notification_types[component as keyof typeof notification_types])
 }
 
 function notificationShow() {
   if (!hasNotification.value || isFromWebsocket.value) {
-    if(isFromWebsocket.value){
-      var entry:any = []
+    if (isFromWebsocket.value) {
+      var entry: any = []
       notificationStore().entries = entry
     }
     fetch()
@@ -135,10 +138,27 @@ watch(() => onClick.value, () => {
   }
 })
 
-onMounted(async () => {
-  setTimeout(() => {
-    mounted.value = true
-  }, 1000);
+watch(() => onClick.value, (isOpen) => {
+  if (dismissTimeout) {
+    window.clearTimeout(dismissTimeout)
+    dismissTimeout = undefined
+  }
+
+  if (isOpen) {
+    isRendered.value = true
+    return
+  }
+
+  dismissTimeout = window.setTimeout(() => {
+    isRendered.value = false
+    dismissTimeout = undefined
+  }, ANIMATION_DURATION_MS)
+}, { immediate: true })
+
+onBeforeUnmount(() => {
+  if (dismissTimeout) {
+    window.clearTimeout(dismissTimeout)
+  }
 })
 
 </script>
