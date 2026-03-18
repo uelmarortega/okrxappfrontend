@@ -9,7 +9,7 @@ export default class MediaDeviceManager extends Emitter {
   speaker: InputDeviceInfo | null = null
   isCameraEnabled: boolean = true
   isMicrophoneEnabled: boolean = true
-  virtualBackground: DefaultVirtualBackgrounds = DefaultVirtualBackgrounds.systemBlur
+  virtualBackground: string = DefaultVirtualBackgrounds.systemBlur
   isVirtualBackgroundEnabled: boolean = true
   isReady: boolean = false
 
@@ -26,7 +26,7 @@ export default class MediaDeviceManager extends Emitter {
     this.isCameraEnabled = Cookies.get('isCameraEnabled') == 'true'
     this.isMicrophoneEnabled = Cookies.get('isMicrophoneEnabled') == 'true'
     this.virtualBackground =
-      (Cookies.get('virtualBackground') as DefaultVirtualBackgrounds) ||
+      Cookies.get('virtualBackground') ||
       DefaultVirtualBackgrounds.systemBlur
     this.isVirtualBackgroundEnabled = Cookies.get('isVirtualBackgroundEnabled') == 'true'
     this.isReady = true
@@ -65,7 +65,7 @@ export default class MediaDeviceManager extends Emitter {
     this.emit('microphoneEnabledChanged', is_microphone_enabled)
   }
 
-  setVirtualBackground(virtualBackground: DefaultVirtualBackgrounds) {
+  setVirtualBackground(virtualBackground: string) {
     this.virtualBackground = virtualBackground
     this.emit('virtualBackgroundChanged', virtualBackground)
     Cookies.set('virtualBackground', virtualBackground)

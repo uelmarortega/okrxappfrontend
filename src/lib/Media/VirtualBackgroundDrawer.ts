@@ -34,7 +34,7 @@ export default class VirtualBackgroundDrawer {
     this.segmentationResult = results
   }
 
-  async setBackground(background: DefaultVirtualBackgrounds) {
+  async setBackground(background: string) {
     if (background == DefaultVirtualBackgrounds.systemBlur) {
       //
     } else {

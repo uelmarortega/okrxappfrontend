@@ -8,26 +8,71 @@
       ></div>
     </Transition>
     <Transition name="slide">
-      <div v-if="isVisible" class="fixed h-full w-[360px] bg-white shadow right-0 top-0 z-50 dark:bg-black-700">
-        <div class="flex justify-between items-center mb-5 border-b p-4 dark:border-b-gray-600">
+      <div v-if="isVisible" class="fixed top-0 right-0 z-50 flex h-full w-[360px] flex-col bg-white shadow dark:bg-black-700">
+        <div class="flex shrink-0 items-center justify-between border-b p-4 dark:border-b-gray-600">
           <div class="text-lg font-bold dark:text-white">Change Background</div>
           <div class="cursor-pointer dark:text-black-400 dark:hover:text-white" @click="isVisible = false">
             <Fa :icon="['fal', 'times']" />
           </div>
         </div>
-        <div class="p-4">
+        <div class="flex-1 overflow-y-auto overflow-x-hidden p-4">
           <VideoFeed
             :video-room-user="videoRoomStore().authVideoRoomUser"
             class="h-[220px] w-[330px] mb-5"
           />
 
           <div class="mb-3 dark:text-black-400">Select a background</div>
-          <BackgroundItem
-            class="inline-block mr-2 mb-4"
-            :background="background"
-            v-for="background in virtualBackgrounds"
-            :key="background.label"
-          />
+          <div class="mb-5">
+            <div class="mb-3 text-sm font-semibold dark:text-white">Default Backgrounds</div>
+            <div class="grid grid-cols-3 gap-3">
+              <BackgroundItem
+                class="mb-0"
+                :background="background"
+                v-for="background in predefinedBackgrounds"
+                :key="background.value || background.label"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="mb-2 flex items-center justify-between gap-3">
+              <div class="text-sm font-semibold dark:text-white">Uploaded Backgrounds</div>
+              <div>
+                <input
+                  ref="fileInput"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  class="hidden"
+                  @change="handleBackgroundUpload"
+                />
+                <Button
+                  size="sm"
+                  variant="light"
+                  class="dark:text-white dark:border-gray-600"
+                  :disabled="isUploadingBackground"
+                  @click="openFilePicker"
+                >
+                  {{ isUploadingBackground ? 'Uploading...' : 'Upload Image' }}
+                </Button>
+              </div>
+            </div>
+            <div class="mb-3 text-xs text-gray-500 dark:text-black-400">
+              JPG, PNG, or WEBP up to 10MB
+            </div>
+            <div v-if="uploadedBackgrounds.length" class="grid grid-cols-3 gap-3">
+              <BackgroundItem
+                class="mb-0"
+                :background="background"
+                deletable
+                v-for="background in uploadedBackgrounds"
+                :key="background.value || background.label"
+                @delete="handleRemoveUploadedBackground"
+              />
+            </div>
+            <div v-else class="rounded border border-dashed border-gray-200 px-3 py-4 text-sm text-gray-500 dark:border-gray-600 dark:text-black-400">
+              Uploaded backgrounds will appear here.
+            </div>
+          </div>
         </div>
       </div>
     </Transition>
@@ -36,34 +81,92 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
+import Swal from 'sweetalert2'
+
+declare const toast: any
 
 // enums
-import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
+// @ts-ignore
+import Button from '@/components/atomic-design/atoms/Button.vue'
+// @ts-ignore
+import useVirtualBackgrounds from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
 
 // relative components
+// @ts-ignore
 import BackgroundItem from './components/BackgroundItem.vue'
+// @ts-ignore
 import VideoFeed from '../../../../../VideoFeed/index.vue'
+// @ts-ignore
 import { videoRoomStore } from '@/stores/video_room/video_room'
 
-const virtualBackgrounds = computed(() => {
-  return [
-    { value: null, label: 'None' },
-    { value: DefaultVirtualBackgrounds.systemBlur, label: 'Blur' },
-    { value: DefaultVirtualBackgrounds.goTeam1, label: 'GoTeam 1' },
-    { value: DefaultVirtualBackgrounds.goTeam2, label: 'GoTeam 2' },
-    { value: DefaultVirtualBackgrounds.multiplai1, label: 'Multiplai 1' },
-    { value: DefaultVirtualBackgrounds.multiplai2, label: 'Multiplai 2' },
-    { value: DefaultVirtualBackgrounds.homeOffice, label: 'Home Office' }
-  ]
-})
+const { uploadCustomBackground, predefinedBackgrounds, uploadedBackgrounds, removeCustomBackground } = useVirtualBackgrounds()
 
 // state
 const isVisible = ref(false)
+const fileInput = ref<HTMLInputElement | null>(null)
+const isUploadingBackground = ref(false)
 
 // methods
 function show() {
   isVisible.value = true
+}
+
+function openFilePicker() {
+  fileInput.value?.click()
+}
+
+async function handleBackgroundUpload(event: Event) {
+  const target = event.target as HTMLInputElement
+  const file = target.files?.[0]
+
+  if (!file) {
+    return
+  }
+
+  isUploadingBackground.value = true
+
+  try {
+    const background = await uploadCustomBackground(file)
+
+    if (background.value) {
+      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(true)
+      videoRoomStore().mediaDeviceManager?.setVirtualBackground(background.value)
+    }
+  } catch (error: any) {
+    toast.error(error?.message || 'Unable to upload virtual background.', {
+      position: 'top-right',
+    })
+  } finally {
+    isUploadingBackground.value = false
+    target.value = ''
+  }
+}
+
+function handleRemoveUploadedBackground(background: { value: string | null }) {
+  if (!background.value) {
+    return
+  }
+
+  Swal.fire({
+    title: 'Remove uploaded background?',
+    text: 'This uploaded background will be removed from your list.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#4D11F6',
+    cancelButtonColor: '#9ca3af',
+    confirmButtonText: 'Remove'
+  }).then((result) => {
+    if (!result.isConfirmed) {
+      return
+    }
+
+    removeCustomBackground(background.value!)
+
+    if (videoRoomStore().mediaDeviceManager?.virtualBackground === background.value) {
+      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
+    }
+  })
 }
 
 defineExpose({
