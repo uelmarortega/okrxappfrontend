@@ -600,6 +600,13 @@ defineExpose({
   opacity: 0.7 !important;
 }
 
+/* driver.js hides overflow on the active target's parent by default.
+   In the dashboard layout, that causes pane clipping and visible shifts
+   on the surrounding columns while the walkthrough is running. */
+.driver-active :not(body):has(> .driver-active-element) {
+  overflow: visible !important;
+}
+
 
 .driver-popover {
   max-width: 430px !important;
