@@ -14,7 +14,7 @@
             Team Member Check-in
           </div>
         </div>
-        <div class="ml-auto">
+        <div v-if="useSubscription().hasSubscriptionTier(Tier.Advanced)" class="ml-auto">
           <AICoachBtn :session="session" :authOneOnOneUser="authOneOnOneUser" />
         </div>
       </div>
@@ -88,6 +88,8 @@ import WordBarometerCoaching from './components/Coaching/WordBarometerCoaching.v
 import AICoachBtn from './components/AICoachBtn.vue'
 import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
 import NewWaysYouUsedAI from './components/NewWaysYouUsedAI/index.vue'
+import useSubscription from '@/composables/utils/Subscription/useSubscription'
+import Tier from '@/enum/modules/subscription/Tier'
 
 const props = defineProps({
   oneOnOne: {

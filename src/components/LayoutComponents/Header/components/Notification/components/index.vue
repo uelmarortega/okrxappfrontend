@@ -129,12 +129,20 @@ defineExpose({
   notificationShow
 })
 
+let setVisibleTimeout: any = null
 watch(() => onClick.value, () => {
+  clearTimeout(setVisibleTimeout)
   if (onClick.value) {
     if (notificationStore().unread_notifications_count > 0) {
       notificationStore().markAllAsRead()
       dataCount.value = 0
     }
+
+    isVisible.value = true
+  } else {
+    setVisibleTimeout = setTimeout(() => {
+      isVisible.value = false
+    }, 300);
   }
 })
 

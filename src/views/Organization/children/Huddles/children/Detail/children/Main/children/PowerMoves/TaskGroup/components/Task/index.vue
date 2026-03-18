@@ -57,6 +57,9 @@
         </template>
       </Dropdown>
     </div>
+    <!-- using the task object due to similarity of in taskpriority -->
+    <!-- @vue-ignore -->
+    <EditModal ref="editModal" :task-priority="task" />
   </div>
 
   <EditModal ref="editModal" v-if="task_priority" :task-priority="task_priority" />
@@ -64,9 +67,12 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, ref } from 'vue'
+import { computed, type PropType, ref } from 'vue'
 import { ListGroup, ListGroupItem } from 'flowbite-vue'
 import Swal from 'sweetalert2'
+
+// types
+import type { Task } from '@/types/Task/Task';
 
 // store
 import { powerMoveStore } from '@/stores/power_moves/power_move'
@@ -85,7 +91,7 @@ import EditModal from '@/views/Organization/children/Huddles/children/Detail/chi
 
 const props = defineProps({
   task: {
-    type: Object,
+    type: Object as PropType<Task>,
     required: true
   },
 })

@@ -39,7 +39,7 @@
       >
         <div v-if="showResults">
           <div class="flex flex-col" v-for="user in filteredUsers" :key="user.user_id">
-            <div class="flex w-full items-center hover:bg-gray-300 hover:cursor-pointer dark:hover:bg-black-700" @click="selectUser(user)">
+            <button class="flex w-full items-center hover:bg-gray-300 hover:cursor-pointer dark:hover:bg-black-700 text-left" @click="selectUser(user)">
               <div class="p-2 flex gap-x-2">
                 <UserAvatar id="add-members" class="text-base font-semibold !text-gray-500" :size="42" :user="user" />
                 <div>
@@ -47,7 +47,7 @@
                   <p class="text-sm text-gray-500 dark:text-black-400">{{ user.profile?.role ? user.profile?.role : 'Unassigned' }}</p>
                 </div>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </PerfectScrollbar>

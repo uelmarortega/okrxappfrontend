@@ -186,5 +186,4 @@ function handlePostMeetingInsights() {
     router.push({ name: 'one_on_one.ai_powered.wrap_up' });
   }, 100)
 }
-
 </script>

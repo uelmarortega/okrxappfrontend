@@ -186,6 +186,17 @@ watch(() => query.value.search, () => {
   meta.value = null
   fetch()
 })
+let setVisibleTimeout: any = null
+watch(() => onClick.value, () => {
+  clearTimeout(setVisibleTimeout)
+  if (onClick.value) {
+    isVisible.value = true
+  } else {
+    setVisibleTimeout = setTimeout(() => {
+      isVisible.value = false
+    }, 300);
+  }
+})
 
 onUpdated(() => {
   if (scrollbar.value?.offsetHeight === scrollbar.value?.scrollHeight && meta.value && meta.value.current_page < meta.value.last_page) {

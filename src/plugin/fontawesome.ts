@@ -158,6 +158,12 @@ import {
   faTrophy,
   faSunBright,
   faMoon,
+  faChevronsUp,
+  faHeart,
+  faRocket,
+  faAward,
+  faChartSimpleHorizontal,
+  faMinus,
   faArrowsRotate,
   faClipboardList,
   faListCheck,
@@ -277,6 +283,7 @@ import {
   faArrowRightToLine as faArrowRightToLineSolid,
   faArrowLeftToLine as faArrowLeftToLineSolid,
   faArrowsRetweet as faArrowsRetweetSolid,
+  faChevronsUp as faChevronsUpSolid,
 } from '@fortawesome/pro-solid-svg-icons'
 
 import {
@@ -291,6 +298,7 @@ import {
   faBarsFilter,
   faComments as faCommentsDuotone,
   faLightbulbOn as faLightbulbOnDuotone,
+  faLaptopSlash as faLaptopSlashDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -533,6 +541,7 @@ library.add(
   faSparklesSolid,
   faMessageSlashSolid,
   faSquareCheckSolid,
+  faBarsFilter,
   faRotate,
   faCircleXmark,
   faListSolid,
@@ -564,14 +573,21 @@ library.add(
   faEyeSolid,
   faASolid,
   faUserMagnifyingGlassSolid,
+  faArrowsRetweetSolid,
   faArrowRightToLine,
   faArrowRightToLineSolid,
   faArrowLeftToLine,
   faArrowLeftToLineSolid,
-  faArrowsRetweetSolid,
   faTrophy,
   faSunBright,
   faMoon,
+  faChevronsUp,
+  faChevronsUpSolid,
+  faHeart,
+  faRocket,
+  faAward,
+  faChartSimpleHorizontal,
+  faMinus,
   faArrowsRotate,
   faClipboardList,
   faListCheck,
@@ -579,6 +595,7 @@ library.add(
   faGraduationCap,
   faGripDots,
   faMaximize,
+  faLaptopSlashDuotone
 )
 
 export default {

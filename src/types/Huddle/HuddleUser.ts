@@ -16,6 +16,8 @@ type HuddleUser = {
   is_synched: boolean
   synched_huddle_ids: []
 
+  is_synched_to_dothisto: boolean
+
   user: User
 }
 

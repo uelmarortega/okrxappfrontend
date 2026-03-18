@@ -33,7 +33,6 @@ import TimerType from '@/enum/modules/timer/TimerType';
 // stores
 import { sessionRecorderStore } from '@/stores/session/session_recorder';
 import { sessionStore } from '@/stores/session/session';
-import { authStore } from '@/stores/auth';
 import { timerStore } from '@/stores/timer';
 
 // common components

@@ -2,6 +2,15 @@ import { type RouteRecordRaw } from 'vue-router'
 
 export default <RouteRecordRaw[]>[
   {
+    path: '/landing',
+    name: 'landing',
+    component: () => import('../views/Landing/index.vue'),
+    meta: {
+      layout: 'landing-page',
+      middleware: []
+    }
+  },
+  {
     path: '/',
     name: 'login',
     component: () => import('../views/Auth/Login.vue')
@@ -1479,6 +1488,11 @@ export default <RouteRecordRaw[]>[
     path: '/invitation/:user/:organization',
     name: 'invitation',
     component: () => import('@/views/Auth/Verification/index.vue')
+  },
+  {
+    path: '/no-active-subscription/:uuid',
+    name: 'no-active-subscription',
+    component: () => import('@/views/NoActiveSubscription.vue')
   },
   {
     path: '/:pathMatch(.*)*',

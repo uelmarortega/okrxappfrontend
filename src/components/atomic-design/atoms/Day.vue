@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <button>
     <div
       :id="day.name"
       class="text-sm font-bold flex items-center justify-center rounded-full w-7 h-7 relative cursor-pointer select-none dark:text-white dark:border-gray-600"
@@ -8,7 +8,7 @@
     >
       {{ day.alias }}
     </div>
-  </div>
+  </button>
 </template>
 
 <script setup>

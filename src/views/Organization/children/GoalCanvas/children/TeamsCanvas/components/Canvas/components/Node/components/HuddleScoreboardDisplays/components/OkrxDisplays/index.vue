@@ -193,7 +193,6 @@ watch(
     await okrxStore().listen(props.okrxDisplayType === 'user' ? (props.ownerId || 0) : props.okrxDisplayableId, props.okrxDisplayType === 'user' ? 'user' : 'huddle')
     await okrxDisplayStore().listen(props.okrxDisplayableId, props.okrxDisplayableType)
     fetch()
-
   },
   { immediate: true }
 )
