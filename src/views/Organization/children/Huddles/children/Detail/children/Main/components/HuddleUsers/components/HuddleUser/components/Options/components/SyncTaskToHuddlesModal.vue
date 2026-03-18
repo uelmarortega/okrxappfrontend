@@ -25,7 +25,7 @@
           <Select id="task_priority_format" v-model="form.task_priority_format" :options="taskPriorityFormat" />
         </div>
 
-        <div class="pt-4 pb-5">
+        <div class="pt-4 pb-3">
           <label for="sync_huddles" class="text-[.875rem] text-gray-800 font-medium leading-normal dark:text-black-400">
             Sync Huddles
           </label>
@@ -49,6 +49,15 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div v-if="authStore().isCurrentOrganizationGoTeam" class="pb-2">
+          <label for="sync_to_dothisto" class="text-[.875rem] text-gray-800 font-medium leading-normal dark:text-black-400">
+            Sync to <span class="text-blue-500">DothisTo</span>
+          </label>
+          <CheckBox id="sync_to_dothisto" class="mt-2" :modelValue="huddleUser?.is_synched_to_dothisto" @update:modelValue="syncTaskPrioritiesToDothisto($event)">
+            <span class="font-normal text-gray-800 dark:text-black-400">Sync your task priorities to DothisTo</span>
+          </CheckBox>
         </div>
 
         <div class="space-y-4 pb-4">
@@ -90,6 +99,7 @@ import Modal from '@/components/atomic-design/molecules/Modal.vue'
 import TagInput from '@/components/atomic-design/molecules/TagInput.vue'
 import Select from '@/components/atomic-design/atoms/Select.vue'
 import Radio from '@/components/atomic-design/atoms/Radio.vue'
+import CheckBox from '@/components/atomic-design/atoms/Checkbox.vue'
 import { Alert, Spinner } from 'flowbite-vue'
 
 //utils
@@ -98,6 +108,7 @@ import { ref, computed } from 'vue'
 //store
 import { huddleStore } from '@/stores/huddle/huddle'
 import { huddleUserStore } from '@/stores/huddle/huddle_user'
+import { authStore } from '@/stores/auth'
 
 //types
 import { type Huddle } from '@/types/Huddle/Huddle'
@@ -257,6 +268,25 @@ async function getSynchHuddleIds() {
       })
     })
     .catch((e) => console.error('error fetching huddles', e))
+}
+
+function syncTaskPrioritiesToDothisto(is_synched_to_dothisto: boolean) {
+  if (huddleUser.value) {
+    huddleUserStore().patch(huddleUser.value.huddle_user_id, new Form({
+      is_synched_to_dothisto: is_synched_to_dothisto
+    }))
+      .then(() => {
+        let message = is_synched_to_dothisto ? 'Task priorities synced to Dothisto' : 'Task priorities un-synced from Dothisto'
+        toast.success(message, {
+          position: 'top-right',
+        })
+      })
+      .catch(() => {
+        toast.error('Failed to sync task priorities to Dothisto', {
+          position: 'top-right',
+        })
+      })
+  }
 }
 
 defineExpose({
