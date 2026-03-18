@@ -51,6 +51,30 @@
         </div>
       </div>
     </div>
+    <!-- Target value suggestion: show when current is 50%+ above target (once per okrx) -->
+    <Transition
+      enter-active-class="transition-opacity duration-200 ease-out"
+      enter-from-class="opacity-0"
+      enter-to-class="opacity-100"
+      leave-active-class="transition-opacity duration-200 ease-in"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
+    >
+      <div
+        v-if="showTargetValueSuggestion && !isSuggestionDismissed"
+        class="flex items-center justify-between gap-2 px-2 py-1.5 text-xs bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-b border-blue-100 dark:border-blue-800/50"
+      >
+        <span>Current value exceeds target by 50%+. Consider editing the target to a higher value.</span>
+        <button
+          type="button"
+          class="opacity-70 hover:opacity-100 focus:outline-none shrink-0"
+          aria-label="Dismiss"
+          @click="handleDismissSuggestion"
+        >
+          <Fa :icon="['fal', 'times']" />
+        </button>
+      </div>
+    </Transition>
     <div class="relative bg-gray-100 dark:bg-black-800/50">
       <div v-if="okrx.enable_stretch_target" class="bg-purple-500 flex absolute h-full"
         :style="{ width: stretchTargetPercentage + '%' }">
@@ -118,6 +142,7 @@ import useOkrxTolerance from '@/composables/utils/Okrx/Lag/useOkrxTolerance'
 import useOkrxProgress from '@/composables/utils/Okrx/Lag/useOkrxProgress'
 import useOkrxMeasurementType from '@/composables/utils/Okrx/useOkrxMeasurementType'
 import useFullNamePreview from '@/composables/utils/Okrx/Lag/useFullNamePreview'
+import useOkrxTargetSuggestion from '@/composables/utils/Okrx/useOkrxTargetSuggestion'
 
 // enum
 import Status from '@/enum/modules/okrx/Status'
@@ -143,6 +168,7 @@ const props = defineProps({
 // state
 const isEditing = ref(false)
 const progressInput = ref<typeof ProgressInput>()
+const isSuggestionDismissed = ref(false)
 
 // computed
 const currentTargetValue = computed(() => {
@@ -171,6 +197,17 @@ const toleranceClasses = computed(() =>
 const topBackgroundClasses = computed(() => {
   return useOkrxTolerance().getTopBackgroundClasses(props.okrx, tolerance.value)
 })
+
+const targetSuggestion = useOkrxTargetSuggestion()
+const showTargetValueSuggestion = computed(() =>
+  targetSuggestion.shouldShowSuggestEditTarget(props.okrx)
+)
+
+function handleDismissSuggestion() {
+  targetSuggestion.markSuggestionShown(props.okrx.okrx_id)
+  isSuggestionDismissed.value = true
+}
+
 // methods
 function editCurrentValue() {
   if (
