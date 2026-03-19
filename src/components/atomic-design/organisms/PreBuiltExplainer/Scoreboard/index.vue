@@ -36,10 +36,9 @@ import type { DriveStep } from 'driver.js'
 
 //
 import { useDriverPreBuiltExplainer } from '@/composables/utils/useDriverPreBuiltExplainer'
-import OkrxType from '@/enum/modules/okrx/OkrxType'
-import Status from '@/enum/modules/okrx/Status'
 import PrebuiltExplainerType from '@/enum/modules/prebuilt_explainer/PrebuiltExplainerType'
 import { okrxStore } from '@/stores/okrx/okrx'
+import { okrxIntegrationStore } from '@/stores/okrx/okrx_integration'
 import { dashboardSettingStore } from '@/stores/dashboard/dashboard_setting'
 
 // relative components
@@ -69,13 +68,13 @@ const OBJECTIVE_EDIT_MODAL_BLOCKER_SELECTOR = '[data-okrx-edit-modal-blocker]'
 const ADD_OKRX_BUTTON_SELECTOR = `${WIDGET_SELECTOR} [data-okrx-add-button]`
 const DEFAULT_FIRST_OBJECTIVE_DESCRIPTION =
   'Your main objective appears here. It represents the high-level outcome you want to achieve and provides overall direction for the scoreboard.'
-const AMPLIFIED_INTELLIGENCE_OBJECTIVE_STATEMENT = 'Amplified Intelligence'
 const AMPLIFIED_INTELLIGENCE_OBJECTIVE_DESCRIPTION =
   '<strong>Amplified Intelligence</strong> is a qualitative objective focused on maximizing your operational impact through AI. It serves as an inspirational goal to leverage advanced tools and AI-driven workflows to drive significant, measurable value across your projects by the end of 2026.'
 const showIntroModal = ref(false)
 const introStep = ref<'welcome' | 'whatYouCanDo'>('welcome')
 const forceRunTour = ref(false)
 const okrx = okrxStore()
+const okrxIntegration = okrxIntegrationStore()
 const isScoreboardWidgetEnabled = computed(
   () => dashboardSettingStore().currentUserWidget?.scoreboards !== false
 )
@@ -277,13 +276,11 @@ function withWalkthroughProgress(step: DriveStep, currentStep: number): DriveSte
 }
 
 function getFirstObjectiveDescription() {
-  const hasAmplifiedIntelligenceObjective = okrx.entries.some((entry) =>
-    entry.type === OkrxType.Okr &&
-    entry.objective_statement === AMPLIFIED_INTELLIGENCE_OBJECTIVE_STATEMENT &&
-    entry.status === Status.Active
+  const hasPrebuiltObjective = okrx.entries.some((entry) =>
+    entry.type === 'okr' && okrxIntegration.isAlreadyIntegrated(entry.okrx_id)
   )
 
-  return hasAmplifiedIntelligenceObjective
+  return hasPrebuiltObjective
     ? AMPLIFIED_INTELLIGENCE_OBJECTIVE_DESCRIPTION
     : DEFAULT_FIRST_OBJECTIVE_DESCRIPTION
 }
