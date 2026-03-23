@@ -32,7 +32,7 @@
           </div>
         </button>
       </div>
-      <div>
+      <div v-if="authStore().isCurrentOrganizationGoTeam">
         <Recorder />
       </div>
     </div>
@@ -70,6 +70,7 @@ import Encouragement from './components/Encouragement/index.vue'
 import MinimizedFloatingVideoFeed from './components/MinimizedFloatingVideoFeed/index.vue'
 import ControlView from './components/ControlView.vue'
 import Recorder from './components/Recorder.vue'
+import { authStore } from '@/stores/auth'
 
 const props = defineProps({
   videoRoom: {

@@ -39,12 +39,21 @@ export default function useSubscription() {
   }
 
   function hasEnoughAICredits(feature: string) {
+    if (authStore().isCurrentOrganizationGoTeam) {
+      return true
+    }
+
     const subscription = subscriptionStore().subscription
     const credits = subscription?.consumables[0]?.total_balance || 0
+    const consumption = getOneOnOneAICreditsConsumption()
+
+    if (consumption == 0) {
+      return false
+    }
 
     switch (feature) {
       case Model.OneOnOne:
-        return credits >= getOneOnOneAICreditsConsumption()
+        return credits >= consumption
     }
 
     return false

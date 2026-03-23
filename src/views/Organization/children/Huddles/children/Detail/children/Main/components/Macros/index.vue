@@ -26,7 +26,7 @@
             :class="isActive ? 'white' : 'default'" width="50" />
         </a>
       </router-link>
-      <router-link v-if="isCurrentOrganizationGoTeam" :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
+      <router-link :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'KPIs', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
             navigate(evt)
@@ -104,7 +104,6 @@ const props = defineProps({
 })
 
 // state
-const isCurrentOrganizationGoTeam = computed(() => authStore().isCurrentOrganizationGoTeam)
 const macroControl = useMacroControl()
 const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
 
