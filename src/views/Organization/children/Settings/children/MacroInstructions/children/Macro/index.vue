@@ -147,7 +147,7 @@ const macros = computed(() => [
     checked: organization_macros.value.find((i) => i.name === MacroName.deep_work_zone)?.is_enabled === true,
     details: organization_macros.value.find((i) => i.name === MacroName.deep_work_zone),
     disabled: false,
-    is_visible: authStore().isCurrentOrganizationGoTeam,
+    is_visible: true,
   },
   {
     icon: markRaw(RoomHistoryIcon),
