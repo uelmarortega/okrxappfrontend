@@ -208,11 +208,17 @@
               Please top up your AI credits to view Pre-Meeting Insights.
             </div>
           </div>
-          <div v-if="usePermission().isAdmin()" class="text-center">
+          <div v-if="usePermission().isAdmin()" class="flex">
             <button
               @click="redirectToTopUp"
               class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg bg-primary text-white hover:bg-blue-800">
               Top up AI Credits
+            </button>
+
+            <button
+              @click="redirectToMeeting"
+              class="ml-3 px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-200 shadow-sm">
+              <Fa class="mr-2 text-md" :icon="['fal', 'arrow-right']" /> Proceed to Meeting
             </button>
           </div>
         </div>
@@ -389,6 +395,10 @@ function handleDownload() {
 
 function redirectToTopUp() {
   useSubscription().redirectToTopUp()
+}
+
+function redirectToMeeting() {
+  router.push({ name: 'one_on_one.main' })
 }
 
 onMounted(() => {

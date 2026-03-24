@@ -53,7 +53,7 @@
           <div v-if="isActive" class="w-full h-[2px] bg-primary absolute left-0 bottom-0 dark:bg-white"></div>
         </a>
       </router-link>
-      <router-link v-if="canNavigateToKPI && isCurrentOrganizationGoTeam" :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
+      <router-link v-if="canNavigateToKPI && useSubscription().hasSubscriptionTier(Tier.Basic)" :to="{ name: 'report_outs.kpis' }" custom v-slot="{ route, isActive, href, navigate }">
         <a class="block relative p-3 dark:text-black-400" :href="href" @click="(evt) => {
             navigate(evt)
             macroControl.updateCurrentPage(route.name)
@@ -89,6 +89,8 @@ import UserAvatar from '@/components/atomic-design/molecules/UserAvatar.vue'
 import { sessionStore } from '@/stores/session/session'
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
 import { authStore } from '@/stores/auth'
+import useSubscription from '@/composables/utils/Subscription/useSubscription'
+import Tier from '@/enum/modules/subscription/Tier'
 
 defineProps({
   reportOut: {
