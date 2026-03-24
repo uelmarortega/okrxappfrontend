@@ -69,7 +69,7 @@ const subscription = ref<Subscription | null>(null)
 const organizationName = computed(() => authStore().organizations.find((i: any) => i.uuid == route.params.uuid)?.name)
 
 function redirectToSignup() {
-  window.location.href = `${import.meta.env.VITE_MULTIPLAI_URL}/d/product-subscription/${import.meta.env.VITE_PRODUCT_SKU}`
+  window.location.href = `${import.meta.env.VITE_MULTIPLAI_URL}/d/product-subscription/${import.meta.env.VITE_PRODUCT_SKU || 'MULT-PLN-OKRX'}`
 }
 
 function fetchSubscription() {
