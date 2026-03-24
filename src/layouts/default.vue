@@ -10,6 +10,7 @@
         <router-view class="h-full" />
       </CustomMultipane>
     </div>
+    <PreBuiltExplainerFloatingPending />
     <SpeechRecognition />
   </div>
 </template>
@@ -30,6 +31,7 @@ import Header from '@/components/LayoutComponents/Header/index.vue'
 import Sidebar from '@/components/LayoutComponents/Sidebar/index.vue'
 import CustomMultipane from '@/components/LayoutComponents/CustomMultipane.vue'
 import SpeechRecognition from '@/components/atomic-design/organisms/SpeechRecognition/index.vue'
+import PreBuiltExplainerFloatingPending from '@/components/atomic-design/organisms/PreBuiltExplainer/FloatingPending/index.vue'
 
 onBeforeMount(() => {
   // _Prodcamp.initChangeLog()
