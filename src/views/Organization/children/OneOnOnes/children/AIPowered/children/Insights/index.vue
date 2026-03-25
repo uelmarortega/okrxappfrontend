@@ -208,8 +208,9 @@
               Please top up your AI credits to view Pre-Meeting Insights.
             </div>
           </div>
-          <div v-if="usePermission().isAdmin()" class="flex">
+          <div class="flex">
             <button
+              v-if="usePermission().isAdmin()"
               @click="redirectToTopUp"
               class="px-5 py-3 text-md font-medium text-center inline-flex items-center rounded-lg bg-primary text-white hover:bg-blue-800">
               Top up AI Credits
