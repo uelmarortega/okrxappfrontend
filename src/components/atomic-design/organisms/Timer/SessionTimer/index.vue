@@ -42,11 +42,9 @@ watch(
     if (session.value) {
       await timerStore().listen(session.value.session_id, 'session')
 
-      if (!timer.value) {
-        sessionStore().find(session.value.session_id, {
-          eager_loads: ['stopwatch']
-        })
-      }
+      sessionStore().find(session.value.session_id, {
+        eager_loads: ['stopwatch']
+      })
     }
   },
   { immediate: true }
