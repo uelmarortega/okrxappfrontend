@@ -107,6 +107,13 @@
           <div class="p-[10px] pl-[15px] link-label dark:text-black-400">Team Members</div>
         </a>
       </RouterLink>
+      <a v-else :href="multiplaiUrl + '/d/organization/users'" v-permission="'Team Members.view-all'"
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
+          <div class="p-[10px] w-43 image rounded">
+            <TeamMembersIcon />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label dark:text-black-400">Team Members</div>
+      </a>
 
       <RouterLink v-permission="'Report Outs.view-all|Report Outs.view-own'" v-slot="{ href, isActive, navigate }"
         :to="{ name: 'report_outs' }"
@@ -194,6 +201,7 @@ defineProps({
 
 const currentOrganization = computed(() => authStore().currentOrganization)
 const isCurrentOrganizationGoTeam = computed(() => authStore().isCurrentOrganizationGoTeam)
+const multiplaiUrl = computed(() => import.meta.env.VITE_MULTIPLAI_URL)
 </script>
 
 <style lang="scss">

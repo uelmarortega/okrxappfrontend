@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 // npm dependencies
-import { ref, type PropType, onMounted, watch } from 'vue';
+import { ref, type PropType, watch } from 'vue';
 import {
   format,
   startOfWeek,

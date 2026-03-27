@@ -61,7 +61,7 @@
 // npm dependencies
 import { computed, ref, type PropType } from 'vue'
 import { ListGroupItem } from 'flowbite-vue'
-import { endOfDay, isAfter, isWithinInterval, startOfDay } from 'date-fns'
+import { endOfDay, isAfter } from 'date-fns'
 
 // types
 import type { HuddleUser } from '@/types/Huddle/HuddleUser'

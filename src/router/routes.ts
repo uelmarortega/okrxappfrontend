@@ -1481,6 +1481,11 @@ export default <RouteRecordRaw[]>[
     component: () => import('@/views/Auth/Verification/index.vue')
   },
   {
+    path: '/no-active-subscription/:uuid',
+    name: 'no-active-subscription',
+    component: () => import('@/views/NoActiveSubscription.vue')
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/PageNotFound.vue')

@@ -128,7 +128,10 @@ onMounted(() => {
     useSessionRecorder().setRecordingStatus(SessionRecordingStatus.Stopped)
   }
 
-  if (sessionRecorderStore().startRecordingImmediately) {
+  /**
+   * Recording Feature should only available to GoTeam Org
+   */
+  if (sessionRecorderStore().startRecordingImmediately && authStore().isCurrentOrganizationGoTeam) {
     sessionRecorderStore().startRecordingImmediately = false
     toggleRecord()
   }
