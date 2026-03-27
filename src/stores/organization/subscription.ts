@@ -30,10 +30,24 @@ export const subscriptionStore = defineStore('subscription', () => {
     })
   }
 
+  function isGrantedFullAccess(organization: Organization | null = null) {
+    const _organization = organization || authStore().currentOrganization
+    
+    /**
+     * GoTeam Client Organization will have full access to the platform.
+     * In addition, organization created before 27th March 2026 will have full access to the platform.
+     * This is to allow them to be informed before we enforce the new subscription policy.
+     * But for new Organizations moving forward, they will be required to have a subscription.
+     */
+
+    return _organization.organization_id == authStore().goTeamOrganizationId || _organization.created_at < '2026-03-27'
+  }
+
   return {
     subscription,
     organizationSubscription,
     hasActiveSubscription,
-    fetch
+    fetch,
+    isGrantedFullAccess
   }
 })

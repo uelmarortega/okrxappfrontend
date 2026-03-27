@@ -1,14 +1,13 @@
 // types
 import Model from '@/enum/modules/Model'
 import Tier from '@/enum/modules/subscription/Tier'
-import { authStore } from '@/stores/auth'
 import { subscriptionStore } from '@/stores/organization/subscription'
 
 export default function useSubscription() {
   function hasSubscriptionTier(tier: Tier) {
     const subscription = subscriptionStore().subscription
 
-    if (authStore().isCurrentOrganizationGoTeam) {
+    if (subscriptionStore().isGrantedFullAccess()) {
       return true
     }
 
@@ -39,7 +38,7 @@ export default function useSubscription() {
   }
 
   function hasEnoughAICredits(feature: string) {
-    if (authStore().isCurrentOrganizationGoTeam) {
+    if (subscriptionStore().isGrantedFullAccess()) {
       return true
     }
 
