@@ -38,10 +38,10 @@
           </PerfectScrollbar>
           <div class="border-t dark:border-t-gray-600">
             <!-- @vue-ignore -->
-            <RouterLink :to="{ name: 'login', query: { force: true } }" target="_blank"
-              class="block w-full hover:bg-gray-100 px-3 py-2 dark:text-white dark:hover:bg-black-700">
+            <button @click="signInAnotherAccount"
+              class="text-left block w-full hover:bg-gray-100 px-3 py-2 dark:text-white dark:hover:bg-black-700">
               Sign in another account
-            </RouterLink>
+            </button>
           </div>
         </div>
       </template>
@@ -51,6 +51,8 @@
 <script setup lang="ts">
 // npm dependencies
 import { computed } from 'vue'
+import Cookies from 'js-cookie'
+import { useRouter } from 'vue-router'
 
 // common components
 import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
@@ -60,7 +62,6 @@ import { authStore } from '@/stores/auth'
 
 // relative components
 import OrganizationItem from './components/OrganizationItem.vue'
-import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
@@ -85,5 +86,10 @@ function selectOrganization(user: { user_id: number }, organization: { uuid: any
     }).href +
     '?switch_user_id=' +
     user.user_id
+}
+
+function signInAnotherAccount() {
+  Cookies.set('isSwitchingOrganization', 'true')
+  router.push({ name: 'login', query: { force: true } } as any)  
 }
 </script>
