@@ -57,7 +57,7 @@
           <div class="flex space-x-1 items-center justify-center">
             <Action :one-on-one="oneOnOne" :session="row" v-tippy="'View Session'" />
             <div class="flex items-center">
-              <div>
+              <div v-if="useSubscription().hasSubscriptionTier(Tier.Advanced)">
                 <RecorderStatus :session="row" :oneOnOne="oneOnOne" />
               </div>
               <div>
@@ -123,6 +123,8 @@ import Attendance from './components/Attendance/index.vue'
 import RecorderStatus from './components/RecorderStatus.vue'
 import Action from './components/Action.vue'
 import Cost from './components/Cost.vue';
+import useSubscription from '@/composables/utils/Subscription/useSubscription';
+import Tier from '@/enum/modules/subscription/Tier';
 
 const props = defineProps({
   oneOnOne: {

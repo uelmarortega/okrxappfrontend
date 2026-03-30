@@ -77,17 +77,19 @@
       </div>
     </div>
 
-    <h6 class="font-normal text-gray-900 leading-normal mt-5 mb-3 dark:text-white">
-      Session Automation
-    </h6>
-    <div class="flex gap-3">
-      <div>
-        <YesNoToggle v-model="form.is_recording_default_enabled" />
-      </div>
-      <div>
-        <div>Automation Recording & Screen Share</div>
-        <div class="text-sm text-gray-600">
-          Start the session with recording and screen sharing already active.
+    <div v-if="authStore().isCurrentOrganizationGoTeam">
+      <h6 class="font-normal text-gray-900 leading-normal mt-5 mb-3 dark:text-white">
+        Session Automation
+      </h6>
+      <div class="flex gap-3">
+        <div>
+          <YesNoToggle v-model="form.is_recording_default_enabled" />
+        </div>
+        <div>
+          <div>Automation Recording & Screen Share</div>
+          <div class="text-sm text-gray-600">
+            Start the session with recording and screen sharing already active.
+          </div>
         </div>
       </div>
     </div>
@@ -97,6 +99,7 @@
 <script setup>
 import YesNoToggle from '@/components/atomic-design/atoms/YesNoToggle.vue'
 import RadioGroup from '@/components/atomic-design/molecules/RadioGroup.vue'
+import { authStore } from '@/stores/auth';
 
 defineProps({
   form: {

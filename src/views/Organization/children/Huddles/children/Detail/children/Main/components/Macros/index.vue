@@ -26,7 +26,7 @@
             :class="isActive ? 'white' : 'default'" width="50" />
         </a>
       </router-link>
-      <router-link v-if="isCurrentOrganizationGoTeam" :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
+      <router-link v-if="useSubscription().hasSubscriptionTier(Tier.Basic)" :to="{ name: 'huddle.main.kpis' }" custom v-slot="{ isActive, href, navigate, route }">
         <a v-tippy="{ content: 'KPIs', placement: 'left' }" class="block relative w-full h-[40px] rounded mb-2"
           :href="href" @click="(evt) => {
             navigate(evt)
@@ -91,6 +91,8 @@ import { authStore } from '@/stores/auth'
 // relative components
 import WidgetContainer from './components/WidgetContainer/index.vue'
 import Okrx from './components/Okrx.vue'
+import useSubscription from '@/composables/utils/Subscription/useSubscription'
+import Tier from '@/enum/modules/subscription/Tier'
 
 const props = defineProps({
   macroableId: {
@@ -104,7 +106,6 @@ const props = defineProps({
 })
 
 // state
-const isCurrentOrganizationGoTeam = computed(() => authStore().isCurrentOrganizationGoTeam)
 const macroControl = useMacroControl()
 const widgetContainer = ref<InstanceType<typeof WidgetContainer>>()
 
