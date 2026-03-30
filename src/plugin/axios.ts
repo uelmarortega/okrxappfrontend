@@ -1,5 +1,6 @@
 import axios from 'axios'
 import Swal from 'sweetalert2'
+import routerPlugin from '@/router'
 
 // store
 import { authStore } from '@/stores/auth'
@@ -47,7 +48,7 @@ export default function (app: any) {
       const auth_store = authStore()
 
       if (error.response) {
-        const { status } = error.response
+        const { status, data: { message } } = error.response
         if (
           status === 401 &&
           auth_store.token &&
@@ -74,6 +75,14 @@ export default function (app: any) {
 
         if (status >= 500) {
           serverError(error.response)
+        }
+
+        if (status == 403) {
+            if (message.includes('You do not have access to this product.')) {
+              const router = routerPlugin.router
+              console.log(router)
+              router.push({ name: 'no-product-access', params: { uuid: auth_store.currentOrganization?.uuid } })
+            }
         }
       }
 
