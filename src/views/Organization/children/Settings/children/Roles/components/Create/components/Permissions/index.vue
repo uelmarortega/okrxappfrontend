@@ -7,9 +7,6 @@
 // npm dependencies
 import { computed } from 'vue';
 
-// constants
-import Permissions from '@/configs/Role/Permissions';
-
 // relative components
 import Permission from './components/Permission/index.vue'
 import usePermission from '@/composables/utils/Permission/usePermission';

@@ -164,7 +164,7 @@ const organization_macros = computed(() => {
       alias: 'deep_work_zone',
       description: "Tracks your team member's deep work zone productivity to minimize distractions and boost results",
       disabled: false,
-      is_visible: authStore().isCurrentOrganizationGoTeam,
+      is_visible: true
     },
     {
       icon: markRaw(RoomHistoryIcon),

@@ -109,7 +109,7 @@
       <div class="bg-white border-l relative w-[60px] dark:bg-black-900 dark:border-l-gray-600"
         v-if="route.name != 'one_on_one.export_preview'">
         <Macros :session="currentSession" :authRole="authOneOnOneUser?.role" />
-        <CopilotChatButton v-if="currentSession" @click="showCopilotChat = !showCopilotChat"
+        <CopilotChatButton v-if="currentSession && useSubscription().hasSubscriptionTier(Tier.Advanced)" @click="showCopilotChat = !showCopilotChat"
           class="absolute bottom-3 right-1" />
       </div>
     </div>
@@ -180,6 +180,8 @@ import SessionStatus from '@/enum/modules/session/SessionStatus'
 import CopilotChat from './children/CopilotChat/index.vue'
 import CopilotChatButton from './children/CopilotChat/components/Button.vue'
 import Timer from './children/CopilotChat/components/Tabs/MeetingFlow/components/Timer.vue'
+import useSubscription from '@/composables/utils/Subscription/useSubscription'
+import Tier from '@/enum/modules/subscription/Tier'
 
 // states
 const isLoaded = ref(false)

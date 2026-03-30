@@ -105,6 +105,7 @@ import { aiInsightStore } from '@/stores/ai/ai_insight'
 import { sessionStore } from '@/stores/session/session'
 import { oneOnOneUserStore } from '@/stores/one_on_one/one_on_one_user'
 import { authStore } from '@/stores/auth'
+import { subscriptionStore } from '@/stores/organization/subscription'
 
 // atomic components
 import LottieAnimation from '@/components/atomic-design/atoms/LottieAnimation.vue'
@@ -116,6 +117,8 @@ import TopWins from './components/Steps/TopWins.vue'
 import FeelingAwareness from './components/Steps/FeelingAwareness/index.vue'
 import TopChallenges from './components/Steps/TopChallenges/index.vue'
 import NewWaysYouUsedAI from './components/Steps/NewWaysYouUsedAI/index.vue'
+import useSubscription from '@/composables/utils/Subscription/useSubscription'
+import Model from '@/enum/modules/Model'
 
 const props = defineProps({
   oneOnOne: {
@@ -156,17 +159,24 @@ async function handleButtonClick() {
 
   if (currentStep.value == 5) {
     isSubmitting.value = true
-    aiInsightStore().generateAiInsights(props.session?.session_id as number, 'session', true)
-      .then(() => {
-        // refresh session data
-        sessionStore().find(props.session?.session_id as number)
-          .then(() => {
-            router.push({ name: 'one_on_one.ai_powered.insights' });
-          })
-      })
-      .catch(() => {
-        router.push({ name: 'one_on_one.ai_powered.insights' });
-      })
+
+    await subscriptionStore().fetch(authStore().currentOrganization)
+    
+    if (useSubscription().hasEnoughAICredits(Model.OneOnOne)) {
+      aiInsightStore().generateAiInsights(props.session?.session_id as number, 'session', true)
+        .then(() => {
+          // refresh session data
+          sessionStore().find(props.session?.session_id as number)
+            .then(() => {
+              router.push({ name: 'one_on_one.ai_powered.insights' });
+            })
+        })
+        .catch(() => {
+          router.push({ name: 'one_on_one.ai_powered.insights' });
+        })
+    } else {
+       router.push({ name: 'one_on_one', params: { one_on_one_id: props.oneOnOne.one_on_one_id }})
+    }
   }
 };
 
