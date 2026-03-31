@@ -26,6 +26,7 @@
     "@mediapipe/selfie_segmentation": "^0.1.1675465747",
     "@openai/realtime-api-beta": "github:openai/openai-realtime-api-beta",
     "@popperjs/core": "^2.11.8",
+    "@sentry/vue": "^10.46.0",
     "@tiptap/extension-bubble-menu": "^2.1.12",
     "@tiptap/extension-color": "^2.1.12",
     "@tiptap/extension-image": "^2.1.13",
