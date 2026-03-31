@@ -12,7 +12,14 @@ export default {
         environment: 'production',
         // Setting this option to true will send default PII data to Sentry.
         // For example, automatic IP address collection on events
-        sendDefaultPii: true
+        sendDefaultPii: true,
+        integrations: [
+          Sentry.vueIntegration({
+            tracingOptions: {
+              trackComponents: true,
+            },
+          }),
+        ],
       })
 
       watch(() => authStore().user, (user) => {
