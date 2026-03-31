@@ -8,6 +8,7 @@ import tippy from './tippy'
 import vCalendar from 'v-calendar'
 import vToast from 'vue-toast-notification'
 import swalTheme from './swal-theme'
+import sentry from './sentry'
 
 export default {
   install: (app: any) => {
@@ -20,5 +21,6 @@ export default {
     app.use(vCalendar)
     app.use(vToast)
     app.use(swalTheme)
+    app.use(sentry)
   }
 }
