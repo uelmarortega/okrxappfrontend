@@ -7,7 +7,7 @@
       </p>
     </div>
 
-    <div class="flex items-center gap-3">
+    <div v-admin class="flex items-center gap-3">
       <input
         ref="fileInput"
         type="file"
@@ -35,6 +35,7 @@
       >
         <div class="relative h-[80px] w-full border rounded overflow-hidden dark:border-gray-600" :class="{ 'ring-2 ring-indigo-500': background.isDefault }">
           <button
+            v-admin
             v-tippy="{ content: 'Remove background', placement: 'top' }"
             type="button"
             class="absolute top-1 right-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-white/90 text-danger shadow-sm transition hover:bg-white opacity-0 group-hover:opacity-100 dark:bg-black-700/90 dark:text-white"
@@ -97,7 +98,7 @@
             class="w-full rounded-lg object-contain max-h-[60vh]"
           />
         </div>
-        <div class="flex items-center justify-between border-t p-4 dark:border-gray-600">
+        <div v-admin class="flex items-center justify-between border-t p-4 dark:border-gray-600">
           <button
             type="button"
             class="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-danger shadow-sm hover:bg-gray-50 dark:bg-black-600 dark:border-gray-600 dark:text-red-400 dark:hover:bg-black-500"
