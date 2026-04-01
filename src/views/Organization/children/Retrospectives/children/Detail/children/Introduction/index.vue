@@ -7,7 +7,17 @@
       <Question v-if="questionForm" :form="questionForm" />
 
       <div class="text-center mb-3">
-        <Button @click="generateQuestion" size="md" outlined class="dark:bg-primary dark:text-white"> Generate Question </Button>
+        <button
+          type="button"
+          class="inline-flex items-center justify-center min-w-[10.5rem] border text-indigo-600 border-blue-600 focus:ring-4 focus:ring-blue-200 rounded dark:border-blue-600 dark:focus:ring-blue-600 dark:focus:border-blue-600 focus:outline-none py-2 px-3 dark:bg-primary dark:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+          :class="
+            !isGeneratingQuestion && 'hover:text-white hover:bg-blue-600 dark:hover:text-white dark:hover:bg-blue-500'
+          "
+          :disabled="isGeneratingQuestion"
+          @click="generateQuestion"
+        >
+          {{ isGeneratingQuestion ? 'Generating...' : 'Generate Question' }}
+        </button>
       </div>
 
       <div v-if="questionForm">
@@ -21,9 +31,6 @@
 // npm dependencies
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { computed, ref, type PropType, onMounted, watch } from 'vue'
-
-// common components
-import Button from '@/components/atomic-design/atoms/Button.vue'
 
 // types
 import type { Retrospective } from '@/types/Retrospective/Retrospective'
