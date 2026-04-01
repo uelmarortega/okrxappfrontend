@@ -53,7 +53,7 @@
           </button>
           <img
             class="h-full w-full object-cover rounded cursor-pointer"
-            :src="background.value"
+            :src="background.value ?? undefined"
             @click="openPreview(background)"
           />
         </div>
@@ -93,7 +93,7 @@
         </div>
         <div class="p-4">
           <img
-            :src="previewBackground.value"
+            :src="previewBackground.value ?? undefined"
             :alt="previewBackground.label"
             class="w-full rounded-lg object-contain max-h-[60vh]"
           />
