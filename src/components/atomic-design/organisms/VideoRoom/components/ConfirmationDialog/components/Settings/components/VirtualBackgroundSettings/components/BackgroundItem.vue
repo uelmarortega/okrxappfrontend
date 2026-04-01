@@ -21,8 +21,13 @@
       <div v-if="isSelected"
         class="pointer-events-none absolute inset-0 rounded border-2 border-blue-500 dark:border-white"></div>
     </div>
-    <div v-tippy="{ content: background.label, placement: 'top' }" class="w-full truncate text-sm dark:text-black-400">
-      {{ background.label }}
+    <div class="flex items-center gap-1">
+      <span v-if="background.isDefault" class="shrink-0 inline-flex items-center rounded bg-indigo-100 px-1 py-0.5 text-[9px] font-medium text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300">
+        Default
+      </span>
+      <div v-tippy="{ content: background.label, placement: 'top' }" class="w-full truncate text-sm dark:text-black-400">
+        {{ background.label }}
+      </div>
     </div>
   </div>
 </template>

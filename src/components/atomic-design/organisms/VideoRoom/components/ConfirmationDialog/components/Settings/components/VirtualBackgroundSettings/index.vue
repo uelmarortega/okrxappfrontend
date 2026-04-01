@@ -19,51 +19,65 @@
     </div>
 
     <div v-else>
-      <div class="mb-2 flex items-center justify-between gap-3">
-        <div class="text-sm font-semibold dark:text-white">Uploaded Backgrounds</div>
+      <div class="max-h-[320px] overflow-y-auto pr-1 space-y-4">
+        <div v-if="orgBackgrounds.length">
+          <div class="mb-3 text-sm font-semibold dark:text-white">Organization Backgrounds</div>
+          <div class="grid grid-cols-3 gap-3">
+            <BackgroundItem
+              class="mb-0"
+              :background="background"
+              v-for="background in orgBackgrounds"
+              :key="background.value || background.label"
+            />
+          </div>
+        </div>
+
         <div>
-          <input
-            ref="fileInput"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            class="hidden"
-            @change="handleBackgroundUpload"
-          />
-          <Button
-            size="sm"
-            variant="light"
-            class="inline-flex items-center gap-2 dark:text-white dark:border-gray-600"
-            :disabled="isUploadingBackground"
-            @click="openFilePicker"
-          >
-            <Fa :icon="['fal', 'upload']" />
-            {{ isUploadingBackground ? 'Uploading...' : 'Upload Image' }}
-          </Button>
-        </div>
-      </div>
-      <div class="mb-3 text-xs text-gray-500 dark:text-black-400">
-        JPG, PNG, or WEBP up to 10MB
-      </div>
-      <div class="max-h-[220px] overflow-y-auto pr-1">
-        <div v-if="uploadedBackgrounds.length" class="grid grid-cols-3 gap-3">
-          <BackgroundItem
-            class="mb-0"
-            :background="background"
-            deletable
-            v-for="background in uploadedBackgrounds"
-            :key="background.value || background.label"
-            @delete="handleRemoveUploadedBackground"
-          />
-        </div>
-        <div v-else class="rounded border border-dashed border-gray-200 px-3 py-4 text-sm text-gray-500 dark:border-gray-600 dark:text-black-400">
-          Uploaded backgrounds will appear here.
+          <div class="mb-2 flex items-center justify-between gap-3">
+            <div class="text-sm font-semibold dark:text-white">Your Backgrounds</div>
+            <div>
+              <input
+                ref="fileInput"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                class="hidden"
+                @change="handleBackgroundUpload"
+              />
+              <Button
+                size="sm"
+                variant="light"
+                class="inline-flex items-center gap-2 dark:text-white dark:border-gray-600"
+                :disabled="isUploadingBackground"
+                @click="openFilePicker"
+              >
+                <Fa :icon="['fal', 'upload']" />
+                {{ isUploadingBackground ? 'Uploading...' : 'Upload Image' }}
+              </Button>
+            </div>
+          </div>
+          <div class="mb-3 text-xs text-gray-500 dark:text-black-400">
+            JPG, PNG, or WEBP up to 10MB
+          </div>
+          <div v-if="uploadedBackgrounds.length" class="grid grid-cols-3 gap-3">
+            <BackgroundItem
+              class="mb-0"
+              :background="background"
+              deletable
+              v-for="background in uploadedBackgrounds"
+              :key="background.value || background.label"
+              @delete="handleRemoveUploadedBackground"
+            />
+          </div>
+          <div v-else class="rounded border border-dashed border-gray-200 px-3 py-4 text-sm text-gray-500 dark:border-gray-600 dark:text-black-400">
+            Uploaded backgrounds will appear here.
+          </div>
         </div>
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import Swal from 'sweetalert2'
 
 declare const toast: any
@@ -75,13 +89,20 @@ import ButtonGroups from '@/components/atomic-design/atoms/ButtonGroups.vue'
 // @ts-ignore
 import useVirtualBackgrounds from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
 // @ts-ignore
+import type { VirtualBackgroundOption } from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
+// @ts-ignore
 import { videoRoomStore } from '@/stores/video_room/video_room'
 
 // relative components
 // @ts-ignore
 import BackgroundItem from './components/BackgroundItem.vue'
 
-const { predefinedBackgrounds, uploadedBackgrounds, uploadCustomBackground, removeCustomBackground } = useVirtualBackgrounds()
+const { predefinedBackgrounds, uploadedBackgrounds, orgBackgrounds, uploadCustomBackground, removeCustomBackground, fetchCustomBackgrounds, fetchOrgBackgrounds } = useVirtualBackgrounds()
+
+onMounted(() => {
+  fetchCustomBackgrounds()
+  fetchOrgBackgrounds()
+})
 
 const tabs = [
   { label: 'Default', value: 'default' },
@@ -123,8 +144,8 @@ async function handleBackgroundUpload(event: Event) {
   }
 }
 
-function handleRemoveUploadedBackground(background: { value: string | null }) {
-  if (!background.value) {
+function handleRemoveUploadedBackground(background: VirtualBackgroundOption) {
+  if (!background.id) {
     return
   }
 
@@ -136,15 +157,21 @@ function handleRemoveUploadedBackground(background: { value: string | null }) {
     confirmButtonColor: '#4D11F6',
     cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Remove'
-  }).then((result) => {
+  }).then(async (result) => {
     if (!result.isConfirmed) {
       return
     }
 
-    removeCustomBackground(background.value!)
+    try {
+      await removeCustomBackground(background.id!)
 
-    if (videoRoomStore().mediaDeviceManager?.virtualBackground === background.value) {
-      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
+      if (videoRoomStore().mediaDeviceManager?.virtualBackground === background.value) {
+        videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
+      }
+    } catch {
+      toast.error('Unable to remove uploaded background.', {
+        position: 'top-right',
+      })
     }
   })
 }

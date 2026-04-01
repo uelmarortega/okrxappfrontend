@@ -34,9 +34,21 @@
             </div>
           </div>
 
+          <div v-if="orgBackgrounds.length" class="mb-5">
+            <div class="mb-3 text-sm font-semibold dark:text-white">Organization Backgrounds</div>
+            <div class="grid grid-cols-3 gap-3">
+              <BackgroundItem
+                class="mb-0"
+                :background="background"
+                v-for="background in orgBackgrounds"
+                :key="background.value || background.label"
+              />
+            </div>
+          </div>
+
           <div>
             <div class="mb-2 flex items-center justify-between gap-3">
-              <div class="text-sm font-semibold dark:text-white">Uploaded Backgrounds</div>
+              <div class="text-sm font-semibold dark:text-white">Your Backgrounds</div>
               <div>
                 <input
                   ref="fileInput"
@@ -81,16 +93,17 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import Swal from 'sweetalert2'
 
 declare const toast: any
 
-// enums
 // @ts-ignore
 import Button from '@/components/atomic-design/atoms/Button.vue'
 // @ts-ignore
 import useVirtualBackgrounds from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
+// @ts-ignore
+import type { VirtualBackgroundOption } from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
 
 // relative components
 // @ts-ignore
@@ -100,12 +113,17 @@ import VideoFeed from '../../../../../VideoFeed/index.vue'
 // @ts-ignore
 import { videoRoomStore } from '@/stores/video_room/video_room'
 
-const { uploadCustomBackground, predefinedBackgrounds, uploadedBackgrounds, removeCustomBackground } = useVirtualBackgrounds()
+const { uploadCustomBackground, predefinedBackgrounds, uploadedBackgrounds, orgBackgrounds, removeCustomBackground, fetchCustomBackgrounds, fetchOrgBackgrounds } = useVirtualBackgrounds()
 
 // state
 const isVisible = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
 const isUploadingBackground = ref(false)
+
+onMounted(() => {
+  fetchCustomBackgrounds()
+  fetchOrgBackgrounds()
+})
 
 // methods
 function show() {
@@ -143,8 +161,8 @@ async function handleBackgroundUpload(event: Event) {
   }
 }
 
-function handleRemoveUploadedBackground(background: { value: string | null }) {
-  if (!background.value) {
+function handleRemoveUploadedBackground(background: VirtualBackgroundOption) {
+  if (!background.id) {
     return
   }
 
@@ -156,15 +174,21 @@ function handleRemoveUploadedBackground(background: { value: string | null }) {
     confirmButtonColor: '#4D11F6',
     cancelButtonColor: '#9ca3af',
     confirmButtonText: 'Remove'
-  }).then((result) => {
+  }).then(async (result) => {
     if (!result.isConfirmed) {
       return
     }
 
-    removeCustomBackground(background.value!)
+    try {
+      await removeCustomBackground(background.id!)
 
-    if (videoRoomStore().mediaDeviceManager?.virtualBackground === background.value) {
-      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
+      if (videoRoomStore().mediaDeviceManager?.virtualBackground === background.value) {
+        videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
+      }
+    } catch {
+      toast.error('Unable to remove uploaded background.', {
+        position: 'top-right',
+      })
     }
   })
 }
