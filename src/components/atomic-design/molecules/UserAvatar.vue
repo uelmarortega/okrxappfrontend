@@ -3,7 +3,7 @@
     <Avatar @imageLoaded="isImageLoaded = true" :style="{
       width: `${props.size}px`,
       height: `${props.size}px`,
-    }" v-show="user && user.profile?.avatar && isImageLoaded" :value="user?.profile?.avatar" />
+    }" v-if="user" v-show="user.profile?.avatar && isImageLoaded" :value="user?.profile?.avatar" />
     <div v-if="!(user && user.profile?.avatar && isImageLoaded)"
       class="flex rounded-full bg-slate-50 border text-slate-950 dark:bg-black-600 dark:text-white dark:border-gray-600" :style="{
         width: `${props.size}px`,
