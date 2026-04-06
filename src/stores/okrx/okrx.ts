@@ -258,7 +258,7 @@ export const okrxStore = defineStore('okrx', () => {
             const okrx = crud.entries.value.find((i) => i.okrx_id === e.model.okrx_id)
             // check if there is a change in the following values:
             if (!okrx || useOkrx().checkAnyScoreboardRelevantChanges(e.model, okrx)) {
-              okrxTrendStore().fetch([okrx.okrx_id], true)
+              okrxTrendStore().fetch([e.model.okrx_id], true)
             }
 
             crud.insert(e.model)
