@@ -1,8 +1,16 @@
+import Cookies from 'js-cookie';
+
 import { authStore } from '@/stores/auth'
 import { subscriptionStore } from '@/stores/organization/subscription'
 
 export default async (to: any, from: any, next: any) => {
   const organization = authStore().organizations.find((i: any) => i.uuid == to.params.uuid)
+
+  if (!organization) {
+    Cookies.set('isSwitchingOrganization', 'true')
+    next({ name: 'organization_selection' })
+    return
+  }
 
   if (subscriptionStore().isGrantedFullAccess(organization)) {
     next()
