@@ -144,8 +144,10 @@ function fetch() {
 watch(
   () => route.params.report_out_id, 
   async () => {
-    reportOutStore().listen(parseInt(route.params.report_out_id.toString()))
-    await fetch()
+    if (route.params.report_out_id) {
+      reportOutStore().listen(parseInt(route.params.report_out_id.toString()))
+      await fetch()
+    }
   },
   { immediate: true }
 )
