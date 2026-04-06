@@ -1,16 +1,20 @@
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
 import { useFileUploader } from '@/composables/utils/File/useFileUploader'
 import { fileStore } from '@/stores/file/file'
+import { virtualBackgroundCustomStore } from '@/stores/video_room/virtual_background_custom'
+import { virtualBackgroundOrgStore } from '@/stores/video_room/virtual_background_org'
 
 export type VirtualBackgroundOption = {
   value: string | null
   label: string
   isCustom?: boolean
+  isOrganization?: boolean
+  isDefault?: boolean
+  id?: number
 }
 
-const CUSTOM_BACKGROUNDS_STORAGE_KEY = 'video_room_custom_backgrounds'
 const MAX_FILE_SIZE = 10 * 1024 * 1024
 const ALLOWED_FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
@@ -24,61 +28,11 @@ const defaultVirtualBackgrounds: VirtualBackgroundOption[] = [
   { value: DefaultVirtualBackgrounds.homeOffice, label: 'Home Office' }
 ]
 
-const customBackgrounds = ref<VirtualBackgroundOption[]>(loadCustomBackgrounds())
-
-function loadCustomBackgrounds(): VirtualBackgroundOption[] {
-  if (typeof window === 'undefined') {
-    return []
-  }
-
-  try {
-    const backgrounds = JSON.parse(
-      window.localStorage.getItem(CUSTOM_BACKGROUNDS_STORAGE_KEY) || '[]'
-    )
-
-    if (!Array.isArray(backgrounds)) {
-      return []
-    }
-
-    return backgrounds
-      .map((background) => normalizeCustomBackground(background))
-      .filter((background): background is VirtualBackgroundOption => background != null)
-  } catch (error) {
-    console.error('Unable to load custom virtual backgrounds', error)
-    return []
-  }
+export function resolveBackgroundUrl(filePath: string): string {
+  return `${import.meta.env.VITE_BACKEND_URL}/${filePath}`
 }
 
-function normalizeCustomBackground(background: unknown): VirtualBackgroundOption | null {
-  if (!background || typeof background !== 'object') {
-    return null
-  }
-
-  const { value, label } = background as { value?: unknown; label?: unknown }
-
-  if (typeof value !== 'string' || value.trim() === '') {
-    return null
-  }
-
-  return {
-    value,
-    label: typeof label === 'string' && label.trim() ? label.trim() : 'Custom background',
-    isCustom: true
-  }
-}
-
-function persistCustomBackgrounds() {
-  if (typeof window === 'undefined') {
-    return
-  }
-
-  window.localStorage.setItem(
-    CUSTOM_BACKGROUNDS_STORAGE_KEY,
-    JSON.stringify(customBackgrounds.value)
-  )
-}
-
-function formatBackgroundLabel(fileName: string) {
+export function formatBackgroundLabel(fileName: string) {
   const label = fileName.replace(/\.[^/.]+$/, '').trim()
 
   if (!label) {
@@ -88,7 +42,7 @@ function formatBackgroundLabel(fileName: string) {
   return label.length > 24 ? `${label.slice(0, 24).trim()}...` : label
 }
 
-function validateBackgroundFile(file: File) {
+export function validateBackgroundFile(file: File) {
   if (!ALLOWED_FILE_TYPES.includes(file.type)) {
     throw new Error('File type not supported. Please upload a JPG, PNG, or WEBP image.')
   }
@@ -98,23 +52,15 @@ function validateBackgroundFile(file: File) {
   }
 }
 
-function saveCustomBackground(background: VirtualBackgroundOption) {
-  customBackgrounds.value = [
-    background,
-    ...customBackgrounds.value.filter((item) => item.value !== background.value)
-  ]
-
-  persistCustomBackgrounds()
-
-  return background
+async function fetchCustomBackgrounds() {
+  await virtualBackgroundCustomStore().get({ use_fetch_history: true })
 }
 
-function removeCustomBackground(value: string) {
-  customBackgrounds.value = customBackgrounds.value.filter((item) => item.value !== value)
-  persistCustomBackgrounds()
+async function fetchOrgBackgrounds() {
+  await virtualBackgroundOrgStore().get({ use_fetch_history: true })
 }
 
-async function uploadCustomBackground(file: File) {
+async function uploadCustomBackground(file: File): Promise<VirtualBackgroundOption> {
   validateBackgroundFile(file)
 
   const uploadResponse: any = await useFileUploader().uploadFile(file)
@@ -126,27 +72,113 @@ async function uploadCustomBackground(file: File) {
   })
   const storedFile: any = await fileStore().post(form)
 
-  return saveCustomBackground({
-    value: import.meta.env.VITE_BACKEND_URL + storedFile.route,
-    label: formatBackgroundLabel(file.name),
-    isCustom: true
+  const filePath = storedFile.route.replace(/^\//, '')
+
+  const bgForm = new Form({
+    file_path: filePath,
+    label: formatBackgroundLabel(file.name)
   })
+  const savedBackground: any = await virtualBackgroundCustomStore().post(bgForm)
+
+  return {
+    id: savedBackground.virtual_background_custom_id,
+    value: resolveBackgroundUrl(savedBackground.file_path),
+    label: savedBackground.label,
+    isCustom: true
+  }
+}
+
+async function uploadOrgBackground(file: File): Promise<VirtualBackgroundOption> {
+  validateBackgroundFile(file)
+
+  const uploadResponse: any = await useFileUploader().uploadFile(file)
+  const form = new Form({
+    name: file.name,
+    mime: file.type,
+    size: file.size,
+    file_key: uploadResponse.key
+  })
+  const storedFile: any = await fileStore().post(form)
+
+  const filePath = storedFile.route.replace(/^\//, '')
+
+  const bgForm = new Form({
+    file_path: filePath,
+    label: formatBackgroundLabel(file.name)
+  })
+  const savedBackground: any = await virtualBackgroundOrgStore().post(bgForm)
+
+  return {
+    id: savedBackground.virtual_background_org_id,
+    value: resolveBackgroundUrl(savedBackground.file_path),
+    label: savedBackground.label,
+    isOrganization: true,
+    isCustom: true,
+    isDefault: savedBackground.is_default
+  }
+}
+
+async function removeCustomBackground(id: number) {
+  await virtualBackgroundCustomStore().delete(id)
+}
+
+async function removeOrgBackground(id: number) {
+  await virtualBackgroundOrgStore().delete(id)
+}
+
+async function setDefaultOrgBackground(id: number) {
+  await virtualBackgroundOrgStore().patch(id, new Form({ is_default: true }))
+}
+
+function mapOrgEntry(entry: any): VirtualBackgroundOption {
+  return {
+    id: entry.virtual_background_org_id,
+    value: resolveBackgroundUrl(entry.file_path),
+    label: entry.label,
+    isCustom: true,
+    isOrganization: true,
+    isDefault: entry.is_default
+  }
 }
 
 export default function useVirtualBackgrounds() {
   const predefinedBackgrounds = computed(() => defaultVirtualBackgrounds)
-  const uploadedBackgrounds = computed(() => customBackgrounds.value)
+
+  const orgBackgrounds = computed<VirtualBackgroundOption[]>(() =>
+    virtualBackgroundOrgStore().entries.map(mapOrgEntry)
+  )
+
+  const defaultOrgBackground = computed<VirtualBackgroundOption | null>(() =>
+    orgBackgrounds.value.find((bg) => bg.isDefault) ?? null
+  )
+
+  const uploadedBackgrounds = computed<VirtualBackgroundOption[]>(() =>
+    virtualBackgroundCustomStore().entries.map((entry) => ({
+      id: entry.virtual_background_custom_id,
+      value: resolveBackgroundUrl(entry.file_path),
+      label: entry.label,
+      isCustom: true
+    }))
+  )
+
   const virtualBackgrounds = computed(() => [
     ...predefinedBackgrounds.value,
+    ...orgBackgrounds.value,
     ...uploadedBackgrounds.value
   ])
 
   return {
-    customBackgrounds,
     predefinedBackgrounds,
+    orgBackgrounds,
+    defaultOrgBackground,
     uploadedBackgrounds,
-    removeCustomBackground,
     uploadCustomBackground,
+    uploadOrgBackground,
+    removeCustomBackground,
+    removeOrgBackground,
+    setDefaultOrgBackground,
+    fetchCustomBackgrounds,
+    fetchOrgBackgrounds,
     virtualBackgrounds
   }
 }
