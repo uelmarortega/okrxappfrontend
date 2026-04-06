@@ -1,6 +1,5 @@
 <template>
-  <!-- @vue-ignore -->
-  <router-link :to="notificationRedirectRoute" class="flex flex-row">
+  <router-link v-if="notificationRedirectRoute" :to="notificationRedirectRoute" class="flex flex-row">
     <div class="w-[60px]">
       <UserAvatar :user="notifier" :size="45" class="w-[45px] h-[45px] items-center" />
     </div>
@@ -48,7 +47,10 @@ const notificationRedirectRoute = computed(() => {
 
   if (organization) {
     route.params.uuid = organization.uuid
+  } else {
+    return null
   }
+
   return route
 })
 

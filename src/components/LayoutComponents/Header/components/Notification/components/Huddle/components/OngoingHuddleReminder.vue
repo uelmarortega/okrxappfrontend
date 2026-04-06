@@ -1,5 +1,5 @@
 <template>
-  <router-link :to="notificationRedirectRoute" class="flex flex-row">
+  <router-link v-if="notificationRedirectRoute" :to="notificationRedirectRoute" class="flex flex-row">
     <div class="w-[60px]">
       <img
         width="40"
@@ -48,6 +48,8 @@ const notificationRedirectRoute = computed(() => {
 
   if (organization) {
     route.params.uuid = organization.uuid
+  } else {
+    return null
   }
 
   return route
