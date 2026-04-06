@@ -16,7 +16,7 @@
         </span>
         <Fa v-else :icon="['fas', 'user-magnifying-glass']" />
       </div>
-    </div>
+    </div> 
 
     <div :id="'active-indicator-' + user.profile?.user_id" v-if="isShowOnlineIndicator" class="active-indicator"
       v-tippy="{ content: tooltipContent, placement: 'top' }">
