@@ -73,6 +73,7 @@ function submit() {
   form.value.meta = sessionStore().meta
   form.value.is_one_session_per_day = props.isOneSessionPerDay
   form.value.session_date = format(new Date(), 'yyyy-MM-dd')
+  form.value.no_duplicate_session = true
 
   if (props.session?.meta) {
     form.value.meta = { ...props.session.meta, ...form.value.meta }
