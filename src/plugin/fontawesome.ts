@@ -7,6 +7,7 @@ import {
   faArrowRightArrowLeft,
   faArrowUpRightFromSquare,
   faBriefcase,
+  faBug,
   faChevronDown,
   faChevronUp,
   faCirclePlay,
@@ -162,9 +163,11 @@ import {
   faClipboardList,
   faListCheck,
   faFile,
+  faFont,
   faGraduationCap,
   faGripDots,
   faMaximize,
+  faSquare,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -305,6 +308,7 @@ library.add(
   faArrowUpRightFromSquare,
   faB,
   faBriefcase,
+  faBug,
   faCameraRotate,
   faChevronDown,
   faChevronLeft,
@@ -577,10 +581,12 @@ library.add(
   faClipboardList,
   faListCheck,
   faFile,
+  faFont,
   faGraduationCap,
   faGripDots,
   faMaximize,
-  faLaptopSlashDuotone
+  faLaptopSlashDuotone,
+  faSquare,
 )
 
 export default {
