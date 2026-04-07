@@ -98,7 +98,7 @@ function cancel() {
 function join() {
   emit('joined')
   videoRoomStore().initiateWebrtc(props.videoRoom.video_room_id, {
-    servers: props.videoRoom.video_roomable_type == 'huddle' && props.videoRoom.video_roomable_id == 112 ? ['wss://janus01.dothisto.com:8989'] : [],
+    servers: props.videoRoom.video_roomable_type == 'huddle' && props.videoRoom.video_roomable_id == 112 ? ['wss://webrtc.okrx.app'] : [],
   })
 
   // update video room user is_microphone_enabled and is_camera_enabled
