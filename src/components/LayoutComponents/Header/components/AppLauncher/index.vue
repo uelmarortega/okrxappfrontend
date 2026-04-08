@@ -36,6 +36,14 @@
               </button>
             </div>
           </PerfectScrollbar>
+          <div v-if="otherApps.length > 0" class="border-t dark:border-t-gray-600">
+            <div class="font-medium px-3 pt-3 dark:text-black-400">Open</div>
+            <a :href="app.url" target="_blank"
+              class="group block w-full hover:bg-gray-100 px-3 py-2 dark:hover:bg-black-600"
+              v-for="app in otherApps" :key="app.id">
+              <OtherAppItem :app="app" />
+            </a>
+          </div>
           <div class="border-t dark:border-t-gray-600">
             <!-- @vue-ignore -->
             <button @click="signInAnotherAccount"
@@ -50,7 +58,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import Cookies from 'js-cookie'
 import { useRouter } from 'vue-router'
 
@@ -59,9 +67,11 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
 // stores
 import { authStore } from '@/stores/auth'
+import { otherAppNavigationStore } from '@/stores/other_app_navigation'
 
 // relative components
 import OrganizationItem from './components/OrganizationItem.vue'
+import OtherAppItem from './components/OtherAppItem.vue'
 
 const router = useRouter()
 
@@ -76,6 +86,12 @@ const otherAuthenticatedAccounts = computed(() => {
   return authStore().authenticatedAccounts.filter((account) => {
     return account.user_id !== authStore().user?.user_id
   })
+})
+
+const otherApps = computed(() => otherAppNavigationStore().entries)
+
+onMounted(() => {
+  otherAppNavigationStore().fetchAll()
 })
 
 function selectOrganization(user: { user_id: number }, organization: { uuid: any }) {

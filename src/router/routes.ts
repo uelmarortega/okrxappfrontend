@@ -1326,6 +1326,13 @@ export default <RouteRecordRaw[]>[
               import('@/views/Organization/children/Settings/children/General/index.vue')
           },
           {
+            path: 'other_apps_navigation',
+            name: 'settings.other_apps_navigation',
+            meta: { label: 'Other Apps Navigation' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/OtherAppsNavigation/index.vue')
+          },
+          {
             path: 'macro_instructions',
             name: 'settings.macro_instructions',
             meta: { label: 'Macro Instructions' },
