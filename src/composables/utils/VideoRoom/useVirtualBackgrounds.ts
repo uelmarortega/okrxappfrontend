@@ -17,6 +17,22 @@ export type VirtualBackgroundOption = {
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024
 const ALLOWED_FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+const USER_SELECTED_BG_KEY = 'video_room_user_selected_background'
+
+export function saveUserSelectedBackground(value: string | null) {
+  if (value) {
+    window.localStorage.setItem(USER_SELECTED_BG_KEY, value)
+  } else {
+    window.localStorage.setItem(USER_SELECTED_BG_KEY, 'none')
+  }
+}
+
+export function getUserSelectedBackground(): string | null | undefined {
+  const stored = window.localStorage.getItem(USER_SELECTED_BG_KEY)
+  if (stored === null) return undefined
+  if (stored === 'none') return null
+  return stored
+}
 
 const defaultVirtualBackgrounds: VirtualBackgroundOption[] = [
   { value: null, label: 'None' },
@@ -127,6 +143,10 @@ async function removeOrgBackground(id: number) {
 }
 
 async function setDefaultOrgBackground(id: number) {
+  virtualBackgroundOrgStore().entries.forEach((entry: any) => {
+    entry.is_default = entry.virtual_background_org_id === id
+  })
+
   await virtualBackgroundOrgStore().patch(id, new Form({ is_default: true }))
 }
 

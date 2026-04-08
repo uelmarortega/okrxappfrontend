@@ -65,6 +65,8 @@ import { authStore } from '@/stores/auth'
 import { videoRoomUserStore } from '@/stores/video_room/video_room_user'
 // @ts-ignore
 import useVirtualBackgrounds from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
+// @ts-ignore
+import { getUserSelectedBackground } from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
 
 const props = defineProps({
   videoRoom: {
@@ -132,20 +134,29 @@ onMounted(async () => {
 
   await Promise.all([fetchOrgBackgrounds(), fetchCustomBackgrounds()])
 
-  if (defaultOrgBackground.value?.value) {
-    videoRoomStore().mediaDeviceManager?.setVirtualBackground(defaultOrgBackground.value.value)
-    videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(true)
-  } else {
-    const currentBg = videoRoomStore().mediaDeviceManager?.virtualBackground
-    const allValidValues = [
-      ...predefinedBackgrounds.value,
-      ...orgBackgrounds.value,
-      ...uploadedBackgrounds.value
-    ].map((bg) => bg.value).filter(Boolean)
+  const allValidValues = [
+    ...predefinedBackgrounds.value,
+    ...orgBackgrounds.value,
+    ...uploadedBackgrounds.value
+  ].map((bg) => bg.value).filter(Boolean)
 
-    if (currentBg && !allValidValues.includes(currentBg)) {
+  const userSelection = getUserSelectedBackground()
+
+  if (userSelection !== undefined) {
+    if (userSelection === null) {
+      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
+    } else if (allValidValues.includes(userSelection)) {
+      videoRoomStore().mediaDeviceManager?.setVirtualBackground(userSelection)
+      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(true)
+    } else if (defaultOrgBackground.value?.value) {
+      videoRoomStore().mediaDeviceManager?.setVirtualBackground(defaultOrgBackground.value.value)
+      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(true)
+    } else {
       videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
     }
+  } else if (defaultOrgBackground.value?.value) {
+    videoRoomStore().mediaDeviceManager?.setVirtualBackground(defaultOrgBackground.value.value)
+    videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(true)
   }
 })
 </script>

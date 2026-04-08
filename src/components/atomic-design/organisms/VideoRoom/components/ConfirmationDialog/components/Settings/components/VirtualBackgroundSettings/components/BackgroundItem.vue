@@ -36,6 +36,8 @@
 // @ts-ignore
 import type { VirtualBackgroundOption } from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
 // @ts-ignore
+import { saveUserSelectedBackground } from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
+// @ts-ignore
 import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
 // @ts-ignore
 import { videoRoomStore } from '@/stores/video_room/video_room'
@@ -84,6 +86,8 @@ function selectBackground() {
   } else {
     videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
   }
+
+  saveUserSelectedBackground(props.background.value)
 }
 
 function handleImageLoad() {
