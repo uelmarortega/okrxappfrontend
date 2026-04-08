@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center">
-    <ImageContainer class="bg-white me-3 border rounded-lg" contain height="42px" width="42px" :src="app.icon" />
+    <ImageContainer class="bg-white me-3 border rounded-lg" contain height="42px" width="42px" :src="app.icon ?? undefined" />
     <div class="flex-1 overflow-hidden">
       <div
         class="font-medium text-ellipsis whitespace-nowrap overflow-hidden text-left dark:text-black-400 dark:group-hover:text-white">
