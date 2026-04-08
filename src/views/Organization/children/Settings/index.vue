@@ -38,13 +38,19 @@ import BreadCrumb from '@/components/atomic-design/atoms/BreadCrumb.vue'
 
 // utils
 import usePermission from '@/composables/usePermission'
-import { onBeforeMount } from 'vue'
+import { computed, onBeforeMount } from 'vue'
 import { useRouter } from 'vue-router'
+
+// stores
+import { authStore } from '@/stores/auth'
 
 const router = useRouter()
 
-const menus = [
+const isCurrentOrganizationGoTeam = computed(() => authStore().isCurrentOrganizationGoTeam)
+
+const menus = computed(() => [
   { route: 'settings.general', label: 'General', admin_access: true },
+  ...(isCurrentOrganizationGoTeam.value ? [{ route: 'settings.other_apps_navigation', label: 'Other Apps Navigation', admin_access: true }] : []),
   { route: 'settings.roles', label: 'Roles and Permissions', admin_access: true },
   { route: 'settings.macro_instructions', label: 'Macro Instructions', admin_access: true },
   { route: 'settings.reels', label: 'Video Reels', admin_access: true },
@@ -52,7 +58,7 @@ const menus = [
   { route: 'settings.integration', label: 'Integration', admin_access: false },
   // { route: 'settings.ai_usage', label: 'AI Usage', admin_access: true },
   { route: 'settings.department', label: 'Department', admin_access: true },
-]
+])
 
 onBeforeMount(() => {
   if (!usePermission().isAdmin()) {
