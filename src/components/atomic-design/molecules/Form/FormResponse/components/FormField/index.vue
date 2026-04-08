@@ -6,7 +6,7 @@
           {{ vFormField.label }}
         </label>
       </div>
-      <div class="mr-2">
+      <div v-if="formResponse" class="mr-2">
         <button type="button" v-if="isAbleToHideResponse" @click="toggleHideResponse">
           <Fa :icon="formResponse.is_hidden ? ['fal', 'eye-slash'] : ['fal', 'eye']"
             class="w-5 h-5 outline-none focus:outline-none"

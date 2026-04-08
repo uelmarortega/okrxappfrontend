@@ -44,14 +44,16 @@ export default class MainHandle extends Emitter {
   }
 
   handleMicrophoneEnabledChanged(enabled: boolean) {
-    // enable or disable the audio stream
-    if (enabled) {
-      this.handle.unmuteAudio()
-    } else {
-      this.handle.muteAudio()
-    }
+    if (this.handle) {
+      // enable or disable the audio stream
+      if (enabled) {
+        this.handle.unmuteAudio()
+      } else {
+        this.handle.muteAudio()
+      }
 
-    this.handle.send({ message: { request: 'configure', audio: enabled } })
+      this.handle.send({ message: { request: 'configure', audio: enabled } })
+    }
   }
 
   attach() {

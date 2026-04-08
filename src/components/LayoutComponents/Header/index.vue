@@ -11,6 +11,13 @@
       <!-- <button class="text-gray-600 cursor-pointer border-none outline-none hover:text-indigo-500 mx-2" data-prodcamp-changelog v-b-tooltip.hover.bottom="'What\'s New'">
         <Fa :icon="['fal', 'bullhorn']" />
       </button> -->
+      <RouterLink
+        :to="{ name: 'help_guide' }"
+        class="text-gray-600 cursor-pointer border-none outline-none hover:text-indigo-500 mx-2 dark:hover:text-white dark:text-black-400"
+        v-tippy="'Help Guide'"
+      >
+        <Fa :icon="['fal', 'book-open']" />
+      </RouterLink>
       <button
         class="text-gray-600 cursor-pointer border-none outline-none hover:text-indigo-500 mx-2 dark:hover:text-white dark:text-black-400"
         @click="openFeedbackWidget" v-tippy="{ content: 'Share Feedback', placement: 'bottom' }">

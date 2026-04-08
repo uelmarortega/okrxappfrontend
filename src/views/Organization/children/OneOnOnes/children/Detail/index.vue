@@ -326,11 +326,12 @@ watch(
 watch(
   () => route.params.one_on_one_id,
   async () => {
-    // @ts-ignore
-    oneOnOneStore().isExportPdfExpanded = false
-    oneOnOneStore().listen(route.params.one_on_one_id.toString())
-    await fetch()
-    fetchUserSignature()
+    if (route.params.one_on_one_id) {
+      oneOnOneStore().isExportPdfExpanded = false
+      oneOnOneStore().listen(route.params.one_on_one_id.toString())
+      await fetch()
+      fetchUserSignature()
+    }
   }, { immediate: true }
 )
 </script>
