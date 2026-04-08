@@ -1422,6 +1422,23 @@ export default <RouteRecordRaw[]>[
           },
         ]
       },
+      {
+        path: 'help-guide',
+        name: 'help_guide',
+        meta: { label: 'Help Guide' },
+        component: () => import('@/views/Organization/children/HelpGuide/index.vue'),
+        redirect: { name: 'help_guide.article' },
+        children: [
+          {
+            path: ':article_slug?',
+            name: 'help_guide.article',
+            component: () =>
+              import(
+                '@/views/Organization/children/HelpGuide/components/ArticleContent.vue'
+              )
+          }
+        ]
+      },
 
       {
         path: 'win_win_report_tsd_feedback_form/:win_win_report_id/:tsd_feedback_form_id',
