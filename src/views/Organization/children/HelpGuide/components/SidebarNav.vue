@@ -24,7 +24,7 @@
 
       <!-- Category navigation -->
       <template v-else-if="!searchQuery">
-        <div v-for="category in helpCategories" :key="category.key" class="mb-4">
+        <div v-for="category in filteredCategories" :key="category.key" class="mb-4">
           <div class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1 px-2.5 dark:text-white">
             {{ category.label }}
           </div>
@@ -58,14 +58,17 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { helpCategories, searchArticles, type HelpArticle } from '../data/helpArticles'
+import useHelpArticles from '@/composables/utils/HelpGuide/useHelpArticles'
+import type { HelpArticle } from '../data/helpArticles'
 
 const props = defineProps<{
   searchQuery: string
 }>()
 
+const { filteredCategories, filteredSearchArticles } = useHelpArticles()
+
 const filteredArticles = computed<HelpArticle[]>(() => {
   if (!props.searchQuery) return []
-  return searchArticles(props.searchQuery)
+  return filteredSearchArticles(props.searchQuery)
 })
 </script>

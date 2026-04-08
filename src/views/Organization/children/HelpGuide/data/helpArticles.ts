@@ -12,6 +12,8 @@ export interface HelpArticle {
   description: string
   body: string
   screenshots: HelpScreenshot[]
+  requiredPermission?: string
+  goTeamOnly?: boolean
 }
 
 export interface HelpCategory {
@@ -72,6 +74,7 @@ export const helpCategories: HelpCategory[] = [
         title: 'Huddles',
         category: 'meetings',
         routePath: '/huddles',
+        requiredPermission: 'Huddles.view-all|Huddles.view-own',
         description:
           'Recurring, structured team meetings with a live video room, member timers, task priorities (1-3-5 model), power moves, KPIs, weekly planner, OKRx review, team chat, and session recording.',
         body: `
@@ -129,6 +132,7 @@ export const helpCategories: HelpCategory[] = [
         title: '1:1 Meetings',
         category: 'meetings',
         routePath: '/one-on-ones',
+        requiredPermission: '1:1 Meetings.view-all|1:1 Meetings.view-own',
         description:
           'Private manager-team member meetings with video, agendas, action items, coaching tools, conversation frameworks, AI-powered insights, deep work tracking, and session recording.',
         body: `
@@ -197,6 +201,7 @@ export const helpCategories: HelpCategory[] = [
         title: 'Calendar',
         category: 'meetings',
         routePath: '/calendar',
+        goTeamOnly: true,
         description:
           'A unified calendar with day, week, and month views showing all scheduled huddles, 1:1 meetings, retrospectives, WIN:WIN agreements, and report outs. Create new activities directly from the calendar.',
         body: `
@@ -238,6 +243,7 @@ export const helpCategories: HelpCategory[] = [
         title: 'OKRx Scoreboard',
         category: 'performance',
         routePath: '/dashboard',
+        requiredPermission: 'OKRx Scoreboards.manage-all',
         description:
           'Define, track, and manage your goals using the OKRx framework: Objectives for direction, Key Results for measurable milestones, and X-Factors for actionable daily habits that drive progress.',
         body: `
@@ -277,6 +283,8 @@ export const helpCategories: HelpCategory[] = [
         title: 'WIN:WIN Agreements',
         category: 'performance',
         routePath: '/win_win_reports',
+        goTeamOnly: true,
+        requiredPermission: 'WIN:WIN Reports.view-all|WIN:WIN Reports.view-own',
         description:
           'Comprehensive performance reviews combining huddle statistics, OKRx progress, 360° TSD feedback, core value ratings, action items, designed future planning, and digital signatures.',
         body: `
@@ -337,6 +345,7 @@ export const helpCategories: HelpCategory[] = [
         title: 'Retrospectives',
         category: 'performance',
         routePath: '/retrospectives',
+        requiredPermission: 'Retrospectives.view-all|Retrospectives.view-own',
         description:
           'Facilitated team retrospective sessions with a 4-step guided flow: introduction, retro entries, voting, and action items. Includes live video, countdown timers, ground rules, and session recording.',
         body: `
@@ -397,6 +406,8 @@ export const helpCategories: HelpCategory[] = [
         title: 'Goal Canvas',
         category: 'performance',
         routePath: '/goal-canvas',
+        goTeamOnly: true,
+        requiredPermission: 'Goal Canvas.view-all|Goal Canvas.manage',
         description:
           'A visual canvas that maps teams to their goals, showing huddle scoreboards, OKRx progress, team leads, and organizational alignment in an interactive graph layout.',
         body: `
@@ -439,6 +450,7 @@ export const helpCategories: HelpCategory[] = [
         title: 'Report Outs',
         category: 'reporting',
         routePath: '/report_outs',
+        requiredPermission: 'Report Outs.view-all|Report Outs.view-own',
         description:
           'Structured team presentations with live video, countdown timers, reporter rotation, and three content tabs: Wins, OKRx Scoreboards, and KPIs.',
         body: `
@@ -481,6 +493,8 @@ export const helpCategories: HelpCategory[] = [
         title: 'Reports',
         category: 'reporting',
         routePath: '/reporting',
+        goTeamOnly: true,
+        requiredPermission: 'Reports.view-huddle-reports|Reports.view-1on1-reports|Reports.view-win:win-reports|Reports.view-retrospective-reports|Reports.view-scoreboard-activity-reports',
         description:
           'Comprehensive analytics dashboards for Huddles, 1:1 Meetings, WIN:WIN Agreements, Retrospectives, and Scoreboard Activity — with charts, filters, calendar navigation, and drill-down logs.',
         body: `
@@ -518,6 +532,8 @@ export const helpCategories: HelpCategory[] = [
         title: 'Team Members',
         category: 'organization',
         routePath: '/members',
+        goTeamOnly: true,
+        requiredPermission: 'Team Members.view-all',
         description:
           'Manage your team with detailed member profiles, individual OKRx scoreboards, comprehensive employment records (compensation, dependents, requirements, offboarding), and personal preferences.',
         body: `

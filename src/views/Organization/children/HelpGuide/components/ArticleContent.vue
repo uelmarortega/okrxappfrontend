@@ -75,14 +75,15 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { findArticleBySlug, getDefaultSlug } from '../data/helpArticles'
+import useHelpArticles from '@/composables/utils/HelpGuide/useHelpArticles'
 
 const route = useRoute()
 const lightboxIndex = ref<number | null>(null)
+const { findAccessibleArticle, getAccessibleDefaultSlug } = useHelpArticles()
 
 const article = computed(() => {
-  const slug = (route.params.article_slug as string) || getDefaultSlug()
-  return findArticleBySlug(slug)
+  const slug = (route.params.article_slug as string) || getAccessibleDefaultSlug()
+  return findAccessibleArticle(slug)
 })
 
 function openLightbox(index: number) {
