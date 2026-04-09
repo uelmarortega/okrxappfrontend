@@ -152,18 +152,6 @@
         </a>
       </RouterLink> -->
 
-      <!-- Feedback & Bugs -->
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'feedback' }"
-        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded">
-          <div class="p-[10px] w-43 image rounded">
-            <FeedbackIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
-          </div>
-          <div class="p-[10px] pl-[15px] link-label dark:text-black-400">Feedback & Bugs</div>
-        </a>
-      </RouterLink>
-
       <!-- should have admin permission here for settings -->
       <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'settings' }"
         class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
@@ -173,6 +161,18 @@
             <SettingsIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
           </div>
           <div class="p-[10px] pl-[15px] link-label dark:text-black-400">Settings</div>
+        </a>
+      </RouterLink>
+
+      <!-- Feedback & Bugs -->
+      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'feedback' }"
+        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
+        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
+          class="sidebar-link flex items-center rounded">
+          <div class="p-[10px] w-43 image rounded">
+            <FeedbackIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+          </div>
+          <div class="p-[10px] pl-[15px] link-label dark:text-black-400">Feedback & Bugs</div>
         </a>
       </RouterLink>
     </div>

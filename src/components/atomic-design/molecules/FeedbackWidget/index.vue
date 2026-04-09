@@ -213,9 +213,11 @@
             </button>
             <button
               type="submit"
-              class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+              :disabled="form.busy"
+              class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center min-w-[80px]"
             >
-              Submit
+              <Fa v-if="form.busy" :icon="['fas', 'spinner-third']" class="animate-spin mr-2" />
+              {{ form.busy ? 'Submitting...' : 'Submit' }}
             </button>
           </div>
         </form>
@@ -242,9 +244,12 @@ import { feedbackStore as useFeedbackStore, type FeedbackType, type FeedbackPrio
 import * as htmlToImage from 'html-to-image'
 import RichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
 import ImageAnnotator from './components/ImageAnnotator.vue'
+import Form from '@/lib/Form'
 //@ts-ignore
 import { HasError } from 'vform/src/components/tailwind'
+import { usePictureFormatter } from '@/composables/utils/usePictureFormatter'
 import { useToast } from 'vue-toast-notification'
+import { useFileUploader } from '@/composables/utils/useFileUploader'
 
 const isOpen = ref(false)
 const feedbackStore = useFeedbackStore()
@@ -361,6 +366,61 @@ const cancelAnnotation = () => {
   isAnnotating.value = false
 }
 
+const submitFeedback = () => {
+  const finalScreenshotDataUrl = previewImageUrl.value || screenshotDataUrl.value || undefined
+  let file: File | undefined = undefined
+
+  if (finalScreenshotDataUrl) {
+    const blob = usePictureFormatter().dataURLToBlob(finalScreenshotDataUrl)
+    if (blob) {
+      file = new File([blob], `screenshot-${Date.now()}.${blob.type.split('/')[1] || 'png'}`, { type: blob.type })
+    }
+  }
+
+  form.value.busy = true
+
+  if (file) {
+    useFileUploader()
+      .uploadHandler(file, {
+        progress: () => {}
+      })
+      .then((response: any) => {
+        // Assuming response contains the uploaded file URL
+        console.log(response)
+        form.value.file_key = response.key
+        submitForm()
+      })
+      .catch((err: any) => {
+        console.error(err)
+        form.value.busy = false
+        useToast().error('Failed to upload screenshot.', { position: 'top-right' })
+      })
+  } else {
+    submitForm()
+  }
+}
+
+const submitForm = () => {
+  feedbackStore.post(form.value)
+  .then(() => {
+    // Reset form
+    form.value.reset()
+    form.value.type = 'bug'
+    form.value.priority = 'medium'
+    form.value.category = 'other'
+    screenshotDataUrl.value = null
+    previewImageUrl.value = null
+    if (annotatorRef.value) {
+      annotatorRef.value.clearAnnotations()
+    }
+    
+    isOpen.value = false
+    isAnnotating.value = false
+    
+    useToast().success('Feedback submitted successfully!', { position: 'top-right' })
+  })
+}
+
 const handleSaveAnnotation = (finalImageUrl: string) => {
   previewImageUrl.value = finalImageUrl
   isAnnotating.value = false
@@ -379,33 +439,4 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener('keydown', handleKeydown)
 })
-
-const submitFeedback = () => {
-  const finalScreenshot = previewImageUrl.value || screenshotDataUrl.value || undefined
-
-  feedbackStore.addFeedback({
-    type: form.value.type,
-    priority: form.value.priority,
-    category: form.value.category,
-    title: form.value.title,
-    description: form.value.description,
-    ...(finalScreenshot && { screenshot: finalScreenshot })
-  })
-  
-  // Reset form
-  form.value.reset()
-  form.value.type = 'bug'
-  form.value.priority = 'medium'
-  form.value.category = 'other'
-  screenshotDataUrl.value = null
-  previewImageUrl.value = null
-  if (annotatorRef.value) {
-    annotatorRef.value.clearAnnotations()
-  }
-  
-  isOpen.value = false
-  isAnnotating.value = false
-  
-  useToast().success('Feedback submitted successfully!', { position: 'top-right' })
-}
 </script>
