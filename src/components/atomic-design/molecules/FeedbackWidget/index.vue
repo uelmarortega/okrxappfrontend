@@ -240,6 +240,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { feedbackStore as useFeedbackStore, type FeedbackType, type FeedbackPriority, type FeedbackCategory } from '@/stores/feedback'
 import * as htmlToImage from 'html-to-image'
 import RichTextEditor from '@/components/atomic-design/atoms/RichTextEditor/Default.vue'
@@ -253,6 +254,7 @@ import { useFileUploader } from '@/composables/utils/useFileUploader'
 
 const isOpen = ref(false)
 const feedbackStore = useFeedbackStore()
+const route = useRoute()
 
 const form = ref(new Form({
   type: 'bug' as FeedbackType,
@@ -417,6 +419,10 @@ const submitForm = () => {
     isOpen.value = false
     isAnnotating.value = false
     
+    if (route.name === 'feedback') {
+      feedbackStore.refreshKey++
+    }
+
     useToast().success('Feedback submitted successfully!', { position: 'top-right' })
   })
 }

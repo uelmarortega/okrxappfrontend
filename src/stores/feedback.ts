@@ -1,3 +1,4 @@
+import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import useCrud from '@/composables/pinia/useCrud'
 import { emojiReactionStore } from './emoji/emoji_reaction'
@@ -52,8 +53,11 @@ export const feedbackStore = defineStore('feedback', () => {
     }
   })
 
+  const refreshKey = ref(0)
+
   return {
     ...crud,
     feedbacks: crud.entries,
+    refreshKey,
   }
 })
