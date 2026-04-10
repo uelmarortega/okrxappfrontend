@@ -10,14 +10,21 @@ export default function useWebRtc() {
   const currentVideoRoomId = ref()
   // const janus_token_generator = useJanusTokenGenerator()
 
-  function initiateWebrtc(video_room_id: number) {
+  function initiateWebrtc(video_room_id: number, options?: { servers: string[] }) {
     currentVideoRoomId.value = video_room_id
     const auth = authStore().user
     const room_id = `${import.meta.env.VITE_APP_ENV || 'local'}-room-${video_room_id}`
-    const server = [
+    let server = [
       import.meta.env.VITE_JANUS_WEBSOCKET_SERVER,
       import.meta.env.VITE_JANUS_API_SERVER
     ]
+
+    if (options?.servers) {
+      server = [...(options?.servers || []), ...server]
+    }
+
+    console.log('server', server)
+
     const ice_servers = videoRoomStore().iceServers
     const media_device_manager = videoRoomStore().mediaDeviceManager
 
