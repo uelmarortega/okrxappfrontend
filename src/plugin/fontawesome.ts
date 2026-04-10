@@ -295,6 +295,8 @@ import {
   faComments as faCommentsDuotone,
   faLightbulbOn as faLightbulbOnDuotone,
   faLaptopSlash as faLaptopSlashDuotone,
+  faWandMagicSparkles as faWandMagicSparklesDuotone,
+  faBug as faBugDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -309,6 +311,7 @@ library.add(
   faB,
   faBriefcase,
   faBug,
+  faBugDuotone,
   faCameraRotate,
   faChevronDown,
   faChevronLeft,
@@ -546,6 +549,7 @@ library.add(
   faLightbulbOn,
   faLightbulbOnDuotone,
   faWandMagicSparkles,
+  faWandMagicSparklesDuotone,
   faWandMagic,
   faWandSparkles,
   faWandSparklesSolid,
