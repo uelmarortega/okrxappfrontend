@@ -40,8 +40,21 @@
             <div class="font-medium px-3 pt-3 dark:text-black-400">Other Apps</div>
             <a :href="app.url" target="_blank"
               class="group block w-full hover:bg-gray-100 px-3 py-2 dark:hover:bg-black-600" v-for="app in otherApps"
-              :key="app.id">
-              <OtherAppItem :app="app" />
+              :key="app.name" v-tippy="{ content: app.description, placement: 'right' }">
+              <div class="flex items-center">
+                <img :src="app.icon"
+                  class="me-3 w-[42px] h-[42px] rounded-lg border bg-white p-2 dark:bg-black-700 dark:border-gray-600" />
+                <div class="flex-1 overflow-hidden">
+                  <div
+                    class="font-medium text-ellipsis whitespace-nowrap overflow-hidden text-left dark:text-black-400 dark:group-hover:text-white">
+                    {{ app.name }}
+                  </div>
+                  <div
+                    class="text-xs text-gray-500 text-ellipsis whitespace-nowrap overflow-hidden text-left dark:text-black-500">
+                    {{ app.description }}
+                  </div>
+                </div>
+              </div>
             </a>
           </div>
           <div class="border-t dark:border-t-gray-600">
@@ -58,7 +71,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import Cookies from 'js-cookie'
 import { useRouter } from 'vue-router'
 
@@ -67,11 +80,14 @@ import Dropdown from '@/components/atomic-design/atoms/Dropdown.vue'
 
 // stores
 import { authStore } from '@/stores/auth'
-import { otherAppNavigationStore } from '@/stores/other_app_navigation'
 
 // relative components
 import OrganizationItem from './components/OrganizationItem.vue'
-import OtherAppItem from './components/OtherAppItem.vue'
+
+// assets
+import aiAgentsIcon from '@/assets/other_apps/multiplai_AI_Agents_logomark.svg'
+import commandRoomIcon from '@/assets/other_apps/multiplai_CommandRoom.svg'
+import sourceWikiIcon from '@/assets/other_apps/multiplai_SourceWiki_logomark.svg'
 
 const router = useRouter()
 
@@ -88,11 +104,26 @@ const otherAuthenticatedAccounts = computed(() => {
   })
 })
 
-const otherApps = computed(() => otherAppNavigationStore().entries)
-
-onMounted(() => {
-  otherAppNavigationStore().fetchAll()
-})
+const otherApps = [
+  {
+    name: 'AI Agents',
+    description: 'Effortlessly build and deploy your AI agents and crew to automate tasks you do at work.',
+    url: 'https://app.rea.pro/',
+    icon: aiAgentsIcon,
+  },
+  {
+    name: 'AI CommandRoom',
+    description: 'Plan, build, and evaluate AI agents and automation.',
+    url: 'https://app.commandroom.ai/',
+    icon: commandRoomIcon,
+  },
+  {
+    name: 'SourceWiki',
+    description: 'Document your organization\'s knowledge with a single source of truth.',
+    url: 'https://app.thesource.wiki/',
+    icon: sourceWikiIcon,
+  },
+]
 
 function selectOrganization(user: { user_id: number }, organization: { uuid: any }) {
   window.location.href =
