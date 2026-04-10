@@ -1,6 +1,7 @@
 import type ChatCauser from "@/enum/modules/chat/ChatCauser"
 import type { EmojiReaction } from "../Emoji/EmojiReaction"
 import type CompletionStatus from "@/enum/modules/ai/CompletionStatus"
+import type { User } from "../User/User"
 
 type Chat = {
   chat_id: number
@@ -16,7 +17,8 @@ type Chat = {
   created_at: string
   updated_at: string
 
-  emoji_reactions: EmojiReaction[]
+  emoji_reactions: EmojiReaction[],
+  user?: User
 }
 
 export type { Chat }

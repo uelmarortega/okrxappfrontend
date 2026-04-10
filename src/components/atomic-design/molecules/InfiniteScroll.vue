@@ -3,13 +3,13 @@
     <div v-for="(item, index) in items" :key="identifierField ? item[identifierField] : index">
       <slot name="body" v-bind="item" />
     </div>
-    <div v-if="isBusy" class="animate-pulse flex space-x-4">
+    <div v-if="isBusy" class="animate-pulse flex space-x-4" :class="loaderClass">
       <div class="flex-1 p-3">
         <div class="space-y-3">
           <div class="h-2 bg-slate-300 rounded dark:bg-gray-700"></div>
           <div class="grid grid-cols-3 gap-4">
             <div class="h-2 bg-slate-300 rounded col-span-2 dark:bg-gray-700"></div>
-            <div class="h-2 bg-slate-200 rounded col-span-1 dark:bg-gray-700 dark:bg-gray-700"></div>
+            <div class="h-2 bg-slate-200 rounded col-span-1 dark:bg-gray-700"></div>
           </div>
           <div class="h-2 bg-slate-300 rounded dark:bg-gray-700"></div>
         </div>
@@ -47,12 +47,15 @@ const props = defineProps({
   containerClass: {
     type: String,
     default: ''
+  },
+  loaderClass: {
+    type: String
   }
 })
 
 // state
 const items: any = ref([])
-const meta: any = ref({})
+const meta = ref<any>({})
 const abortController: any = ref(null)
 const isBusy = ref(false)
 const scrollbar = ref<typeof PerfectScrollbar>()
@@ -92,7 +95,7 @@ function fetch() {
 }
 
 function handleScroll() {
-  if (scrollbar.value?.$el) {
+  if (scrollbar.value?.$el && meta.value.current_page < meta.value.last_page) {
     if (scrollbar.value?.$el.scrollHeight - 100 < scrollbar.value?.$el.offsetHeight + scrollbar.value?.$el.scrollTop) {
       fetch()
     }

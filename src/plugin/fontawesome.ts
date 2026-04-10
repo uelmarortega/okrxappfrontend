@@ -7,6 +7,7 @@ import {
   faArrowRightArrowLeft,
   faArrowUpRightFromSquare,
   faBriefcase,
+  faBug,
   faChevronDown,
   faChevronUp,
   faCirclePlay,
@@ -162,9 +163,11 @@ import {
   faClipboardList,
   faListCheck,
   faFile,
+  faFont,
   faGraduationCap,
   faGripDots,
   faMaximize,
+  faSquare,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -292,6 +295,8 @@ import {
   faComments as faCommentsDuotone,
   faLightbulbOn as faLightbulbOnDuotone,
   faLaptopSlash as faLaptopSlashDuotone,
+  faWandMagicSparkles as faWandMagicSparklesDuotone,
+  faBug as faBugDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -305,6 +310,8 @@ library.add(
   faArrowUpRightFromSquare,
   faB,
   faBriefcase,
+  faBug,
+  faBugDuotone,
   faCameraRotate,
   faChevronDown,
   faChevronLeft,
@@ -542,6 +549,7 @@ library.add(
   faLightbulbOn,
   faLightbulbOnDuotone,
   faWandMagicSparkles,
+  faWandMagicSparklesDuotone,
   faWandMagic,
   faWandSparkles,
   faWandSparklesSolid,
@@ -577,10 +585,12 @@ library.add(
   faClipboardList,
   faListCheck,
   faFile,
+  faFont,
   faGraduationCap,
   faGripDots,
   faMaximize,
-  faLaptopSlashDuotone
+  faLaptopSlashDuotone,
+  faSquare,
 )
 
 export default {
