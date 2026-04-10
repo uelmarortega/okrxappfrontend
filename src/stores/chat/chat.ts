@@ -19,7 +19,7 @@ export const chatStore = defineStore('chat', () => {
       identifier: 'chat_id',
       path: 'chats'
     },
-    allowComplexProps: false,
+    allowComplexProps: ['user'],
     seedRelatedModels: (chat) => {
       if (chat.user) {
         userStore().insert(chat.user)

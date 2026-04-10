@@ -5,6 +5,7 @@ import routerPlugin from '@/router'
 // store
 import { authStore } from '@/stores/auth'
 import dothisAxiosInterceptor from '@/composables/utils/dothis/useAxiosInterceptor'
+import { useToast } from 'vue-toast-notification'
 
 export default function (app: any) {
   // Request interceptor
@@ -119,12 +120,9 @@ async function serverError(response: any) {
 
     serverErrorModalShown = true
   } else {
-    Swal.fire({
-      icon: 'error',
-      title: 'Something went wrong',
-      reverseButtons: true,
-      confirmButtonText: 'Okay',
-      cancelButtonText: 'Close'
+    toast.error('Something went wrong.<br><small style="font-size: 0.85em; opacity: 0.9;">This error has been reported and our developers will be fixing it.</small>', {
+      position: 'top-right',
+      duration: 3000
     })
   }
 }
