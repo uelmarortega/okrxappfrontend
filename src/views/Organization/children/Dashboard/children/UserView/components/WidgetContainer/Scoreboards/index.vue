@@ -1,9 +1,9 @@
 <template>
   <div data-okrx-scoreboard-widget>
-    <!-- <PreBuiltExplainerScoreboard
+    <PreBuiltExplainerScoreboard
       v-if="!isCurrentOrganizationGoTeam"
       ref="scoreboardExplainerRef"
-    /> -->
+    />
     <Accordion title="OKRx Scoreboard">
       <div class="space-y-2 bg-white rounded dark:bg-black-700">
         <div class="flex">
