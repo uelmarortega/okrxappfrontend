@@ -82,4 +82,13 @@ watch(
   },
   { deep: true, immediate: true, flush: 'sync' }
 )
+
+watch(
+  () => feedbackStore().refreshKey,
+  (val, old) => {
+    if (val !== old) {
+      refreshFeedbackList()
+    }
+  }
+)
 </script>
