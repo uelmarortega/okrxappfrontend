@@ -1,39 +1,59 @@
 <template>
-  <div class="cursor-pointer" @click="selectBackground">
-    <div class="relative w-[100px] h-[60px] border rounded mb-1 dark:border-gray-600" :class="{ 'ring-2 dark:ring-white dark:ring-1': isSelected }">
-      <Fa
-        class="text-lg text-danger absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
-        v-if="background.value == null"
-        :icon="['fal', 'ban']"
-      />
-      <img
-        class="w-full h-full object-cover rounded"
+  <div class="w-full min-w-0 cursor-pointer" @click="selectBackground">
+    <div class="relative h-[60px] w-full border rounded mb-1 overflow-hidden dark:border-gray-600">
+      <button
+        v-if="deletable"
+        v-tippy="{ content: 'Remove uploaded background', placement: 'top' }"
+        type="button"
+        class="absolute top-1 right-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-white/90 text-danger shadow-sm transition hover:bg-white dark:bg-black-700/90 dark:text-white"
+        @click.stop="removeBackground"
+      >
+        <Fa :icon="['fal', 'trash-alt']" class="text-[10px]" />
+      </button>
+      <div v-if="showImageSkeleton" class="absolute inset-0 animate-pulse bg-gray-200 dark:bg-gray-400"></div>
+      <Fa class="text-lg text-danger absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+        v-if="background.value == null" :icon="['fal', 'ban']" />
+      <img class="w-full h-full object-cover rounded"
         v-else-if="background.value == DefaultVirtualBackgrounds.systemBlur"
-        src="/images/virtual-backgrounds/blur.svg"
-      />
-      <img
-        class="w-full h-full object-cover rounded"
-        v-else-if="background.value"
-        :src="background.value"
-      />
+        src="/images/virtual-backgrounds/blur.svg" />
+      <img class="w-full h-full object-cover rounded" v-else-if="background.value" :src="background.value"
+        :class="{ 'opacity-0': showImageSkeleton }" @load="handleImageLoad" @error="handleImageLoad" />
+      <div v-if="isSelected"
+        class="pointer-events-none absolute inset-0 rounded border-2 border-blue-500 dark:border-white"></div>
     </div>
-    <div class="dark:text-black-400">
-      {{ background.label }}
+    <div class="flex items-center gap-1">
+      <span v-if="background.isDefault" class="shrink-0 inline-flex items-center rounded bg-indigo-100 px-1 py-0.5 text-[9px] font-medium text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300">
+        Default
+      </span>
+      <div v-tippy="{ content: background.label, placement: 'top' }" class="w-full truncate text-sm dark:text-black-400">
+        {{ background.label }}
+      </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
+// @ts-ignore
+import type { VirtualBackgroundOption } from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
+// @ts-ignore
+import { saveUserSelectedBackground } from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
+// @ts-ignore
 import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
+// @ts-ignore
 import { videoRoomStore } from '@/stores/video_room/video_room'
-import { computed, type PropType } from 'vue'
+import { computed, ref, type PropType, watch } from 'vue'
 
 const props = defineProps({
   background: {
-    type: Object as PropType<{ value: DefaultVirtualBackgrounds | null; label: string }>,
+    type: Object as PropType<VirtualBackgroundOption>,
     required: true
+  },
+  deletable: {
+    type: Boolean,
+    default: false
   }
 })
+const emits = defineEmits(['delete'])
 
 // computed
 const isSelected = computed(() => {
@@ -43,6 +63,20 @@ const isSelected = computed(() => {
 
   return props.background.value === videoRoomStore().mediaDeviceManager?.virtualBackground
 })
+const showImageSkeleton = computed(() => {
+  return Boolean(props.background.isCustom && props.background.value && !isImageLoaded.value)
+})
+
+// state
+const isImageLoaded = ref(true)
+
+watch(
+  () => [props.background.isCustom, props.background.value],
+  () => {
+    isImageLoaded.value = !props.background.isCustom || !props.background.value
+  },
+  { immediate: true }
+)
 
 // methods
 function selectBackground() {
@@ -52,5 +86,15 @@ function selectBackground() {
   } else {
     videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
   }
+
+  saveUserSelectedBackground(props.background.value)
+}
+
+function handleImageLoad() {
+  isImageLoaded.value = true
+}
+
+function removeBackground() {
+  emits('delete', props.background)
 }
 </script>

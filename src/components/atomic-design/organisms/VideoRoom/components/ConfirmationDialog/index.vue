@@ -63,6 +63,10 @@ import { useRouter } from 'vue-router'
 import type { VideoRoom } from '@/types/VideoRoom/VideoRoom'
 import { authStore } from '@/stores/auth'
 import { videoRoomUserStore } from '@/stores/video_room/video_room_user'
+// @ts-ignore
+import useVirtualBackgrounds from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
+// @ts-ignore
+import { getUserSelectedBackground } from '@/composables/utils/VideoRoom/useVirtualBackgrounds'
 
 const props = defineProps({
   videoRoom: {
@@ -107,7 +111,16 @@ function join() {
   videoRoomUserStore().patch(authVideoRoomUser.value?.video_room_user_id || 0, form)
 }
 
-onMounted(() => {
+const {
+  fetchOrgBackgrounds,
+  fetchCustomBackgrounds,
+  defaultOrgBackground,
+  predefinedBackgrounds,
+  orgBackgrounds,
+  uploadedBackgrounds
+} = useVirtualBackgrounds()
+
+onMounted(async () => {
   videoRoomStore().initializeMediaDeviceManager()
   videoRoomStore().mediaDeviceManager?.on('permissionDenied', () => {
     isPermissionDenied.value = true
@@ -118,5 +131,32 @@ onMounted(() => {
   videoRoomStore().mediaDeviceManager?.on('unknownError', () => {
     isUnknownError.value = true
   })
+
+  await Promise.all([fetchOrgBackgrounds(), fetchCustomBackgrounds()])
+
+  const allValidValues = [
+    ...predefinedBackgrounds.value,
+    ...orgBackgrounds.value,
+    ...uploadedBackgrounds.value
+  ].map((bg) => bg.value).filter(Boolean)
+
+  const userSelection = getUserSelectedBackground()
+
+  if (userSelection !== undefined) {
+    if (userSelection === null) {
+      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
+    } else if (allValidValues.includes(userSelection)) {
+      videoRoomStore().mediaDeviceManager?.setVirtualBackground(userSelection)
+      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(true)
+    } else if (defaultOrgBackground.value?.value) {
+      videoRoomStore().mediaDeviceManager?.setVirtualBackground(defaultOrgBackground.value.value)
+      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(true)
+    } else {
+      videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(false)
+    }
+  } else if (defaultOrgBackground.value?.value) {
+    videoRoomStore().mediaDeviceManager?.setVirtualBackground(defaultOrgBackground.value.value)
+    videoRoomStore().mediaDeviceManager?.setEnableVirtualBackground(true)
+  }
 })
 </script>
