@@ -1,9 +1,6 @@
 <template>
-  <div class="h-full min-h-0">
-    <RouterView />
-
-    <FeedbackWidget />
-  </div>
+  <RouterView class="h-full" />
+  <FeedbackWidget />
 </template>
 <script setup>
 import FeedbackWidget from '@/components/atomic-design/molecules/FeedbackWidget/index.vue'

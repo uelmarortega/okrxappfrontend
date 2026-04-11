@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <Teleport to="body">
     <!-- Floating Button -->
     <button
       @click="isOpen = true"
@@ -235,7 +235,7 @@
       @retake="retakeScreenshot"
       ref="annotatorRef"
     />
-  </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
