@@ -297,6 +297,7 @@ import {
   faLaptopSlash as faLaptopSlashDuotone,
   faWandMagicSparkles as faWandMagicSparklesDuotone,
   faBug as faBugDuotone,
+  faRightLeft as faRightLeftDuotone,
 } from '@fortawesome/pro-duotone-svg-icons'
 
 library.add(
@@ -312,6 +313,7 @@ library.add(
   faBriefcase,
   faBug,
   faBugDuotone,
+  faRightLeftDuotone,
   faCameraRotate,
   faChevronDown,
   faChevronLeft,

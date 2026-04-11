@@ -4,7 +4,7 @@
       <div
         class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full shadow-sm ring-1 ring-inset bg-blue-50 ring-blue-500/20"
       >
-        <Fa :icon="['fad', 'arrows-rotate']" class="text-lg text-blue-500" />
+        <Fa :icon="['fad', 'right-left']" class="text-lg text-blue-500" />
       </div>
     </div>
     <div class="w-[310px]">
