@@ -5,6 +5,11 @@
       :current-date="currentDate"
       v-if="notification.type == 'App\\Notifications\\Feedback\\FeedbackCreated'"
     />
+    <FeedbackStatusChanged
+      :notification="notification"
+      :current-date="currentDate"
+      v-if="notification.type == 'App\\Notifications\\Feedback\\FeedbackStatusChanged'"
+    />
   </div>
 </template>
 <script setup lang="ts">
@@ -15,6 +20,7 @@ import { formatDistance, parseISO } from 'date-fns'
 import type { Notification } from '@/types/Notification/Notification'
 // relative components
 import FeedbackCreated from './components/FeedbackCreated.vue'
+import FeedbackStatusChanged from './components/FeedbackStatusChanged.vue'
 
 const props = defineProps({
   notification: {
