@@ -49,16 +49,30 @@
 
     <!-- Image Modal -->
     <ImageModal v-model="selectedImage" />
+
+    <!-- Feedback Detail Modal (opened from email deep link) -->
+    <FeedbackDetailModal
+      v-if="selectedFeedback"
+      ref="detailModal"
+      :feedback="selectedFeedback"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+
+// stores
+import { feedbackStore, type Feedback } from '@/stores/feedback'
 
 // relative components
 import FeedbackList from './components/FeedbackList/index.vue'
 import ImageModal from './components/ImageModal.vue'
+import FeedbackDetailModal from './components/FeedbackDetailModal.vue'
+
+const route = useRoute()
 
 const query = ref({
   type: 'all',
@@ -74,8 +88,32 @@ const query = ref({
 })
 
 const selectedImage = ref<string | null>(null)
+const selectedFeedback = ref<Feedback | null>(null)
+const detailModal = ref<InstanceType<typeof FeedbackDetailModal>>()
 
 const openImage = (src: string) => {
   selectedImage.value = src
 }
+
+onMounted(async () => {
+  const feedbackId = route.query.feedback_id
+  if (!feedbackId) return
+
+  const id = Number(feedbackId)
+  if (!id) return
+
+  try {
+    const result = await feedbackStore().find(id, {
+      eager_loads: ['screenshotFile', 'creator', 'authEmojiReaction'],
+      eager_load_counts: ['emojiReactions', 'chats'],
+    })
+    if (result) {
+      selectedFeedback.value = result
+      await new Promise(resolve => setTimeout(resolve, 50))
+      detailModal.value?.show()
+    }
+  } catch {
+    // silently ignore — feedback may not exist or user may lack access
+  }
+})
 </script>

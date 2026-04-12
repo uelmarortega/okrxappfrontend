@@ -96,14 +96,22 @@
           />
         </a>
       </router-link>
+      <div v-if="session && useSubscription().hasSubscriptionTier(Tier.Advanced)" class="border-t dark:border-t-gray-600 pt-2">
+        <CopilotChatButton @click="showCopilotChat = !showCopilotChat" />
+      </div>
     </PerfectScrollbar>
     <AISuggestedFlowModal :session="session" v-if="session != null && authRole == OneOnOneUserRole.Leader && webRtcStatus == 'connected'" />
+    <!-- CopilotChat Component - Draggable anywhere in the One-on-One view -->
+    <div v-if="session && authOneOnOneUser">
+      <CopilotChat v-show="showCopilotChat && oneOnOne" @close="showCopilotChat = false" :oneOnOne="oneOnOne"
+        :session="session" :authOneOnOneUser="authOneOnOneUser" />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 // npm dependencies
-import { computed, watch, type PropType } from 'vue'
+import { computed, watch, type PropType, ref } from 'vue'
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { useRoute } from 'vue-router'
 
@@ -121,27 +129,42 @@ import { authStore } from '@/stores/auth'
 // enums
 import Model from '@/enum/modules/Model'
 import MacroName from '@/enum/modules/macro/MacroName'
+import Tier from '@/enum/modules/subscription/Tier'
+import AiInsightType from '@/enum/modules/ai/AiInsightType'
+import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
 
 // composables
 import useMacroControl from '@/composables/utils/Session/useMacroControl'
+import useSubscription from '@/composables/utils/Subscription/useSubscription'
 
 // common components
 import MacroIcon from '@/components/atomic-design/atoms/icons/oneOnOne/index.vue'
 
 // relative components
 import AISuggestedFlowModal from './components/AISuggestedFlowModal.vue'
-import AiInsightType from '@/enum/modules/ai/AiInsightType'
-import OneOnOneUserRole from '@/enum/modules/one_on_one/OneOnOneUserRole'
+import CopilotChatButton from '../../children/CopilotChat/components/Button.vue'
+import CopilotChat from '../../children/CopilotChat/index.vue'
+import type { OneOnOneUser } from '@/types/OneOnOne/OneOnOneUser'
+import type { OneOnOne } from '@/types/OneOnOne/OneOnOne'
 
 // state
+const showCopilotChat = ref(false)
+
 const macroControl = useMacroControl()
 const routeRedirection = useRoute()
 const route = useRoute()
 const isDark = computed(() => useThemeStore().theme === 'dark')
 
 const props = defineProps({
+  oneOnOne: {
+    type: Object as PropType<OneOnOne>,
+    required: true
+  },
   session: {
     type: Object as PropType<Session>
+  },
+  authOneOnOneUser: {
+    type: Object as PropType<OneOnOneUser>,
   },
   authRole: {
     type: String,

@@ -108,21 +108,13 @@
       </div>
       <div class="bg-white border-l relative w-[60px] dark:bg-black-900 dark:border-l-gray-600"
         v-if="route.name != 'one_on_one.export_preview'">
-        <Macros :session="currentSession" :authRole="authOneOnOneUser?.role" />
-        <CopilotChatButton v-if="currentSession && useSubscription().hasSubscriptionTier(Tier.Advanced)" @click="showCopilotChat = !showCopilotChat"
-          class="absolute bottom-3 right-1" />
+        <Macros :oneOnOne="oneOnOne" :session="currentSession" :authOneOnOneUser="authOneOnOneUser" :authRole="authOneOnOneUser?.role" />
       </div>
     </div>
 
     <!-- session recorder modal -->
     <SessionRecorderModal ref="sessionRecorderModal" v-if="currentSession" :actionableData="oneOnOne"
       :actionableType="Model.OneOnOne" :actionable-id="oneOnOne?.one_on_one_id" :session="currentSession" />
-
-    <!-- CopilotChat Component - Draggable anywhere in the One-on-One view -->
-    <div v-if="currentSession && authOneOnOneUser">
-      <CopilotChat v-show="showCopilotChat && oneOnOne" @close="showCopilotChat = false" :oneOnOne="oneOnOne"
-        :session="currentSession" :authOneOnOneUser="authOneOnOneUser" />
-    </div>
 
     <!-- Timer Component - Draggable timer overlay -->
     <div v-if="currentSession && macro_item">
@@ -177,11 +169,7 @@ import ExportMacro from './components/Export/Macros/index.vue'
 import NoteAndInsights from './components/NotesAndInsights/index.vue'
 import Button from '@/components/atomic-design/atoms/Button.vue'
 import SessionStatus from '@/enum/modules/session/SessionStatus'
-import CopilotChat from './children/CopilotChat/index.vue'
-import CopilotChatButton from './children/CopilotChat/components/Button.vue'
 import Timer from './children/CopilotChat/components/Tabs/MeetingFlow/components/Timer.vue'
-import useSubscription from '@/composables/utils/Subscription/useSubscription'
-import Tier from '@/enum/modules/subscription/Tier'
 
 // states
 const isLoaded = ref(false)
@@ -192,7 +180,7 @@ const isFetchingSession = ref(true)
 const filterExportForm = ref({})
 let abortController: AbortController
 const sessionRecorderModal = ref<InstanceType<typeof SessionRecorderModal>>()
-const showCopilotChat = ref(false)
+
 
 // Timer state
 const show_timer = ref(false)

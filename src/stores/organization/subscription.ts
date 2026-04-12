@@ -40,7 +40,7 @@ export const subscriptionStore = defineStore('subscription', () => {
      * But for new Organizations moving forward, they will be required to have a subscription.
      */
 
-    return _organization.organization_id == authStore().goTeamOrganizationId || _organization.created_at < '2026-03-27'
+    return _organization?.organization_id == authStore().goTeamOrganizationId || _organization.created_at < '2026-03-27'
   }
 
   return {
