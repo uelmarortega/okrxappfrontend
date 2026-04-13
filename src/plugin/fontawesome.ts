@@ -168,6 +168,7 @@ import {
   faGripDots,
   faMaximize,
   faSquare,
+  faBookOpen,
 } from '@fortawesome/pro-light-svg-icons'
 
 import {
@@ -591,6 +592,7 @@ library.add(
   faMaximize,
   faLaptopSlashDuotone,
   faSquare,
+  faBookOpen,
 )
 
 export default {
