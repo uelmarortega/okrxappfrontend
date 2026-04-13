@@ -128,7 +128,7 @@ const pendingExplainers = computed(() =>
 )
 
 const shouldShowLauncher = computed(
-  () => !isCurrentOrganizationGoTeam.value && pendingExplainers.value.length > 0
+  () => !isCurrentOrganizationGoTeam.value && pendingExplainers.value.length > 0 && false
 )
 
 function getExplainerLabel(type_of_explainer: PrebuiltExplainerType) {

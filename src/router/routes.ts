@@ -1312,6 +1312,12 @@ export default <RouteRecordRaw[]>[
         ]
       },
       {
+        path: 'feedback',
+        name: 'feedback',
+        meta: { label: 'Feedback & Bugs' },
+        component: () => import('@/views/Organization/children/Feedback/index.vue')
+      },
+      {
         path: 'settings',
         meta: { label: 'Settings' },
         name: 'settings',
