@@ -1318,6 +1318,12 @@ export default <RouteRecordRaw[]>[
         component: () => import('@/views/Organization/children/Feedback/index.vue')
       },
       {
+        path: 'release-notes',
+        name: 'release-notes',
+        meta: { label: 'Release Notes' },
+        component: () => import('@/views/Organization/children/ReleaseNotes/index.vue')
+      },
+      {
         path: 'settings',
         meta: { label: 'Settings' },
         name: 'settings',

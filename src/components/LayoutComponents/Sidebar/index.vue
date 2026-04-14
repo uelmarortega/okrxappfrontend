@@ -9,6 +9,11 @@
       </div>
     </div>
 
+    <!-- Navigation loading bar -->
+    <Transition name="nav-bar">
+      <div v-if="isNavigating" class="nav-loading-bar" />
+    </Transition>
+
     <div class="p-2">
       <!-- add available permission for dashboard soon -->
       <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'dashboard' }"
@@ -164,30 +169,46 @@
         </a>
       </RouterLink>
 
-      <!-- Feedback & Bugs -->
-      <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'feedback' }"
-        class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
-        <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
-          class="sidebar-link flex items-center rounded">
-          <div class="p-[10px] w-43 image rounded">
-            <FeedbackIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
-          </div>
-          <div class="p-[10px] pl-[15px] link-label dark:text-black-400">Feedback & Bugs</div>
-        </a>
-      </RouterLink>
+      <!-- Support group -->
+      <div class="mt-2 border-t border-gray-200 pt-2 dark:border-gray-700">
+        <!-- Feedback & Bugs -->
+        <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'feedback' }"
+          class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
+          <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
+            class="sidebar-link flex items-center rounded">
+            <div class="p-[10px] w-43 image rounded">
+              <FeedbackIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+            </div>
+            <div class="p-[10px] pl-[15px] link-label dark:text-black-400">Feedback & Bugs</div>
+          </a>
+        </RouterLink>
+
+        <!-- Release Notes -->
+        <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'release-notes' }"
+          class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
+          <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
+            class="sidebar-link flex items-center rounded">
+            <div class="p-[10px] w-43 image rounded">
+              <ReleaseNotesIcon :class="isActive ? (isMinimized ? 'white' : 'primary') : 'gray-dark'" />
+            </div>
+            <div class="p-[10px] pl-[15px] link-label dark:text-black-400">Release Notes</div>
+          </a>
+        </RouterLink>
+      </div>
     </div>
 
 
-    <div class="!absolute flex items-center p-[10px] bottom-[0]"
+    <!-- <div class="!absolute flex items-center p-[10px] bottom-[0]"
       :class="!isMinimized ? 'justify-center w-full' : 'w-43'">
       <Versions :is-minimized="isMinimized" />
-    </div>
+    </div> -->
 
   </div>
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 // common components
 import DashboardIcon from '@/components/atomic-design/molecules/icons/sidebar/dashboard.vue'
@@ -202,6 +223,7 @@ import ReportsIcon from '@/components/atomic-design/molecules/icons/sidebar/repo
 import SettingsIcon from '@/components/atomic-design/molecules/icons/sidebar/settings.vue'
 import FeedbackIcon from '@/components/atomic-design/molecules/icons/sidebar/feedback.vue'
 import WinWinIcon from '@/components/atomic-design/molecules/icons/sidebar/win-win.vue'
+import ReleaseNotesIcon from '@/components/atomic-design/molecules/icons/sidebar/release-notes.vue'
 import OrgThumbnail from '@/components/atomic-design/molecules/OrgThumbnail.vue'
 import Versions from '@/components/atomic-design/molecules/Versions.vue'
 
@@ -215,9 +237,50 @@ defineProps({
 const currentOrganization = computed(() => authStore().currentOrganization)
 const isCurrentOrganizationGoTeam = computed(() => authStore().isCurrentOrganizationGoTeam)
 const multiplaiUrl = computed(() => import.meta.env.VITE_MULTIPLAI_URL)
+
+const router = useRouter()
+const isNavigating = ref(false)
+let hideTimer: ReturnType<typeof setTimeout> | null = null
+
+router.beforeEach(() => {
+  if (hideTimer) {
+    clearTimeout(hideTimer)
+    hideTimer = null
+  }
+  isNavigating.value = true
+})
+
+router.afterEach(() => {
+  hideTimer = setTimeout(() => {
+    isNavigating.value = false
+    hideTimer = null
+  }, 400)
+})
 </script>
 
 <style lang="scss">
+.nav-loading-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #4D11F6 0%, #9b6dff 50%, #4D11F6 100%);
+  background-size: 200% 100%;
+  animation: nav-bar-shimmer 1.2s linear infinite;
+}
+
+@keyframes nav-bar-shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.nav-bar-enter-active,
+.nav-bar-leave-active {
+  transition: opacity 150ms ease;
+}
+
+.nav-bar-enter-from,
+.nav-bar-leave-to {
+  opacity: 0;
+}
+
 .page-links {
   .organization-brand {
     .organization-name {
