@@ -9,11 +9,6 @@
       </div>
     </div>
 
-    <!-- Navigation loading bar -->
-    <Transition name="nav-bar">
-      <div v-if="isNavigating" class="nav-loading-bar" />
-    </Transition>
-
     <div class="p-2">
       <!-- add available permission for dashboard soon -->
       <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'dashboard' }"
