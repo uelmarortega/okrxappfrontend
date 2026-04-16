@@ -26,7 +26,7 @@
 
     <div v-if="orgBackgrounds.length" class="grid grid-cols-4 gap-3">
       <div v-for="background in orgBackgrounds" :key="background.id" class="relative group">
-        <div class="relative h-[80px] w-full border rounded overflow-hidden dark:border-gray-600"
+        <div class="relative h-[160px] w-full border rounded overflow-hidden dark:border-gray-600"
           :class="{ 'ring-2 ring-indigo-500': background.isDefault }">
           <button v-admin v-tippy="{ content: 'Remove background', placement: 'top' }" type="button"
             class="absolute top-1 right-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-white/90 text-danger shadow-sm transition hover:bg-white opacity-0 group-hover:opacity-100 dark:bg-black-700/90 dark:text-white"
