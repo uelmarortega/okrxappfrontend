@@ -52,6 +52,7 @@ const menus = [
   { route: 'settings.frameworks', label: 'Frameworks', admin_access: true },
   { route: 'settings.ai_usage', label: 'AI Usage', admin_access: true },
   { route: 'settings.department', label: 'Department', admin_access: true },
+  { route: 'settings.virtual_backgrounds', label: 'Virtual Backgrounds', admin_access: true },
 ]
 
 onBeforeMount(() => {

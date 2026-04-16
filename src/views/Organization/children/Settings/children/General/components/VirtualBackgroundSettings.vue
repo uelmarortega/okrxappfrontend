@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-3">
-    <div>
+    <div v-if="!hideHeader">
       <div class="text-gray-800 dark:text-black-400 text-base font-bold">Virtual Backgrounds</div>
       <p v-if="isAdmin" class="text-sm text-gray-500 dark:text-black-400">
         Manage virtual backgrounds for your organization.
@@ -115,6 +115,8 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+
+const props = withDefaults(defineProps<{ hideHeader?: boolean }>(), { hideHeader: false })
 
 declare const toast: any
 declare const Swal: any

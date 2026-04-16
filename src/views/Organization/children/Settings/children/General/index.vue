@@ -65,9 +65,6 @@
             </button>
           </div>
 
-          <div class="border-b border-b-gray-300 dark:!border-b-gray-600"></div>
-
-          <VirtualBackgroundSettings />
         </div>
       </div>
     </div>
@@ -82,7 +79,6 @@ import Select from '@/components/atomic-design/atoms/Select.vue'
 import TextEdit from './components/TextEdit.vue'
 import CoreValuesList from './components/CoreValues/List.vue'
 import CoreValuesModal from './components/CoreValues/Modal.vue'
-import VirtualBackgroundSettings from './components/VirtualBackgroundSettings.vue'
 
 //utils
 import { computed, ref, onBeforeMount, reactive } from 'vue'

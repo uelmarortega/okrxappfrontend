@@ -1420,6 +1420,13 @@ export default <RouteRecordRaw[]>[
             component: () =>
               import('@/views/Organization/children/Settings/children/Department/index.vue')
           },
+          {
+            path: 'virtual_backgrounds',
+            name: 'settings.virtual_backgrounds',
+            meta: { label: 'Virtual Backgrounds' },
+            component: () =>
+              import('@/views/Organization/children/Settings/children/VirtualBackgrounds/index.vue')
+          },
         ]
       },
 

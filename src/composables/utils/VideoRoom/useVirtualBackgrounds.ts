@@ -3,8 +3,8 @@ import { computed } from 'vue'
 import DefaultVirtualBackgrounds from '@/enum/modules/video_room/DefaultVirtualBackgrounds'
 import { useFileUploader } from '@/composables/utils/File/useFileUploader'
 import { fileStore } from '@/stores/file/file'
-import { virtualBackgroundCustomStore } from '@/stores/video_room/virtual_background_custom'
-import { virtualBackgroundOrgStore } from '@/stores/video_room/virtual_background_org'
+import { virtualBackgroundStore } from '@/stores/video_room/virtual_background'
+import type { VirtualBackground } from '@/types/VideoRoom/VirtualBackground'
 
 export type VirtualBackgroundOption = {
   value: string | null
@@ -44,8 +44,11 @@ const defaultVirtualBackgrounds: VirtualBackgroundOption[] = [
   { value: DefaultVirtualBackgrounds.homeOffice, label: 'Home Office' }
 ]
 
-export function resolveBackgroundUrl(filePath: string): string {
-  return `${import.meta.env.VITE_BACKEND_URL}/${filePath}`
+export function resolveBackgroundUrl(entry: VirtualBackground): string {
+  if (entry.file?.route) {
+    return `${import.meta.env.VITE_BACKEND_URL}${entry.file.route}`
+  }
+  return ''
 }
 
 export function formatBackgroundLabel(fileName: string) {
@@ -68,104 +71,113 @@ export function validateBackgroundFile(file: File) {
   }
 }
 
+async function uploadFile(file: File): Promise<any> {
+  const uploadResponse: any = await useFileUploader().uploadFile(file)
+  const form = new Form({
+    name: file.name,
+    mime: file.type,
+    size: file.size,
+    file_key: uploadResponse.key
+  })
+  const storedFile: any = await fileStore().post(form)
+  return storedFile
+}
+
 async function fetchCustomBackgrounds() {
-  await virtualBackgroundCustomStore().get({ use_fetch_history: true })
+  await virtualBackgroundStore().get({
+    params: { virtual_backgroundable_type: 'user', eager_loads: ['file'] }
+  })
 }
 
 async function fetchOrgBackgrounds() {
-  await virtualBackgroundOrgStore().get({ use_fetch_history: true })
+  await virtualBackgroundStore().get({
+    params: { virtual_backgroundable_type: 'organization', eager_loads: ['file'] }
+  })
 }
 
 async function uploadCustomBackground(file: File): Promise<VirtualBackgroundOption> {
   validateBackgroundFile(file)
 
-  const uploadResponse: any = await useFileUploader().uploadFile(file)
-  const form = new Form({
-    name: file.name,
-    mime: file.type,
-    size: file.size,
-    file_key: uploadResponse.key
-  })
-  const storedFile: any = await fileStore().post(form)
-
-  const filePath = storedFile.route.replace(/^\//, '')
+  const storedFile = await uploadFile(file)
 
   const bgForm = new Form({
-    file_path: filePath,
-    label: formatBackgroundLabel(file.name)
+    virtual_backgroundable_type: 'user',
+    file_id: storedFile.file_id,
+    label: formatBackgroundLabel(file.name),
+    eager_loads: ['file']
   })
-  const savedBackground: any = await virtualBackgroundCustomStore().post(bgForm)
+  const saved: any = await virtualBackgroundStore().post(bgForm)
 
-  return {
-    id: savedBackground.virtual_background_custom_id,
-    value: resolveBackgroundUrl(savedBackground.file_path),
-    label: savedBackground.label,
-    isCustom: true
+  if (!saved.file) {
+    saved.file = storedFile
+    virtualBackgroundStore().insert({ ...saved })
   }
+
+  return mapEntry(saved)
 }
 
 async function uploadOrgBackground(file: File): Promise<VirtualBackgroundOption> {
   validateBackgroundFile(file)
 
-  const uploadResponse: any = await useFileUploader().uploadFile(file)
-  const form = new Form({
-    name: file.name,
-    mime: file.type,
-    size: file.size,
-    file_key: uploadResponse.key
-  })
-  const storedFile: any = await fileStore().post(form)
-
-  const filePath = storedFile.route.replace(/^\//, '')
+  const storedFile = await uploadFile(file)
 
   const bgForm = new Form({
-    file_path: filePath,
-    label: formatBackgroundLabel(file.name)
+    virtual_backgroundable_type: 'organization',
+    file_id: storedFile.file_id,
+    label: formatBackgroundLabel(file.name),
+    eager_loads: ['file']
   })
-  const savedBackground: any = await virtualBackgroundOrgStore().post(bgForm)
+  const saved: any = await virtualBackgroundStore().post(bgForm)
 
-  return {
-    id: savedBackground.virtual_background_org_id,
-    value: resolveBackgroundUrl(savedBackground.file_path),
-    label: savedBackground.label,
-    isOrganization: true,
-    isCustom: true,
-    isDefault: savedBackground.is_default
+  if (!saved.file) {
+    saved.file = storedFile
+    virtualBackgroundStore().insert({ ...saved })
   }
+
+  return mapEntry(saved)
 }
 
 async function removeCustomBackground(id: number) {
-  await virtualBackgroundCustomStore().delete(id)
+  await virtualBackgroundStore().delete(id)
 }
 
 async function removeOrgBackground(id: number) {
-  await virtualBackgroundOrgStore().delete(id)
+  await virtualBackgroundStore().delete(id)
 }
 
 async function setDefaultOrgBackground(id: number) {
-  virtualBackgroundOrgStore().entries.forEach((entry: any) => {
-    entry.is_default = entry.virtual_background_org_id === id
+  const store = virtualBackgroundStore()
+
+  store.entries.forEach((entry: any) => {
+    if (entry.virtual_backgroundable_type === 'organization') {
+      entry.is_default = entry.id === id
+    }
   })
 
-  await virtualBackgroundOrgStore().patch(id, new Form({ is_default: true }))
+  await store.patch(id, new Form({ is_default: true }))
 }
 
-function mapOrgEntry(entry: any): VirtualBackgroundOption {
+function mapEntry(entry: VirtualBackground): VirtualBackgroundOption {
+  const isOrg = entry.virtual_backgroundable_type === 'organization'
   return {
-    id: entry.virtual_background_org_id,
-    value: resolveBackgroundUrl(entry.file_path),
+    id: entry.id,
+    value: resolveBackgroundUrl(entry),
     label: entry.label,
     isCustom: true,
-    isOrganization: true,
-    isDefault: entry.is_default
+    isOrganization: isOrg,
+    isDefault: isOrg ? entry.is_default : false
   }
 }
 
 export default function useVirtualBackgrounds() {
+  const store = virtualBackgroundStore()
+
   const predefinedBackgrounds = computed(() => defaultVirtualBackgrounds)
 
   const orgBackgrounds = computed<VirtualBackgroundOption[]>(() =>
-    virtualBackgroundOrgStore().entries.map(mapOrgEntry)
+    store.entries
+      .filter((e: VirtualBackground) => e.virtual_backgroundable_type === 'organization')
+      .map(mapEntry)
   )
 
   const defaultOrgBackground = computed<VirtualBackgroundOption | null>(() =>
@@ -173,12 +185,9 @@ export default function useVirtualBackgrounds() {
   )
 
   const uploadedBackgrounds = computed<VirtualBackgroundOption[]>(() =>
-    virtualBackgroundCustomStore().entries.map((entry) => ({
-      id: entry.virtual_background_custom_id,
-      value: resolveBackgroundUrl(entry.file_path),
-      label: entry.label,
-      isCustom: true
-    }))
+    store.entries
+      .filter((e: VirtualBackground) => e.virtual_backgroundable_type === 'user')
+      .map(mapEntry)
   )
 
   const virtualBackgrounds = computed(() => [
