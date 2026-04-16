@@ -167,6 +167,7 @@ import {
   faGraduationCap,
   faGripDots,
   faMaximize,
+  faBookOpen,
   faSquare,
 } from '@fortawesome/pro-light-svg-icons'
 
@@ -592,6 +593,7 @@ library.add(
   faGripDots,
   faMaximize,
   faLaptopSlashDuotone,
+  faBookOpen,
   faSquare,
 )
 
