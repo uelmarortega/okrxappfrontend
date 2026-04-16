@@ -38,15 +38,11 @@
             @click.stop="openPreview(background)">
             <Fa :icon="['fal', 'expand']" class="text-[10px]" />
           </button>
-          <div v-if="!loadedThumbnails[background.id!]" class="absolute inset-0 animate-pulse bg-gray-200 dark:bg-gray-500"></div>
-          <img
-            class="h-full w-full object-cover rounded cursor-pointer"
-            :src="background.value ?? undefined"
-            :class="{ 'opacity-0': !loadedThumbnails[background.id!] }"
-            @load="loadedThumbnails[background.id!] = true"
-            @error="loadedThumbnails[background.id!] = true"
-            @click="openPreview(background)"
-          />
+          <div v-if="!loadedThumbnails[background.id!]"
+            class="absolute inset-0 animate-pulse bg-gray-200 dark:bg-gray-500"></div>
+          <img class="h-full w-full object-cover rounded cursor-pointer" :src="background.value ?? undefined"
+            :class="{ 'opacity-0': !loadedThumbnails[background.id!] }" @load="loadedThumbnails[background.id!] = true"
+            @error="loadedThumbnails[background.id!] = true" @click="openPreview(background)" />
         </div>
         <div class="flex items-center gap-1 mt-1">
           <span v-if="background.isDefault"
