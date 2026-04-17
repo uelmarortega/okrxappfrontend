@@ -60,10 +60,12 @@
                 <Button
                   size="sm"
                   variant="light"
-                  class="dark:text-white dark:border-gray-600"
+                  class="inline-flex items-center gap-2 dark:text-white dark:border-gray-600"
                   :disabled="isUploadingBackground"
                   @click="openFilePicker"
                 >
+                  <Spinner v-if="isUploadingBackground" size="4" />
+                  <Fa v-else :icon="['fal', 'upload']" />
                   {{ isUploadingBackground ? 'Uploading...' : 'Upload Image' }}
                 </Button>
               </div>
@@ -98,6 +100,7 @@ import Swal from 'sweetalert2'
 
 declare const toast: any
 
+import { Spinner } from 'flowbite-vue'
 // @ts-ignore
 import Button from '@/components/atomic-design/atoms/Button.vue'
 // @ts-ignore

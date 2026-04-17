@@ -17,7 +17,8 @@
       <button type="button"
         class="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:bg-black-600 dark:border-gray-600 dark:text-white dark:hover:bg-black-500"
         :disabled="isUploading" @click="fileInput?.click()">
-        <Fa :icon="['fal', 'upload']" />
+        <Spinner v-if="isUploading" size="4" />
+        <Fa v-else :icon="['fal', 'upload']" />
         {{ isUploading ? 'Uploading...' : 'Upload Image' }}
       </button>
       <span class="text-xs text-gray-500 dark:text-black-400">JPG, PNG, or WEBP up to 10MB</span>
@@ -117,6 +118,7 @@ const props = withDefaults(defineProps<{ hideHeader?: boolean }>(), { hideHeader
 declare const toast: any
 declare const Swal: any
 
+import { Spinner } from 'flowbite-vue'
 // @ts-ignore
 import Modal from '@/components/atomic-design/molecules/Modal.vue'
 // @ts-ignore

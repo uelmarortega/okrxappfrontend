@@ -69,11 +69,16 @@ const showImageSkeleton = computed(() => {
 
 // state
 const isImageLoaded = ref(true)
+let previousValue: string | null = null
 
 watch(
   () => [props.background.isCustom, props.background.value],
   () => {
-    isImageLoaded.value = !props.background.isCustom || !props.background.value
+    const currentValue = props.background.value
+    if (currentValue !== previousValue) {
+      isImageLoaded.value = !props.background.isCustom || !currentValue
+      previousValue = currentValue ?? null
+    }
   },
   { immediate: true }
 )
