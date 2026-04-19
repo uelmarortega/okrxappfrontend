@@ -1324,6 +1324,12 @@ export default <RouteRecordRaw[]>[
         component: () => import('@/views/Organization/children/ReleaseNotes/index.vue')
       },
       {
+        path: 'agent',
+        name: 'agent',
+        meta: { label: 'AI Agent' },
+        component: () => import('@/views/Organization/children/Agent/index.vue')
+      },
+      {
         path: 'settings',
         meta: { label: 'Settings' },
         name: 'settings',

@@ -189,6 +189,18 @@
             <div class="p-[10px] pl-[15px] link-label dark:text-black-400">Release Notes</div>
           </a>
         </RouterLink>
+
+        <!-- AI Agent -->
+        <RouterLink v-slot="{ href, isActive, navigate }" :to="{ name: 'agent' }"
+          class="mb-1 flex w-full text-left leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out dark:hover:bg-black-800">
+          <a :href="href" @click="navigate" :class="{ 'router-link-active': isActive }"
+            class="sidebar-link flex items-center rounded">
+            <div class="p-[10px] w-43 image rounded">
+              <Fa :icon="['fas', 'sparkles']" class="w-[18px] h-[18px]" :class="isActive ? (isMinimized ? 'text-white' : 'text-purple-600') : 'text-gray-800'" />
+            </div>
+            <div class="p-[10px] pl-[15px] link-label dark:text-black-400">AI Agent</div>
+          </a>
+        </RouterLink>
       </div>
     </div>
 

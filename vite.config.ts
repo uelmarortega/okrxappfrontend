@@ -19,9 +19,35 @@ export default defineConfig({
     }
   },
   server: isMac ? {
+    proxy: {
+      '/mcp-bridge': {
+        target: 'http://0.0.0.0:8080',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/mcp-bridge/, ''),
+      },
+      '/llm-proxy': {
+        target: 'https://7tytgp65rwlpiukt75qyprc4pq0wjuww.lambda-url.ap-southeast-2.on.aws',
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/llm-proxy/, ''),
+      },
+    },
   } : {
     host: '127.0.0.7',
-    port: 80
+    port: 80,
+    proxy: {
+      '/mcp-bridge': {
+        target: 'http://0.0.0.0:8080',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/mcp-bridge/, ''),
+      },
+      '/llm-proxy': {
+        target: 'https://7tytgp65rwlpiukt75qyprc4pq0wjuww.lambda-url.ap-southeast-2.on.aws',
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/llm-proxy/, ''),
+      },
+    },
   },
   define: {
     appVersion: JSON.stringify(pkg.version),
