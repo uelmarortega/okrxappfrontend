@@ -9,7 +9,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 
 defineProps({
   toolName: {

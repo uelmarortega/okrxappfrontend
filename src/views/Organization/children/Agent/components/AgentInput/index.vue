@@ -30,7 +30,7 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, nextTick, PropType } from 'vue'
+import { ref, nextTick, type PropType } from 'vue'
 
 defineProps({
   disabled: {
