@@ -106,3 +106,29 @@ pipelines:
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
                 AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
                 DISTRIBUTION_ID: 'E1WT9GJX7FSEEA'
+    laravel-upgrade:
+      - step: *test
+
+      - step:
+          name: Deploy
+          deployment: laravel-upgrade
+          size: 2x
+          script:
+            - cp .npmrc.pipeline .npmrc
+            - cp .env.pipeline .env
+            - export NODE_OPTIONS=--max-old-space-size=6144
+            - npm run build
+            - pipe: atlassian/aws-s3-deploy:1.1.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID # Optional if already defined in the context or OIDC used.
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY # Optional if already defined in the context or OIDC used.
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION # Optional if already defined in the context or OIDC used.
+                S3_BUCKET: 'laravel-upgrade.okrx.app'
+                ACL: "public-read"
+                LOCAL_PATH: "dist"
+            - pipe: atlassian/aws-cloudfront-invalidate:0.6.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                DISTRIBUTION_ID: 'E1WT9GJX7FSEEA'
