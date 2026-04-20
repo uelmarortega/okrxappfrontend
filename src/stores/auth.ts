@@ -48,7 +48,7 @@ export const authStore = defineStore({
     async getRedirectUrl(use_fallback: boolean = true, prompt_login: boolean = false) {
       if (use_fallback) {
         Cookies.set('authorization_in_use', 'fallback')
-        const { data } = await axios.get(import.meta.env.VITE_BACKEND_URL + '/auth/redirect', {
+        const { data } = await axios.get(import.meta.env.VITE_BACKEND_URL + '/auth/redirect&test=true', {
           params: {
             client_id: import.meta.env.VITE_PASSPORT_CLIENT_ID,
             redirect_uri: import.meta.env.VITE_APP_URL + '/auth/callback'
