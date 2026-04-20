@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-end gap-2 p-4 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-black-800">
+  <div class="mb-[80px] flex items-end gap-2 p-4 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-black-800">
     <textarea
       ref="textareaRef"
       v-model="text"
@@ -30,7 +30,10 @@
 </template>
 <script setup lang="ts">
 // npm dependencies
-import { ref, nextTick, type PropType } from 'vue'
+import { ref, nextTick, watch, type PropType } from 'vue'
+
+// stores
+import { agentStore } from '@/stores/agent/agent'
 
 defineProps({
   disabled: {
@@ -45,6 +48,13 @@ const emit = defineEmits<{
 
 const text = ref('')
 const textareaRef = ref<HTMLTextAreaElement>()
+
+watch(
+  () => agentStore().isStreaming,
+  (streaming) => {
+    if (!streaming) nextTick(() => textareaRef.value?.focus())
+  },
+)
 
 function autoResize() {
   const el = textareaRef.value
