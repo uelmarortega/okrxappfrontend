@@ -11,12 +11,22 @@
           Ask me anything about your OKRs, scoreboards, sessions, tasks, or team — I can pull live data and help you make sense of it.
         </p>
 
+        <!-- Connecting indicator -->
+        <div v-if="status === 'connecting'" class="mt-6 flex items-center gap-2 text-xs text-gray-400 dark:text-gray-500">
+          <svg class="w-3.5 h-3.5 animate-spin shrink-0 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+          </svg>
+          Connecting to MCP Bridge…
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-8 w-full max-w-xl">
           <button
             v-for="prompt in suggestedPrompts"
             :key="prompt.text"
             type="button"
-            class="group flex items-start gap-3 p-3 text-left rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-black-800 hover:border-purple-300 dark:hover:border-purple-700 hover:shadow-md hover:shadow-purple-500/5 transition-all"
+            :disabled="status !== 'ready'"
+            class="group flex items-start gap-3 p-3 text-left rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-black-800 hover:border-purple-300 dark:hover:border-purple-700 hover:shadow-md hover:shadow-purple-500/5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-gray-200 dark:disabled:hover:border-gray-700 disabled:hover:shadow-none"
             @click="$emit('prompt', prompt.text)"
           >
             <div class="shrink-0 w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center group-hover:bg-purple-100 dark:group-hover:bg-purple-900/50 transition-colors">
@@ -135,6 +145,7 @@ const store = agentStore()
 const messages = computed(() => store.messages)
 const activeToolCalls = computed(() => store.activeToolCalls)
 const isStreaming = computed(() => store.isStreaming)
+const status = computed(() => store.status)
 const error = computed(() => store.error)
 const okrxEntries = computed(() => okrxStore().entries)
 
@@ -151,7 +162,7 @@ const suggestedPrompts = [
   {
     title: 'My scoreboards',
     text: 'Show me my active scoreboards',
-    icon: () => iconSvg('M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3'),
+    icon: () => iconSvg('M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z'),
   },
   {
     title: 'All my OKRx',

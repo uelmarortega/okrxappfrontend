@@ -102,6 +102,7 @@
     <!-- Input bar -->
     <AgentInput
       :disabled="isStreaming || status !== 'ready'"
+      :loading="status === 'connecting'"
       @submit="handleSubmit"
     />
   </div>
@@ -151,6 +152,7 @@ async function init() {
 }
 
 function handleSubmit(text: string) {
+  if (status.value !== 'ready') return
   runTurn(text)
 }
 

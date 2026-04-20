@@ -5,7 +5,7 @@
       v-model="text"
       rows="1"
       :disabled="disabled"
-      placeholder="Ask the agent anything…"
+      :placeholder="loading ? 'Connecting to MCP Bridge…' : 'Ask the agent anything…'"
       class="flex-1 resize-none rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-black-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-400 disabled:opacity-50 disabled:cursor-not-allowed leading-relaxed"
       @input="autoResize"
       @keydown.enter.exact.prevent="submit"
@@ -21,6 +21,12 @@
       <svg v-if="!disabled" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
         <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
       </svg>
+      <!-- Connecting spinner -->
+      <svg v-else-if="loading" class="w-4 h-4 animate-spin text-purple-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+      </svg>
+      <!-- Streaming spinner -->
       <svg v-else class="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
@@ -37,6 +43,10 @@ import { agentStore } from '@/stores/agent/agent'
 
 defineProps({
   disabled: {
+    type: Boolean as PropType<boolean>,
+    default: false,
+  },
+  loading: {
     type: Boolean as PropType<boolean>,
     default: false,
   },
