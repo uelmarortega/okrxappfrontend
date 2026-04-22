@@ -62,7 +62,7 @@
               v-if="message.content"
               class="prose prose-sm dark:prose-invert max-w-none text-gray-800 dark:text-gray-200 leading-relaxed mt-[-10px]"
             >
-              <VueMarkdown :source="message.content" />
+              <VueMarkdown :source="stripIncompleteAnchor(message.content!)" :options="mdOptions" :plugins="mdPlugins" />
             </div>
             <span v-if="message.content && isStreaming && isLastAssistant(idx)" class="inline-block w-1.5 h-4 bg-purple-500 ml-0.5 animate-pulse align-middle" />
             <div v-else-if="!message.content && isStreaming && isLastAssistant(idx)" class="flex gap-1 mt-3">
@@ -141,6 +141,23 @@ defineEmits<{
   (e: 'prompt', text: string): void
 }>()
 
+const mdOptions = { linkify: true, html: true }
+
+const mdPlugins = [
+  (md: any) => {
+    const defaultRender =
+      md.renderer.rules.link_open ||
+      ((tokens: any, idx: any, options: any, _env: any, self: any) =>
+        self.renderToken(tokens, idx, options))
+
+    md.renderer.rules.link_open = (tokens: any, idx: any, options: any, env: any, self: any) => {
+      tokens[idx].attrSet('target', '_blank')
+      tokens[idx].attrSet('rel', 'noopener noreferrer')
+      return defaultRender(tokens, idx, options, env, self)
+    }
+  },
+]
+
 const store = agentStore()
 const messages = computed(() => store.messages)
 const activeToolCalls = computed(() => store.activeToolCalls)
@@ -148,6 +165,16 @@ const isStreaming = computed(() => store.isStreaming)
 const status = computed(() => store.status)
 const error = computed(() => store.error)
 const okrxEntries = computed(() => okrxStore().entries)
+
+// While streaming, the LLM may emit a partial <a href="..."> before the closing
+// </a> arrives. Strip from the last unclosed <a to the end so markdown-it never
+// sees a broken HTML tag mid-stream.
+function stripIncompleteAnchor(content: string): string {
+  const lastOpen = content.lastIndexOf('<a')
+  if (lastOpen === -1) return content
+  const tail = content.slice(lastOpen)
+  return tail.includes('</a>') ? content : content.slice(0, lastOpen)
+}
 
 const feedRef = ref<HTMLElement>()
 
@@ -191,8 +218,13 @@ const suggestedPrompts = [
   },
   {
     title: 'Draft a new OKRx',
-    text: 'Help me draft a new OKRx',
+    text: 'Help me create a new OKRx with xFactors',
     icon: () => iconSvg('M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z'),
+  },
+  {
+    title: 'Overdue 1:1s',
+    text: 'Which 1:1s in my organization are overdue?',
+    icon: () => iconSvg('M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'),
   },
 ]
 
