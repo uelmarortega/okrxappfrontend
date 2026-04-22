@@ -3,6 +3,7 @@ import { authStore } from '@/stores/auth'
 export default function useBetaAccess() {
   // users with beta access
   const user_emails = [
+    'fiona.kesby@go.team',
     'matt@go.team',
     'uelmar.ortega@go.team',
     'jelly.japsay@go.team',
