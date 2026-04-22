@@ -1,6 +1,6 @@
 <template>
   <div class="w-full min-w-0 cursor-pointer" @click="selectBackground">
-    <div class="relative h-[60px] w-full border rounded mb-1 overflow-hidden dark:border-gray-600">
+    <div class="relative w-full border rounded mb-1 overflow-hidden dark:border-gray-600">
       <button
         v-if="deletable"
         v-tippy="{ content: 'Remove uploaded background', placement: 'top' }"
@@ -10,14 +10,19 @@
       >
         <Fa :icon="['fal', 'trash-alt']" class="text-[10px]" />
       </button>
-      <div v-if="showImageSkeleton" class="absolute inset-0 animate-pulse bg-gray-200 dark:bg-gray-400"></div>
-      <Fa class="text-lg text-danger absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
-        v-if="background.value == null" :icon="['fal', 'ban']" />
-      <img class="w-full h-full object-cover rounded"
-        v-else-if="background.value == DefaultVirtualBackgrounds.systemBlur"
-        src="/images/virtual-backgrounds/blur.svg" />
-      <img class="w-full h-full object-cover rounded" v-else-if="background.value" :src="background.value"
-        :class="{ 'opacity-0': showImageSkeleton }" @load="handleImageLoad" @error="handleImageLoad" />
+      <img class="w-full opacity-0" src="/images/virtual-backgrounds/go-team-2.png" />
+
+      <div class="absolute w-full h-full top-0 left-0">
+        <div v-if="showImageSkeleton" class="absolute inset-0 animate-pulse bg-gray-200 dark:bg-gray-400"></div>
+        <Fa class="text-lg text-danger absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
+          v-if="background.value == null" :icon="['fal', 'ban']" />
+        <img class="w-full h-full object-cover rounded"
+          v-else-if="background.value == DefaultVirtualBackgrounds.systemBlur"
+          src="/images/virtual-backgrounds/blur.svg" />
+        <img class="w-full h-full object-cover rounded" v-else-if="background.value" :src="background.value"
+          :class="{ 'opacity-0': showImageSkeleton }" @load="handleImageLoad" @error="handleImageLoad" />
+      </div>
+
       <div v-if="isSelected"
         class="pointer-events-none absolute inset-0 rounded border-2 border-blue-500 dark:border-white"></div>
     </div>
