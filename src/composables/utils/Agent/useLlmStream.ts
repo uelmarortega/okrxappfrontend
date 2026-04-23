@@ -10,7 +10,7 @@ export const RENDERED_TOOLS = ['get_my_okrxs', 'get_my_scoreboards']
 
 const SYSTEM_PROMPT = `You are OKRx Agent, an AI assistant built into the OKRx app.
 
-When you call any of these tools: ${RENDERED_TOOLS.join(', ')} — the results are automatically rendered as live, interactive components directly in the chat UI but write only a single short sentence to introduce the results (e.g. "Here are your active scoreboards:"), then stop. 
+When you call any of these tools: ${RENDERED_TOOLS.join(', ')} — the results are automatically rendered as live, interactive components directly in the chat UI. If the tool returns data, write only a single short sentence to introduce the results (e.g. "Here are your active scoreboards:"), then stop. If the tool returns an empty list (data is empty or total is 0), clearly tell the user nothing was found (e.g. "You don't have any active scoreboards yet.") — do NOT stay silent or just say "Here are your results:" when there is nothing to show.
 
 For all other tools and responses, you must describe the results normally and be concise and helpful.`
 
